@@ -1,97 +1,4692 @@
 {
   "songs": 21,
-  "totalTokens": 588,
-  "uniqueWords": 18,
+  "totalTokens": 2831,
+  "uniqueWords": 937,
   "words": [
     {
-      "word": "TODO",
-      "count": 84,
-      "norm": "todo"
+      "word": "ê",
+      "count": 182,
+      "norm": "e"
     },
     {
-      "word": "line",
-      "count": 84,
-      "norm": "line"
+      "word": "lí",
+      "count": 118,
+      "norm": "li"
     },
     {
-      "word": "POJ",
-      "count": 42,
-      "norm": "poj"
+      "word": "guá",
+      "count": 115,
+      "norm": "gua"
     },
     {
-      "word": "by",
-      "count": 42,
-      "norm": "by"
+      "word": "sī",
+      "count": 38,
+      "norm": "si"
     },
     {
-      "word": "ear",
-      "count": 42,
-      "norm": "ear"
+      "word": "gún",
+      "count": 36,
+      "norm": "gun"
     },
     {
-      "word": "timestamp",
-      "count": 42,
-      "norm": "timestamp"
+      "word": "ài",
+      "count": 36,
+      "norm": "ai"
     },
     {
-      "word": "add",
-      "count": 21,
-      "norm": "add"
+      "word": "ū",
+      "count": 35,
+      "norm": "u"
     },
     {
-      "word": "end",
-      "count": 21,
-      "norm": "end"
+      "word": "bô",
+      "count": 31,
+      "norm": "bo"
     },
     {
-      "word": "final",
-      "count": 21,
-      "norm": "final"
+      "word": "lán",
+      "count": 28,
+      "norm": "lan"
     },
     {
-      "word": "first",
-      "count": 21,
-      "norm": "first"
+      "word": "lâi",
+      "count": 28,
+      "norm": "lai"
     },
     {
-      "word": "in",
-      "count": 21,
+      "word": "kah",
+      "count": 27,
+      "norm": "kah"
+    },
+    {
+      "word": "ē",
+      "count": 25,
+      "norm": "e"
+    },
+    {
+      "word": "i",
+      "count": 23,
+      "norm": "i"
+    },
+    {
+      "word": "tio̍h",
+      "count": 23,
+      "norm": "tio̍h"
+    },
+    {
+      "word": "lóng",
+      "count": 20,
+      "norm": "long"
+    },
+    {
+      "word": "tī",
+      "count": 20,
+      "norm": "ti"
+    },
+    {
+      "word": "tsiah",
+      "count": 19,
+      "norm": "tsiah"
+    },
+    {
+      "word": "beh",
+      "count": 17,
+      "norm": "beh"
+    },
+    {
+      "word": "hit",
+      "count": 17,
+      "norm": "hit"
+    },
+    {
+      "word": "lâng",
+      "count": 17,
+      "norm": "lang"
+    },
+    {
+      "word": "sim",
+      "count": 17,
+      "norm": "sim"
+    },
+    {
+      "word": "hōo",
+      "count": 16,
+      "norm": "hoo"
+    },
+    {
+      "word": "kóng",
+      "count": 16,
+      "norm": "kong"
+    },
+    {
+      "word": "í-king",
+      "count": 16,
+      "norm": "i-king"
+    },
+    {
+      "word": "buē",
+      "count": 15,
+      "norm": "bue"
+    },
+    {
+      "word": "mā",
+      "count": 15,
+      "norm": "ma"
+    },
+    {
+      "word": "pa̍t-lâng",
+      "count": 15,
+      "norm": "pa̍t-lang"
+    },
+    {
+      "word": "uī",
+      "count": 15,
+      "norm": "ui"
+    },
+    {
+      "word": "siūnn",
+      "count": 14,
+      "norm": "siunn"
+    },
+    {
+      "word": "khì",
+      "count": 12,
+      "norm": "khi"
+    },
+    {
+      "word": "teh",
+      "count": 12,
+      "norm": "teh"
+    },
+    {
+      "word": "tshin-tshiūnn",
+      "count": 12,
+      "norm": "tshin-tshiunn"
+    },
+    {
+      "word": "iā",
+      "count": 11,
+      "norm": "ia"
+    },
+    {
+      "word": "koh",
+      "count": 11,
+      "norm": "koh"
+    },
+    {
+      "word": "kuè",
+      "count": 11,
+      "norm": "kue"
+    },
+    {
+      "word": "a-má",
+      "count": 10,
+      "norm": "a-ma"
+    },
+    {
+      "word": "koo-tuann",
+      "count": 10,
+      "norm": "koo-tuann"
+    },
+    {
+      "word": "tsai-iánn",
+      "count": 10,
+      "norm": "tsai-iann"
+    },
+    {
+      "word": "tuì",
+      "count": 10,
+      "norm": "tui"
+    },
+    {
+      "word": "uī-tio̍h",
+      "count": 10,
+      "norm": "ui-tio̍h"
+    },
+    {
+      "word": "bāng",
+      "count": 9,
+      "norm": "bang"
+    },
+    {
+      "word": "hó",
+      "count": 9,
+      "norm": "ho"
+    },
+    {
+      "word": "kua",
+      "count": 9,
+      "norm": "kua"
+    },
+    {
+      "word": "ná",
+      "count": 9,
+      "norm": "na"
+    },
+    {
+      "word": "tsai",
+      "count": 9,
+      "norm": "tsai"
+    },
+    {
+      "word": "tsi̍t",
+      "count": 9,
+      "norm": "tsi̍t"
+    },
+    {
+      "word": "íng-uán",
+      "count": 9,
+      "norm": "ing-uan"
+    },
+    {
+      "word": "kám",
+      "count": 8,
+      "norm": "kam"
+    },
+    {
+      "word": "leh",
+      "count": 8,
+      "norm": "leh"
+    },
+    {
+      "word": "nā",
+      "count": 8,
+      "norm": "na"
+    },
+    {
+      "word": "sing-ua̍h",
+      "count": 8,
+      "norm": "sing-ua̍h"
+    },
+    {
+      "word": "sî",
+      "count": 8,
+      "norm": "si"
+    },
+    {
+      "word": "thiànn",
+      "count": 8,
+      "norm": "thiann"
+    },
+    {
+      "word": "thâu-tsang",
+      "count": 8,
+      "norm": "thau-tsang"
+    },
+    {
+      "word": "tshiūnn",
+      "count": 8,
+      "norm": "tshiunn"
+    },
+    {
+      "word": "tsit",
+      "count": 8,
+      "norm": "tsit"
+    },
+    {
+      "word": "tsi̍t-ê",
+      "count": 8,
+      "norm": "tsi̍t-e"
+    },
+    {
+      "word": "àm",
+      "count": 8,
+      "norm": "am"
+    },
+    {
+      "word": "ū-lâng",
+      "count": 8,
+      "norm": "u-lang"
+    },
+    {
+      "word": "in-uī",
+      "count": 7,
+      "norm": "in-ui"
+    },
+    {
+      "word": "iōng",
+      "count": 7,
+      "norm": "iong"
+    },
+    {
+      "word": "khuànn",
+      "count": 7,
+      "norm": "khuann"
+    },
+    {
+      "word": "lín",
+      "count": 7,
+      "norm": "lin"
+    },
+    {
+      "word": "m̄-kam",
+      "count": 7,
+      "norm": "m̄-kam"
+    },
+    {
+      "word": "siú",
+      "count": 7,
+      "norm": "siu"
+    },
+    {
+      "word": "tiō",
+      "count": 7,
+      "norm": "tio"
+    },
+    {
+      "word": "tsiah-nī",
+      "count": 7,
+      "norm": "tsiah-ni"
+    },
+    {
+      "word": "tsiong",
+      "count": 7,
+      "norm": "tsiong"
+    },
+    {
+      "word": "tsuánn-iūnn",
+      "count": 7,
+      "norm": "tsuann-iunn"
+    },
+    {
+      "word": "tsuè",
+      "count": 7,
+      "norm": "tsue"
+    },
+    {
+      "word": "tuā",
+      "count": 7,
+      "norm": "tua"
+    },
+    {
+      "word": "tán",
+      "count": 7,
+      "norm": "tan"
+    },
+    {
+      "word": "ài-tsîng",
+      "count": 7,
+      "norm": "ai-tsing"
+    },
+    {
+      "word": "ah",
+      "count": 6,
+      "norm": "ah"
+    },
+    {
+      "word": "bí-lē",
+      "count": 6,
+      "norm": "bi-le"
+    },
+    {
+      "word": "bô-kin",
+      "count": 6,
+      "norm": "bo-kin"
+    },
+    {
+      "word": "iân-hūn",
+      "count": 6,
+      "norm": "ian-hun"
+    },
+    {
+      "word": "ji̍t-thâu-hue",
+      "count": 6,
+      "norm": "ji̍t-thau-hue"
+    },
+    {
+      "word": "lúan",
+      "count": 6,
+      "norm": "luan"
+    },
+    {
+      "word": "mn̄g",
+      "count": 6,
+      "norm": "mn̄g"
+    },
+    {
+      "word": "m̄",
+      "count": 6,
+      "norm": "m̄"
+    },
+    {
+      "word": "pue",
+      "count": 6,
+      "norm": "pue"
+    },
+    {
+      "word": "siong-sìn",
+      "count": 6,
+      "norm": "siong-sin"
+    },
+    {
+      "word": "thiann",
+      "count": 6,
+      "norm": "thiann"
+    },
+    {
+      "word": "tiâu-kiānn",
+      "count": 6,
+      "norm": "tiau-kiann"
+    },
+    {
+      "word": "tsù-tiānn",
+      "count": 6,
+      "norm": "tsu-tiann"
+    },
+    {
+      "word": "gue̍h-kng",
+      "count": 5,
+      "norm": "gue̍h-kng"
+    },
+    {
+      "word": "hong",
+      "count": 5,
+      "norm": "hong"
+    },
+    {
+      "word": "kam-guān",
+      "count": 5,
+      "norm": "kam-guan"
+    },
+    {
+      "word": "kiânn",
+      "count": 5,
+      "norm": "kiann"
+    },
+    {
+      "word": "kā",
+      "count": 5,
+      "norm": "ka"
+    },
+    {
+      "word": "mài",
+      "count": 5,
+      "norm": "mai"
+    },
+    {
+      "word": "m̄-thang",
+      "count": 5,
+      "norm": "m̄-thang"
+    },
+    {
+      "word": "m̄-tsai",
+      "count": 5,
+      "norm": "m̄-tsai"
+    },
+    {
+      "word": "ooh",
+      "count": 5,
+      "norm": "ooh"
+    },
+    {
+      "word": "sim-kuann",
+      "count": 5,
+      "norm": "sim-kuann"
+    },
+    {
+      "word": "sim-lāi",
+      "count": 5,
+      "norm": "sim-lai"
+    },
+    {
+      "word": "sim-tsiânn",
+      "count": 5,
+      "norm": "sim-tsiann"
+    },
+    {
+      "word": "siá",
+      "count": 5,
+      "norm": "sia"
+    },
+    {
+      "word": "siōng",
+      "count": 5,
+      "norm": "siong"
+    },
+    {
+      "word": "sī-m̄-sī",
+      "count": 5,
+      "norm": "si-m̄-si"
+    },
+    {
+      "word": "tiānn-tiānn",
+      "count": 5,
+      "norm": "tiann-tiann"
+    },
+    {
+      "word": "tshiánn",
+      "count": 5,
+      "norm": "tshiann"
+    },
+    {
+      "word": "tshun",
+      "count": 5,
+      "norm": "tshun"
+    },
+    {
+      "word": "tsin",
+      "count": 5,
+      "norm": "tsin"
+    },
+    {
+      "word": "tsiàu-kòo",
+      "count": 5,
+      "norm": "tsiau-koo"
+    },
+    {
+      "word": "tsuè-tīn",
+      "count": 5,
+      "norm": "tsue-tin"
+    },
+    {
+      "word": "tān-sī",
+      "count": 5,
+      "norm": "tan-si"
+    },
+    {
+      "word": "uē",
+      "count": 5,
+      "norm": "ue"
+    },
+    {
+      "word": "án-tsuánn",
+      "count": 5,
+      "norm": "an-tsuann"
+    },
+    {
+      "word": "a-bú",
+      "count": 4,
+      "norm": "a-bu"
+    },
+    {
+      "word": "gia̍h",
+      "count": 4,
+      "norm": "gia̍h"
+    },
+    {
+      "word": "hi-bāng",
+      "count": 4,
+      "norm": "hi-bang"
+    },
+    {
+      "word": "hia",
+      "count": 4,
+      "norm": "hia"
+    },
+    {
+      "word": "hōo-suànn",
+      "count": 4,
+      "norm": "hoo-suann"
+    },
+    {
+      "word": "iu-guân",
+      "count": 4,
+      "norm": "iu-guan"
+    },
+    {
+      "word": "jú",
+      "count": 4,
+      "norm": "ju"
+    },
+    {
+      "word": "jī",
+      "count": 4,
+      "norm": "ji"
+    },
+    {
+      "word": "kam-uān",
+      "count": 4,
+      "norm": "kam-uan"
+    },
+    {
+      "word": "khùn",
+      "count": 4,
+      "norm": "khun"
+    },
+    {
+      "word": "kiò",
+      "count": 4,
+      "norm": "kio"
+    },
+    {
+      "word": "kuat-tīng",
+      "count": 4,
+      "norm": "kuat-ting"
+    },
+    {
+      "word": "kám-tsîng",
+      "count": 4,
+      "norm": "kam-tsing"
+    },
+    {
+      "word": "kòo-hiong",
+      "count": 4,
+      "norm": "koo-hiong"
+    },
+    {
+      "word": "lo̍h-tē",
+      "count": 4,
+      "norm": "lo̍h-te"
+    },
+    {
+      "word": "lóng-sī",
+      "count": 4,
+      "norm": "long-si"
+    },
+    {
+      "word": "lī-khui",
+      "count": 4,
+      "norm": "li-khui"
+    },
+    {
+      "word": "lōng-liú-lian",
+      "count": 4,
+      "norm": "long-liu-lian"
+    },
+    {
+      "word": "miā",
+      "count": 4,
+      "norm": "mia"
+    },
+    {
+      "word": "nn̄g-lâng",
+      "count": 4,
+      "norm": "nn̄g-lang"
+    },
+    {
+      "word": "phō",
+      "count": 4,
+      "norm": "pho"
+    },
+    {
+      "word": "sin-pinn",
+      "count": 4,
+      "norm": "sin-pinn"
+    },
+    {
+      "word": "siong-hûn",
+      "count": 4,
+      "norm": "siong-hun"
+    },
+    {
+      "word": "sió",
+      "count": 4,
+      "norm": "sio"
+    },
+    {
+      "word": "tau",
+      "count": 4,
+      "norm": "tau"
+    },
+    {
+      "word": "thâu",
+      "count": 4,
+      "norm": "thau"
+    },
+    {
+      "word": "thâu-mn̂g",
+      "count": 4,
+      "norm": "thau-mn̂g"
+    },
+    {
+      "word": "tse",
+      "count": 4,
+      "norm": "tse"
+    },
+    {
+      "word": "tshiùnn",
+      "count": 4,
+      "norm": "tshiunn"
+    },
+    {
+      "word": "tshīng",
+      "count": 4,
+      "norm": "tshing"
+    },
+    {
+      "word": "tsiú",
+      "count": 4,
+      "norm": "tsiu"
+    },
+    {
+      "word": "tsi̍t-ki",
+      "count": 4,
+      "norm": "tsi̍t-ki"
+    },
+    {
+      "word": "tueh",
+      "count": 4,
+      "norm": "tueh"
+    },
+    {
+      "word": "té",
+      "count": 4,
+      "norm": "te"
+    },
+    {
+      "word": "tō",
+      "count": 4,
+      "norm": "to"
+    },
+    {
+      "word": "ē-tàng",
+      "count": 4,
+      "norm": "e-tang"
+    },
+    {
+      "word": "īn-ūe",
+      "count": 4,
+      "norm": "in-ue"
+    },
+    {
+      "word": "ba̍k-sí",
+      "count": 3,
+      "norm": "ba̍k-si"
+    },
+    {
+      "word": "buán",
+      "count": 3,
+      "norm": "buan"
+    },
+    {
+      "word": "bō-kam",
+      "count": 3,
+      "norm": "bo-kam"
+    },
+    {
+      "word": "guân-lâi",
+      "count": 3,
+      "norm": "guan-lai"
+    },
+    {
+      "word": "gín-á",
+      "count": 3,
+      "norm": "gin-a"
+    },
+    {
+      "word": "hong-hong-ú-ú",
+      "count": 3,
+      "norm": "hong-hong-u-u"
+    },
+    {
+      "word": "hun",
+      "count": 3,
+      "norm": "hun"
+    },
+    {
+      "word": "hó-miā",
+      "count": 3,
+      "norm": "ho-mia"
+    },
+    {
+      "word": "hāu",
+      "count": 3,
+      "norm": "hau"
+    },
+    {
+      "word": "hōo-lâng",
+      "count": 3,
+      "norm": "hoo-lang"
+    },
+    {
+      "word": "jîn-sing",
+      "count": 3,
+      "norm": "jin-sing"
+    },
+    {
+      "word": "khui-hue",
+      "count": 3,
+      "norm": "khui-hue"
+    },
+    {
+      "word": "khuànn-lâng",
+      "count": 3,
+      "norm": "khuann-lang"
+    },
+    {
+      "word": "khuìnn-ua̍h",
+      "count": 3,
+      "norm": "khuinn-ua̍h"
+    },
+    {
+      "word": "khóo",
+      "count": 3,
+      "norm": "khoo"
+    },
+    {
+      "word": "kiann",
+      "count": 3,
+      "norm": "kiann"
+    },
+    {
+      "word": "kim-sing",
+      "count": 3,
+      "norm": "kim-sing"
+    },
+    {
+      "word": "kuè-khì",
+      "count": 3,
+      "norm": "kue-khi"
+    },
+    {
+      "word": "kàu",
+      "count": 3,
+      "norm": "kau"
+    },
+    {
+      "word": "kám-kóng",
+      "count": 3,
+      "norm": "kam-kong"
+    },
+    {
+      "word": "kè-kiàu",
+      "count": 3,
+      "norm": "ke-kiau"
+    },
+    {
+      "word": "liáu-āu",
+      "count": 3,
+      "norm": "liau-au"
+    },
+    {
+      "word": "miā-tiong",
+      "count": 3,
+      "norm": "mia-tiong"
+    },
+    {
+      "word": "m̄-kiann",
+      "count": 3,
+      "norm": "m̄-kiann"
+    },
+    {
+      "word": "m̄-kuán",
+      "count": 3,
+      "norm": "m̄-kuan"
+    },
+    {
+      "word": "niá",
+      "count": 3,
+      "norm": "nia"
+    },
+    {
+      "word": "nî",
+      "count": 3,
+      "norm": "ni"
+    },
+    {
+      "word": "oo-àm",
+      "count": 3,
+      "norm": "oo-am"
+    },
+    {
+      "word": "pháinn-kiánn",
+      "count": 3,
+      "norm": "phainn-kiann"
+    },
+    {
+      "word": "piàn",
+      "count": 3,
+      "norm": "pian"
+    },
+    {
+      "word": "san-bîng-hái-sè",
+      "count": 3,
+      "norm": "san-bing-hai-se"
+    },
+    {
+      "word": "sin-niû-sann",
+      "count": 3,
+      "norm": "sin-niu-sann"
+    },
+    {
+      "word": "sit-khì",
+      "count": 3,
+      "norm": "sit-khi"
+    },
+    {
+      "word": "siàu-liân-ke",
+      "count": 3,
+      "norm": "siau-lian-ke"
+    },
+    {
+      "word": "siánn",
+      "count": 3,
+      "norm": "siann"
+    },
+    {
+      "word": "siā-huē",
+      "count": 3,
+      "norm": "sia-hue"
+    },
+    {
+      "word": "siān-liông",
+      "count": 3,
+      "norm": "sian-liong"
+    },
+    {
+      "word": "siōng-hó",
+      "count": 3,
+      "norm": "siong-ho"
+    },
+    {
+      "word": "su-liām",
+      "count": 3,
+      "norm": "su-liam"
+    },
+    {
+      "word": "sui-jiân",
+      "count": 3,
+      "norm": "sui-jian"
+    },
+    {
+      "word": "sè-kan",
+      "count": 3,
+      "norm": "se-kan"
+    },
+    {
+      "word": "sîng-kong",
+      "count": 3,
+      "norm": "sing-kong"
+    },
+    {
+      "word": "ta",
+      "count": 3,
+      "norm": "ta"
+    },
+    {
+      "word": "thiah-khui",
+      "count": 3,
+      "norm": "thiah-khui"
+    },
+    {
+      "word": "tshit-thô",
+      "count": 3,
+      "norm": "tshit-tho"
+    },
+    {
+      "word": "tshiò-iông",
+      "count": 3,
+      "norm": "tshio-iong"
+    },
+    {
+      "word": "tsia̍h",
+      "count": 3,
+      "norm": "tsia̍h"
+    },
+    {
+      "word": "tsit-má",
+      "count": 3,
+      "norm": "tsit-ma"
+    },
+    {
+      "word": "tsiò",
+      "count": 3,
+      "norm": "tsio"
+    },
+    {
+      "word": "tsi̍t-ê-lâng",
+      "count": 3,
+      "norm": "tsi̍t-e-lang"
+    },
+    {
+      "word": "tsuē",
+      "count": 3,
+      "norm": "tsue"
+    },
+    {
+      "word": "tsîng-phue",
+      "count": 3,
+      "norm": "tsing-phue"
+    },
+    {
+      "word": "tsóng",
+      "count": 3,
+      "norm": "tsong"
+    },
+    {
+      "word": "tsāi",
+      "count": 3,
+      "norm": "tsai"
+    },
+    {
+      "word": "tàu-té",
+      "count": 3,
+      "norm": "tau-te"
+    },
+    {
+      "word": "tó-uī",
+      "count": 3,
+      "norm": "to-ui"
+    },
+    {
+      "word": "tú-tio̍h",
+      "count": 3,
+      "norm": "tu-tio̍h"
+    },
+    {
+      "word": "tō-kuā",
+      "count": 3,
+      "norm": "to-kua"
+    },
+    {
+      "word": "tūi",
+      "count": 3,
+      "norm": "tui"
+    },
+    {
+      "word": "ua̍h",
+      "count": 3,
+      "norm": "ua̍h"
+    },
+    {
+      "word": "ài-tio̍h",
+      "count": 3,
+      "norm": "ai-tio̍h"
+    },
+    {
+      "word": "í-āu",
+      "count": 3,
+      "norm": "i-au"
+    },
+    {
+      "word": "ā",
+      "count": 3,
+      "norm": "a"
+    },
+    {
+      "word": "ū-tsi̍t-kang",
+      "count": 3,
+      "norm": "u-tsi̍t-kang"
+    },
+    {
+      "word": "ūī",
+      "count": 3,
+      "norm": "ui"
+    },
+    {
+      "word": "a-bú--ah",
+      "count": 2,
+      "norm": "a-bu--ah"
+    },
+    {
+      "word": "ak",
+      "count": 2,
+      "norm": "ak"
+    },
+    {
+      "word": "ak-hōo",
+      "count": 2,
+      "norm": "ak-hoo"
+    },
+    {
+      "word": "an-tsuánn",
+      "count": 2,
+      "norm": "an-tsuann"
+    },
+    {
+      "word": "bat",
+      "count": 2,
+      "norm": "bat"
+    },
+    {
+      "word": "bat-jī",
+      "count": 2,
+      "norm": "bat-ji"
+    },
+    {
+      "word": "bih-sio-tshuē",
+      "count": 2,
+      "norm": "bih-sio-tshue"
+    },
+    {
+      "word": "buē-kham-leh",
+      "count": 2,
+      "norm": "bue-kham-leh"
+    },
+    {
+      "word": "bâng-bâng",
+      "count": 2,
+      "norm": "bang-bang"
+    },
+    {
+      "word": "bô-liâu",
+      "count": 2,
+      "norm": "bo-liau"
+    },
+    {
+      "word": "bô-lâng",
+      "count": 2,
+      "norm": "bo-lang"
+    },
+    {
+      "word": "bô-miā",
+      "count": 2,
+      "norm": "bo-mia"
+    },
+    {
+      "word": "bā-lâng",
+      "count": 2,
+      "norm": "ba-lang"
+    },
+    {
+      "word": "bē",
+      "count": 2,
+      "norm": "be"
+    },
+    {
+      "word": "bē-tshiau",
+      "count": 2,
+      "norm": "be-tshiau"
+    },
+    {
+      "word": "bī",
+      "count": 2,
+      "norm": "bi"
+    },
+    {
+      "word": "bō-kuán",
+      "count": 2,
+      "norm": "bo-kuan"
+    },
+    {
+      "word": "chin",
+      "count": 2,
+      "norm": "chin"
+    },
+    {
+      "word": "guā",
+      "count": 2,
+      "norm": "gua"
+    },
+    {
+      "word": "guā-hiân",
+      "count": 2,
+      "norm": "gua-hian"
+    },
+    {
+      "word": "hi-sing",
+      "count": 2,
+      "norm": "hi-sing"
+    },
+    {
+      "word": "hiàn-hōo",
+      "count": 2,
+      "norm": "hian-hoo"
+    },
+    {
+      "word": "hiông-hiông",
+      "count": 2,
+      "norm": "hiong-hiong"
+    },
+    {
+      "word": "hong-hōo",
+      "count": 2,
+      "norm": "hong-hoo"
+    },
+    {
+      "word": "huah",
+      "count": 2,
+      "norm": "huah"
+    },
+    {
+      "word": "hue-bān",
+      "count": 2,
+      "norm": "hue-ban"
+    },
+    {
+      "word": "huâi-gî",
+      "count": 2,
+      "norm": "huai-gi"
+    },
+    {
+      "word": "hó-gia̍h",
+      "count": 2,
+      "norm": "ho-gia̍h"
+    },
+    {
+      "word": "hóo",
+      "count": 2,
+      "norm": "hoo"
+    },
+    {
+      "word": "hān-sî-phi",
+      "count": 2,
+      "norm": "han-si-phi"
+    },
+    {
+      "word": "hōe-hōe",
+      "count": 2,
+      "norm": "hoe-hoe"
+    },
+    {
+      "word": "hōk-hō͘",
+      "count": 2,
+      "norm": "hok-ho͘"
+    },
+    {
+      "word": "hōo-siong",
+      "count": 2,
+      "norm": "hoo-siong"
+    },
+    {
+      "word": "hūn",
+      "count": 2,
+      "norm": "hun"
+    },
+    {
+      "word": "i-uá",
+      "count": 2,
+      "norm": "i-ua"
+    },
+    {
+      "word": "iau",
+      "count": 2,
+      "norm": "iau"
+    },
+    {
+      "word": "ia̍h",
+      "count": 2,
+      "norm": "ia̍h"
+    },
+    {
+      "word": "it-seng",
+      "count": 2,
+      "norm": "it-seng"
+    },
+    {
+      "word": "iáu-ū",
+      "count": 2,
+      "norm": "iau-u"
+    },
+    {
+      "word": "iù",
+      "count": 2,
+      "norm": "iu"
+    },
+    {
+      "word": "iú-hàu",
+      "count": 2,
+      "norm": "iu-hau"
+    },
+    {
+      "word": "iā-sī",
+      "count": 2,
+      "norm": "ia-si"
+    },
+    {
+      "word": "iāng",
+      "count": 2,
+      "norm": "iang"
+    },
+    {
+      "word": "jiong",
+      "count": 2,
+      "norm": "jiong"
+    },
+    {
+      "word": "ji̍t-thâu",
+      "count": 2,
+      "norm": "ji̍t-thau"
+    },
+    {
+      "word": "jīn-uî",
+      "count": 2,
+      "norm": "jin-ui"
+    },
+    {
+      "word": "ke-āu",
+      "count": 2,
+      "norm": "ke-au"
+    },
+    {
+      "word": "khan",
+      "count": 2,
+      "norm": "khan"
+    },
+    {
+      "word": "khan-tiâu-tiâu",
+      "count": 2,
+      "norm": "khan-tiau-tiau"
+    },
+    {
+      "word": "khoàn-thàu-thàu",
+      "count": 2,
+      "norm": "khoan-thau-thau"
+    },
+    {
+      "word": "khuànn-phuà",
+      "count": 2,
+      "norm": "khuann-phua"
+    },
+    {
+      "word": "khàng",
+      "count": 2,
+      "norm": "khang"
+    },
+    {
+      "word": "khàu",
+      "count": 2,
+      "norm": "khau"
+    },
+    {
+      "word": "khì-siūnn",
+      "count": 2,
+      "norm": "khi-siunn"
+    },
+    {
+      "word": "khí",
+      "count": 2,
+      "norm": "khi"
+    },
+    {
+      "word": "khǹg",
+      "count": 2,
+      "norm": "khǹg"
+    },
+    {
+      "word": "kiann-kiann",
+      "count": 2,
+      "norm": "kiann-kiann"
+    },
+    {
+      "word": "kim-iā",
+      "count": 2,
+      "norm": "kim-ia"
+    },
+    {
+      "word": "king-kuè",
+      "count": 2,
+      "norm": "king-kue"
+    },
+    {
+      "word": "kià",
+      "count": 2,
+      "norm": "kia"
+    },
+    {
+      "word": "kuânn",
+      "count": 2,
+      "norm": "kuann"
+    },
+    {
+      "word": "ku̍t-kiông",
+      "count": 2,
+      "norm": "ku̍t-kiong"
+    },
+    {
+      "word": "kà-iûnn",
+      "count": 2,
+      "norm": "ka-iunn"
+    },
+    {
+      "word": "kám-sī",
+      "count": 2,
+      "norm": "kam-si"
+    },
+    {
+      "word": "ké",
+      "count": 2,
+      "norm": "ke"
+    },
+    {
+      "word": "liáu-kái",
+      "count": 2,
+      "norm": "liau-kai"
+    },
+    {
+      "word": "liû",
+      "count": 2,
+      "norm": "liu"
+    },
+    {
+      "word": "lo̍h-hōo",
+      "count": 2,
+      "norm": "lo̍h-hoo"
+    },
+    {
+      "word": "lo̍h-suann",
+      "count": 2,
+      "norm": "lo̍h-suann"
+    },
+    {
+      "word": "lâng-tsîng-sū",
+      "count": 2,
+      "norm": "lang-tsing-su"
+    },
+    {
+      "word": "lâu",
+      "count": 2,
+      "norm": "lau"
+    },
+    {
+      "word": "lê-lê",
+      "count": 2,
+      "norm": "le-le"
+    },
+    {
+      "word": "lìn-hóo",
+      "count": 2,
+      "norm": "lin-hoo"
+    },
+    {
+      "word": "lìn-lín",
+      "count": 2,
+      "norm": "lin-lin"
+    },
+    {
+      "word": "líng-tām",
+      "count": 2,
+      "norm": "ling-tam"
+    },
+    {
+      "word": "lāi",
+      "count": 2,
+      "norm": "lai"
+    },
+    {
+      "word": "lāo",
+      "count": 2,
+      "norm": "lao"
+    },
+    {
+      "word": "mî",
+      "count": 2,
+      "norm": "mi"
+    },
+    {
+      "word": "m̄-bián",
+      "count": 2,
+      "norm": "m̄-bian"
+    },
+    {
+      "word": "m̄-guān",
+      "count": 2,
+      "norm": "m̄-guan"
+    },
+    {
+      "word": "m̄-kánn",
+      "count": 2,
+      "norm": "m̄-kann"
+    },
+    {
+      "word": "nāh",
+      "count": 2,
+      "norm": "nāh"
+    },
+    {
+      "word": "nn̄g-ê",
+      "count": 2,
+      "norm": "nn̄g-e"
+    },
+    {
+      "word": "ní",
+      "count": 2,
+      "norm": "ni"
+    },
+    {
+      "word": "nó",
+      "count": 2,
+      "norm": "no"
+    },
+    {
+      "word": "nā-kàu",
+      "count": 2,
+      "norm": "na-kau"
+    },
+    {
+      "word": "nā-m̄-sī",
+      "count": 2,
+      "norm": "na-m̄-si"
+    },
+    {
+      "word": "oo",
+      "count": 2,
+      "norm": "oo"
+    },
+    {
+      "word": "phah-lo̍h",
+      "count": 2,
+      "norm": "phah-lo̍h"
+    },
+    {
+      "word": "phiàn",
+      "count": 2,
+      "norm": "phian"
+    },
+    {
+      "word": "phuè-ha̍p",
+      "count": 2,
+      "norm": "phue-ha̍p"
+    },
+    {
+      "word": "pháinn-kiânn",
+      "count": 2,
+      "norm": "phainn-kiann"
+    },
+    {
+      "word": "pi-siong",
+      "count": 2,
+      "norm": "pi-siong"
+    },
+    {
+      "word": "piàn-huà",
+      "count": 2,
+      "norm": "pian-hua"
+    },
+    {
+      "word": "piànn",
+      "count": 2,
+      "norm": "piann"
+    },
+    {
+      "word": "puē-puān",
+      "count": 2,
+      "norm": "pue-puan"
+    },
+    {
+      "word": "pàng",
+      "count": 2,
+      "norm": "pang"
+    },
+    {
+      "word": "pí",
+      "count": 2,
+      "norm": "pi"
+    },
+    {
+      "word": "siang-lâng",
+      "count": 2,
+      "norm": "siang-lang"
+    },
+    {
+      "word": "sik-ha̍p",
+      "count": 2,
+      "norm": "sik-ha̍p"
+    },
+    {
+      "word": "sim-lāi-uē",
+      "count": 2,
+      "norm": "sim-lai-ue"
+    },
+    {
+      "word": "sim-thiànn",
+      "count": 2,
+      "norm": "sim-thiann"
+    },
+    {
+      "word": "sim-tsîng",
+      "count": 2,
+      "norm": "sim-tsing"
+    },
+    {
+      "word": "sin-tsá",
+      "count": 2,
+      "norm": "sin-tsa"
+    },
+    {
+      "word": "sioh",
+      "count": 2,
+      "norm": "sioh"
+    },
+    {
+      "word": "siàu-liân-sî",
+      "count": 2,
+      "norm": "siau-lian-si"
+    },
+    {
+      "word": "siàu-liâu",
+      "count": 2,
+      "norm": "siau-liau"
+    },
+    {
+      "word": "siáng",
+      "count": 2,
+      "norm": "siang"
+    },
+    {
+      "word": "siánn-huè",
+      "count": 2,
+      "norm": "siann-hue"
+    },
+    {
+      "word": "siáⁿ-lâng",
+      "count": 2,
+      "norm": "sian-lang"
+    },
+    {
+      "word": "sió-lōo",
+      "count": 2,
+      "norm": "sio-loo"
+    },
+    {
+      "word": "sió-sim",
+      "count": 2,
+      "norm": "sio-sim"
+    },
+    {
+      "word": "siūnn-beh",
+      "count": 2,
+      "norm": "siunn-beh"
+    },
+    {
+      "word": "siūnn-tio̍h",
+      "count": 2,
+      "norm": "siunn-tio̍h"
+    },
+    {
+      "word": "sng-seh",
+      "count": 2,
+      "norm": "sng-seh"
+    },
+    {
+      "word": "su-iânn",
+      "count": 2,
+      "norm": "su-iann"
+    },
+    {
+      "word": "suah",
+      "count": 2,
+      "norm": "suah"
+    },
+    {
+      "word": "suann",
+      "count": 2,
+      "norm": "suann"
+    },
+    {
+      "word": "suî",
+      "count": 2,
+      "norm": "sui"
+    },
+    {
+      "word": "sè-kài",
+      "count": 2,
+      "norm": "se-kai"
+    },
+    {
+      "word": "sí",
+      "count": 2,
+      "norm": "si"
+    },
+    {
+      "word": "sî-kan",
+      "count": 2,
+      "norm": "si-kan"
+    },
+    {
+      "word": "sî-tsūn",
+      "count": 2,
+      "norm": "si-tsun"
+    },
+    {
+      "word": "sòo",
+      "count": 2,
+      "norm": "soo"
+    },
+    {
+      "word": "só-sî",
+      "count": 2,
+      "norm": "so-si"
+    },
+    {
+      "word": "sóo-tsāi",
+      "count": 2,
+      "norm": "soo-tsai"
+    },
+    {
+      "word": "sû-tsi̍t",
+      "count": 2,
+      "norm": "su-tsi̍t"
+    },
+    {
+      "word": "sûi-kā",
+      "count": 2,
+      "norm": "sui-ka"
+    },
+    {
+      "word": "sûi-lí",
+      "count": 2,
+      "norm": "sui-li"
+    },
+    {
+      "word": "sī-tuā",
+      "count": 2,
+      "norm": "si-tua"
+    },
+    {
+      "word": "sōe-tshut",
+      "count": 2,
+      "norm": "soe-tshut"
+    },
+    {
+      "word": "tang-tshoo",
+      "count": 2,
+      "norm": "tang-tshoo"
+    },
+    {
+      "word": "thang-guā",
+      "count": 2,
+      "norm": "thang-gua"
+    },
+    {
+      "word": "thang-á-guā",
+      "count": 2,
+      "norm": "thang-a-gua"
+    },
+    {
+      "word": "thinn",
+      "count": 2,
+      "norm": "thinn"
+    },
+    {
+      "word": "thinn-kng",
+      "count": 2,
+      "norm": "thinn-kng"
+    },
+    {
+      "word": "thiànn-thiànn",
+      "count": 2,
+      "norm": "thiann-thiann"
+    },
+    {
+      "word": "thua-buâ",
+      "count": 2,
+      "norm": "thua-bua"
+    },
+    {
+      "word": "thàu-hong",
+      "count": 2,
+      "norm": "thau-hong"
+    },
+    {
+      "word": "tiong",
+      "count": 2,
+      "norm": "tiong"
+    },
+    {
+      "word": "tio̍h-ài",
+      "count": 2,
+      "norm": "tio̍h-ai"
+    },
+    {
+      "word": "tiàm-tsāi",
+      "count": 2,
+      "norm": "tiam-tsai"
+    },
+    {
+      "word": "tn̂g",
+      "count": 2,
+      "norm": "tn̂g"
+    },
+    {
+      "word": "tn̄g",
+      "count": 2,
+      "norm": "tn̄g"
+    },
+    {
+      "word": "tn̄g-khì",
+      "count": 2,
+      "norm": "tn̄g-khi"
+    },
+    {
+      "word": "tsa-bóo-lâng",
+      "count": 2,
+      "norm": "tsa-boo-lang"
+    },
+    {
+      "word": "tsa̍p-peh",
+      "count": 2,
+      "norm": "tsa̍p-peh"
+    },
+    {
+      "word": "tshah",
+      "count": 2,
+      "norm": "tshah"
+    },
+    {
+      "word": "tshing-tshun",
+      "count": 2,
+      "norm": "tshing-tshun"
+    },
+    {
+      "word": "tshing-tshínn",
+      "count": 2,
+      "norm": "tshing-tshinn"
+    },
+    {
+      "word": "tshiò-bīn",
+      "count": 2,
+      "norm": "tshio-bin"
+    },
+    {
+      "word": "tshiú",
+      "count": 2,
+      "norm": "tshiu"
+    },
+    {
+      "word": "tshoo-kìnn-bīn",
+      "count": 2,
+      "norm": "tshoo-kinn-bin"
+    },
+    {
+      "word": "tshuē",
+      "count": 2,
+      "norm": "tshue"
+    },
+    {
+      "word": "tshuē-bô",
+      "count": 2,
+      "norm": "tshue-bo"
+    },
+    {
+      "word": "tsháu-tsáu-mn̄g",
+      "count": 2,
+      "norm": "tshau-tsau-mn̄g"
+    },
+    {
+      "word": "tshō",
+      "count": 2,
+      "norm": "tsho"
+    },
+    {
+      "word": "tsiah-tsai",
+      "count": 2,
+      "norm": "tsiah-tsai"
+    },
+    {
+      "word": "tsiap",
+      "count": 2,
+      "norm": "tsiap"
+    },
+    {
+      "word": "tsit-hó",
+      "count": 2,
+      "norm": "tsit-ho"
+    },
+    {
+      "word": "tsit-ji̍t",
+      "count": 2,
+      "norm": "tsit-ji̍t"
+    },
+    {
+      "word": "tsián",
+      "count": 2,
+      "norm": "tsian"
+    },
+    {
+      "word": "tsíh",
+      "count": 2,
+      "norm": "tsíh"
+    },
+    {
+      "word": "tsi̍t-kù",
+      "count": 2,
+      "norm": "tsi̍t-ku"
+    },
+    {
+      "word": "tsi̍t-puànn",
+      "count": 2,
+      "norm": "tsi̍t-puann"
+    },
+    {
+      "word": "tsi̍t-pōo",
+      "count": 2,
+      "norm": "tsi̍t-poo"
+    },
+    {
+      "word": "tsi̍t-tsām",
+      "count": 2,
+      "norm": "tsi̍t-tsam"
+    },
+    {
+      "word": "tsài",
+      "count": 2,
+      "norm": "tsai"
+    },
+    {
+      "word": "tsá",
+      "count": 2,
+      "norm": "tsa"
+    },
+    {
+      "word": "tsáu-tshuē",
+      "count": 2,
+      "norm": "tsau-tshue"
+    },
+    {
+      "word": "tuà",
+      "count": 2,
+      "norm": "tua"
+    },
+    {
+      "word": "tuè",
+      "count": 2,
+      "norm": "tue"
+    },
+    {
+      "word": "tuì-thāi",
+      "count": 2,
+      "norm": "tui-thai"
+    },
+    {
+      "word": "tuî",
+      "count": 2,
+      "norm": "tui"
+    },
+    {
+      "word": "tuā-hàn",
+      "count": 2,
+      "norm": "tua-han"
+    },
+    {
+      "word": "tàng",
+      "count": 2,
+      "norm": "tang"
+    },
+    {
+      "word": "tán-tāi",
+      "count": 2,
+      "norm": "tan-tai"
+    },
+    {
+      "word": "tâm-kôo-kôo",
+      "count": 2,
+      "norm": "tam-koo-koo"
+    },
+    {
+      "word": "tîng-á-kha",
+      "count": 2,
+      "norm": "ting-a-kha"
+    },
+    {
+      "word": "tòng-tsuè",
+      "count": 2,
+      "norm": "tong-tsue"
+    },
+    {
+      "word": "tāi-tsì",
+      "count": 2,
+      "norm": "tai-tsi"
+    },
+    {
+      "word": "tām-po̍h",
+      "count": 2,
+      "norm": "tam-po̍h"
+    },
+    {
+      "word": "tē",
+      "count": 2,
+      "norm": "te"
+    },
+    {
+      "word": "tńg",
+      "count": 2,
+      "norm": "tńg"
+    },
+    {
+      "word": "tńg-se̍h",
+      "count": 2,
+      "norm": "tńg-se̍h"
+    },
+    {
+      "word": "tōo",
+      "count": 2,
+      "norm": "too"
+    },
+    {
+      "word": "ua̍t",
+      "count": 2,
+      "norm": "ua̍t"
+    },
+    {
+      "word": "un-jiû",
+      "count": 2,
+      "norm": "un-jiu"
+    },
+    {
+      "word": "uàn-hūn",
+      "count": 2,
+      "norm": "uan-hun"
+    },
+    {
+      "word": "uàn-thàn",
+      "count": 2,
+      "norm": "uan-than"
+    },
+    {
+      "word": "uānn",
+      "count": 2,
+      "norm": "uann"
+    },
+    {
+      "word": "uī-tsiánn",
+      "count": 2,
+      "norm": "ui-tsiann"
+    },
+    {
+      "word": "àm-mî",
+      "count": 2,
+      "norm": "am-mi"
+    },
+    {
+      "word": "āu-sì-lâng",
+      "count": 2,
+      "norm": "au-si-lang"
+    },
+    {
+      "word": "ī-hiong",
+      "count": 2,
+      "norm": "i-hiong"
+    },
+    {
+      "word": "Tâi-pak",
+      "count": 1,
+      "norm": "tai-pak"
+    },
+    {
+      "word": "ai-uàn",
+      "count": 1,
+      "norm": "ai-uan"
+    },
+    {
+      "word": "am-khàm",
+      "count": 1,
+      "norm": "am-kham"
+    },
+    {
+      "word": "a̋n-ân-ân",
+      "count": 1,
+      "norm": "a̋n-an-an"
+    },
+    {
+      "word": "ba̍k-tsiu",
+      "count": 1,
+      "norm": "ba̍k-tsiu"
+    },
+    {
+      "word": "bián",
+      "count": 1,
+      "norm": "bian"
+    },
+    {
+      "word": "biāng",
+      "count": 1,
+      "norm": "biang"
+    },
+    {
+      "word": "bué",
+      "count": 1,
+      "norm": "bue"
+    },
+    {
+      "word": "buē-tàng",
+      "count": 1,
+      "norm": "bue-tang"
+    },
+    {
+      "word": "bî-bî",
+      "count": 1,
+      "norm": "bi-bi"
+    },
+    {
+      "word": "bóo-kiánn",
+      "count": 1,
+      "norm": "boo-kiann"
+    },
+    {
+      "word": "bô-bué",
+      "count": 1,
+      "norm": "bo-bue"
+    },
+    {
+      "word": "bô-huat-tōo",
+      "count": 1,
+      "norm": "bo-huat-too"
+    },
+    {
+      "word": "bô-hāu",
+      "count": 1,
+      "norm": "bo-hau"
+    },
+    {
+      "word": "bô-iánn-bô-tsiah",
+      "count": 1,
+      "norm": "bo-iann-bo-tsiah"
+    },
+    {
+      "word": "bô-iân",
+      "count": 1,
+      "norm": "bo-ian"
+    },
+    {
+      "word": "bô-khah-tsua̍h",
+      "count": 1,
+      "norm": "bo-khah-tsua̍h"
+    },
+    {
+      "word": "bô-liû",
+      "count": 1,
+      "norm": "bo-liu"
+    },
+    {
+      "word": "bô-lūn",
+      "count": 1,
+      "norm": "bo-lun"
+    },
+    {
+      "word": "bô-nāi",
+      "count": 1,
+      "norm": "bo-nai"
+    },
+    {
+      "word": "bô-sim-tsiânn",
+      "count": 1,
+      "norm": "bo-sim-tsiann"
+    },
+    {
+      "word": "bô-sǹg",
+      "count": 1,
+      "norm": "bo-sǹg"
+    },
+    {
+      "word": "bô-tiánn-pín",
+      "count": 1,
+      "norm": "bo-tiann-pin"
+    },
+    {
+      "word": "bô-tsu-keh",
+      "count": 1,
+      "norm": "bo-tsu-keh"
+    },
+    {
+      "word": "bô-tsîng",
+      "count": 1,
+      "norm": "bo-tsing"
+    },
+    {
+      "word": "bú-tâi",
+      "count": 1,
+      "norm": "bu-tai"
+    },
+    {
+      "word": "bû-lún",
+      "count": 1,
+      "norm": "bu-lun"
+    },
+    {
+      "word": "bû-piān",
+      "count": 1,
+      "norm": "bu-pian"
+    },
+    {
+      "word": "bān-bān-á",
+      "count": 1,
+      "norm": "ban-ban-a"
+    },
+    {
+      "word": "bāng-tio̍h",
+      "count": 1,
+      "norm": "bang-tio̍h"
+    },
+    {
+      "word": "bē-kàu",
+      "count": 1,
+      "norm": "be-kau"
+    },
+    {
+      "word": "bē-tàng",
+      "count": 1,
+      "norm": "be-tang"
+    },
+    {
+      "word": "bī-lâi",
+      "count": 1,
+      "norm": "bi-lai"
+    },
+    {
+      "word": "bīn-sik",
+      "count": 1,
+      "norm": "bin-sik"
+    },
+    {
+      "word": "bō-siā",
+      "count": 1,
+      "norm": "bo-sia"
+    },
+    {
+      "word": "bō-tsai-iánn",
+      "count": 1,
+      "norm": "bo-tsai-iann"
+    },
+    {
+      "word": "bōe-huán-huē",
+      "count": 1,
+      "norm": "boe-huan-hue"
+    },
+    {
+      "word": "chí-cho̍h",
+      "count": 1,
+      "norm": "chi-cho̍h"
+    },
+    {
+      "word": "gia̍h-thâu",
+      "count": 1,
+      "norm": "gia̍h-thau"
+    },
+    {
+      "word": "gue̍h-kng--ah",
+      "count": 1,
+      "norm": "gue̍h-kng--ah"
+    },
+    {
+      "word": "gue̍h-niû",
+      "count": 1,
+      "norm": "gue̍h-niu"
+    },
+    {
+      "word": "guān-bāng",
+      "count": 1,
+      "norm": "guan-bang"
+    },
+    {
+      "word": "gín-ná",
+      "count": 1,
+      "norm": "gin-na"
+    },
+    {
+      "word": "gōng",
+      "count": 1,
+      "norm": "gong"
+    },
+    {
+      "word": "gōng-lâng",
+      "count": 1,
+      "norm": "gong-lang"
+    },
+    {
+      "word": "hang",
+      "count": 1,
+      "norm": "hang"
+    },
+    {
+      "word": "heng-lí",
+      "count": 1,
+      "norm": "heng-li"
+    },
+    {
+      "word": "hi-bî",
+      "count": 1,
+      "norm": "hi-bi"
+    },
+    {
+      "word": "hi-tsîng",
+      "count": 1,
+      "norm": "hi-tsing"
+    },
+    {
+      "word": "hiah",
+      "count": 1,
+      "norm": "hiah"
+    },
+    {
+      "word": "hiah-nī",
+      "count": 1,
+      "norm": "hiah-ni"
+    },
+    {
+      "word": "hiah-nī-á",
+      "count": 1,
+      "norm": "hiah-ni-a"
+    },
+    {
+      "word": "hia̍h",
+      "count": 1,
+      "norm": "hia̍h"
+    },
+    {
+      "word": "hiong-tshiû",
+      "count": 1,
+      "norm": "hiong-tshiu"
+    },
+    {
+      "word": "hit-tang-tsūn",
+      "count": 1,
+      "norm": "hit-tang-tsun"
+    },
+    {
+      "word": "hiō-hué",
+      "count": 1,
+      "norm": "hio-hue"
+    },
+    {
+      "word": "hong-hō-tsún",
+      "count": 1,
+      "norm": "hong-ho-tsun"
+    },
+    {
+      "word": "hong-hō͘",
+      "count": 1,
+      "norm": "hong-ho͘"
+    },
+    {
+      "word": "hong-tshe",
+      "count": 1,
+      "norm": "hong-tshe"
+    },
+    {
+      "word": "hong-tshái",
+      "count": 1,
+      "norm": "hong-tshai"
+    },
+    {
+      "word": "hsiang-hsiang",
+      "count": 1,
+      "norm": "hsiang-hsiang"
+    },
+    {
+      "word": "hue",
+      "count": 1,
+      "norm": "hue"
+    },
+    {
+      "word": "hui-ē-hōe-lâi",
+      "count": 1,
+      "norm": "hui-e-hoe-lai"
+    },
+    {
+      "word": "hun-bîng",
+      "count": 1,
+      "norm": "hun-bing"
+    },
+    {
+      "word": "hun-khui",
+      "count": 1,
+      "norm": "hun-khui"
+    },
+    {
+      "word": "hun-lī",
+      "count": 1,
+      "norm": "hun-li"
+    },
+    {
+      "word": "huán-hué",
+      "count": 1,
+      "norm": "huan-hue"
+    },
+    {
+      "word": "huâi-liām",
+      "count": 1,
+      "norm": "huai-liam"
+    },
+    {
+      "word": "huân-huâ",
+      "count": 1,
+      "norm": "huan-hua"
+    },
+    {
+      "word": "huân-ló",
+      "count": 1,
+      "norm": "huan-lo"
+    },
+    {
+      "word": "huê-hiong",
+      "count": 1,
+      "norm": "hue-hiong"
+    },
+    {
+      "word": "hái-huānn",
+      "count": 1,
+      "norm": "hai-huann"
+    },
+    {
+      "word": "hái-té",
+      "count": 1,
+      "norm": "hai-te"
+    },
+    {
+      "word": "háu",
+      "count": 1,
+      "norm": "hau"
+    },
+    {
+      "word": "hân-hong",
+      "count": 1,
+      "norm": "han-hong"
+    },
+    {
+      "word": "hâng-khuan",
+      "count": 1,
+      "norm": "hang-khuan"
+    },
+    {
+      "word": "hî-sí",
+      "count": 1,
+      "norm": "hi-si"
+    },
+    {
+      "word": "hó-hó-á",
+      "count": 1,
+      "norm": "ho-ho-a"
+    },
+    {
+      "word": "hù-tshut",
+      "count": 1,
+      "norm": "hu-tshut"
+    },
+    {
+      "word": "hām",
+      "count": 1,
+      "norm": "ham"
+    },
+    {
+      "word": "hōng-kiáng",
+      "count": 1,
+      "norm": "hong-kiang"
+    },
+    {
+      "word": "hōo-siann",
+      "count": 1,
+      "norm": "hoo-siann"
+    },
+    {
+      "word": "hōo-suânn",
+      "count": 1,
+      "norm": "hoo-suann"
+    },
+    {
+      "word": "hōo-tsuí",
+      "count": 1,
+      "norm": "hoo-tsui"
+    },
+    {
+      "word": "hōo-tò͘",
+      "count": 1,
+      "norm": "hoo-to͘"
+    },
+    {
+      "word": "in-ūi-lí",
+      "count": 1,
+      "norm": "in-ui-li"
+    },
+    {
+      "word": "it-tiám-it-tīk",
+      "count": 1,
+      "norm": "it-tiam-it-tik"
+    },
+    {
+      "word": "it-tshè",
+      "count": 1,
+      "norm": "it-tshe"
+    },
+    {
+      "word": "it-tēng",
+      "count": 1,
+      "norm": "it-teng"
+    },
+    {
+      "word": "iu-būn",
+      "count": 1,
+      "norm": "iu-bun"
+    },
+    {
+      "word": "iu-tshiû",
+      "count": 1,
+      "norm": "iu-tshiu"
+    },
+    {
+      "word": "iu-tsíén",
+      "count": 1,
+      "norm": "iu-tsien"
+    },
+    {
+      "word": "iàu-hōe-phoe",
+      "count": 1,
+      "norm": "iau-hoe-phoe"
+    },
+    {
+      "word": "iáu-buē",
+      "count": 1,
+      "norm": "iau-bue"
+    },
+    {
+      "word": "iáu-bē",
+      "count": 1,
+      "norm": "iau-be"
+    },
+    {
+      "word": "iáu-iáu",
+      "count": 1,
+      "norm": "iau-iau"
+    },
+    {
+      "word": "iân-hun",
+      "count": 1,
+      "norm": "ian-hun"
+    },
+    {
+      "word": "ióng-khì",
+      "count": 1,
+      "norm": "iong-khi"
+    },
+    {
+      "word": "ióng-uán",
+      "count": 1,
+      "norm": "iong-uan"
+    },
+    {
+      "word": "ióng-óan",
+      "count": 1,
+      "norm": "iong-oan"
+    },
+    {
+      "word": "iú-ti̍t-peng-heng-lí",
+      "count": 1,
+      "norm": "iu-ti̍t-peng-heng-li"
+    },
+    {
+      "word": "iā-bāng",
+      "count": 1,
+      "norm": "ia-bang"
+    },
+    {
+      "word": "iā-kng",
+      "count": 1,
+      "norm": "ia-kng"
+    },
+    {
+      "word": "iā-ē",
+      "count": 1,
+      "norm": "ia-e"
+    },
+    {
+      "word": "iū",
+      "count": 1,
+      "norm": "iu"
+    },
+    {
+      "word": "iū-guân",
+      "count": 1,
+      "norm": "iu-guan"
+    },
+    {
+      "word": "iū-koh",
+      "count": 1,
+      "norm": "iu-koh"
+    },
+    {
+      "word": "jia̍t-tsîng",
+      "count": 1,
+      "norm": "jia̍t-tsing"
+    },
+    {
+      "word": "jin-ko̍h",
+      "count": 1,
+      "norm": "jin-ko̍h"
+    },
+    {
+      "word": "ji̍t-su",
+      "count": 1,
+      "norm": "ji̍t-su"
+    },
+    {
+      "word": "ji̍t-tshut",
+      "count": 1,
+      "norm": "ji̍t-tshut"
+    },
+    {
+      "word": "ji̍t-tsí",
+      "count": 1,
+      "norm": "ji̍t-tsi"
+    },
+    {
+      "word": "jîn-tsîng",
+      "count": 1,
+      "norm": "jin-tsing"
+    },
+    {
+      "word": "jû-hô",
+      "count": 1,
+      "norm": "ju-ho"
+    },
+    {
+      "word": "jû-kim",
+      "count": 1,
+      "norm": "ju-kim"
+    },
+    {
+      "word": "jīn-tsin",
+      "count": 1,
+      "norm": "jin-tsin"
+    },
+    {
+      "word": "ka-kī",
+      "count": 1,
+      "norm": "ka-ki"
+    },
+    {
+      "word": "ka-pi",
+      "count": 1,
+      "norm": "ka-pi"
+    },
+    {
+      "word": "ka-tiânn",
+      "count": 1,
+      "norm": "ka-tiann"
+    },
+    {
+      "word": "kah-kan-khó͘",
+      "count": 1,
+      "norm": "kah-kan-kho͘"
+    },
+    {
+      "word": "kak-ngōo",
+      "count": 1,
+      "norm": "kak-ngoo"
+    },
+    {
+      "word": "kam",
+      "count": 1,
+      "norm": "kam"
+    },
+    {
+      "word": "kap",
+      "count": 1,
+      "norm": "kap"
+    },
+    {
+      "word": "kha-po̍h",
+      "count": 1,
+      "norm": "kha-po̍h"
+    },
+    {
+      "word": "kha-pōo",
+      "count": 1,
+      "norm": "kha-poo"
+    },
+    {
+      "word": "khah",
+      "count": 1,
+      "norm": "khah"
+    },
+    {
+      "word": "khai-sí",
+      "count": 1,
+      "norm": "khai-si"
+    },
+    {
+      "word": "kham",
+      "count": 1,
+      "norm": "kham"
+    },
+    {
+      "word": "khang",
+      "count": 1,
+      "norm": "khang"
+    },
+    {
+      "word": "khin-khin-sang-sang",
+      "count": 1,
+      "norm": "khin-khin-sang-sang"
+    },
+    {
+      "word": "khiú",
+      "count": 1,
+      "norm": "khiu"
+    },
+    {
+      "word": "khiā",
+      "count": 1,
+      "norm": "khia"
+    },
+    {
+      "word": "khong-hu",
+      "count": 1,
+      "norm": "khong-hu"
+    },
+    {
+      "word": "khong-khì",
+      "count": 1,
+      "norm": "khong-khi"
+    },
+    {
+      "word": "khoài-lo̍k",
+      "count": 1,
+      "norm": "khoai-lo̍k"
+    },
+    {
+      "word": "khuah",
+      "count": 1,
+      "norm": "khuah"
+    },
+    {
+      "word": "khui",
+      "count": 1,
+      "norm": "khui"
+    },
+    {
+      "word": "khuài-lo̍k",
+      "count": 1,
+      "norm": "khuai-lo̍k"
+    },
+    {
+      "word": "khuànn-buē-khí",
+      "count": 1,
+      "norm": "khuann-bue-khi"
+    },
+    {
+      "word": "khuànn-tio̍h",
+      "count": 1,
+      "norm": "khuann-tio̍h"
+    },
+    {
+      "word": "khuân-kíng",
+      "count": 1,
+      "norm": "khuan-king"
+    },
+    {
+      "word": "khàn-khà",
+      "count": 1,
+      "norm": "khan-kha"
+    },
+    {
+      "word": "khànn",
+      "count": 1,
+      "norm": "khann"
+    },
+    {
+      "word": "khám-khia̍t",
+      "count": 1,
+      "norm": "kham-khia̍t"
+    },
+    {
+      "word": "khì-bī",
+      "count": 1,
+      "norm": "khi-bi"
+    },
+    {
+      "word": "khì-lá",
+      "count": 1,
+      "norm": "khi-la"
+    },
+    {
+      "word": "khó-lîng",
+      "count": 1,
+      "norm": "kho-ling"
+    },
+    {
+      "word": "khó-pí",
+      "count": 1,
+      "norm": "kho-pi"
+    },
+    {
+      "word": "khó-sioh",
+      "count": 1,
+      "norm": "kho-sioh"
+    },
+    {
+      "word": "khó-ái",
+      "count": 1,
+      "norm": "kho-ai"
+    },
+    {
+      "word": "khóo-khóo",
+      "count": 1,
+      "norm": "khoo-khoo"
+    },
+    {
+      "word": "ki-si̍t",
+      "count": 1,
+      "norm": "ki-si̍t"
+    },
+    {
+      "word": "kia̍h-ji̍t",
+      "count": 1,
+      "norm": "kia̍h-ji̍t"
+    },
+    {
+      "word": "kim-kim",
+      "count": 1,
+      "norm": "kim-kim"
+    },
+    {
+      "word": "kim-sè",
+      "count": 1,
+      "norm": "kim-se"
+    },
+    {
+      "word": "kin",
+      "count": 1,
+      "norm": "kin"
+    },
+    {
+      "word": "kin-lí-khui",
+      "count": 1,
+      "norm": "kin-li-khui"
+    },
+    {
+      "word": "kin-á-ji̍t",
+      "count": 1,
+      "norm": "kin-a-ji̍t"
+    },
+    {
+      "word": "kio̍k-tsîng",
+      "count": 1,
+      "norm": "kio̍k-tsing"
+    },
+    {
+      "word": "kng",
+      "count": 1,
+      "norm": "kng"
+    },
+    {
+      "word": "kng-suànn",
+      "count": 1,
+      "norm": "kng-suann"
+    },
+    {
+      "word": "koh-tsài",
+      "count": 1,
+      "norm": "koh-tsai"
+    },
+    {
+      "word": "koo-tan",
+      "count": 1,
+      "norm": "koo-tan"
+    },
+    {
+      "word": "koo-tsiáu",
+      "count": 1,
+      "norm": "koo-tsiau"
+    },
+    {
+      "word": "kua-siann",
+      "count": 1,
+      "norm": "kua-siann"
+    },
+    {
+      "word": "kui",
+      "count": 1,
+      "norm": "kui"
+    },
+    {
+      "word": "kui-mî",
+      "count": 1,
+      "norm": "kui-mi"
+    },
+    {
+      "word": "kuà",
+      "count": 1,
+      "norm": "kua"
+    },
+    {
+      "word": "kuài-tong",
+      "count": 1,
+      "norm": "kuai-tong"
+    },
+    {
+      "word": "kuài-tó",
+      "count": 1,
+      "norm": "kuai-to"
+    },
+    {
+      "word": "kuân",
+      "count": 1,
+      "norm": "kuan"
+    },
+    {
+      "word": "kuân-kē",
+      "count": 1,
+      "norm": "kuan-ke"
+    },
+    {
+      "word": "kuè--khì",
+      "count": 1,
+      "norm": "kue--khi"
+    },
+    {
+      "word": "kuè-liáu",
+      "count": 1,
+      "norm": "kue-liau"
+    },
+    {
+      "word": "kuí",
+      "count": 1,
+      "norm": "kui"
+    },
+    {
+      "word": "kuí-lō",
+      "count": 1,
+      "norm": "kui-lo"
+    },
+    {
+      "word": "kuī-mn̂g",
+      "count": 1,
+      "norm": "kui-mn̂g"
+    },
+    {
+      "word": "ká-sú",
+      "count": 1,
+      "norm": "ka-su"
+    },
+    {
+      "word": "kái-sueh",
+      "count": 1,
+      "norm": "kai-sueh"
+    },
+    {
+      "word": "kám-kám",
+      "count": 1,
+      "norm": "kam-kam"
+    },
+    {
+      "word": "kám-tsai",
+      "count": 1,
+      "norm": "kam-tsai"
+    },
+    {
+      "word": "kán",
+      "count": 1,
+      "norm": "kan"
+    },
+    {
+      "word": "kâm",
+      "count": 1,
+      "norm": "kam"
+    },
+    {
+      "word": "kì-lo̍k",
+      "count": 1,
+      "norm": "ki-lo̍k"
+    },
+    {
+      "word": "kín-kuè",
+      "count": 1,
+      "norm": "kin-kue"
+    },
+    {
+      "word": "kín-kì",
+      "count": 1,
+      "norm": "kin-ki"
+    },
+    {
+      "word": "kíng-sik",
+      "count": 1,
+      "norm": "king-sik"
+    },
+    {
+      "word": "kî-si̍t",
+      "count": 1,
+      "norm": "ki-si̍t"
+    },
+    {
+      "word": "kòo-sū",
+      "count": 1,
+      "norm": "koo-su"
+    },
+    {
+      "word": "kóng-tshiò-khue",
+      "count": 1,
+      "norm": "kong-tshio-khue"
+    },
+    {
+      "word": "kóng-uē",
+      "count": 1,
+      "norm": "kong-ue"
+    },
+    {
+      "word": "kù-tī",
+      "count": 1,
+      "norm": "ku-ti"
+    },
+    {
+      "word": "kú",
+      "count": 1,
+      "norm": "ku"
+    },
+    {
+      "word": "kāng",
+      "count": 1,
+      "norm": "kang"
+    },
+    {
+      "word": "lai",
+      "count": 1,
+      "norm": "lai"
+    },
+    {
+      "word": "lim--lo̍h-khì",
+      "count": 1,
+      "norm": "lim--lo̍h-khi"
+    },
+    {
+      "word": "lim-tsiú",
+      "count": 1,
+      "norm": "lim-tsiu"
+    },
+    {
+      "word": "liáu",
+      "count": 1,
+      "norm": "liau"
+    },
+    {
+      "word": "liáu-kiáu",
+      "count": 1,
+      "norm": "liau-kiau"
+    },
+    {
+      "word": "liân",
+      "count": 1,
+      "norm": "lian"
+    },
+    {
+      "word": "liông-puē--ooh",
+      "count": 1,
+      "norm": "liong-pue--ooh"
+    },
+    {
+      "word": "liû-hōo",
+      "count": 1,
+      "norm": "liu-hoo"
+    },
+    {
+      "word": "liû-luân",
+      "count": 1,
+      "norm": "liu-luan"
+    },
+    {
+      "word": "loân-ài",
+      "count": 1,
+      "norm": "loan-ai"
+    },
+    {
+      "word": "lo̍h-hōo-siann",
+      "count": 1,
+      "norm": "lo̍h-hoo-siann"
+    },
+    {
+      "word": "lo̍h-thôo",
+      "count": 1,
+      "norm": "lo̍h-thoo"
+    },
+    {
+      "word": "luān",
+      "count": 1,
+      "norm": "luan"
+    },
+    {
+      "word": "làng-káng",
+      "count": 1,
+      "norm": "lang-kang"
+    },
+    {
+      "word": "lâi-kàu",
+      "count": 1,
+      "norm": "lai-kau"
+    },
+    {
+      "word": "lâm-hong",
+      "count": 1,
+      "norm": "lam-hong"
+    },
+    {
+      "word": "lâm-lí",
+      "count": 1,
+      "norm": "lam-li"
+    },
+    {
+      "word": "lân-bōng",
+      "count": 1,
+      "norm": "lan-bong"
+    },
+    {
+      "word": "lí-kái",
+      "count": 1,
+      "norm": "li-kai"
+    },
+    {
+      "word": "lí-tàng-nguá",
+      "count": 1,
+      "norm": "li-tang-ngua"
+    },
+    {
+      "word": "líng",
+      "count": 1,
+      "norm": "ling"
+    },
+    {
+      "word": "líng-luán",
+      "count": 1,
+      "norm": "ling-luan"
+    },
+    {
+      "word": "líng-líng",
+      "count": 1,
+      "norm": "ling-ling"
+    },
+    {
+      "word": "lîng-gíng",
+      "count": 1,
+      "norm": "ling-ging"
+    },
+    {
+      "word": "lîng-hûn",
+      "count": 1,
+      "norm": "ling-hun"
+    },
+    {
+      "word": "lóng-bô",
+      "count": 1,
+      "norm": "long-bo"
+    },
+    {
+      "word": "lóng-teh",
+      "count": 1,
+      "norm": "long-teh"
+    },
+    {
+      "word": "lóng-tsóng",
+      "count": 1,
+      "norm": "long-tsong"
+    },
+    {
+      "word": "lóng-téng",
+      "count": 1,
+      "norm": "long-teng"
+    },
+    {
+      "word": "lûn-huê",
+      "count": 1,
+      "norm": "lun-hue"
+    },
+    {
+      "word": "lûn-thè",
+      "count": 1,
+      "norm": "lun-the"
+    },
+    {
+      "word": "lāu-pē-á",
+      "count": 1,
+      "norm": "lau-pe-a"
+    },
+    {
+      "word": "lōo",
+      "count": 1,
+      "norm": "loo"
+    },
+    {
+      "word": "lōo-tsuí",
+      "count": 1,
+      "norm": "loo-tsui"
+    },
+    {
+      "word": "mi̍h-kiānn",
+      "count": 1,
+      "norm": "mi̍h-kiann"
+    },
+    {
+      "word": "muá-sì-kè",
+      "count": 1,
+      "norm": "mua-si-ke"
+    },
+    {
+      "word": "mí-ji̍t",
+      "count": 1,
+      "norm": "mi-ji̍t"
+    },
+    {
+      "word": "mî-pôo-á",
+      "count": 1,
+      "norm": "mi-poo-a"
+    },
+    {
+      "word": "m̄-bat",
+      "count": 1,
+      "norm": "m̄-bat"
+    },
+    {
+      "word": "m̄-kam-sim",
+      "count": 1,
+      "norm": "m̄-kam-sim"
+    },
+    {
+      "word": "ná-tshin-tshiūnn",
+      "count": 1,
+      "norm": "na-tshin-tshiunn"
+    },
+    {
+      "word": "nî-âng-ting",
+      "count": 1,
+      "norm": "ni-ang-ting"
+    },
+    {
+      "word": "nā-kham",
+      "count": 1,
+      "norm": "na-kham"
+    },
+    {
+      "word": "nńg-tsiánn",
+      "count": 1,
+      "norm": "nńg-tsiann"
+    },
+    {
+      "word": "oo-pe̍h",
+      "count": 1,
+      "norm": "oo-pe̍h"
+    },
+    {
+      "word": "pak-lāi",
+      "count": 1,
+      "norm": "pak-lai"
+    },
+    {
+      "word": "pak-siōng",
+      "count": 1,
+      "norm": "pak-siong"
+    },
+    {
+      "word": "pe̍h",
+      "count": 1,
+      "norm": "pe̍h"
+    },
+    {
+      "word": "pe̍h-tsha̍t-uē",
+      "count": 1,
+      "norm": "pe̍h-tsha̍t-ue"
+    },
+    {
+      "word": "phah",
+      "count": 1,
+      "norm": "phah"
+    },
+    {
+      "word": "pha̍k",
+      "count": 1,
+      "norm": "pha̍k"
+    },
+    {
+      "word": "phian-phian",
+      "count": 1,
+      "norm": "phian-phian"
+    },
+    {
+      "word": "phuà",
+      "count": 1,
+      "norm": "phua"
+    },
+    {
+      "word": "phuānn",
+      "count": 1,
+      "norm": "phuann"
+    },
+    {
+      "word": "phái-sè",
+      "count": 1,
+      "norm": "phai-se"
+    },
+    {
+      "word": "pháinn-miā--ê",
+      "count": 1,
+      "norm": "phainn-mia--e"
+    },
+    {
+      "word": "phīnn",
+      "count": 1,
+      "norm": "phinn"
+    },
+    {
+      "word": "phīnn-tio̍h",
+      "count": 1,
+      "norm": "phinn-tio̍h"
+    },
+    {
+      "word": "pi-ai",
+      "count": 1,
+      "norm": "pi-ai"
+    },
+    {
+      "word": "pi-tsîng",
+      "count": 1,
+      "norm": "pi-tsing"
+    },
+    {
+      "word": "pit-sûn",
+      "count": 1,
+      "norm": "pit-sun"
+    },
+    {
+      "word": "piàn-kuà",
+      "count": 1,
+      "norm": "pian-kua"
+    },
+    {
+      "word": "piàn-tiunn",
+      "count": 1,
+      "norm": "pian-tiunn"
+    },
+    {
+      "word": "piànn-sì",
+      "count": 1,
+      "norm": "piann-si"
+    },
+    {
+      "word": "piáu-ta̍t",
+      "count": 1,
+      "norm": "piau-ta̍t"
+    },
+    {
+      "word": "po̍h",
+      "count": 1,
+      "norm": "po̍h"
+    },
+    {
+      "word": "put-jû",
+      "count": 1,
+      "norm": "put-ju"
+    },
+    {
+      "word": "puànn",
+      "count": 1,
+      "norm": "puann"
+    },
+    {
+      "word": "puânn-suann-kuè-niá",
+      "count": 1,
+      "norm": "puann-suann-kue-nia"
+    },
+    {
+      "word": "puê",
+      "count": 1,
+      "norm": "pue"
+    },
+    {
+      "word": "pàng--kuè",
+      "count": 1,
+      "norm": "pang--kue"
+    },
+    {
+      "word": "pàng-hōe-hué",
+      "count": 1,
+      "norm": "pang-hoe-hue"
+    },
+    {
+      "word": "pàng-ti-piⁿ",
+      "count": 1,
+      "norm": "pang-ti-pin"
+    },
+    {
+      "word": "pí-nih",
+      "count": 1,
+      "norm": "pi-nih"
+    },
+    {
+      "word": "pîng-huân--ê",
+      "count": 1,
+      "norm": "ping-huan--e"
+    },
+    {
+      "word": "pó-tiōng",
+      "count": 1,
+      "norm": "po-tiong"
+    },
+    {
+      "word": "pā",
+      "count": 1,
+      "norm": "pa"
+    },
+    {
+      "word": "pān-kong-hué-á",
+      "count": 1,
+      "norm": "pan-kong-hue-a"
+    },
+    {
+      "word": "sann-kìnn",
+      "count": 1,
+      "norm": "sann-kinn"
+    },
+    {
+      "word": "sann-tsa̍p",
+      "count": 1,
+      "norm": "sann-tsa̍p"
+    },
+    {
+      "word": "sann-tǹg",
+      "count": 1,
+      "norm": "sann-tǹg"
+    },
+    {
+      "word": "sap-bûn-pho",
+      "count": 1,
+      "norm": "sap-bun-pho"
+    },
+    {
+      "word": "senn-kim",
+      "count": 1,
+      "norm": "senn-kim"
+    },
+    {
+      "word": "senn-kin",
+      "count": 1,
+      "norm": "senn-kin"
+    },
+    {
+      "word": "senn-tsuè",
+      "count": 1,
+      "norm": "senn-tsue"
+    },
+    {
+      "word": "siah",
+      "count": 1,
+      "norm": "siah"
+    },
+    {
+      "word": "siang-tshiú",
+      "count": 1,
+      "norm": "siang-tshiu"
+    },
+    {
+      "word": "siann-im",
+      "count": 1,
+      "norm": "siann-im"
+    },
+    {
+      "word": "siann-siann",
+      "count": 1,
+      "norm": "siann-siann"
+    },
+    {
+      "word": "siau-sit",
+      "count": 1,
+      "norm": "siau-sit"
+    },
+    {
+      "word": "sim-khàn-tshut-lia̍h",
+      "count": 1,
+      "norm": "sim-khan-tshut-lia̍h"
+    },
+    {
+      "word": "sim-kuann-tué",
+      "count": 1,
+      "norm": "sim-kuann-tue"
+    },
+    {
+      "word": "sim-thâu",
+      "count": 1,
+      "norm": "sim-thau"
+    },
+    {
+      "word": "sim-tiong",
+      "count": 1,
+      "norm": "sim-tiong"
+    },
+    {
+      "word": "sim-té",
+      "count": 1,
+      "norm": "sim-te"
+    },
+    {
+      "word": "sim-tē",
+      "count": 1,
+      "norm": "sim-te"
+    },
+    {
+      "word": "sim-ài--ê",
+      "count": 1,
+      "norm": "sim-ai--e"
+    },
+    {
+      "word": "sin-piⁿ",
+      "count": 1,
+      "norm": "sin-pin"
+    },
+    {
+      "word": "sio-puê",
+      "count": 1,
+      "norm": "sio-pue"
+    },
+    {
+      "word": "sio-tsiú",
+      "count": 1,
+      "norm": "sio-tsiu"
+    },
+    {
+      "word": "sio-uá",
+      "count": 1,
+      "norm": "sio-ua"
+    },
+    {
+      "word": "sioh-miā-miā",
+      "count": 1,
+      "norm": "sioh-mia-mia"
+    },
+    {
+      "word": "siong-kah",
+      "count": 1,
+      "norm": "siong-kah"
+    },
+    {
+      "word": "siong-pi",
+      "count": 1,
+      "norm": "siong-pi"
+    },
+    {
+      "word": "siong-ài",
+      "count": 1,
+      "norm": "siong-ai"
+    },
+    {
+      "word": "sit-lo̍h",
+      "count": 1,
+      "norm": "sit-lo̍h"
+    },
+    {
+      "word": "sit-luân",
+      "count": 1,
+      "norm": "sit-luan"
+    },
+    {
+      "word": "siu-suah",
+      "count": 1,
+      "norm": "siu-suah"
+    },
+    {
+      "word": "siunn",
+      "count": 1,
+      "norm": "siunn"
+    },
+    {
+      "word": "siunn-si",
+      "count": 1,
+      "norm": "siunn-si"
+    },
+    {
+      "word": "siut-bīng",
+      "count": 1,
+      "norm": "siut-bing"
+    },
+    {
+      "word": "siàn-tse̍k",
+      "count": 1,
+      "norm": "sian-tse̍k"
+    },
+    {
+      "word": "siàu-niâ",
+      "count": 1,
+      "norm": "siau-nia"
+    },
+    {
+      "word": "siá-jī",
+      "count": 1,
+      "norm": "sia-ji"
+    },
+    {
+      "word": "siá-tio̍h",
+      "count": 1,
+      "norm": "sia-tio̍h"
+    },
+    {
+      "word": "siám-tiān",
+      "count": 1,
+      "norm": "siam-tian"
+    },
+    {
+      "word": "siánn-lâng",
+      "count": 1,
+      "norm": "siann-lang"
+    },
+    {
+      "word": "siánn-mi̍h",
+      "count": 1,
+      "norm": "siann-mi̍h"
+    },
+    {
+      "word": "siáu-liáu",
+      "count": 1,
+      "norm": "siau-liau"
+    },
+    {
+      "word": "siáu-liân-sî",
+      "count": 1,
+      "norm": "siau-lian-si"
+    },
+    {
+      "word": "siáⁿ-lâng-pā",
+      "count": 1,
+      "norm": "sian-lang-pā"
+    },
+    {
+      "word": "siânn-tshī",
+      "count": 1,
+      "norm": "siann-tshi"
+    },
+    {
+      "word": "siòng-phiàⁿ",
+      "count": 1,
+      "norm": "siong-phian"
+    },
+    {
+      "word": "siā",
+      "count": 1,
+      "norm": "sia"
+    },
+    {
+      "word": "siūnn-buē-khui",
+      "count": 1,
+      "norm": "siunn-bue-khui"
+    },
+    {
+      "word": "siūnn-khí",
+      "count": 1,
+      "norm": "siunn-khi"
+    },
+    {
+      "word": "si̍t",
+      "count": 1,
+      "norm": "si̍t"
+    },
+    {
+      "word": "sng",
+      "count": 1,
+      "norm": "sng"
+    },
+    {
+      "word": "sng-kam-tinn",
+      "count": 1,
+      "norm": "sng-kam-tinn"
+    },
+    {
+      "word": "sui-iânn",
+      "count": 1,
+      "norm": "sui-iann"
+    },
+    {
+      "word": "sun-á",
+      "count": 1,
+      "norm": "sun-a"
+    },
+    {
+      "word": "suè-gua̍t",
+      "count": 1,
+      "norm": "sue-gua̍t"
+    },
+    {
+      "word": "sàng",
+      "count": 1,
+      "norm": "sang"
+    },
+    {
+      "word": "sè-hàn",
+      "count": 1,
+      "norm": "se-han"
+    },
+    {
+      "word": "sìnn-miā",
+      "count": 1,
+      "norm": "sinn-mia"
+    },
+    {
+      "word": "sóo",
+      "count": 1,
+      "norm": "soo"
+    },
+    {
+      "word": "sù-kuì",
+      "count": 1,
+      "norm": "su-kui"
+    },
+    {
+      "word": "sú-tsit",
+      "count": 1,
+      "norm": "su-tsit"
+    },
+    {
+      "word": "sōe",
+      "count": 1,
+      "norm": "soe"
+    },
+    {
+      "word": "sōe-tshue",
+      "count": 1,
+      "norm": "soe-tshue"
+    },
+    {
+      "word": "sū--kàu",
+      "count": 1,
+      "norm": "su--kau"
+    },
+    {
+      "word": "sǔ-ó-kak",
+      "count": 1,
+      "norm": "sǔ-o-kak"
+    },
+    {
+      "word": "tang",
+      "count": 1,
+      "norm": "tang"
+    },
+    {
+      "word": "ta̍h",
+      "count": 1,
+      "norm": "ta̍h"
+    },
+    {
+      "word": "thang-mn̂g",
+      "count": 1,
+      "norm": "thang-mn̂g"
+    },
+    {
+      "word": "thann-hiong",
+      "count": 1,
+      "norm": "thann-hiong"
+    },
+    {
+      "word": "thau-thau",
+      "count": 1,
+      "norm": "thau-thau"
+    },
+    {
+      "word": "tha̍k-tsheh",
+      "count": 1,
+      "norm": "tha̍k-tsheh"
+    },
+    {
+      "word": "thinn-tē",
+      "count": 1,
+      "norm": "thinn-te"
+    },
+    {
+      "word": "thiàu",
+      "count": 1,
+      "norm": "thiau"
+    },
+    {
+      "word": "thuann",
+      "count": 1,
+      "norm": "thuann"
+    },
+    {
+      "word": "thun",
+      "count": 1,
+      "norm": "thun"
+    },
+    {
+      "word": "thàn",
+      "count": 1,
+      "norm": "than"
+    },
+    {
+      "word": "thâu-lê-lê",
+      "count": 1,
+      "norm": "thau-le-le"
+    },
+    {
+      "word": "thè-bô",
+      "count": 1,
+      "norm": "the-bo"
+    },
+    {
+      "word": "thè-lō͘",
+      "count": 1,
+      "norm": "the-lo͘"
+    },
+    {
+      "word": "thî",
+      "count": 1,
+      "norm": "thi"
+    },
+    {
+      "word": "thòng-khóo",
+      "count": 1,
+      "norm": "thong-khoo"
+    },
+    {
+      "word": "thòo",
+      "count": 1,
+      "norm": "thoo"
+    },
+    {
+      "word": "tiann-îⁿ-liâu",
+      "count": 1,
+      "norm": "tiann-in-liau"
+    },
+    {
+      "word": "tinn-bi̍t",
+      "count": 1,
+      "norm": "tinn-bi̍t"
+    },
+    {
+      "word": "tit",
+      "count": 1,
+      "norm": "tit"
+    },
+    {
+      "word": "tiunn",
+      "count": 1,
+      "norm": "tiunn"
+    },
+    {
+      "word": "tiàm",
+      "count": 1,
+      "norm": "tiam"
+    },
+    {
+      "word": "tiàm-tiàm",
+      "count": 1,
+      "norm": "tiam-tiam"
+    },
+    {
+      "word": "tiám",
+      "count": 1,
+      "norm": "tiam"
+    },
+    {
+      "word": "tián-si̍t",
+      "count": 1,
+      "norm": "tian-si̍t"
+    },
+    {
+      "word": "tiâu",
+      "count": 1,
+      "norm": "tiau"
+    },
+    {
+      "word": "tiān-iánn",
+      "count": 1,
+      "norm": "tian-iann"
+    },
+    {
+      "word": "tiānn",
+      "count": 1,
+      "norm": "tiann"
+    },
+    {
+      "word": "tiō-sǹg",
+      "count": 1,
+      "norm": "tio-sǹg"
+    },
+    {
+      "word": "tng-sî",
+      "count": 1,
+      "norm": "tng-si"
+    },
+    {
+      "word": "tn̄g-lâi",
+      "count": 1,
+      "norm": "tn̄g-lai"
+    },
+    {
+      "word": "to-tsîng",
+      "count": 1,
+      "norm": "to-tsing"
+    },
+    {
+      "word": "tong-tshoo",
+      "count": 1,
+      "norm": "tong-tshoo"
+    },
+    {
+      "word": "too-tshī",
+      "count": 1,
+      "norm": "too-tshi"
+    },
+    {
+      "word": "to͘-chhī",
+      "count": 1,
+      "norm": "to͘-chhi"
+    },
+    {
+      "word": "ts'hut-ts'ip-ts'ip",
+      "count": 1,
+      "norm": "ts'hut-ts'ip-ts'ip"
+    },
+    {
+      "word": "tsa-bóo-gín-á",
+      "count": 1,
+      "norm": "tsa-boo-gin-a"
+    },
+    {
+      "word": "tsat",
+      "count": 1,
+      "norm": "tsat"
+    },
+    {
+      "word": "tsau-that",
+      "count": 1,
+      "norm": "tsau-that"
+    },
+    {
+      "word": "tsau-tha̍k",
+      "count": 1,
+      "norm": "tsau-tha̍k"
+    },
+    {
+      "word": "tsa̍p",
+      "count": 1,
+      "norm": "tsa̍p"
+    },
+    {
+      "word": "tshe",
+      "count": 1,
+      "norm": "tshe"
+    },
+    {
+      "word": "tshi-sim",
+      "count": 1,
+      "norm": "tshi-sim"
+    },
+    {
+      "word": "tshi-tshám",
+      "count": 1,
+      "norm": "tshi-tsham"
+    },
+    {
+      "word": "tshia-siunn",
+      "count": 1,
+      "norm": "tshia-siunn"
+    },
+    {
+      "word": "tshiah-tshiah",
+      "count": 1,
+      "norm": "tshiah-tshiah"
+    },
+    {
+      "word": "tshian-bān",
+      "count": 1,
+      "norm": "tshian-ban"
+    },
+    {
+      "word": "tshik-á",
+      "count": 1,
+      "norm": "tshik-a"
+    },
+    {
+      "word": "tshim",
+      "count": 1,
+      "norm": "tshim"
+    },
+    {
+      "word": "tshim-iā",
+      "count": 1,
+      "norm": "tshim-ia"
+    },
+    {
+      "word": "tshing",
+      "count": 1,
+      "norm": "tshing"
+    },
+    {
+      "word": "tshing-hái",
+      "count": 1,
+      "norm": "tshing-hai"
+    },
+    {
+      "word": "tshinn-mî",
+      "count": 1,
+      "norm": "tshinn-mi"
+    },
+    {
+      "word": "tshián-thua",
+      "count": 1,
+      "norm": "tshian-thua"
+    },
+    {
+      "word": "tshiūnn-tshiūnn",
+      "count": 1,
+      "norm": "tshiunn-tshiunn"
+    },
+    {
+      "word": "tshue",
+      "count": 1,
+      "norm": "tshue"
+    },
+    {
+      "word": "tshut-lâi",
+      "count": 1,
+      "norm": "tshut-lai"
+    },
+    {
+      "word": "tshut-siann",
+      "count": 1,
+      "norm": "tshut-siann"
+    },
+    {
+      "word": "tshuā",
+      "count": 1,
+      "norm": "tshua"
+    },
+    {
+      "word": "tshàn",
+      "count": 1,
+      "norm": "tshan"
+    },
+    {
+      "word": "tshàn-tó",
+      "count": 1,
+      "norm": "tshan-to"
+    },
+    {
+      "word": "tshàng",
+      "count": 1,
+      "norm": "tshang"
+    },
+    {
+      "word": "tshá-nāu",
+      "count": 1,
+      "norm": "tsha-nau"
+    },
+    {
+      "word": "tshòng-miâ",
+      "count": 1,
+      "norm": "tshong-mia"
+    },
+    {
+      "word": "tshù",
+      "count": 1,
+      "norm": "tshu"
+    },
+    {
+      "word": "tshù-lāi",
+      "count": 1,
+      "norm": "tshu-lai"
+    },
+    {
+      "word": "tsi",
+      "count": 1,
+      "norm": "tsi"
+    },
+    {
+      "word": "tsia",
+      "count": 1,
+      "norm": "tsia"
+    },
+    {
+      "word": "tsim",
+      "count": 1,
+      "norm": "tsim"
+    },
+    {
+      "word": "tsim-kuann",
+      "count": 1,
+      "norm": "tsim-kuann"
+    },
+    {
+      "word": "tsin-sim",
+      "count": 1,
+      "norm": "tsin-sim"
+    },
+    {
+      "word": "tsin-tsîng",
+      "count": 1,
+      "norm": "tsin-tsing"
+    },
+    {
+      "word": "tsiàng-kià",
+      "count": 1,
+      "norm": "tsiang-kia"
+    },
+    {
+      "word": "tsiàu-tshia",
+      "count": 1,
+      "norm": "tsiau-tshia"
+    },
+    {
+      "word": "tsiáu-tsiah",
+      "count": 1,
+      "norm": "tsiau-tsiah"
+    },
+    {
+      "word": "tsiáu-á",
+      "count": 1,
+      "norm": "tsiau-a"
+    },
+    {
+      "word": "tsióng",
+      "count": 1,
+      "norm": "tsiong"
+    },
+    {
+      "word": "tsiù-tsuā",
+      "count": 1,
+      "norm": "tsiu-tsua"
+    },
+    {
+      "word": "tsiú-tiàm-lāi",
+      "count": 1,
+      "norm": "tsiu-tiam-lai"
+    },
+    {
+      "word": "tsiā",
+      "count": 1,
+      "norm": "tsia"
+    },
+    {
+      "word": "tsiā-bē-kau-tsho̍h",
+      "count": 1,
+      "norm": "tsia-be-kau-tsho̍h"
+    },
+    {
+      "word": "tsiām-sî",
+      "count": 1,
+      "norm": "tsiam-si"
+    },
+    {
+      "word": "tsiām-tsiām",
+      "count": 1,
+      "norm": "tsiam-tsiam"
+    },
+    {
+      "word": "tsi̍k-bo̍k",
+      "count": 1,
+      "norm": "tsi̍k-bo̍k"
+    },
+    {
+      "word": "tsi̍t-bió",
+      "count": 1,
+      "norm": "tsi̍t-bio"
+    },
+    {
+      "word": "tsi̍t-bōo-bōo",
+      "count": 1,
+      "norm": "tsi̍t-boo-boo"
+    },
+    {
+      "word": "tsi̍t-hun",
+      "count": 1,
+      "norm": "tsi̍t-hun"
+    },
+    {
+      "word": "tsi̍t-ji̍t",
+      "count": 1,
+      "norm": "tsi̍t-ji̍t"
+    },
+    {
+      "word": "tsi̍t-jī",
+      "count": 1,
+      "norm": "tsi̍t-ji"
+    },
+    {
+      "word": "tsi̍t-kang",
+      "count": 1,
+      "norm": "tsi̍t-kang"
+    },
+    {
+      "word": "tsi̍t-nî",
+      "count": 1,
+      "norm": "tsi̍t-ni"
+    },
+    {
+      "word": "tsi̍t-siann",
+      "count": 1,
+      "norm": "tsi̍t-siann"
+    },
+    {
+      "word": "tsi̍t-tiunn",
+      "count": 1,
+      "norm": "tsi̍t-tiunn"
+    },
+    {
+      "word": "tsi̍t-tiâu",
+      "count": 1,
+      "norm": "tsi̍t-tiau"
+    },
+    {
+      "word": "tsi̍t-tiûnn",
+      "count": 1,
+      "norm": "tsi̍t-tiunn"
+    },
+    {
+      "word": "tsi̍t-tsióng",
+      "count": 1,
+      "norm": "tsi̍t-tsiong"
+    },
+    {
+      "word": "tsi̍t-tuānn",
+      "count": 1,
+      "norm": "tsi̍t-tuann"
+    },
+    {
+      "word": "tsi̍t-té",
+      "count": 1,
+      "norm": "tsi̍t-te"
+    },
+    {
+      "word": "tsi̍t-ūe",
+      "count": 1,
+      "norm": "tsi̍t-ue"
+    },
+    {
+      "word": "tsu-luī",
+      "count": 1,
+      "norm": "tsu-lui"
+    },
+    {
+      "word": "tsuan-tsit",
+      "count": 1,
+      "norm": "tsuan-tsit"
+    },
+    {
+      "word": "tsuan-tsuan",
+      "count": 1,
+      "norm": "tsuan-tsuan"
+    },
+    {
+      "word": "tsuan-tsuan-bē",
+      "count": 1,
+      "norm": "tsuan-tsuan-be"
+    },
+    {
+      "word": "tsuân",
+      "count": 1,
+      "norm": "tsuan"
+    },
+    {
+      "word": "tsuè-hué",
+      "count": 1,
+      "norm": "tsue-hue"
+    },
+    {
+      "word": "tsuè-kuè",
+      "count": 1,
+      "norm": "tsue-kue"
+    },
+    {
+      "word": "tsuè-phuānn",
+      "count": 1,
+      "norm": "tsue-phuann"
+    },
+    {
+      "word": "tsuè-āu",
+      "count": 1,
+      "norm": "tsue-au"
+    },
+    {
+      "word": "tsuì",
+      "count": 1,
+      "norm": "tsui"
+    },
+    {
+      "word": "tsuì-la̍h",
+      "count": 1,
+      "norm": "tsui-la̍h"
+    },
+    {
+      "word": "tsuì-tsài-lí",
+      "count": 1,
+      "norm": "tsui-tsai-li"
+    },
+    {
+      "word": "tsái-khí",
+      "count": 1,
+      "norm": "tsai-khi"
+    },
+    {
+      "word": "tsán-tsiā",
+      "count": 1,
+      "norm": "tsan-tsia"
+    },
+    {
+      "word": "tsáu-sio-lia̍h",
+      "count": 1,
+      "norm": "tsau-sio-lia̍h"
+    },
+    {
+      "word": "tsìò",
+      "count": 1,
+      "norm": "tsio"
+    },
+    {
+      "word": "tsí",
+      "count": 1,
+      "norm": "tsi"
+    },
+    {
+      "word": "tsí-ū",
+      "count": 1,
+      "norm": "tsi-u"
+    },
+    {
+      "word": "tsîng-gī",
+      "count": 1,
+      "norm": "tsing-gi"
+    },
+    {
+      "word": "tsîng-hūn",
+      "count": 1,
+      "norm": "tsing-hun"
+    },
+    {
+      "word": "tsîng-jîn",
+      "count": 1,
+      "norm": "tsing-jin"
+    },
+    {
+      "word": "tsîng-ài",
+      "count": 1,
+      "norm": "tsing-ai"
+    },
+    {
+      "word": "tsò",
+      "count": 1,
+      "norm": "tso"
+    },
+    {
+      "word": "tsò-hué",
+      "count": 1,
+      "norm": "tso-hue"
+    },
+    {
+      "word": "tsóng-sī",
+      "count": 1,
+      "norm": "tsong-si"
+    },
+    {
+      "word": "tsù-tsiú-tio̍h",
+      "count": 1,
+      "norm": "tsu-tsiu-tio̍h"
+    },
+    {
+      "word": "tsùi-tsài",
+      "count": 1,
+      "norm": "tsui-tsai"
+    },
+    {
+      "word": "tsú-kak",
+      "count": 1,
+      "norm": "tsu-kak"
+    },
+    {
+      "word": "tsē",
+      "count": 1,
+      "norm": "tse"
+    },
+    {
+      "word": "tsō-sè",
+      "count": 1,
+      "norm": "tso-se"
+    },
+    {
+      "word": "tsō-sîng",
+      "count": 1,
+      "norm": "tso-sing"
+    },
+    {
+      "word": "tsū-jiân",
+      "count": 1,
+      "norm": "tsu-jian"
+    },
+    {
+      "word": "tsǔ-tiāu",
+      "count": 1,
+      "norm": "tsǔ-tiau"
+    },
+    {
+      "word": "tuā-lâng",
+      "count": 1,
+      "norm": "tua-lang"
+    },
+    {
+      "word": "tàu-tīn",
+      "count": 1,
+      "norm": "tau-tin"
+    },
+    {
+      "word": "tán-thāi",
+      "count": 1,
+      "norm": "tan-thai"
+    },
+    {
+      "word": "tè",
+      "count": 1,
+      "norm": "te"
+    },
+    {
+      "word": "téng",
+      "count": 1,
+      "norm": "teng"
+    },
+    {
+      "word": "téng-lāi",
+      "count": 1,
+      "norm": "teng-lai"
+    },
+    {
+      "word": "tì-tshut",
+      "count": 1,
+      "norm": "ti-tshut"
+    },
+    {
+      "word": "tìn-tè",
+      "count": 1,
+      "norm": "tin-te"
+    },
+    {
+      "word": "tòⁿ",
+      "count": 1,
+      "norm": "ton"
+    },
+    {
+      "word": "tó",
+      "count": 1,
+      "norm": "to"
+    },
+    {
+      "word": "tó-mn̂g",
+      "count": 1,
+      "norm": "to-mn̂g"
+    },
+    {
+      "word": "tó-mo",
+      "count": 1,
+      "norm": "to-mo"
+    },
+    {
+      "word": "tē-sò-khì",
+      "count": 1,
+      "norm": "te-so-khi"
+    },
+    {
+      "word": "tīn-tsāi",
+      "count": 1,
+      "norm": "tin-tsai"
+    },
+    {
+      "word": "tńg-lâi",
+      "count": 1,
+      "norm": "tńg-lai"
+    },
+    {
+      "word": "tōo-tī",
+      "count": 1,
+      "norm": "too-ti"
+    },
+    {
+      "word": "ua̍t-thâu",
+      "count": 1,
+      "norm": "ua̍t-thau"
+    },
+    {
+      "word": "un-luán",
+      "count": 1,
+      "norm": "un-luan"
+    },
+    {
+      "word": "un-tsûn",
+      "count": 1,
+      "norm": "un-tsun"
+    },
+    {
+      "word": "ut-tsut",
+      "count": 1,
+      "norm": "ut-tsut"
+    },
+    {
+      "word": "uàn-thian",
+      "count": 1,
+      "norm": "uan-thian"
+    },
+    {
+      "word": "uàn-tēi",
+      "count": 1,
+      "norm": "uan-tei"
+    },
+    {
+      "word": "uá-khò",
+      "count": 1,
+      "norm": "ua-kho"
+    },
+    {
+      "word": "uán-tsiann",
+      "count": 1,
+      "norm": "uan-tsiann"
+    },
+    {
+      "word": "uân",
+      "count": 1,
+      "norm": "uan"
+    },
+    {
+      "word": "uì",
+      "count": 1,
+      "norm": "ui"
+    },
+    {
+      "word": "uì-kuânn",
+      "count": 1,
+      "norm": "ui-kuann"
+    },
+    {
+      "word": "uî-it",
+      "count": 1,
+      "norm": "ui-it"
+    },
+    {
+      "word": "uî-lân",
+      "count": 1,
+      "norm": "ui-lan"
+    },
+    {
+      "word": "uān",
+      "count": 1,
+      "norm": "uan"
+    },
+    {
+      "word": "uī-it",
+      "count": 1,
+      "norm": "ui-it"
+    },
+    {
+      "word": "ài--tio̍h",
+      "count": 1,
+      "norm": "ai--tio̍h"
+    },
+    {
+      "word": "ài-nguá",
+      "count": 1,
+      "norm": "ai-ngua"
+    },
+    {
+      "word": "àm-tām",
+      "count": 1,
+      "norm": "am-tam"
+    },
+    {
+      "word": "ái",
+      "count": 1,
+      "norm": "ai"
+    },
+    {
+      "word": "âng-tsng",
+      "count": 1,
+      "norm": "ang-tsng"
+    },
+    {
+      "word": "ì-gī",
+      "count": 1,
+      "norm": "i-gi"
+    },
+    {
+      "word": "ì-ài",
+      "count": 1,
+      "norm": "i-ai"
+    },
+    {
+      "word": "í-kīng",
+      "count": 1,
+      "norm": "i-king"
+    },
+    {
+      "word": "ín",
+      "count": 1,
       "norm": "in"
     },
     {
-      "word": "one",
-      "count": 21,
-      "norm": "one"
+      "word": "ín-tāi",
+      "count": 1,
+      "norm": "in-tai"
     },
     {
-      "word": "order",
-      "count": 21,
-      "norm": "order"
+      "word": "î-kiâ",
+      "count": 1,
+      "norm": "i-kia"
     },
     {
-      "word": "per",
-      "count": 21,
-      "norm": "per"
+      "word": "óng-sū",
+      "count": 1,
+      "norm": "ong-su"
     },
     {
-      "word": "second",
-      "count": 21,
-      "norm": "second"
+      "word": "ú-si-sî",
+      "count": 1,
+      "norm": "u-si-si"
     },
     {
-      "word": "sentence",
-      "count": 21,
-      "norm": "sentence"
+      "word": "ûn-jîu",
+      "count": 1,
+      "norm": "un-jiu"
     },
     {
-      "word": "the",
-      "count": 21,
-      "norm": "the"
+      "word": "ē-káng",
+      "count": 1,
+      "norm": "e-kang"
     },
     {
-      "word": "with",
-      "count": 21,
-      "norm": "with"
+      "word": "ē-kì-tit",
+      "count": 1,
+      "norm": "e-ki-tit"
+    },
+    {
+      "word": "ū-sî-tsūn",
+      "count": 1,
+      "norm": "u-si-tsun"
+    },
+    {
+      "word": "ū-thâu",
+      "count": 1,
+      "norm": "u-thau"
+    },
+    {
+      "word": "ū-tsi̍t-ji̍t",
+      "count": 1,
+      "norm": "u-tsi̍t-ji̍t"
+    },
+    {
+      "word": "ūi-tio̍h-lí",
+      "count": 1,
+      "norm": "ui-tio̍h-li"
+    },
+    {
+      "word": "ūn-hîng",
+      "count": 1,
+      "norm": "un-hing"
+    },
+    {
+      "word": "互相依偎的情愛",
+      "count": 1,
+      "norm": "互相依偎的情愛"
+    },
+    {
+      "word": "你敢知阮對你的思念希望你有同款的夢",
+      "count": 1,
+      "norm": "你敢知阮對你的思念希望你有同款的夢"
+    },
+    {
+      "word": "咱兩人做陣返來那一天",
+      "count": 1,
+      "norm": "咱兩人做陣返來那一天"
+    },
+    {
+      "word": "希望你有同款的夢",
+      "count": 1,
+      "norm": "希望你有同款的夢"
+    },
+    {
+      "word": "底你的心肝內是不是還有我的存在",
+      "count": 1,
+      "norm": "底你的心肝內是不是還有我的存在"
+    },
+    {
+      "word": "想講要作伙飛去一個心中美麗的所在",
+      "count": 1,
+      "norm": "想講要作伙飛去一個心中美麗的所在"
+    },
+    {
+      "word": "我不管多少時間多少目屎多少失望來忍耐我不管你當時會返來其實我嘛不知影為什麼為什麼憨憨等待你是我唯一的愛",
+      "count": 1,
+      "norm": "我不管多少時間多少目屎多少失望來忍耐我不管你當時會返來其實我嘛不知影為什麼為什麼憨憨等待你是我唯一的愛"
+    },
+    {
+      "word": "所有的一切攏總尬你放作夥希望你會當了解",
+      "count": 1,
+      "norm": "所有的一切攏總尬你放作夥希望你會當了解"
+    },
+    {
+      "word": "永遠攏底等有時陣嘛會不甘願",
+      "count": 1,
+      "norm": "永遠攏底等有時陣嘛會不甘願"
+    },
+    {
+      "word": "為著你我一定等",
+      "count": 1,
+      "norm": "為著你我一定等"
     }
   ]
 }
