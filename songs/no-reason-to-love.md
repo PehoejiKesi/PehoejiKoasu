@@ -26,27 +26,16 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-[0:33] ài lí bô tiâu-kiānn ài guá iōng sim-kuann
-[0:40] m̄-kuán pa̍t-lâng án-tsuánn kóng
-[0:43] siong-sìn guá ài ê lâng buē piàn-kuà
-[0:47] ài-tsîng bô tiâu-kiānn iân-hūn tsuân khuànn-phuà
-[0:54] uī lí hi-sing tsiah-nī tuā
-[0:58] kám-kóng lí ài guá khì sí tshah tsai thiànn
-[1:09] ah~ guá m̄-kam guá m̄-kam
-[1:28] guá m̄-kam ài lí ài kah
-[1:32] tsiong lí sàng pa̍t-lâng
-[1:39] iân-hūn iáu-buē uân
-[1:49] uàn-hūn í-king buán
-[1:56] san-bîng-hái-sè
-[2:00] guân-lâi sī tsi̍t-tiûnn bāng
-[2:10] ah~ guá m̄-kam guá m̄-kam
-[2:20] guá m̄-kam tit buē tio̍h lí
-[2:24] guá mā m̄-guān pàng
-[2:30] ū lí sī uàn-thàn
-[2:30] bô lí sī oo-àm
-[2:53] ná kam ba̍k-tsiu kim-kim
-[3:02] khuànn lí khì ài pa̍t-lâng
-[3:02] ài lí bô tiâu-kiānn
-[3:09] hūn mā bô tiâu-kiānn
-[3:12] m̄-kuán pa̍t-lâng án-tsuánn khuànn
-[3:12] guá í-king kuat-tīng puê lí kàu íng-uán
+[0:33] ài lí bô tiâu-kiāⁿ, ài góa iōng sim-koaⁿ | ài lí bô tiâu-kiāⁿ, ài góa iōng sim-koaⁿ
+[0:40] m̄-koán pa̍t-lâng án-chóaⁿ kóng, siong-sìn góa ài ê lâng bōe piàn-kòa | m̄-koán pa̍t-lâng án-chóaⁿ kóng, siong-sìn góa ài ê lâng bōe piàn-kòa
+[0:43] ài lí bô tiâu-kiāⁿ, iân-hūn choân khòaⁿ-phòa | ài lí bô tiâu-kiāⁿ, iân-hūn choân khòaⁿ-phòa
+[0:47] ūi lí hi-seng chiah-nī tōa | ūi lí hi-seng chiah-nī tōa
+[0:54] kám-kóng lí ài góa khì sí chiah chai thiàⁿ | kám-kóng lí ài góa khì sí chiah chai thiàⁿ
+[0:58] ah góa m̄-kam | ah góa m̄-kam
+[1:09] góa m̄-kam ài lí ài kah chiong lí sàng pa̍t-lâng | góa m̄-kam ài lí ài kah chiong lí sàng pa̍t-lâng
+[1:28] iân-hūn iáu-bōe oân, oàn-hūn í-keng boán | iân-hūn iáu-bōe oân, oàn-hūn í-keng boán
+[1:32] san-bêng-hái-sè goân-lâi sī chi̍t-tiûⁿ bāng | san-bêng-hái-sè goân-lâi sī chi̍t-tiûⁿ bāng
+[1:39] ah góa m̄-kam | ah góa m̄-kam
+[1:49] góa m̄-kam tit bōe tio̍h lí góa mā m̄-goān pàng | góa m̄-kam tit bōe tio̍h lí góa mā m̄-goān pàng
+[1:56] ū lí sī oàn-thàn, bô lí sī o͘-àm | ū lí sī oàn-thàn, bô lí sī o͘-àm
+[2:00] ná kam ba̍k-chiu kim-kim, khòaⁿ lí khì ài pa̍t-lâng | ná kam ba̍k-chiu kim-kim, khòaⁿ lí khì ài pa̍t-lâng

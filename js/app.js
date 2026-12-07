@@ -6,7 +6,7 @@
 
 const SONGS = [
   { id: 'Jb3z-jMUdBk',  file: 'wu-zi-de-qing-pi',          title: '《無字的情批》',          artist: '黃乙玲 (COVER)',          tags: ['cover','original:黃乙玲','female','1980s','love'] },
-  { id: 'Yab1kdVR8KE',  file: 'waves-wandering',          title: '《人海孤鴻》',          artist: 'Eggplant Egg (COVER)',      tags: ['cover','group','1990s','folk'] },
+  { id: 'Yab1kdVR8KE',  file: 'waves-wandering',          title: '《浪流連》',          artist: '茄子蛋 (COVER)',      tags: ['cover','group','1990s','folk'] },
   { id: 'DeDYZk992Lg',  file: 'song-of-life',              title: '《人生的歌》',          artist: '黃乙玲 ft. Bruce (COVER)',  tags: ['cover','original:黃乙玲','duet','1980s','life'] },
   { id: 'pFcTW7j1K0E',  file: 'rift',                      title: '《必巡》',              artist: '曾瑋中 (COVER)',             tags: ['cover','original:曾瑋中','female','1990s'] },
   { id: 'y1yEIgpq7GY',  file: 'sound-of-rainfall',         title: '《落雨聲》',            artist: '江蕙 (COVER)',                tags: ['cover','original:江蕙','female','1980s','taiwanese-ballad'] },

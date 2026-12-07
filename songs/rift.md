@@ -26,17 +26,15 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-[0:00] kóng tsi̍t-kù phái-sè
-[0:00] kóng-uē bô-sǹg uē
-[0:00] tī tsit ê lûn-huê tsin-sim tshun siánn-huè
-[0:00] lí khuànn ji̍t-tshut ê tsiáu-á teh thî sī tsū-jiân ê ūn-hîng tsō-sè
-[0:00] tshiūnn lâng sim nā thiànn làng-káng siōng tsuē
-[0:00] bián siunn tsuē kái-sueh hōo lâng sim tìn-tè
-[0:00] suè-gua̍t tsài king-kuè siáng lóng buē pàng--kuè
-[0:00] ū tsi̍t-tsióng iân-hūn hōo lâng tsò-hué iā tiō ū uàn-hūn
-[0:00] kim-sing kim-sè khó-sioh lán nn̄g-lâng kuè tshian-bān nî
-[0:00] iā buē-tàng sio-puê thinn-tē tsi khuah hōo lán bih-sio-tshuē
-[0:00] sù-kuì lûn-thè thè-bô lán nn̄g-ê guá m̄ kam-guān koo-tuann liû-luân
-[0:00] tshin-tshiūnn koo-tsiáu tián-si̍t teh pue muá-sì-kè tshuē lí ê lâng teh tueh
-[0:00] kám-kóng tsù-tiānn guá kah lí bô-iân tsiong guá lîng-hûn tuî kah pit-sûn
-[0:00] guá iā bô hiō-hué
+[0:00] kóng chi̍t-kù pháiⁿ-sè, kóng-ōe bô sǹg ōe | kóng chi̍t-kù pháiⁿ-sè, kóng-ōe bô sǹg ōe
+[0:00] tī chit-ê lûn-hôe, chin-sim chhun siáⁿ-hòe | tī chit-ê lûn-hôe, chin-sim chhun siáⁿ-hòe
+[0:00] lí khòaⁿ ji̍t-chhut ê chiáu-á leh thê, sī chū-jiân ê ūn-hêng chō-sè | lí khòaⁿ ji̍t-chhut ê chiáu-á leh thê, sī chū-jiân ê ūn-hêng chō-sè
+[0:00] chhiūⁿ lâng-sim ná thiàⁿ, làng-káng siōng-chōe | chhiūⁿ lâng-sim ná thiàⁿ, làng-káng siōng-chōe
+[0:00] bián siuⁿ-chōe kái-soeh, hō͘-lâng sim tìn-tè | bián siuⁿ-chōe kái-soeh, hō͘-lâng sim tìn-tè
+[0:00] sòe-goa̍t chài keng-kòe, siáng lóng bōe pàng-kòe | sòe-goa̍t chài keng-kòe, siáng lóng bōe pàng-kòe
+[0:00] ū-chi̍t-chiòng iân-hūn hō͘-lâng chò-hóe, iá tio̍h-ū oàn-hūn kim-seng kim-sè | ū-chi̍t-chiòng iân-hūn hō͘-lâng chò-hóe, iá tio̍h-ū oàn-hūn kim-seng kim-sè
+[0:00] khó-sioh lán nn̄g-lâng, kòe chhian-bān-nî iá bōe-tàng sio-pôe | khó-sioh lán nn̄g-lâng, kòe chhian-bān-nî iá bōe-tàng sio-pôe
+[0:00] thiⁿ-tē chi khoah hō͘ lán bih-sio-chhōe, sù-kùi lûn-thè thè bô lán nn̄g-ê | thiⁿ-tē chi khoah hō͘ lán bih-sio-chhōe, sù-kùi lûn-thè thè bô lán nn̄g-ê
+[0:00] góa m̄ kam-goān, ko͘-toaⁿ liû-loân, chhin-chhiūⁿ ko͘-chiáu thián-si̍t leh poe | góa m̄ kam-goān, ko͘-toaⁿ liû-loân, chhin-chhiūⁿ ko͘-chiáu thián-si̍t leh poe
+[0:00] móa sì-kè chhōe lí ê lâng teh tōe, kám-kóng chù-tiāⁿ góa kah lí bô-iân | móa sì-kè chhōe lí ê lâng teh tōe, kám-kóng chù-tiāⁿ góa kah lí bô-iân
+[0:00] chiong góa lêng-hûn, tûi kah pit-sûn, góa iá bô hiō-hóe | chiong góa lêng-hûn, tûi kah pit-sûn, góa iá bô hiō-hóe

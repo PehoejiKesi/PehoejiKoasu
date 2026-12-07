@@ -26,26 +26,22 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-[0:34] guá bat tsuè-kuè gōng tsa-bóo-gín-á
-[0:40] tshīng i ê tshián-thua
-[0:42] tshin-tshiūnn i ê hit tsi̍t-puànn nn̄g-ê lâng
-[0:46] hiah-nī hó kiânn kàu bué bô uá-khò
-[0:47] ài tshin-tshiūnn sap-bûn-pho tsîng-hūn ná tsiah-nī po̍h
-[0:50] thâu-mn̂g tsiah iù miā ná bô tsiah hó pa̍t-lâng leh tshit-thô
-[0:53] guá uī sing-ua̍h piànn tām-po̍h tsi̍t-ê-lâng ak-hōo
-[0:57] iā m̄ kam-guān huah khóo in-uī guá ê tshiò-bīn
-[0:59] sī guá ê ku̍t-kiông tsiong gún ê tn̂g thâu-tsang tsián tsuè té thâu-tsang
-[1:02] tsa-bóo-lâng ê sim siong-hûn buē-kham-leh khàng
-[1:06] siàu-liân-sî kóng kah tsiah hó bí-lē ê bāng
-[1:10] gōng-lâng tsiah ē siong-sìn bô-hāu ê tsiù-tsuā
-[1:13] tsiong gún ê té thâu-tsang ní tńg oo thâu-tsang
-[1:17] buē tsa̍p-peh ê sim tuì ài iáu-ū hi-bāng ū-tsi̍t-kang guá ē tú-tio̍h
-[1:21] miā-tiong iân-hūn tsù-tiānn ê hit ê lâng guá ē-tàng uī i tshīng
-[1:25] hit niá sin-niû-sann thâu-mn̂g tsiah iù miā ná bô tsiah hó pa̍t-lâng leh tshit-thô
-[1:29] guá uī sing-ua̍h piànn tām-po̍h tsi̍t-ê-lâng ak-hōo iā m̄ kam-guān huah guā khóo
-[1:33] in-uī guá ê tshiò-bīn sī guá ê ku̍t-kiông tsiong gún ê té thâu-tsang ní tńg oo thâu-tsang
-[1:37] buē tsa̍p-peh ê sim tuì ài iáu-ū hi-bāng ū-tsi̍t-kang guá ē tú-tio̍h miā-tiong iân-hūn tsù-tiānn ê hit ê lâng
-[1:41] guá ē-tàng uī i tshīng hit niá sin-niû-sann gún ê tn̂g thâu-tsang tsián tsuè té thâu-tsang
-[1:45] tsa-bóo-lâng ê sim siong-hûn buē-kham-leh khàng siàu-liân-sî kóng kah tsiah hó bí-lē ê bāng siōng-hó ê miā lóng-sī pa̍t-lâng ê hó-miā
-[1:49] tī Tâi-pak kuí-lō tang gún iā piàn tuā-lâng kuè sann-tsa̍p ê guá kám ē ū-lâng m̄-kam
-[1:53] ū-tsi̍t-kang guá ē tshīng tio̍h miā-tiong iân-hūn tsù-tiānn ê kuà tī hia hōo gún ji̍t-su iā-bāng hit niá sin-niû-sann
+[0:34] Góa bat chò kòe gōng cha-bó͘ gín-á | Góa bat chò kòe gōng cha-bó͘ gín-á
+[0:40] Chhēng i ê chhián-thoa, chhin-chhiūⁿ i ê hit chi̍t pòaⁿ | Chhēng i ê chhián-thoa, chhin-chhiūⁿ i ê hit chi̍t pòaⁿ
+[0:42] Nn̄g ê lâng, hiah-ni̍h hó | Nn̄g ê lâng, hiah-ni̍h hó
+[0:46] Kiâⁿ kàu bóe, bô óa-khò | Kiâⁿ kàu bóe, bô óa-khò
+[0:47] Ài chhin-chhiūⁿ sap-bûn-pho | Ài chhin-chhiūⁿ sap-bûn-pho
+[0:50] Chêng-hūn ná chiah-ni̍h po̍h | Chêng-hūn ná chiah-ni̍h po̍h
+[0:53] Thâu-mn̂g chiah iù, miā ná bô chiah hó | Thâu-mn̂g chiah iù, miā ná bô chiah hó
+[0:57] Pa̍t-lâng teh chhit-thô, góa ūi seng-oa̍h piàⁿ tām-po̍h | Pa̍t-lâng teh chhit-thô, góa ūi seng-oa̍h piàⁿ tām-po̍h
+[0:59] Chi̍t ê lâng ak hō͘, iā m̄ kam-goān hoah (gōa) khó͘ | Chi̍t ê lâng ak hō͘, iā m̄ kam-goān hoah (gōa) khó͘
+[1:02] In-ūi góa ê chhiò-bīn sī góa ê khut-kiông | In-ūi góa ê chhiò-bīn sī góa ê khut-kiông
+[1:06] Chiong gún ê tn̂g thâu-chang, chián chòe té thâu-chang | Chiong gún ê tn̂g thâu-chang, chián chòe té thâu-chang
+[1:10] Cha-bó͘-lâng ê sim, siong-hûn bōe kham tit khàng | Cha-bó͘-lâng ê sim, siong-hûn bōe kham tit khàng
+[1:13] Siàu-liân sî kóng kah chiah hó, bí-lē ê bāng | Siàu-liân sî kóng kah chiah hó, bí-lē ê bāng
+[1:17] Gōng-lâng chiah ē siong-sìn, bô hāu ê chiù-chōa | Gōng-lâng chiah ē siong-sìn, bô hāu ê chiù-chōa
+[1:21] Chiong gún ê tn̂g thâu-chang, chián chòe té thâu-chang | Chiong gún ê tn̂g thâu-chang, chián chòe té thâu-chang
+[1:25] Bōe cha̍p-poeh ê sim, tùi ài iáu ū hi-bāng | Bōe cha̍p-poeh ê sim, tùi ài iáu ū hi-bāng
+[1:29] Ū chi̍t kang góa ē tú tio̍h miā tiong iân-hūn chù-tiāⁿ ê hit ê lâng | Ū chi̍t kang góa ē tú tio̍h miā tiong iân-hūn chù-tiāⁿ ê hit ê lâng
+[1:33] Góa ē-tàng ūi i chhēng hit niá sin-niû saⁿ | Góa ē-tàng ūi i chhēng hit niá sin-niû saⁿ
+[1:37] Siōng hó ê miā lóng sī pa̍t-lâng ê hó-miā | Siōng hó ê miā lóng sī pa̍t-lâng ê hó-miā

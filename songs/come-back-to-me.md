@@ -26,8 +26,19 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-[0:00] líng-tām ê kng-suànn ai-uàn ê kua-siann lim-tsiú ê lâng bô-sim-tsiânn sè-kan ê huân-huâ tshin-tshiūnn bāng tsi̍t thuann iā-sī bô-khah-tsua̍h
-[0:00] àm-tām tsiú-tiàm-lāi pi-siong siánn-lâng tsai thòng-khóo thun pak-lāi tsi̍t pue koh-tsài lâi
-[0:00] lí nā ū liáu-kái mài mn̄g gún tuì tó-uī lâi m̄-guān kóng tshut-lâi ut-tsut khǹg sim-lāi
-[0:00] kám-tsîng sit-lo̍h ê bô-nāi khóo-khóo teh tán-thāi iā-sī tán bô ài hi-tsîng ê tuì-thāi
-[0:00] to-tsîng ê sè-kài tshuē-bô tsin tsîng-ài ín gún sim pi-ai ū ài iā pā bô ài mā khuìnn-ua̍h kim-iā phuānn gún sī koo-tuann
+[0:00] léng-tām ê kng-sòaⁿ, ai-oàn ê koa-siaⁿ | líng-tām ê kng-suànn, ai-uàn ê kua-siann
+[0:00] lim-chiú ê lâng bô-sim-chiâⁿ | lim-tsiú ê lâng bô-sim-tsiânn
+[0:00] sè-kan ê hoân-hôa, chhin-chhiūⁿ bāng chi̍t thoaⁿ | sè-kan ê huân-huâ, tshin-tshiūnn bāng tsi̍t thuann
+[0:00] iā-sī bô-khah-choa̍h | iā-sī bô-khah-tsua̍h
+[0:00] àm-tām chiú-tiàm-lāi, pi-siong siáⁿ-lâng chai | àm-tām tsiú-tiàm-lāi, pi-siong siánn-lâng tsai
+[0:25] thòng-khó͘ thun pak-lāi | thòng-khóo thun pak-lāi
+[0:30] chi̍t poe koh-chài lâi, lí nā ū liáu-kái | tsi̍t pue koh-tsài lâi, lí nā ū liáu-kái
+[0:35] mài mn̄g gún tùi tó-ūi lâi | mài mn̄g gún tuì tó-uī lâi
+[0:40] m̄-goān kóng chhut-lâi, ut-chut khǹg sim-lāi | m̄-guān kóng tshut-lâi, ut-tsut khǹg sim-lāi
+[0:45] kám-chêng sit-lo̍h ê bô-nāi | kám-tsîng sit-lo̍h ê bô-nāi
+[0:50] khó͘-khó͘ teh tán-thāi, iā-sī tán bô ài | khóo-khóo teh tán-thāi, iā-sī tán bô ài
+[0:55] hi-chêng ê tùi-thāi | hi-tsîng ê tuì-thāi
+[1:00] to-chêng ê sè-kài, chhōe-bô chin chêng-ài | to-tsîng ê sè-kài, tshuē-bô tsin tsîng-ài
+[1:05] ín gún sim pi-ai | ín gún sim pi-ai
+[1:10] ū ài iā pā, bô ài mā khùiⁿ-oa̍h | ū ài iā pā, bô ài mā khuìnn-ua̍h
+[1:15] kim-iā phōaⁿ gún sī ko͘-toaⁿ | kim-iā phuānn gún sī koo-tuann

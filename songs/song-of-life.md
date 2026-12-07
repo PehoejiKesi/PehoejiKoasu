@@ -26,38 +26,16 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-[0:18] ká-sú lí mn̄g guá, jîn-sing uī-tio̍h siánn
-[0:20] guá ē kóng uī sann-tǹg, uī sing-ua̍h kah uī bóo-kiánn
-[0:23] tān-sī khuànn pa̍t-lâng ê bīn-sik, phuè-ha̍p pa̍t-lâng ê sim-tsiânn
-[0:29] tse sī uî-it ê tiâu-kiānn
-[0:32] ū-lâng jīn-uî tse sī uī sing-ua̍h
-[0:35] mā ū-lâng jīn-uî tse sī tsi̍t tsióng thua-buâ
-[0:38] in-uī í-king tsin kú m̄ tsai-iánn tshiò-iông senn-tsuè án-tsuánn
-[0:44] khai-sí huâi-gî kòo-sū tiong ê tsú-kak, tàu-té kám-sī guá
-[0:50] in-uī lí mā tsai-iánn, lán lóng-sī uī pa̍t-lâng teh ua̍h
-[0:53] lán lóng-sī uī pa̍t-lâng teh ua̍h
-[0:57] ái tshiūnn tsi̍t siú kua
-[1:08] tsi̍t siú ū-thâu bô-bué ê kua
-[1:11] ū sî khuài-lo̍k
-[1:15] ū sî pi-siong
-[1:17] ū sî tsí tshun koo-tuann
-[1:19] ài tshiūnn tsi̍t siú kua
-[1:23] kì-lo̍k lán ê sim-tsiânn kah sing-ua̍h
-[1:27] ū sî tshing-tshínn
-[1:30] ū sî huâi-gî
-[1:32] jîn-sing tàu-té
-[1:34] uī-tio̍h siánn
-[1:37] ua̍t kuè thâu khì khuànn
-[1:40] hiông-hiông tsiah tsai-iánn
-[1:42] lán ê bú-tâi
-[1:47] ài iōng tshing-tshun lâi uānn
-[1:52] ua̍t kuè thâu khì khuànn
-[1:55] jîn-sing kuè buē tsi̍t-puànn
-[2:00] suah m̄-tsai jû-hô lâi tshiùnn tsit tiâu kua
-[2:06] tsit siú kua tshiùnn ā tshiùnn bē suah
-[2:12] óng-sū tsi̍t-bōo-bōo tshin-tshiūnn tiān-iánn
-[2:18] ū-sî-tsūn uī-tio̍h tōo sing-ua̍h tio̍h-ài phuè-ha̍p pa̍t-lâng sim-tsiânn
-[2:22] tsit siú kua tshiùnn kah sim lóng phuà
-[2:25] tsi̍t-jī tsi̍t-kù lóng-sī thua-buâ
-[2:29] in-uī bô-lâng tsai guá ê sim ū guā thiànn
-[2:33] in-uī lí mā tsai lán íng-uán uī pa̍t-lâng teh ua̍h
+[0:18] ài chhiùⁿ chi̍t siú koa, chi̍t siú ū thâu bô bóe ê koa | ài chhiùⁿ chi̍t siú koa, chi̍t siú ū thâu bô bóe ê koa
+[0:20] ū sî khoài-lo̍k, ū sî pi-siong, ū sî chí chhun ko͘-toaⁿ | ū sî khoài-lo̍k, ū sî pi-siong, ū sî chí chhun ko͘-toaⁿ
+[0:23] ài chhiūⁿ chi̍t siú koa, kì-lo̍k lán ê sim-chiâⁿ kah seng-oa̍h | ài chhiūⁿ chi̍t siú koa, kì-lo̍k lán ê sim-chiâⁿ kah seng-oa̍h
+[0:29] ū sî chheng-chhíⁿ, ū sî hoâi-gî, jîn-seng tàu-té, ūi tio̍h siáⁿ | ū sî chheng-chhíⁿ, ū sî hoâi-gî, jîn-seng tàu-té, ūi tio̍h siáⁿ
+[0:32] oa̍t kòe thâu khì khòaⁿ, hiông hiông chiah chai-iáⁿ | oa̍t kòe thâu khì khòaⁿ, hiông hiông chiah chai-iáⁿ
+[0:35] lán ê bú-tâi, ài iōng chheng-chhun lâi ōaⁿ | lán ê bú-tâi, ài iōng chheng-chhun lâi ōaⁿ
+[0:38] oa̍t kòe thâu khì khòaⁿ, jîn-seng kòe bōe chi̍t pòaⁿ | oa̍t kòe thâu khì khòaⁿ, jîn-seng kòe bōe chi̍t pòaⁿ
+[0:44] soah m̄ chai jû-hô, lâi chhiùⁿ chit tiâu koa | soah m̄ chai jû-hô, lâi chhiùⁿ chit tiâu koa
+[0:50] chit siú koa chhiùⁿ à chhiùⁿ bē soah, óng-sū chi̍t bō͘ bō͘ chhin-chhiūⁿ tiān-iáⁿ | chit siú koa chhiùⁿ à chhiùⁿ bē soah, óng-sū chi̍t bō͘ bō͘ chhin-chhiūⁿ tiān-iáⁿ
+[0:53] ū sî-chūn ūi tio̍h tō͘ seng-oa̍h, tio̍h ài phòe-ha̍p pa̍t lâng sim-chiâⁿ | ū sî-chūn ūi tio̍h tō͘ seng-oa̍h, tio̍h ài phòe-ha̍p pa̍t lâng sim-chiâⁿ
+[0:57] chit siú koa chhiùⁿ kah sim lóng phòa, chi̍t jī chi̍t kù lóng sī thoa-bôa | chit siú koa chhiùⁿ kah sim lóng phòa, chi̍t jī chi̍t kù lóng sī thoa-bôa
+[1:08] in ūi bô lâng chai, góa ê sim, ū gōa thiàⁿ | in uī bô lâng chai, góa ê sim, ū gōa thiàⁿ
+[1:11] in ūi lí mā chai, lán éng-oán, ūi pa̍t lâng teh oa̍h | in uī lí mā chai, lán éng-oán, uī pa̍t lâng teh oa̍h

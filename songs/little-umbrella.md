@@ -26,13 +26,9 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-[0:00] lán nn̄g-lâng tsuè-tīn gia̍h tio̍h tsi̍t-ki sió hōo-suànn hōo jú tuā
-[0:05] guá lâi tsiàu-kòo lí lí lâi tsiàu-kòo guá sui-jiân siang-lâng kiânn sio-uá
-[0:10] tú-tio̍h hong-hōo tsiah-nī tuā khám-khia̍t sió-lōo iū pháinn-kiânn
-[0:15] lán tio̍h sió-sim kiânn lí kah guá tsuè-tīn gia̍h tio̍h tsi̍t-ki sió hōo-suànn
-[0:20] hōo jú tuā ak kah tâm-kôo-kôo sim-tsîng iā khuìnn-ua̍h
-[0:25] lán nn̄g-lâng tsuè-tīn gia̍h tio̍h tsi̍t-ki sió hōo-suànn hōo jú tuā
-[0:30] guá lâi tsiàu-kòo lí lí lâi tsiàu-kòo guá lí guá siang-lâng kāng sim-kuann
-[0:35] m̄-kiann hong-hōo tsiah-nī tuā oo-àm sió-lōo tsin pháinn-kiânn
-[0:40] lán tio̍h sió-sim kiânn lí kah guá tsuè-tīn gia̍h tio̍h tsi̍t-ki sió hōo-suànn
-[0:45] hōo jú tuā ak kah tâm-kôo-kôo sim-tsîng iā khuìnn-ua̍h
+[0:00] lán nn̄g lâng chòe-tīn gia̍h tio̍h chi̍t ki sió hō͘-sòaⁿ | lán nn̄g lâng tsuè-tīn gia̍h tio̍h tsi̍t ki sió hōo-suànn
+[0:05] hō͘ lú tōa góa lâi chiàu-kò͘ lí lí lâi chiàu-kò͘ góa | hōo lú tuā guá lâi tsiàu-kòo lí lí lâi tsiàu-kòo guá
+[0:10] sui-liân siang-lâng kiâⁿ sio-óa tú-tio̍h hong-hō͘ chiah-nī tōa | sui-liân siang-lâng kiânn sio-uá tú-tio̍h hong-hōo tsiah-nī tuā
+[0:15] khám-khia̍t sió-lō͘ iū pháiⁿ kiâⁿ lán tio̍h sió-sim kiâⁿ | khám-khia̍t sió-lōo iū pháinn kiânn lán tio̍h sió-sim kiânn
+[0:20] lí kah góa chòe-tīn gia̍h tio̍h chi̍t ki sió hō͘-sòaⁿ | lí kah guá tsuè-tīn gia̍h tio̍h tsi̍t ki sió hōo-suànn
+[0:25] hō͘ lú tōa ak kah tâm-kô͘-kô͘ sim-chêng iā khùiⁿ-oa̍h | hōo lú tuā ak kah tâm-kôo-kôo sim-tsîng iā khuìnn-ua̍h

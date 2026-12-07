@@ -26,13 +26,16 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-[0:00] a-má m̄ bat-jī tān-sī i bat tsin tsuē ê tāi-tsì
-[0:05] i kóng siám-tiān sī thinn ê só-sî só-sî phah khui ū hōo-tsuí
-[0:10] a-má m̄ bat-jī tān-sī ū tsi̍t-tiunn tsîng-phue siá hōo i
-[0:15] king-kuè kuí tsa̍p nî m̄-bat thiah-khui i kóng siá-jī put-jû siunn-si
-[0:20] guá ài ê i beh lâi lī-khui i kóng koo-tuann siōng sik-ha̍p i
-[0:25] bô lâu puànn jī tō tn̄g liáu kuè-khì m̄-kam-sim hù-tshut
-[0:30] uī i háu kui-mî guá ài ê i beh lâi lī-khui i kóng koo-tuann siōng sik-ha̍p i
-[0:35] san-bîng-hái-sè iā sit-khì ì-gī tsîng-phue lóng bô jī tshi-sim piàn tshinn-mî
-[0:40] guá kā a-má mn̄g a-má ê tsîng-phue sī siá siánn-mi̍h i kóng tsîng-jîn beh ài bô ióng-khì
-[0:45] tsiah lâi iōng jī phiàn tsîng-gī (tsiah lâi iōng jī phiàn hun-khui)
+[0:00] a-má m̄ pat lī tān-sī i pat chin chōe ê tāi-chì | a-má m̄ pat lī tān-sī i pat tsin tsuē ê tāi-tsì
+[0:05] i kóng siám-tiān sī thiⁿ ê só-sî só-sî phah khui ū hō͘-chúi | i kóng siám-tiān sī thinn ê só-sî só-sî phah khui ū hōo-tsuí
+[0:10] a-má m̄ pat lī tān-sī ū chi̍t tiuⁿ chêng phoe siá hō͘ i | a-má m̄ pat lī tān-sī ū tsi̍t tiunn tsîng phue siá hōo i
+[0:15] keng-kè kúi cha̍p nî m̄ pat thiah khui i kóng siá-lī put-lû siuⁿ-si | king-kè kuí tsa̍p nî m̄ pat thiah khui i kóng siá-lī put-lû siunn-si
+[0:20] góa ài ê i beh lâi lī-khui i kóng ko͘-toaⁿ siōng sek-ha̍p i | guá ài ê i beh lâi lī-khui i kóng koo-tuann siōng sik-ha̍p i
+[0:25] bô lâu pòaⁿ lī tio̍h tn̄g liáu kè-khì | bô lâu puànn lī tio̍h tn̄g liáu kè-khì
+[0:30] m̄ kam-sim hù-chhut ūi i háu kui mî | m̄ kam-sim hù-tshut uī i háu kui mî
+[0:35] góa ài ê i beh lâi lī-khui i kóng ko͘-toaⁿ siōng sek-ha̍p i | guá ài ê i beh lâi lī-khui i kóng koo-tuann siōng sik-ha̍p i
+[0:40] san-bêng-hái-sè iā sit-khì ì-gī | san-bîng-hái-sè iā sit-khì ì-gī
+[0:45] chêng phoe long bô lī chhi sim piàn chhiⁿ-mî | tsîng phue long bô lī tshi sim piàn tshinn-mî
+[0:50] góa kā a-má mn̄g a-má ê chêng phoe sī siá siáⁿ-mih | guá kā a-má mn̄g a-má ê tsîng phue sī siá siánn-mih
+[0:55] i kóng chêng-lîn beh ài bô ióng-khì chiah lâi iōng lī phiàn chêng-ì | i kóng tsîng-lîn beh ài bô ióng-khì tsiah lâi iōng lī phiàn tsîng-ì
+[1:00] i kóng chêng-lîn beh ài bô ióng-khì chiah lâi iōng lī phiàn hun-khui | i kóng tsîng-lîn beh ài bô ióng-khì tsiah lâi iōng lī phiàn hun-khui

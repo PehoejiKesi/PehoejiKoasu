@@ -26,24 +26,22 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-[0:20] tshòng-miâ ê lâng iā-ē hōo-tò͘
-[0:20] tì-tshut tsin-tsîng uān bô khoài-lo̍k
-[0:34] piàn-tiunn kha-po̍h íng-uán tsiā bē-kàu
-[0:37] ūī lí kam-uān siàn-tse̍k ê tsuan-tsit
-[0:44] it-tiám-it-tīk bô-liû thè-lō͘
-[0:49] jin-ko̍h sim-thiànn ū siáⁿ-lâng-pā guá tōo-tī
-[0:53] guá bû-lún hong-hō͘ kah-kan-khó͘ lóng-bô kè-kiàu
-[0:58] kam-uān tsiā-bē-kau-tsho̍h
-[1:04] kam-uān ióng-óan lí sin-piⁿ
-[1:06] lín \, hsiang-hsiang tiàm-tiàm ts'hut-ts'ip-ts'ip
-[1:11] liû-hōo gún ê chí-cho̍h kám-kám ê khong-hu
-[1:14] guá bô-tiánn-pín lí kin-lí-khui
-[1:19] kù-tī ê ài pàng-ti-piⁿ
-[1:23] koo-tan sī guá tsuì-tsài-lí heng-lí
-[1:28] tsùi-tsài iú-ti̍t-peng-heng-lí
-[1:41] tsù-tsiú-tio̍h gín-ná sim-khàn-tshut-lia̍h
-[1:44] tang-tshoo ê tsǔ-tiāu kín-kuè
-[1:47] nā-kham tsau-tha̍k tio̍h guá
-[1:50] lí-tàng-nguá
-[1:55] tang-tshoo ê tó-mo
-[1:59] kam-uān hui-ē-hōe-lâi lí ài-nguá
+[0:20] chhong-bêng ê lâng iā ē hô͘-tô͘ | chhong-bêng ê lâng iā ē hô͘-tô͘
+[0:20] hù-chhut chin-chêng ōaⁿ bô khoài-lo̍k | hù-chhut chin-chêng ōaⁿ bô khoài-lo̍k
+[0:34] piàn-sim kha-pō͘ éng-oán kiâⁿ bōe kàu hēng-hok | piàn-sim kha-pō͘ éng-oán kiâⁿ bōe kàu hēng-hok
+[0:37] ūi lí kam-goān hiàn chhut góa ê choân-pō͘ | ūi lí kam-goān hiàn chhut góa ê choân-pō͘
+[0:44] chi̍t tiám chi̍t tih bô lâu thè-lō͘ | chi̍t tiám chi̍t tih bô lâu thè-lō͘
+[0:49] lû-kim sim thiàⁿ ū siáⁿ-lâng pôe góa tō͘ | lû-kim sim thiàⁿ ū siáⁿ-lâng pôe góa tō͘
+[0:53] góa bô-lūn hong-hō͘ koh khah kan-khó͘ lóng bô kè-kàu | góa bô-lūn hong-hō͘ koh khah kan-khó͘ lóng bô kè-kàu
+[0:58] kam-goān éng-oán pôe lí sin-piⁿ | kam-goān éng-oán pôe lí sin-piⁿ
+[1:04] lín siang-siang tùi-tùi tiⁿ-tiⁿ bi̍t-bi̍t chhut-chhut ji̍p-ji̍p | lín siang-siang tùi-tùi tiⁿ-tiⁿ bi̍t-bi̍t chhut-chhut ji̍p-ji̍p
+[1:06] lâu hō͘ góa ê chí-ū móa-móa ê khang-hi | lâu hō͘ góa ê chí-ū móa-móa ê khang-hi
+[1:11] góa iá-bô chún-pī lí tio̍h lâi lī-khui | góa iá-bô chún-pī lí tio̍h lâi lī-khui
+[1:14] kòe-khì ê ài khǹg chi̍t-piⁿ | kòe-khì ê ài khǹg chi̍t-piⁿ
+[1:19] ko͘-toaⁿ sī góa chòe-āu ê hêng-lí | ko͘-toaⁿ sī góa chòe-āu ê hêng-lí
+[1:23] ūi-hô tùi góa chiah-nī sim hiông chhiú loa̍h | uī-hô tùi góa chiah-nī sim hiông chhiú loa̍h
+[1:28] tong-chho͘ ê chiù-chōa lû-kim piàn-kòa | tong-chho͘ ê chiù-chōa lû-kim piàn-kòa
+[1:41] ba̍k-sái nā-sī lâu ta | ba̍k-sái nā-sī lâu ta
+[1:44] iā kiù bōe tńg--lâi lí thiàⁿ góa | iā kiù bōe tńg--lâi lí thiàⁿ góa
+[1:47] tong-chho͘ ê tiⁿ-bi̍t lû-kim thoa-bôa | tong-chho͘ ê tiⁿ-bi̍t lû-kim thoa-bôa
+[1:50] ba̍k-sái nā-sī lâu ta | ba̍k-sái nā-sī lâu ta

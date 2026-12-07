@@ -1,8 +1,8 @@
 ---
 videoId: Yab1kdVR8KE
-title: 《人海孤鴻》
+title: 《浪流連》
 tags: [cover, group, 1990s, folk]
-artist: Eggplant Egg (COVER)
+artist: 茄子蛋 (COVER)
 duration: 258
 status: done
 ---
@@ -26,17 +26,20 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-[0:27] tsit ê hong-hong-ú-ú ê siā-huē beh tsuánn-iūnn khui-hue siàu-liân-ke tsuánn-iūnn lo̍h-tē
-[0:36] lán lóng sī uī-tio̍h ài-tsîng lâi lōng-liú-lian
-[0:44] guá í-king kuat-tīng beh tsuè tsi̍t-ê siān-liông ê pháinn-kiánn
-[0:52] hun mài koh tsia̍h tsiú buē koh ta
-[1:00] siūnn lí ê hit àm tī lín tau ê tîng-á-kha siūnn lí ê hit àm tī lín tau ê thang-á-guā
-[1:07] siūnn lí ê hit àm tī lín tau ê tîng-á-kha siūnn lí ê hit àm tī lín tau ê thang-á-guā
-[1:19] kî-si̍t guá sing-ua̍h kah bô hó guá ka-kī lóng tsai-iánn lín lóng liáu-kái guá ē am-khàm guá ê nńg-tsiánn
-[1:25] pîng-huân--ê pháinn-miā--ê lán piànn-sì tsuè ooh~ tòng-tsuè kóng-tshiò-khue ooh~ lóng sī pe̍h-tsha̍t-uē
-[1:36] siūnn lí ê hit àm ooh~ siūnn lí ê hit àm ooh~ siūnn lí ê hit àm ooh~ siūnn lí ê hit àm
-[1:46] tsit ê hong-hong-ú-ú ê siā-huē beh tsuánn-iūnn khui-hue siàu-liân-ke tsuánn-iūnn lo̍h-tē lán lóng sī uī-tio̍h ài-tsîng lâi lōng-liú-lian (kám ū-lâng ài guá)
-[1:56] guá í-king kuat-tīng beh tsuè tsi̍t-ê siān-liông ê pháinn-kiánn hun mài koh tsia̍h tsiú buē koh ta
-[2:06] tsit ê hong-hong-ú-ú ê siā-huē beh tsuánn-iūnn khui-hue siàu-liân-ke tsuánn-iūnn lo̍h-tē lán lóng sī uī-tio̍h ài-tsîng lâi lōng-liú-lian (kám ū-lâng ài guá)
-[2:16] guá í-king kuat-tīng beh tsuè tsi̍t-ê siān-liông ê pháinn-kiánn hun mài koh tsia̍h tsiú buē koh ta
-[2:26] iu-guân ē-kì-tit guá siáu-liân-sî sóo thau-thau oo-pe̍h siá ê guān-bāng hit-tang-tsūn guá í-king tòng-tsuè tsit sè-kài guá tsá tiō í-kīng khuànn-phuà āu-sì-lâng buē koh uī-tio̍h lí lâi lōng-liú-lian
+[0:27] Chit ê hong-hong-ú-ú ê siā-hōe | Chit ê hong-hong-ú-ú ê siā-hōe
+[0:36] Beh chóaⁿ-iūⁿ khui hoe, siàu-liân-ke chóaⁿ-iūⁿ lo̍h tē | Beh chóaⁿ-iūⁿ khui hoe, siàu-liân-ke chóaⁿ-iūⁿ lo̍h tē
+[0:44] Lán lóng sī ūi tio̍h ài-chêng lâi lōng-liú-lian (Kám ū lâng ài--góa) | Lán lóng sī ūi tio̍h ài-chêng lâi lōng-liú-lian (Kám ū lâng ài--góa)
+[0:52] Góa í-keng koat-tēng, beh chòe chi̍t ê siān-liông ê pháiⁿ kiáⁿ | Góa í-keng koat-tēng, beh chòe chi̍t ê siān-liông ê pháiⁿ kiáⁿ
+[1:00] Hun mài koh chia̍h, chiú bōe koh ta | Hun mài koh chia̍h, chiú bōe koh ta
+[1:07] Siūⁿ--lí ê hit àm, tī lín tau ê têng-á-kha | Siūⁿ--lí ê hit àm, tī lín tau ê têng-á-kha
+[1:19] Siūⁿ--lí ê hit àm, tī lín tau ê thang-á gōa | Siūⁿ--lí ê hit àm, tī lín tau ê thang-á gōa
+[1:25] Siūⁿ--lí ê hit àm, tī lín tau ê têng-á-kha | Siūⁿ--lí ê hit àm, tī lín tau ê têng-á-kha
+[1:36] Siūⁿ--lí ê hit àm, tī lín tau ê thang-á gōa | Siūⁿ--lí ê hit àm, tī lín tau ê thang-á gōa
+[1:46] Kî-si̍t góa seng-oa̍h kah bô hó góa ka-kī lóng chai-iáⁿ | Kî-si̍t góa seng-oa̍h kah bô hó góa ka-kī lóng chai-iáⁿ
+[1:56] Lín lóng liáu-kái góa ē am-khàm góa ê nńg-chiáⁿ | Lín lóng liáu-kái góa ē am-khàm góa ê nńg-chiáⁿ
+[2:06] Pêng-hoân--ê, pháiⁿ-miā--ê, lán piàⁿ sí chòe, o͘h | Pêng-hoân--ê, pháiⁿ-miā--ê, lán piàⁿ sí chòe, o͘h
+[2:16] Tòng-chòe kóng chhiò-khoe, o͘h | Tòng-chòe kóng chhiò-khoe, o͘h
+[2:26] Lóng sī pe̍h-chha̍t-ōe | Lóng sī pe̍h-chha̍t-ōe
+[1:10] Iu-goân ē kì-tit góa siàu-liân sî só͘ thau-thau o͘-pe̍h siá ê goān-bāng | Iu-goân ē kì-tit góa siàu-liân sî só͘ thau-thau o͘-pe̍h siá ê goān-bāng
+[1:15] Hit-tang-chūn góa í-keng tòng-chòe chit sè-kài góa chá tio̍h í-keng khòaⁿ phòa | Hit-tang-chūn góa í-keng tòng-chòe chit sè-kài góa chá tio̍h í-keng khòaⁿ phòa
+[1:20] Āu-sì-lâng, bōe koh ūi tio̍h lí lâi lōng-liú-lian | Āu-sì-lâng, bōe koh ūi tio̍h lí lâi lōng-liú-lian

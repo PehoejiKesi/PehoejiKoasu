@@ -26,28 +26,19 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-[0:40] uī-tio̍h lí kin-á-ji̍t beh lâi tshuē guá
-[0:48] uì tsái-khí tán kàu tshim-iā
-[0:56] gún tsóng-sī siong-sìn
-[0:56] lí ē kah gún lâi tsuè-phuānn
-[1:05] iu-guân bô-iánn-bô-tsiah
-[1:05] guá m̄-kánn siūnn
-[1:14] nā bô lí, kám ē sing-ua̍h
-[1:14] án-tsuánn tōo guá ê sìnn-miā
-[1:24] hân-hong iā líng buē kuè
-[1:24] lí tuì guá ê sim-kuann
-[1:34] ná kham tsau-that tio̍h guá
-[1:34] ài-tio̍h lí sim kiann-kiann
-[1:39] siūnn-tio̍h lí sim thiànn-thiànn
-[1:44] tān-sī guá bô-huat-tōo
-[1:44] tsiong kám-tsîng siu-suah
-[1:49] khuànn-tio̍h lí ài pa̍t-lâng
-[1:49] tiō tshin-tshiūnn lí ài guá
-[1:54] án-tsuánn lóng buē sim-thiànn
-[1:59] ài-tio̍h lí sim kiann-kiann
-[1:59] siūnn-tio̍h lí sim thiànn-thiànn
-[2:04] guá í-king bô-tsu-keh
-[2:04] tuì lí kóng tiâu-kiānn
-[2:10] tán pa̍t-lâng tuì-thāi lí
-[2:10] tiō tshin-tshiūnn lí tuì guá
-[2:16] ài--tio̍h tshah tsai-iánn thiànn
+[0:40] ūi-tio̍h lí kin-á-li̍t beh lâi chhē góa | uī-tio̍h lí kin-á-li̍t beh lâi tshē guá
+[0:48] tùi chái-khí tán kàu chhim-iā | tuì tsái-khí tán kàu tshim-iā
+[0:56] gún chóng-sī siong-sìn lí ē kah gún lâi chòe phōaⁿ | gún tsóng-sī siong-sìn lí ē kah gún lâi tsuè phuānn
+[0:56] iu-goân bô-iáⁿ-bô-chiah | iu-guân bô-iánn-bô-tsiah
+[1:05] góa m̄ káⁿ siūⁿ nā-bô lí kám ē seng-oa̍h | guá m̄ kánn siūnn nā-bô lí kám ē sing-ua̍h
+[1:05] án-chóaⁿ tō͘ góa ê sìⁿ-miā | án-tsuánn tōo guá ê sìnn-miā
+[1:14] hân hong iā leng bōe kè lí tùi góa ê sim-koaⁿ | hân hong iā ling buē kè lí tuì guá ê sim-kuann
+[1:14] ná kham chau ta̍p tio̍h góa | ná kham tsau ta̍p tio̍h guá
+[1:24] ài tio̍h lí sim kiaⁿ kiaⁿ siūⁿ-tio̍h lí sim thiàⁿ thiàⁿ | ài tio̍h lí sim kiann kiann siūnn-tio̍h lí sim thiànn thiànn
+[1:24] tān-sī góa bô-hoat-tō͘ chiong kám-chêng siu soah | tān-sī guá bô-huat-tōo tsiong kám-tsîng siu suah
+[1:34] khòaⁿ tio̍h lí ài pa̍t-lâng tio̍h chhin-chhiūⁿ lí ài góa | khuànn tio̍h lí ài pa̍t-lâng tio̍h tshin-tshiūnn lí ài guá
+[1:34] án-chóaⁿ lóng bōe sim thiàⁿ | án-tsuánn lóng buē sim thiànn
+[1:39] ài tio̍h lí sim kiaⁿ kiaⁿ siūⁿ-tio̍h lí sim thiàⁿ thiàⁿ | ài tio̍h lí sim kiann kiann siūnn-tio̍h lí sim thiànn thiànn
+[1:44] góa í-keng bô chu-keh tùi lí kóng tiâu-kiāⁿ | guá í-king bô tsu-keh tuì lí kóng tiâu-kiānn
+[1:44] tán pa̍t-lâng tùi-thāi lí tio̍h chhin-chhiūⁿ lí tùi góa | tán pa̍t-lâng tuì-thāi lí tio̍h tshin-tshiūnn lí tuì guá
+[1:49] ài tio̍h chiah chai-iáⁿ thiàⁿ | ài tio̍h tsiah tsai-iánn thiànn

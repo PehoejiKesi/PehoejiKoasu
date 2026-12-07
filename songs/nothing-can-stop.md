@@ -26,12 +26,11 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-[0:27] siau-sit ê jia̍t-tsîng líng-tām ê un-tsûn guá tiàm oo-àm ê khong-khì tiong
-[0:30] tsáu-tshuē tsuè-āu ê khó-lîng tshá-nāu ê siann-im bô-liâu ê kio̍k-tsîng
-[0:34] tsi̍t-tuānn kám-tsîng tsiām-tsiām piàn-huà sū--kàu jû-kim guá tsiah tsai-iánn
-[0:36] sī-m̄-sī ài kah bô-miā m̄-tsai kiann thiah-khui siong-hûn tsiah tsai thiànn
-[0:41] siá buán un-jiû ê tshiò-iông sī bí-lē ê puē-puān sī-m̄-sī tàng kuè sng-seh m̄-tsai kuânn
-[0:43] sit-khì liáu-āu tsiah tsai su-iânn guân-lâi kim-sing ê koo-tuann tī lán tshoo-kìnn-bīn ê sî
-[0:47] tō í-king tsù-tiānn sī-m̄-sī ài kah bô-miā m̄-tsai kiann thiah-khui siong-hûn tsiah tsai thiànn
-[0:50] siá buán un-jiû ê tshiò-iông sī bí-lē ê puē-puān sī-m̄-sī tàng kuè sng-seh m̄-tsai kuânn
-[0:54] sit-khì liáu-āu tsiah tsai su-iânn guân-lâi kim-sing ê koo-tuann tī lán tshoo-kìnn-bīn ê sî tō í-king tsù-tiānn
+[0:27] siau-sit ê jia̍t-chêng léng-tām ê un-chhûn | siau-sit ê jia̍t-chêng léng-tām ê un-chhûn
+[0:30] góa tiàm o͘-àm ê khong-khì tiong cháu-chhōe chòe-āu ê khó-lêng | góa tiàm o͘-àm ê khong-khì tiong cháu-chhōe chòe-āu ê khó-lêng
+[0:34] chháu-nāu ê siaⁿ-im bô-liâu ê kio̍k-chêng | chháu-nāu ê siaⁿ-im bô-liâu ê kio̍k-chêng
+[0:36] chi̍t-tōaⁿ kám-chêng chiām-chiām piàn-hòa sū-kàu-lû-kim góa chiah chai-iáⁿ | chi̍t-tōaⁿ kám-chêng chiām-chiām piàn-hòa sū-kàu-lû-kim góa chiah chai-iáⁿ
+[0:41] sī m̄ sī ài kah bô miā m̄ chai kiaⁿ liah khui siong-hûn chiah chai thiàⁿ | sī m̄ sī ài kah bô miā m̄ chai kiaⁿ liah khui siong-hûn chiah chai thiàⁿ
+[0:43] siá móa un-liû ê chhiò-iông sī bí-lē ê pōe-phòaⁿ | siá móa un-liû ê chhiò-iông sī bí-lē ê pōe-phòaⁿ
+[0:47] sī m̄ sī tàng kòe sng-seh m̄ chai kôaⁿ sit-khì liáu-āu chiah chai su-iâⁿ | sī m̄ sī tàng kòe sng-seh m̄ chai kôaⁿ sit-khì liáu-āu chiah chai su-iâⁿ
+[0:50] goân-lâi kim-seng ê ko͘-toaⁿ tī lán chho͘ kìⁿ-bīn ê sî to̍h í-keng chù-tiāⁿ | goân-lâi kim-seng ê ko͘-toaⁿ tī lán chho͘ kìⁿ-bīn ê sî to̍h í-keng chù-tiāⁿ
