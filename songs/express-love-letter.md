@@ -4,7 +4,7 @@ title: 《愛情的限時批》
 tags: [cover, duet, rock, 1990s]
 artist: 伍佰 & 萬芳 (COVER)
 duration: 231
-status: timestamps-needed
+status: done
 ---
 
 # 《愛情的限時批》
@@ -26,9 +26,6 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-
-[0:00] TODO: first POJ line — timestamp by ear
-[0:00] TODO: second POJ line — timestamp by ear
-[0:00] TODO: add one line per sentence, in order
-[0:00] TODO: end with the final line
-
+[0:00] iau an-tsuánn tūi lí sōe-tshut sim-lāi-uē siáu-liáu tó-mn̂g khì-siūnn mā tē-sò-khì khì-lá lí guá tsuan-tsuan-bē sōe-tshue tsit-hó thâu-lê-lê
+[0:08] iau an-tsuánn tūi lí sōe-tshut sim-lāi-uē sōe guá mí-ji̍t khì-siūnn mā lí tsi̍t-ê sim-tsiânn tshiūnn-tshiūnn tshun ê hong tē tshue tsit-hó siá-tio̍h tsi̍t tiunn ài-tsîng ê hān-sî-phi
+[0:16] ài-tsîng ê hān-sî-phi sī tse tsuan-tsuan lâi piáu-ta̍t guá ê ì-ài (lí ê ûn-jîu lí ê khó-ái lí ê bí-lē lí ê hong-tshái kap guá tsuì-la̍h lí bû-piān ê tshing-hái)

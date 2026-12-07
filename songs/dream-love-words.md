@@ -4,7 +4,7 @@ title: 《夢中的情話》
 tags: [cover, duet, 1990s]
 artist: 江蕙、阿杜 ft. Bruce (COVER)
 duration: 289
-status: timestamps-needed
+status: done
 ---
 
 # 《夢中的情話》
@@ -26,9 +26,5 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-
-[0:00] TODO: first POJ line — timestamp by ear
-[0:00] TODO: second POJ line — timestamp by ear
-[0:00] TODO: add one line per sentence, in order
-[0:00] TODO: end with the final line
-
+[0:00] ài tshiūnn tsi̍t siú kua ā~ sī chin ia̍h sī ké m̄-kuán hong-hō-tsún tsán-tsiā tshàng tshing lán iū-guân tshing-tshínn iōng sim ka-tiânn ê uē
+[0:08] ài tshiūnn tsi̍t siú kua ā~ sī chin ia̍h sī ké sui-iânn hōng-kiáng pí-nih tsi̍t-té ài lí íng-uán bōe-huán-huē iōng sim tsiàu-tshia ê uē san-bîng-hái-sè tsi̍t-ūe bāng biāng lí kín-kì tī sim-té

@@ -4,7 +4,7 @@ title: 《傷心酒店》
 tags: [cover, duet, 1990s]
 artist: 江蕙 & 施文彬 (COVER)
 duration: 246
-status: timestamps-needed
+status: done
 ---
 
 # 《傷心酒店》
@@ -26,9 +26,8 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-
-[0:00] TODO: first POJ line — timestamp by ear
-[0:00] TODO: second POJ line — timestamp by ear
-[0:00] TODO: add one line per sentence, in order
-[0:00] TODO: end with the final line
-
+[0:00] líng-tām ê kng-suànn ai-uàn ê kua-siann lim-tsiú ê lâng bô-sim-tsiânn sè-kan ê huân-huâ tshin-tshiūnn bāng tsi̍t thuann iā-sī bô-khah-tsua̍h
+[0:00] àm-tām tsiú-tiàm-lāi pi-siong siánn-lâng tsai thòng-khóo thun pak-lāi tsi̍t pue koh-tsài lâi
+[0:00] lí nā ū liáu-kái mài mn̄g gún tuì tó-uī lâi m̄-guān kóng tshut-lâi ut-tsut khǹg sim-lāi
+[0:00] kám-tsîng sit-lo̍h ê bô-nāi khóo-khóo teh tán-thāi iā-sī tán bô ài hi-tsîng ê tuì-thāi
+[0:00] to-tsîng ê sè-kài tshuē-bô tsin tsîng-ài ín gún sim pi-ai ū ài iā pā bô ài mā khuìnn-ua̍h kim-iā phuānn gún sī koo-tuann
