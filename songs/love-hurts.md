@@ -4,7 +4,7 @@ title: 《愛到才知痛》
 tags: [cover, original:黃乙玲, female, heartbreak]
 artist: 黃乙玲 (COVER)
 duration: 261
-status: timestamps-needed
+status: done
 ---
 
 # 《愛到才知痛》
@@ -26,9 +26,28 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-
-[0:00] TODO: first POJ line — timestamp by ear
-[0:00] TODO: second POJ line — timestamp by ear
-[0:00] TODO: add one line per sentence, in order
-[0:00] TODO: end with the final line
-
+[0:40] uī-tio̍h lí kin-á-ji̍t beh lâi tshuē guá
+[0:48] uì tsái-khí tán kàu tshim-iā
+[0:56] gún tsóng-sī siong-sìn
+[0:56] lí ē kah gún lâi tsuè-phuānn
+[1:05] iu-guân bô-iánn-bô-tsiah
+[1:05] guá m̄-kánn siūnn
+[1:14] nā bô lí, kám ē sing-ua̍h
+[1:14] án-tsuánn tōo guá ê sìnn-miā
+[1:24] hân-hong iā líng buē kuè
+[1:24] lí tuì guá ê sim-kuann
+[1:34] ná kham tsau-that tio̍h guá
+[1:34] ài-tio̍h lí sim kiann-kiann
+[1:39] siūnn-tio̍h lí sim thiànn-thiànn
+[1:44] tān-sī guá bô-huat-tōo
+[1:44] tsiong kám-tsîng siu-suah
+[1:49] khuànn-tio̍h lí ài pa̍t-lâng
+[1:49] tiō tshin-tshiūnn lí ài guá
+[1:54] án-tsuánn lóng buē sim-thiànn
+[1:59] ài-tio̍h lí sim kiann-kiann
+[1:59] siūnn-tio̍h lí sim thiànn-thiànn
+[2:04] guá í-king bô-tsu-keh
+[2:04] tuì lí kóng tiâu-kiānn
+[2:10] tán pa̍t-lâng tuì-thāi lí
+[2:10] tiō tshin-tshiūnn lí tuì guá
+[2:16] ài--tio̍h tshah tsai-iánn thiànn

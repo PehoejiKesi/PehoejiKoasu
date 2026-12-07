@@ -4,7 +4,7 @@ title: 《心狠手辣》
 tags: [cover, original:江蕙, female, difficult-song]
 artist: 江蕙 (COVER)
 duration: 300
-status: timestamps-needed
+status: done
 ---
 
 # 《心狠手辣》
@@ -26,9 +26,24 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-
-[0:00] TODO: first POJ line — timestamp by ear
-[0:00] TODO: second POJ line — timestamp by ear
-[0:00] TODO: add one line per sentence, in order
-[0:00] TODO: end with the final line
-
+[0:20] tshòng-miâ ê lâng iā-ē hōo-tò͘
+[0:20] tì-tshut tsin-tsîng uān bô khoài-lo̍k
+[0:34] piàn-tiunn kha-po̍h íng-uán tsiā bē-kàu
+[0:37] ūī lí kam-uān siàn-tse̍k ê tsuan-tsit
+[0:44] it-tiám-it-tīk bô-liû thè-lō͘
+[0:49] jin-ko̍h sim-thiànn ū siáⁿ-lâng-pā guá tōo-tī
+[0:53] guá bû-lún hong-hō͘ kah-kan-khó͘ lóng-bô kè-kiàu
+[0:58] kam-uān tsiā-bē-kau-tsho̍h
+[1:04] kam-uān ióng-óan lí sin-piⁿ
+[1:06] lín \, hsiang-hsiang tiàm-tiàm ts'hut-ts'ip-ts'ip
+[1:11] liû-hōo gún ê chí-cho̍h kám-kám ê khong-hu
+[1:14] guá bô-tiánn-pín lí kin-lí-khui
+[1:19] kù-tī ê ài pàng-ti-piⁿ
+[1:23] koo-tan sī guá tsuì-tsài-lí heng-lí
+[1:28] tsùi-tsài iú-ti̍t-peng-heng-lí
+[1:41] tsù-tsiú-tio̍h gín-ná sim-khàn-tshut-lia̍h
+[1:44] tang-tshoo ê tsǔ-tiāu kín-kuè
+[1:47] nā-kham tsau-tha̍k tio̍h guá
+[1:50] lí-tàng-nguá
+[1:55] tang-tshoo ê tó-mo
+[1:59] kam-uān hui-ē-hōe-lâi lí ài-nguá
