@@ -1,6 +1,7 @@
 ---
 videoId: YnpsrgZS4FQ
 title: 《夢中的情話》
+tags: [cover, duet, 1990s]
 artist: 江蕙、阿杜 ft. Bruce (COVER)
 duration: 289
 status: timestamps-needed

@@ -1,6 +1,7 @@
 ---
 videoId: lWpzoG_r9Xc
 title: 《愛你無條件》
+tags: [cover, original:黃乙玲, female, love]
 artist: 黃乙玲 (COVER)
 duration: 276
 status: timestamps-needed

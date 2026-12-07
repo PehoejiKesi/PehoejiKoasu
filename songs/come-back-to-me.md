@@ -1,6 +1,7 @@
 ---
 videoId: gn270DyRon4
 title: 《傷心酒店》
+tags: [cover, duet, 1990s]
 artist: 江蕙 & 施文彬 (COVER)
 duration: 246
 status: timestamps-needed

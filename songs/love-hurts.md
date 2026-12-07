@@ -1,6 +1,7 @@
 ---
 videoId: wCRJwwxFNNY
 title: 《愛到才知痛》
+tags: [cover, original:黃乙玲, female, heartbreak]
 artist: 黃乙玲 (COVER)
 duration: 261
 status: timestamps-needed

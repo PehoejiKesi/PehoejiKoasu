@@ -1,6 +1,7 @@
 ---
 videoId: PaAQlKhJbH4
 title: 《愛情的限時批》
+tags: [cover, duet, rock, 1990s]
 artist: 伍佰 & 萬芳 (COVER)
 duration: 231
 status: timestamps-needed

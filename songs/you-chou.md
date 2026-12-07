@@ -1,6 +1,7 @@
 ---
 videoId: N0_1iFy91bc
 title: 《憂愁》
+tags: [cover, male, 1990s]
 artist: 小安 ft. Morris + 黃丞 (COVER)
 duration: 242
 status: timestamps-needed

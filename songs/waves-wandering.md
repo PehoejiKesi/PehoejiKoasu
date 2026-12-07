@@ -1,6 +1,7 @@
 ---
 videoId: Yab1kdVR8KE
 title: 《人海孤鴻》
+tags: [cover, group, 1990s, folk]
 artist: Eggplant Egg (COVER)
 duration: 258
 status: timestamps-needed

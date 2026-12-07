@@ -1,6 +1,7 @@
 ---
 videoId: XaGs8W6MNpM
 title: 《一支小雨傘》
+tags: [cover, acapella, group, 1990s]
 artist: 阿卡貝拉 (COVER)
 duration: 163
 status: timestamps-needed

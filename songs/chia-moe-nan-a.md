@@ -1,6 +1,7 @@
 ---
 videoId: oGjSgb1c5fs
 title: 《查某囡仔》
+tags: [cover, female, jazz, 1990s]
 artist: 李千那 ft. Kris (COVER)
 duration: 305
 status: timestamps-needed

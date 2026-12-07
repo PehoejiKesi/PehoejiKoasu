@@ -1,6 +1,7 @@
 ---
 videoId: 0vEbSYjqYmw
 title: 《無根的日頭花》
+tags: [cover, band, award-winning]
 artist: ninthchords (COVER)
 duration: 288
 status: timestamps-needed

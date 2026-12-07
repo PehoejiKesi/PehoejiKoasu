@@ -1,6 +1,7 @@
 ---
 videoId: wQbA60qD7rA
 title: 《無眠》
+tags: [cover, group, 2000s, indie, mandarin-covered-in-poj]
 artist: 蘇打綠 (COVER)
 duration: 228
 status: timestamps-needed

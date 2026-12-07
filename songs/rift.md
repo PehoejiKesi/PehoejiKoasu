@@ -1,6 +1,7 @@
 ---
 videoId: pFcTW7j1K0E
 title: 《必巡》
+tags: [cover, original:曾瑋中, female, 1990s]
 artist: 曾瑋中 (COVER)
 duration: 265
 status: timestamps-needed

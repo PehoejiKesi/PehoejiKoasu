@@ -1,6 +1,7 @@
 ---
 videoId: FgsSsyIETTk
 title: 《阿嬤的話》
+tags: [cover, original:蕭煌奇, male, family]
 artist: 蕭煌奇 (COVER)
 duration: 287
 status: timestamps-needed

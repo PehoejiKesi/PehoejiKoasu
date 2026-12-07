@@ -1,6 +1,7 @@
 ---
 videoId: hsqdQa_fUzY
 title: 《心狠手辣》
+tags: [cover, original:江蕙, female, difficult-song]
 artist: 江蕙 (COVER)
 duration: 300
 status: timestamps-needed

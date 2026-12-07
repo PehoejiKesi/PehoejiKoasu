@@ -1,6 +1,7 @@
 ---
 videoId: z4HoPNWrmRY
 title: 《請你保重》
+tags: [cover, duet, 1990s]
 artist: 施文彬 + 秀蘭瑪雅 (COVER)
 duration: 296
 status: timestamps-needed

@@ -1,6 +1,7 @@
 ---
 videoId: fSjAyvVu4A4
 title: 《家後》
+tags: [cover, original:江蕙, female, 1990s]
 artist: 江蕙 ft. 九粒 (COVER)
 duration: 251
 status: timestamps-needed

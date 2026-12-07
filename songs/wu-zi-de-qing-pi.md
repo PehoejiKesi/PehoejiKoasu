@@ -1,6 +1,7 @@
 ---
 videoId: Jb3z-jMUdBk
 title: 《無字的情批》
+tags: [cover, original:黃乙玲, female, 1980s, love]
 artist: 黃乙玲 (COVER)
 duration: 260
 status: timestamps-needed

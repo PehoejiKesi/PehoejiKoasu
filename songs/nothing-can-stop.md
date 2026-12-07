@@ -1,6 +1,7 @@
 ---
 videoId: wv3010ZfMxI
 title: 《愛到無命不知驚》
+tags: [cover, original:王識賢, male, 1990s]
 artist: 王識賢 (COVER)
 duration: 224
 status: timestamps-needed

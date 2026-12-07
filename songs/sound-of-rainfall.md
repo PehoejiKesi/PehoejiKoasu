@@ -1,6 +1,7 @@
 ---
 videoId: y1yEIgpq7GY
 title: 《落雨聲》
+tags: [cover, original:江蕙, female, 1980s, taiwanese-ballad]
 artist: 江蕙 (COVER)
 duration: 294
 status: timestamps-needed

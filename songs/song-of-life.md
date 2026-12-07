@@ -1,6 +1,7 @@
 ---
 videoId: DeDYZk992Lg
 title: 《人生的歌》
+tags: [cover, original:黃乙玲, duet, 1980s, life]
 artist: 黃乙玲 ft. Bruce (COVER)
 duration: 275
 status: timestamps-needed

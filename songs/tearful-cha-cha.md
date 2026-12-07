@@ -1,6 +1,7 @@
 ---
 videoId: bguNfb1Owq4
 title: 《含淚跳恰恰》
+tags: [cover, original:謝金燕, female, dance, 1990s]
 artist: Jeannie Hsieh (COVER)
 duration: 179
 status: timestamps-needed

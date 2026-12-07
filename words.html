@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word Wall — POJ Taigi Lyrics Vocabulary</title>
+<meta name="description" content="POJ (Pe̍h-ōe-jī) word frequency wall from Taigi song lyrics on Pehoeji Koasu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .wordwall { max-width: 720px; margin: 0 auto; padding: 16px; }
+  .wordwall h1 { font-size: 1.3rem; margin: 0 0 8px 0; }
+  .wordwall .stats { font-size: 0.85rem; color: var(--muted); margin: 0 0 16px 0; }
+  .wordwall .back { display: inline-block; margin-bottom: 10px; color: var(--accent); font-size: 0.9rem; }
+  .wordwall .back:hover { text-decoration: underline; }
+  .word-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 8px;
+  }
+  .word-pill {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: border-color .15s, background .15s, transform .1s;
+  }
+  .word-pill:hover { border-color: var(--accent); background: #fdf6ec; transform: translateY(-1px); }
+  .word-pill .word { font-weight: 600; }
+  .word-pill .count {
+    font-size: 0.75rem; color: var(--muted); background: #f3efe6;
+    padding: 2px 6px; border-radius: 10px;
+  }
+  .size-big { font-size: 1.15rem; }
+  .size-med { font-size: 1.0rem; }
+  .size-small { font-size: 0.9rem; }
+  .tiny { font-size: 0.78rem; color: #999; }
+  @media (min-width: 640px) {
+    .wordwall { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo" aria-label="Home">Pehoeji Koasu</a>
+      <span class="subtitle">POJ Word Wall · 白話字字彙</span>
+      <a href="index.html" style="margin-left:auto;">← Back to songs</a>
+    </div>
+  </header>
+
+  <main class="wordwall">
+    <a href="index.html" class="back">← Choose a song</a>
+    <h1>POJ Word Wall</h1>
+    <p class="stats" id="wordStats">Loading vocabulary…</p>
+    <div class="word-grid" id="wordGrid"></div>
+    <p class="tiny" style="margin-top:12px;">
+      Word size reflects how often the word appears across all songs. Click a word to find songs containing it.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <p>Pehoeji Koasu · POJ Taigi lyrics · <a href="index.html">Songs</a> · <a href="ADD_SONG.md">How to add a song</a></p>
+  </footer>
+
+  <script>
+    const $grid = document.getElementById('wordGrid');
+    const $stats = document.getElementById('wordStats');
+    let words = [];
+
+    fetch('data/words.json').then(r => r.json()).then(data => {
+      words = data.words;
+      $stats.textContent = `${data.uniqueWords} unique words across ${data.songs} songs (${data.totalTokens} total tokens).`;
+      render(words);
+    }).catch(err => {
+      $stats.textContent = 'Failed to load vocabulary.';
+      console.error(err);
+    });
+
+    function render(list) {
+      $grid.innerHTML = '';
+      if (!list.length) {
+        $grid.innerHTML = '<p class="hint">No words match.</p>';
+        return;
+      }
+      const maxCount = Math.max(...list.map(w => w.count));
+      list.forEach(w => {
+        // size class by relative frequency
+        const ratio = w.count / maxCount;
+        let size = 'size-small';
+        if (ratio > 0.6) size = 'size-big';
+        else if (ratio > 0.25) size = 'size-med';
+        const a = document.createElement('a');
+        a.href = `index.html?q=${encodeURIComponent(w.word)}`;
+        a.className = 'word-pill ' + size;
+        a.title = `${w.count} uses`;
+        const span = document.createElement('span'); span.className = 'word'; span.textContent = w.word;
+        const cnt = document.createElement('span'); cnt.className = 'count'; cnt.textContent = w.count;
+        a.appendChild(span); a.appendChild(cnt);
+        $grid.appendChild(a);
+      });
+    }
+
+    // client-side filter by typing
+    let input = document.createElement('input');
+    input.type = 'search'; input.placeholder = 'Filter words…';
+    input.className = 'search-input';
+    document.querySelector('.wordwall').insertBefore(input, document.getElementById('wordStats'));
+    input.addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase();
+      render(words.filter(w => w.word.toLowerCase().includes(q) || w.norm.includes(q)));
+    });
+  </script>
+</body>
+</html>
