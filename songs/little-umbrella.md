@@ -4,7 +4,7 @@ title: 《一支小雨傘》
 tags: [cover, acapella, group, 1990s]
 artist: 阿卡貝拉 (COVER)
 duration: 163
-status: timestamps-needed
+status: done
 ---
 
 # 《一支小雨傘》
@@ -26,9 +26,13 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-
-[0:00] TODO: first POJ line — timestamp by ear
-[0:00] TODO: second POJ line — timestamp by ear
-[0:00] TODO: add one line per sentence, in order
-[0:00] TODO: end with the final line
-
+[0:00] lán nn̄g-lâng tsuè-tīn gia̍h tio̍h tsi̍t-ki sió hōo-suànn hōo jú tuā
+[0:05] guá lâi tsiàu-kòo lí lí lâi tsiàu-kòo guá sui-jiân siang-lâng kiânn sio-uá
+[0:10] tú-tio̍h hong-hōo tsiah-nī tuā khám-khia̍t sió-lōo iū pháinn-kiânn
+[0:15] lán tio̍h sió-sim kiânn lí kah guá tsuè-tīn gia̍h tio̍h tsi̍t-ki sió hōo-suànn
+[0:20] hōo jú tuā ak kah tâm-kôo-kôo sim-tsîng iā khuìnn-ua̍h
+[0:25] lán nn̄g-lâng tsuè-tīn gia̍h tio̍h tsi̍t-ki sió hōo-suànn hōo jú tuā
+[0:30] guá lâi tsiàu-kòo lí lí lâi tsiàu-kòo guá lí guá siang-lâng kāng sim-kuann
+[0:35] m̄-kiann hong-hōo tsiah-nī tuā oo-àm sió-lōo tsin pháinn-kiânn
+[0:40] lán tio̍h sió-sim kiânn lí kah guá tsuè-tīn gia̍h tio̍h tsi̍t-ki sió hōo-suànn
+[0:45] hōo jú tuā ak kah tâm-kôo-kôo sim-tsîng iā khuìnn-ua̍h

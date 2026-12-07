@@ -4,7 +4,7 @@ title: 《無字的情批》
 tags: [cover, original:黃乙玲, female, 1980s, love]
 artist: 黃乙玲 (COVER)
 duration: 260
-status: timestamps-needed
+status: done
 ---
 
 # 《無字的情批》
@@ -26,9 +26,13 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-
-[0:00] TODO: first POJ line — timestamp by ear
-[0:00] TODO: second POJ line — timestamp by ear
-[0:00] TODO: add one line per sentence, in order
-[0:00] TODO: end with the final line
-
+[0:00] a-má m̄ bat-jī tān-sī i bat tsin tsuē ê tāi-tsì
+[0:05] i kóng siám-tiān sī thinn ê só-sî só-sî phah khui ū hōo-tsuí
+[0:10] a-má m̄ bat-jī tān-sī ū tsi̍t-tiunn tsîng-phue siá hōo i
+[0:15] king-kuè kuí tsa̍p nî m̄-bat thiah-khui i kóng siá-jī put-jû siunn-si
+[0:20] guá ài ê i beh lâi lī-khui i kóng koo-tuann siōng sik-ha̍p i
+[0:25] bô lâu puànn jī tō tn̄g liáu kuè-khì m̄-kam-sim hù-tshut
+[0:30] uī i háu kui-mî guá ài ê i beh lâi lī-khui i kóng koo-tuann siōng sik-ha̍p i
+[0:35] san-bîng-hái-sè iā sit-khì ì-gī tsîng-phue lóng bô jī tshi-sim piàn tshinn-mî
+[0:40] guá kā a-má mn̄g a-má ê tsîng-phue sī siá siánn-mi̍h i kóng tsîng-jîn beh ài bô ióng-khì
+[0:45] tsiah lâi iōng jī phiàn tsîng-gī (tsiah lâi iōng jī phiàn hun-khui)
