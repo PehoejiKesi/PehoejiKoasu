@@ -50,7 +50,7 @@ function normalize(s) {
   return String(s)
     .toLowerCase()
     .replace(/[āēīōūáéíóúàèìòùâêîôûǖǘǚǜṵṳo͘ⁿ]/g, m => DIACRITIC_MAP[m] || m)
-    .replace(/[^a-z0-9 ]/g, ' ')
+    .replace(/[^a-z0-9\u4e00-\u9fff\u3000-\u303f\uff00-\uffef ]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
