@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pehoeji Koasu — POJ Taigi Song Lyrics</title>
+<meta name="description" content="Pe̍h-ōe-jī (POJ) song lyrics with time-coded display synced to embedded YouTube Taigi song MVs. Mobile-first RWD.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="logo" aria-label="Home">Pehoeji Koasu</a>
+      <span class="subtitle">POJ Taigi Lyrics · 台語歌詞 (白話字)</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="picker-card">
+      <h2>Choose a song</h2>
+      <div class="song-list" id="songList"></div>
+      <p class="hint">Tip: tap a song to load its video and time-coded POJ lyrics.</p>
+    </section>
+
+    <section class="player-card">
+      <div class="player-header">
+        <h2 id="songTitle" class="song-title">Select a song</h2>
+        <button id="btnReload" class="btn-reload" title="Reload song">↻</button>
+      </div>
+
+      <div class="media-wrap">
+        <div id="player"></div>
+      </div>
+
+      <div class="lyrics" id="lyrics">
+        <p class="placeholder">Select a song to see its POJ lyrics here, highlighted in real time as the video plays.</p>
+      </div>
+
+      <div class="controls" id="controls" aria-hidden="true">
+        <button id="btnPlayPause" class="btn ctrl" title="Play / Pause">▶ Play</button>
+        <button id="btnPrevLine" class="btn ctrl" title="Previous line">↰ Prev line</button>
+        <button id="btnNextLine" class="btn ctrl" title="Next line">↱ Next line</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Pehoeji Koasu · POJ Taigi lyrics · Static site on GitHub Pages · <a href="ADD_SONG.md">How to add a song</a></p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
