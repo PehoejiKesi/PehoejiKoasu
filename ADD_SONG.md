@@ -1,4 +1,6 @@
-# How to add a song (and add real timecodes)
+# How to add or edit a song (PR Studio & manual guide)
+
+> **Quickest way:** Use the built-in web **[Add / Edit PR Studio](https://kesi.poj.tw/PehoejiKoasu/editor.html)** to edit lyrics, stamp timestamps while watching the video, and open a pre-filled GitHub Pull Request or Issue in one click.
 
 Pehoeji Koasu is a **static** site. Each song is one markdown file in `songs/`. The site parses the `[M:SS]` time tags and highlights the current POJ line as the YouTube video plays.
 
@@ -36,10 +38,10 @@ Rules:
 
 ## 2. Register the song
 
-Open `js/app.js` and add an entry to the `SONGS` array:
+Open `js/songs-catalog.js` and add an entry to the `PEHOEJI_SONGS` array:
 
 ```js
-{ id: '<videoId>', title: '《歌名》', artist: '歌手 (COVER)', file: '<slug>' },
+{ id: '<videoId>', file: '<slug>', title: '《歌名》', artist: '歌手 (COVER)', duration: 240, tags: ['1990s', 'female'] },
 ```
 
 The `file` must match the markdown filename (without `.md`).

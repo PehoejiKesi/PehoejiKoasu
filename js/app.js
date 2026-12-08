@@ -5,43 +5,8 @@
    tag filters + line looping + corpus word inspector
    ============================================================ */
 
-const SONGS = [
-  { id: 'Jb3z-jMUdBk', file: 'wu-zi-de-qing-pi',    title: '《無字的情批》',     artist: '黃乙玲 (COVER)',                 duration: 260, tags: ['1980s', 'female', 'love', 'original:黃乙玲'] },
-  { id: 'Yab1kdVR8KE', file: 'waves-wandering',     title: '《浪流連》',         artist: '茄子蛋 (COVER)',                 duration: 258, tags: ['group', 'folk', 'rock'] },
-  { id: 'DeDYZk992Lg', file: 'song-of-life',        title: '《人生的歌》',       artist: '黃乙玲 ft. Bruce (COVER)',       duration: 275, tags: ['1980s', 'duet', 'life', 'original:黃乙玲'] },
-  { id: 'pFcTW7j1K0E', file: 'rift',                title: '《必巡》',           artist: '曾瑋中 (COVER)',                 duration: 265, tags: ['1990s', 'female', 'original:曾瑋中'] },
-  { id: 'y1yEIgpq7GY', file: 'sound-of-rainfall',   title: '《落雨聲》',         artist: '江蕙 (COVER)',                   duration: 294, tags: ['1980s', 'female', 'ballad', 'original:江蕙'] },
-  { id: 'hsqdQa_fUzY', file: 'ruthless',            title: '《心狠手辣》',       artist: '江蕙 (COVER)',                   duration: 300, tags: ['female', 'ballad', 'original:江蕙'] },
-  { id: 'z4HoPNWrmRY', file: 'please-take-care',    title: '《請你保重》',       artist: '施文彬 + 秀蘭瑪雅 (COVER)',      duration: 296, tags: ['1990s', 'duet'] },
-  { id: 'lWpzoG_r9Xc', file: 'no-reason-to-love',   title: '《愛你無條件》',     artist: '黃乙玲 (COVER)',                 duration: 276, tags: ['female', 'love', 'original:黃乙玲'] },
-  { id: 'PaAQlKhJbH4', file: 'express-love-letter', title: '《愛情的限時批》',   artist: '伍佰 & 萬芳 (COVER)',            duration: 231, tags: ['1990s', 'duet', 'rock', 'love'] },
-  { id: 'FgsSsyIETTk', file: 'grandmas-words',      title: '《阿嬤的話》',       artist: '蕭煌奇 (COVER)',                 duration: 287, tags: ['male', 'family', 'original:蕭煌奇'] },
-  { id: 'YnpsrgZS4FQ', file: 'dream-love-words',    title: '《夢中的情話》',     artist: '江蕙、阿杜 ft. Bruce (COVER)',   duration: 289, tags: ['1990s', 'duet', 'love'] },
-  { id: 'N0_1iFy91bc', file: 'you-chou',            title: '《憂愁》',           artist: '小安 ft. Morris + 黃丞 (COVER)', duration: 242, tags: ['1990s', 'male', 'rock'] },
-  { id: 'wCRJwwxFNNY', file: 'love-hurts',          title: '《愛到才知痛》',     artist: '黃乙玲 (COVER)',                 duration: 261, tags: ['female', 'love', 'ballad', 'original:黃乙玲'] },
-  { id: 'wv3010ZfMxI', file: 'nothing-can-stop',    title: '《愛到無命不知驚》', artist: '王識賢 (COVER)',                 duration: 224, tags: ['1990s', 'male', 'original:王識賢'] },
-  { id: 'oGjSgb1c5fs', file: 'chia-moe-nan-a',      title: '《查某囡仔》',       artist: '李千那 ft. Kris (COVER)',        duration: 305, tags: ['1990s', 'female', 'jazz'] },
-  { id: 'wQbA60qD7rA', file: 'wu-mian',             title: '《無眠》',           artist: '蘇打綠 (COVER)',                 duration: 228, tags: ['2000s', 'group', 'indie'] },
-  { id: '0vEbSYjqYmw', file: 'rootless-sunflower',  title: '《無根的日頭花》',   artist: 'ninthchords (COVER)',            duration: 288, tags: ['group', 'indie'] },
-  { id: 'fSjAyvVu4A4', file: 'ke-au',               title: '《家後》',           artist: '江蕙 ft. 九粒 (COVER)',          duration: 251, tags: ['1990s', 'female', 'family', 'original:江蕙'] },
-  { id: 'gn270DyRon4', file: 'come-back-to-me',     title: '《傷心酒店》',       artist: '江蕙 & 施文彬 (COVER)',          duration: 246, tags: ['1990s', 'duet', 'ballad'] },
-  { id: 'XaGs8W6MNpM', file: 'little-umbrella',     title: '《一支小雨傘》',     artist: '阿卡貝拉 (COVER)',               duration: 163, tags: ['1990s', 'acapella', 'group'] },
-  { id: 'bguNfb1Owq4', file: 'tearful-cha-cha',     title: '《含淚跳恰恰》',     artist: 'Jeannie Hsieh (COVER)',          duration: 179, tags: ['1990s', 'female', 'dance', 'original:謝金燕'] },
-];
-
-const FEATURED_TAGS = [
-  { id: '', label: 'All' },
-  { id: '1980s', label: '1980s' },
-  { id: '1990s', label: '1990s' },
-  { id: 'duet', label: 'Duet' },
-  { id: 'female', label: 'Female' },
-  { id: 'male', label: 'Male' },
-  { id: 'group', label: 'Group' },
-  { id: 'love', label: 'Love' },
-  { id: 'family', label: 'Family' },
-  { id: 'ballad', label: 'Ballad' },
-  { id: 'rock', label: 'Rock' },
-];
+const SONGS = window.PEHOEJI_SONGS || [];
+const FEATURED_TAGS = window.PEHOEJI_FEATURED_TAGS || [];
 
 const tr = (key, params) => (window.PehoejiI18n ? window.PehoejiI18n.t(key, params) : key);
 const trTag = (tag) => (window.PehoejiI18n ? window.PehoejiI18n.formatTag(tag) : tag);
@@ -59,9 +24,7 @@ let currentSong = null;
 let pollTimer = null;
 let lastShownIndex = -1;
 let loopLine = false;
-let syncMode = false;
 let isScrubbing = false;
-let originalSegments = [];
 let activeQuery = '';
 let activeTag = '';
 let searchIndex = {}; // slug -> parsed song document
@@ -102,17 +65,8 @@ const $btnReplay = document.getElementById('btnReplayLine');
 const $btnNext = document.getElementById('btnNextLine');
 const $btnLoop = document.getElementById('btnLoopLine');
 const $btnReload = document.getElementById('btnReload');
+const $btnEditSong = document.getElementById('btnEditSong');
 const $playbackSpeed = document.getElementById('playbackSpeed');
-
-const $prefSyncMode = document.getElementById('prefSyncMode');
-const $btnCloseSyncPanel = document.getElementById('btnCloseSyncPanel');
-const $syncPanel = document.getElementById('syncPanel');
-const $syncHint = document.getElementById('syncHint');
-const $btnStampLine = document.getElementById('btnStampLine');
-const $btnNudgeBack = document.getElementById('btnNudgeBack');
-const $btnNudgeFwd = document.getElementById('btnNudgeFwd');
-const $btnCopyTimedMd = document.getElementById('btnCopyTimedMd');
-const $btnResetTiming = document.getElementById('btnResetTiming');
 
 const $playerFallback = document.getElementById('playerFallback');
 const $playerFallbackMsg = document.getElementById('playerFallbackMsg');
@@ -907,9 +861,7 @@ async function loadSong(file, { autoplay = false } = {}) {
     const videoId = parsed.front?.videoId || meta.id;
     const duration = Number(parsed.front?.duration) || meta.duration;
 
-    // Clone segments so live timecode edits don't mutate cached originals
     const liveSegs = parsed.segments.map((s) => ({ ...s }));
-    originalSegments = parsed.segments.map((s) => ({ ...s }));
 
     currentSong = {
       file,
@@ -926,6 +878,9 @@ async function loadSong(file, { autoplay = false } = {}) {
     document.title = `${title} — Pe̍h-ōe-jī Koa-sû`;
     $songTitle.textContent = title;
     $mobileCurrentSong.textContent = title;
+    if ($btnEditSong) {
+      $btnEditSong.href = `editor.html?song=${encodeURIComponent(file)}`;
+    }
     renderCurrentSongMeta();
 
     syncSliderUI(0, duration);
@@ -1045,9 +1000,6 @@ function startPoll() {
       const dur = player.getDuration() || currentSong.duration;
       if (Number.isFinite(now)) {
         syncSliderUI(now, dur);
-
-        // In Sync mode, don't auto-jump active line away from the line the user is stamping
-        if (syncMode) return;
 
         // Line loop check
         if (loopLine && lastShownIndex >= 0 && currentSong.hasTimedLyrics) {
@@ -1272,7 +1224,7 @@ $seekSlider.addEventListener('change', () => {
   if (player && playerReady) {
     try {
       player.seekTo(val, true);
-      if (!syncMode) setActive(findActive(val), { scroll: true });
+      setActive(findActive(val), { scroll: true });
     } catch (_) {}
   }
 });
@@ -1286,85 +1238,6 @@ $playbackSpeed.addEventListener('change', () => {
       announce(tr('annSpeed', { rate }));
     } catch (_) {}
   }
-});
-
-// Live On-Screen Subtitle Timecode Sync Mode (toggled in Display settings)
-function setSyncMode(enabled) {
-  syncMode = Boolean(enabled);
-  if ($prefSyncMode) $prefSyncMode.checked = syncMode;
-  $syncPanel.hidden = !syncMode;
-  if (syncMode && currentSong && lastShownIndex < 0) {
-    setActive(0, { scroll: true });
-  }
-  announce(syncMode ? tr('annSyncOn') : tr('annSyncOff'));
-}
-
-function refreshAfterTimingEdit(targetIndex) {
-  if (!currentSong) return;
-  recomputeSegmentEnds(currentSong.segments);
-  currentSong.hasTimedLyrics = currentSong.segments.some((s) => s.start > 0);
-  renderLyrics(currentSong.segments);
-  renderScrubberTicks(currentSong.segments, currentSong.duration);
-  lastShownIndex = -1;
-  setActive(targetIndex, { scroll: true });
-}
-
-function stampActiveLine() {
-  if (!currentSong || !currentSong.segments.length) return;
-  const idx = lastShownIndex < 0 ? 0 : lastShownIndex;
-  let now = 0;
-  if (player && playerReady) {
-    try { now = Math.max(0, Math.round(player.getCurrentTime())); } catch (_) {}
-  }
-  currentSong.segments[idx].start = now;
-  const nextIdx = Math.min(currentSong.segments.length - 1, idx + 1);
-  refreshAfterTimingEdit(nextIdx);
-  $syncHint.textContent = tr('stampedMsg', { idx: idx + 1, ts: formatDuration(now), next: nextIdx + 1 });
-}
-
-function nudgeActiveLine(deltaSec) {
-  if (!currentSong || !currentSong.segments.length) return;
-  const idx = lastShownIndex < 0 ? 0 : lastShownIndex;
-  const cur = currentSong.segments[idx].start;
-  const updated = Math.max(0, Math.round(cur + deltaSec));
-  currentSong.segments[idx].start = updated;
-  refreshAfterTimingEdit(idx);
-  if (player && playerReady) {
-    try { player.seekTo(updated, true); } catch (_) {}
-  }
-  $syncHint.textContent = tr('nudgedMsg', { idx: idx + 1, ts: formatDuration(updated) });
-}
-
-if ($prefSyncMode) {
-  $prefSyncMode.addEventListener('change', () => setSyncMode($prefSyncMode.checked));
-}
-if ($btnCloseSyncPanel) {
-  $btnCloseSyncPanel.addEventListener('click', () => setSyncMode(false));
-}
-$btnStampLine.addEventListener('click', stampActiveLine);
-$btnNudgeBack.addEventListener('click', () => nudgeActiveLine(-1));
-$btnNudgeFwd.addEventListener('click', () => nudgeActiveLine(1));
-
-$btnCopyTimedMd.addEventListener('click', async () => {
-  if (!currentSong) return;
-  const lines = currentSong.segments
-    .map((s) => `[${formatDuration(s.start)}] ${s.poj}`)
-    .join('\n');
-  try {
-    await navigator.clipboard.writeText(lines);
-    $syncHint.textContent = tr('copiedMsg', { count: currentSong.segments.length, file: currentSong.file });
-    announce(tr('annCopied'));
-  } catch (_) {
-    $syncHint.textContent = tr('clipboardFail');
-    console.log(lines);
-  }
-});
-
-$btnResetTiming.addEventListener('click', () => {
-  if (!currentSong || !originalSegments.length) return;
-  currentSong.segments = originalSegments.map((s) => ({ ...s }));
-  refreshAfterTimingEdit(Math.max(0, lastShownIndex));
-  $syncHint.textContent = tr('restoredMsg');
 });
 
 // Double-click or Alt-click on any lyric line inspects the clicked POJ word
@@ -1412,9 +1285,6 @@ document.addEventListener('keydown', (e) => {
   } else if (e.key === 'Escape' && focusMode) {
     e.preventDefault();
     setFocusMode(false);
-  } else if ((e.key === 't' || e.key === 'T') && syncMode) {
-    e.preventDefault();
-    stampActiveLine();
   }
 });
 

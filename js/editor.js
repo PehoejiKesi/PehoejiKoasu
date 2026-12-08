@@ -1,0 +1,1056 @@
+/* ============================================================
+   Pehoeji Koasu — Add / Edit Song PR Studio (editor.js)
+   Standalone contributor workflow separate from listening/display mode
+   ============================================================ */
+(() => {
+  const SONGS = window.PEHOEJI_SONGS || [];
+  const REPO = window.PEHOEJI_REPO || 'PehoejiKesi/PehoejiKoasu';
+  const ALL_TAG_IDS = [
+    '1980s', '1990s', '2000s',
+    'duet', 'female', 'male', 'group',
+    'love', 'family', 'ballad', 'rock', 'folk', 'jazz', 'indie', 'acapella', 'dance', 'life',
+  ];
+
+  const tr = (key, params) => (window.PehoejiI18n ? window.PehoejiI18n.t(key, params) : key);
+  const trTag = (tag) => (window.PehoejiI18n ? window.PehoejiI18n.formatTag(tag) : tag);
+
+  // State
+  let mode = 'edit'; // 'edit' | 'new'
+  let viewTab = 'lines'; // 'lines' | 'bulk'
+  let activeRowIndex = 0;
+  let lines = [{ start: 0, poj: '' }];
+  let selectedTags = new Set();
+  let originalSnapshot = null;
+
+  // YouTube player state
+  let ytApiReady = false;
+  let player = null;
+  let playerReady = false;
+  let pendingVideoId = null;
+  let ccClearedVideoId = null;
+  let pollTimer = null;
+
+  // DOM refs
+  const $btnModeEdit = document.getElementById('btnModeEdit');
+  const $btnModeNew = document.getElementById('btnModeNew');
+  const $songPickerWrap = document.getElementById('edSongPickerWrap');
+  const $songSelect = document.getElementById('edSongSelect');
+  const $youtubeInput = document.getElementById('edYoutubeInput');
+  const $btnLoadVideo = document.getElementById('btnEdLoadVideo');
+  const $titleInput = document.getElementById('edTitleInput');
+  const $artistInput = document.getElementById('edArtistInput');
+  const $slugInput = document.getElementById('edSlugInput');
+  const $durationInput = document.getElementById('edDurationInput');
+  const $originalInput = document.getElementById('edOriginalInput');
+  const $tagPicker = document.getElementById('edTagPicker');
+  const $draftBadge = document.getElementById('edDraftBadge');
+
+  const $videoTime = document.getElementById('edVideoTime');
+  const $btnPlayPause = document.getElementById('btnEdPlayPause');
+  const $playLabel = document.getElementById('edPlayLabel');
+  const $btnStampActive = document.getElementById('btnEdStampActive');
+  const $btnNudgeBack = document.getElementById('btnEdNudgeBack');
+  const $btnNudgeFwd = document.getElementById('btnEdNudgeFwd');
+
+  const $btnTabLines = document.getElementById('btnTabLines');
+  const $btnTabBulk = document.getElementById('btnTabBulk');
+  const $linesList = document.getElementById('edLinesList');
+  const $bulkPane = document.getElementById('edBulkPane');
+  const $bulkTextarea = document.getElementById('edBulkTextarea');
+  const $btnBulkApply = document.getElementById('btnEdBulkApply');
+
+  const $btnAddLine = document.getElementById('btnEdAddLine');
+  const $btnAutoCap = document.getElementById('btnEdAutoCap');
+  const $btnSortTime = document.getElementById('btnEdSortTime');
+  const $btnRevert = document.getElementById('btnEdRevert');
+  const $btnClearDraft = document.getElementById('btnEdClearDraft');
+
+  const $checklist = document.getElementById('edChecklist');
+  const $statusBanner = document.getElementById('edStatusBanner');
+  const $btnPrimaryPr = document.getElementById('btnPrimaryPr');
+  const $btnCopyMd = document.getElementById('btnCopyMd');
+  const $btnDownloadMd = document.getElementById('btnDownloadMd');
+  const $btnSubmitIssue = document.getElementById('btnSubmitIssue');
+  const $catalogBox = document.getElementById('edCatalogBox');
+  const $catalogSnippet = document.getElementById('edCatalogSnippet');
+  const $btnCopyCatalog = document.getElementById('btnCopyCatalog');
+  const $mdPreview = document.getElementById('edMdPreview');
+
+  // ============================================================
+  // Formatting & Parsing Helpers
+  // ============================================================
+  function formatTime(sec) {
+    const n = Math.max(0, Math.round(Number(sec) || 0));
+    const m = Math.floor(n / 60);
+    const s = n % 60;
+    return `${m}:${String(s).padStart(2, '0')}`;
+  }
+
+  function parseTime(str) {
+    const m = String(str || '').trim().match(/^(\d+):(\d{1,2})$/);
+    if (!m) return null;
+    const mins = parseInt(m[1], 10);
+    const secs = parseInt(m[2], 10);
+    if (secs >= 60) return null;
+    return mins * 60 + secs;
+  }
+
+  function extractYouTubeId(raw) {
+    const val = String(raw || '').trim();
+    if (!val) return '';
+    if (/^[A-Za-z0-9_-]{11}$/.test(val)) return val;
+    try {
+      const u = new URL(val);
+      if (u.hostname.includes('youtu.be')) {
+        const id = u.pathname.replace(/^\/+/, '').split('/')[0];
+        if (/^[A-Za-z0-9_-]{11}$/.test(id)) return id;
+      }
+      const v = u.searchParams.get('v');
+      if (v && /^[A-Za-z0-9_-]{11}$/.test(v)) return v;
+      const parts = u.pathname.split('/').filter(Boolean);
+      const embedIdx = parts.findIndex((p) => p === 'embed' || p === 'shorts' || p === 'live');
+      if (embedIdx >= 0 && parts[embedIdx + 1] && /^[A-Za-z0-9_-]{11}$/.test(parts[embedIdx + 1])) {
+        return parts[embedIdx + 1];
+      }
+    } catch (_) {}
+    const m = val.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : '';
+  }
+
+  function capitalizePojLine(line) {
+    if (!line) return '';
+    return line.replace(/(\p{L}\p{Mn}*)/u, (cluster) => {
+      const nfd = cluster.normalize('NFD');
+      return (nfd[0].toUpperCase() + nfd.slice(1)).normalize('NFC');
+    });
+  }
+
+  function sanitizeSlug(raw) {
+    return String(raw || '')
+      .trim()
+      .toLowerCase()
+      .replace(/\.md$/, '')
+      .replace(/[^a-z0-9-]+/g, '-')
+      .replace(/-+/g, '-')
+      .replace(/^-|-$/g, '');
+  }
+
+  function parseSongMd(text) {
+    const front = {};
+    let body = text;
+    const fmMatch = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    if (fmMatch) {
+      fmMatch[1].split(/\r?\n/).forEach((line) => {
+        const idx = line.indexOf(':');
+        if (idx > 0) {
+          front[line.slice(0, idx).trim()] = line.slice(idx + 1).trim();
+        }
+      });
+      body = text.slice(fmMatch[0].length);
+    }
+
+    const parsedLines = [];
+    body.split(/\r?\n/).forEach((raw) => {
+      const trimmed = raw.trim();
+      if (!trimmed) return;
+      const m = trimmed.match(/^\[([^\]]+)\]\s*(.*)$/);
+      if (!m) return;
+      const sec = parseTime(m[1]);
+      if (sec === null) return;
+      const rest = m[2];
+      const pipe = rest.indexOf(' | ');
+      const poj = (pipe > 0 ? rest.slice(0, pipe) : rest).trim();
+      parsedLines.push({ start: sec, poj });
+    });
+
+    return { front, lines: parsedLines };
+  }
+
+  function parseBulkText(text) {
+    const out = [];
+    String(text || '').split(/\r?\n/).forEach((raw) => {
+      const trimmed = raw.trim();
+      if (!trimmed) return;
+      if (trimmed.startsWith('#') || trimmed === '---') return;
+      const m = trimmed.match(/^\[([^\]]+)\]\s*(.*)$/);
+      if (m) {
+        const sec = parseTime(m[1]);
+        const poj = m[2].trim();
+        if (poj) out.push({ start: sec !== null ? sec : 0, poj });
+      } else {
+        out.push({ start: 0, poj: trimmed });
+      }
+    });
+    return out.length ? out : [{ start: 0, poj: '' }];
+  }
+
+  function linesToBulkText(arr) {
+    return arr
+      .filter((l) => l.poj.trim() || arr.length === 1)
+      .map((l) => `[${formatTime(l.start)}] ${l.poj.trim()}`)
+      .join('\n');
+  }
+
+  function getActiveTagsList() {
+    const list = ALL_TAG_IDS.filter((t) => selectedTags.has(t));
+    const orig = $originalInput.value.trim();
+    if (orig) list.push(`original:${orig}`);
+    return list;
+  }
+
+  function generateMarkdown() {
+    const videoId = extractYouTubeId($youtubeInput.value);
+    const title = $titleInput.value.trim();
+    const artist = $artistInput.value.trim();
+    const duration = Math.max(0, Math.round(Number($durationInput.value) || 0));
+    const cleanLines = lines.filter((l) => l.poj.trim());
+    const hasTimes = cleanLines.some((l) => l.start > 0);
+    const status = hasTimes ? 'done' : 'timestamps-needed';
+
+    const lyricBody = cleanLines
+      .map((l) => `[${formatTime(l.start)}] ${l.poj.trim()}`)
+      .join('\n');
+
+    return [
+      '---',
+      `videoId: ${videoId}`,
+      `title: ${title}`,
+      `artist: ${artist}`,
+      `duration: ${duration}`,
+      `status: ${status}`,
+      '---',
+      '',
+      `# ${title}`,
+      `Artist: ${artist}`,
+      `Video ID: ${videoId}`,
+      '',
+      '## Lyrics (POJ / Pe̍h-ōe-jī)',
+      '',
+      lyricBody,
+      '',
+    ].join('\n');
+  }
+
+  function generateCatalogSnippet() {
+    const videoId = extractYouTubeId($youtubeInput.value);
+    const slug = sanitizeSlug($slugInput.value);
+    const title = $titleInput.value.trim().replace(/'/g, "\\'");
+    const artist = $artistInput.value.trim().replace(/'/g, "\\'");
+    const duration = Math.max(0, Math.round(Number($durationInput.value) || 0));
+    const tags = getActiveTagsList().map((t) => `'${t.replace(/'/g, "\\'")}'`).join(', ');
+    return `  { id: '${videoId}', file: '${slug}', title: '${title}', artist: '${artist}', duration: ${duration}, tags: [${tags}] },`;
+  }
+
+  // ============================================================
+  // Draft Persistence (localStorage)
+  // ============================================================
+  function draftKey() {
+    const slug = mode === 'edit' ? ($songSelect.value || 'unknown') : 'new-song';
+    return `poj-editor-draft:${mode}:${slug}`;
+  }
+
+  function saveDraft() {
+    try {
+      const payload = {
+        youtube: $youtubeInput.value,
+        title: $titleInput.value,
+        artist: $artistInput.value,
+        slug: $slugInput.value,
+        duration: $durationInput.value,
+        original: $originalInput.value,
+        tags: [...selectedTags],
+        lines,
+      };
+      localStorage.setItem(draftKey(), JSON.stringify(payload));
+      $draftBadge.textContent = tr('edDraftSaved');
+    } catch (_) {}
+  }
+
+  function loadDraft() {
+    try {
+      const raw = localStorage.getItem(draftKey());
+      if (!raw) return false;
+      const d = JSON.parse(raw);
+      $youtubeInput.value = d.youtube || '';
+      $titleInput.value = d.title || '';
+      $artistInput.value = d.artist || '';
+      $slugInput.value = d.slug || '';
+      $durationInput.value = d.duration || '';
+      $originalInput.value = d.original || '';
+      selectedTags = new Set(Array.isArray(d.tags) ? d.tags : []);
+      lines = Array.isArray(d.lines) && d.lines.length ? d.lines : [{ start: 0, poj: '' }];
+      $draftBadge.textContent = tr('edDraftRestored');
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function clearDraft() {
+    try { localStorage.removeItem(draftKey()); } catch (_) {}
+    $draftBadge.textContent = '';
+  }
+
+  // ============================================================
+  // Status Banner & Validation
+  // ============================================================
+  function showStatus(msg, isError = false) {
+    $statusBanner.textContent = msg;
+    $statusBanner.classList.toggle('is-error', isError);
+    $statusBanner.hidden = false;
+  }
+
+  function clearStatus() {
+    $statusBanner.hidden = true;
+  }
+
+  function getValidation() {
+    const titleOk = Boolean($titleInput.value.trim() && $artistInput.value.trim());
+    const videoId = extractYouTubeId($youtubeInput.value);
+    const videoOk = /^[A-Za-z0-9_-]{11}$/.test(videoId);
+    const slug = sanitizeSlug($slugInput.value);
+    const slugOk = /^[a-z0-9][a-z0-9-]*$/.test(slug);
+    const cleanLines = lines.filter((l) => l.poj.trim());
+    const linesOk = cleanLines.length > 0;
+
+    let orderOk = true;
+    for (let i = 1; i < cleanLines.length; i++) {
+      if (cleanLines[i].start < cleanLines[i - 1].start) {
+        orderOk = false;
+        break;
+      }
+    }
+
+    return {
+      titleOk,
+      videoOk,
+      slugOk,
+      linesOk,
+      orderOk,
+      lineCount: cleanLines.length,
+      videoId,
+      slug,
+      ready: titleOk && videoOk && slugOk && linesOk,
+    };
+  }
+
+  function refreshOutputs() {
+    const v = getValidation();
+    $checklist.innerHTML = '';
+
+    const checks = [
+      { ok: v.titleOk, text: tr('edCheckTitle') },
+      { ok: v.videoOk, text: tr('edCheckVideo') },
+      { ok: v.slugOk, text: tr('edCheckSlug') },
+      { ok: v.linesOk, text: tr('edCheckLines', { count: v.lineCount }) },
+      { ok: v.orderOk, text: v.orderOk ? tr('edCheckOrder') : tr('edCheckOrderWarn') },
+    ];
+
+    checks.forEach((c) => {
+      const li = document.createElement('li');
+      li.className = `ed-check-item ${c.ok ? 'is-ok' : 'is-warn'}`;
+      li.textContent = c.text;
+      $checklist.appendChild(li);
+    });
+
+    $mdPreview.textContent = generateMarkdown();
+    $catalogBox.hidden = mode !== 'new';
+    if (mode === 'new') {
+      $catalogSnippet.textContent = generateCatalogSnippet();
+    }
+    $btnPrimaryPr.textContent = mode === 'edit' ? tr('edPrimaryEditPr') : tr('edPrimaryNewPr');
+  }
+
+  // ============================================================
+  // Render Tag Picker & Lines Editor
+  // ============================================================
+  function renderTagPicker() {
+    $tagPicker.innerHTML = '';
+    ALL_TAG_IDS.forEach((id) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tag-chip';
+      btn.textContent = trTag(id);
+      btn.setAttribute('aria-pressed', String(selectedTags.has(id)));
+      btn.addEventListener('click', () => {
+        if (selectedTags.has(id)) selectedTags.delete(id);
+        else selectedTags.add(id);
+        renderTagPicker();
+        saveDraft();
+        refreshOutputs();
+      });
+      $tagPicker.appendChild(btn);
+    });
+  }
+
+  function setActiveRow(idx, scroll = false) {
+    if (!lines.length) return;
+    activeRowIndex = Math.max(0, Math.min(lines.length - 1, idx));
+    $linesList.querySelectorAll('.ed-line-row').forEach((row, i) => {
+      row.classList.toggle('is-active', i === activeRowIndex);
+    });
+    if (scroll) {
+      const target = $linesList.children[activeRowIndex];
+      if (target) {
+        const listTop = $linesList.getBoundingClientRect().top;
+        const rowTop = target.getBoundingClientRect().top;
+        const nextTop = $linesList.scrollTop + (rowTop - listTop) - ($linesList.clientHeight / 2) + (target.clientHeight / 2);
+        $linesList.scrollTo({ top: Math.max(0, nextTop), behavior: 'smooth' });
+      }
+    }
+  }
+
+  function renderLinesEditor() {
+    $linesList.innerHTML = '';
+    if (!lines.length) lines = [{ start: 0, poj: '' }];
+    if (activeRowIndex >= lines.length) activeRowIndex = lines.length - 1;
+
+    lines.forEach((line, i) => {
+      const li = document.createElement('li');
+      li.className = `ed-line-row${i === activeRowIndex ? ' is-active' : ''}`;
+
+      const num = document.createElement('span');
+      num.className = 'ed-line-num';
+      num.textContent = String(i + 1);
+
+      const tsInput = document.createElement('input');
+      tsInput.type = 'text';
+      tsInput.className = 'ed-ts-input';
+      tsInput.value = formatTime(line.start);
+      tsInput.setAttribute('aria-label', `Line ${i + 1} timestamp`);
+      tsInput.addEventListener('focus', () => setActiveRow(i));
+      tsInput.addEventListener('change', () => {
+        const parsed = parseTime(tsInput.value);
+        if (parsed !== null) {
+          lines[i].start = parsed;
+          tsInput.value = formatTime(parsed);
+        } else {
+          tsInput.value = formatTime(lines[i].start);
+        }
+        saveDraft();
+        refreshOutputs();
+      });
+
+      const pojInput = document.createElement('input');
+      pojInput.type = 'text';
+      pojInput.className = 'ed-poj-input';
+      pojInput.lang = 'nan-Latn-pehoeji';
+      pojInput.spellcheck = false;
+      pojInput.value = line.poj;
+      pojInput.placeholder = tr('edRowPojPlaceholder');
+      pojInput.addEventListener('focus', () => setActiveRow(i));
+      pojInput.addEventListener('input', () => {
+        lines[i].poj = pojInput.value;
+        saveDraft();
+        refreshOutputs();
+      });
+      pojInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) {
+          e.preventDefault();
+          lines.splice(i + 1, 0, { start: lines[i].start, poj: '' });
+          activeRowIndex = i + 1;
+          renderLinesEditor();
+          saveDraft();
+          refreshOutputs();
+          const nextInput = $linesList.children[i + 1]?.querySelector('.ed-poj-input');
+          if (nextInput) nextInput.focus();
+        }
+      });
+
+      const actions = document.createElement('div');
+      actions.className = 'ed-row-actions';
+
+      const btnJump = document.createElement('button');
+      btnJump.type = 'button';
+      btnJump.className = 'ed-mini-btn';
+      btnJump.textContent = '▶';
+      btnJump.title = tr('edRowJumpTitle');
+      btnJump.addEventListener('click', () => {
+        setActiveRow(i);
+        seekPlayer(lines[i].start, true);
+      });
+
+      const btnStamp = document.createElement('button');
+      btnStamp.type = 'button';
+      btnStamp.className = 'ed-mini-btn';
+      btnStamp.textContent = '⏱';
+      btnStamp.title = tr('edRowStampTitle');
+      btnStamp.addEventListener('click', () => {
+        stampRow(i);
+      });
+
+      const btnAdd = document.createElement('button');
+      btnAdd.type = 'button';
+      btnAdd.className = 'ed-mini-btn';
+      btnAdd.textContent = '+';
+      btnAdd.title = tr('edRowAddBelowTitle');
+      btnAdd.addEventListener('click', () => {
+        lines.splice(i + 1, 0, { start: lines[i].start, poj: '' });
+        activeRowIndex = i + 1;
+        renderLinesEditor();
+        saveDraft();
+        refreshOutputs();
+      });
+
+      const btnDel = document.createElement('button');
+      btnDel.type = 'button';
+      btnDel.className = 'ed-mini-btn ed-mini-btn-danger';
+      btnDel.textContent = '×';
+      btnDel.title = tr('edRowDeleteTitle');
+      btnDel.addEventListener('click', () => {
+        if (lines.length === 1) {
+          lines[0] = { start: 0, poj: '' };
+        } else {
+          lines.splice(i, 1);
+        }
+        activeRowIndex = Math.min(activeRowIndex, lines.length - 1);
+        renderLinesEditor();
+        saveDraft();
+        refreshOutputs();
+      });
+
+      actions.append(btnJump, btnStamp, btnAdd, btnDel);
+      li.append(num, tsInput, pojInput, actions);
+      $linesList.appendChild(li);
+    });
+  }
+
+  function setViewTab(tab) {
+    if (tab === 'bulk' && viewTab === 'lines') {
+      $bulkTextarea.value = linesToBulkText(lines);
+    } else if (tab === 'lines' && viewTab === 'bulk') {
+      lines = parseBulkText($bulkTextarea.value);
+      renderLinesEditor();
+      saveDraft();
+      refreshOutputs();
+    }
+    viewTab = tab;
+    $btnTabLines.setAttribute('aria-pressed', String(tab === 'lines'));
+    $btnTabBulk.setAttribute('aria-pressed', String(tab === 'bulk'));
+    $linesList.hidden = tab !== 'lines';
+    $bulkPane.hidden = tab !== 'bulk';
+  }
+
+  // ============================================================
+  // YouTube Player Integration (CC auto-disabled)
+  // ============================================================
+  function getEmbedOrigin() {
+    const { protocol, hostname, origin } = window.location;
+    if (protocol !== 'http:' && protocol !== 'https:') return undefined;
+    if (/^\d+\.\d+\.\d+\.\d+$/.test(hostname)) return undefined;
+    return origin;
+  }
+
+  function disableYouTubeCaptions() {
+    if (!player || !playerReady) return;
+    try {
+      if (typeof player.setOption === 'function') {
+        player.setOption('captions', 'track', {});
+        player.setOption('cc', 'track', {});
+      }
+      if (typeof player.unloadModule === 'function') {
+        player.unloadModule('captions');
+        player.unloadModule('cc');
+      }
+    } catch (_) {}
+  }
+
+  function loadPreviewVideo(videoId) {
+    if (!videoId) return;
+    ccClearedVideoId = null;
+    if (player && playerReady) {
+      try {
+        player.cueVideoById(videoId);
+        disableYouTubeCaptions();
+      } catch (_) {}
+      return;
+    }
+    pendingVideoId = videoId;
+    if (ytApiReady && !player) {
+      initPlayer(videoId);
+    }
+  }
+
+  function initPlayer(videoId) {
+    if (!window.YT || !window.YT.Player) {
+      pendingVideoId = videoId;
+      return;
+    }
+    const playerVars = {
+      autoplay: 0,
+      rel: 0,
+      playsinline: 1,
+      cc_load_policy: 0,
+      iv_load_policy: 3,
+    };
+    const origin = getEmbedOrigin();
+    if (origin) playerVars.origin = origin;
+
+    player = new window.YT.Player('edPlayer', {
+      width: '100%',
+      height: '100%',
+      videoId,
+      playerVars,
+      events: {
+        onReady: () => {
+          playerReady = true;
+          disableYouTubeCaptions();
+          if (pendingVideoId) {
+            const vid = pendingVideoId;
+            pendingVideoId = null;
+            try {
+              const cur = player.getVideoData && player.getVideoData().video_id;
+              if (cur !== vid) player.cueVideoById(vid);
+            } catch (_) {}
+          }
+          startPoll();
+          updatePlayLabel();
+        },
+        onApiChange: () => {
+          const vid = extractYouTubeId($youtubeInput.value);
+          if (ccClearedVideoId !== vid) disableYouTubeCaptions();
+        },
+        onStateChange: (e) => {
+          updatePlayLabel();
+          const vid = extractYouTubeId($youtubeInput.value);
+          if ((e.data === 1 || e.data === 3 || e.data === 5) && vid && ccClearedVideoId !== vid) {
+            disableYouTubeCaptions();
+            if (e.data === 1) {
+              ccClearedVideoId = vid;
+              window.setTimeout(disableYouTubeCaptions, 350);
+            }
+          }
+          if (e.data === 1 || e.data === 5) {
+            try {
+              const dur = Math.round(player.getDuration() || 0);
+              if (dur > 0 && (!$durationInput.value || Number($durationInput.value) === 0)) {
+                $durationInput.value = String(dur);
+                refreshOutputs();
+              }
+            } catch (_) {}
+          }
+        },
+      },
+    });
+  }
+
+  function startPoll() {
+    if (pollTimer) clearInterval(pollTimer);
+    pollTimer = window.setInterval(() => {
+      if (!player || !playerReady) return;
+      try {
+        const now = player.getCurrentTime();
+        if (Number.isFinite(now)) {
+          $videoTime.textContent = formatTime(now);
+        }
+        const dur = Math.round(player.getDuration() || 0);
+        if (dur > 0 && (!$durationInput.value || Number($durationInput.value) === 0)) {
+          $durationInput.value = String(dur);
+          refreshOutputs();
+        }
+      } catch (_) {}
+    }, 250);
+  }
+
+  function updatePlayLabel() {
+    let playing = false;
+    if (player && playerReady) {
+      try { playing = player.getPlayerState() === 1; } catch (_) {}
+    }
+    $playLabel.textContent = playing ? tr('pause') : tr('play');
+  }
+
+  function seekPlayer(sec, play = false) {
+    if (!player || !playerReady) return;
+    try {
+      player.seekTo(Math.max(0, sec), true);
+      if (play && player.getPlayerState() !== 1) player.playVideo();
+    } catch (_) {}
+  }
+
+  function getCurrentVideoSeconds() {
+    if (!player || !playerReady) return 0;
+    try {
+      return Math.max(0, Math.round(player.getCurrentTime() || 0));
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  function stampRow(idx) {
+    if (!lines.length) return;
+    const target = Math.max(0, Math.min(lines.length - 1, idx));
+    const now = getCurrentVideoSeconds();
+    lines[target].start = now;
+    const next = Math.min(lines.length - 1, target + 1);
+    activeRowIndex = next;
+    renderLinesEditor();
+    setActiveRow(next, true);
+    saveDraft();
+    refreshOutputs();
+    showStatus(tr('edStatusStamped', { idx: target + 1, ts: formatTime(now) }));
+  }
+
+  function nudgeActive(delta) {
+    if (!lines.length) return;
+    const updated = Math.max(0, (lines[activeRowIndex].start || 0) + delta);
+    lines[activeRowIndex].start = updated;
+    renderLinesEditor();
+    setActiveRow(activeRowIndex, false);
+    seekPlayer(updated, false);
+    saveDraft();
+    refreshOutputs();
+  }
+
+  window.onYouTubeIframeAPIReady = () => {
+    ytApiReady = true;
+    const vid = pendingVideoId || extractYouTubeId($youtubeInput.value);
+    if (vid && !player) initPlayer(vid);
+  };
+
+  // ============================================================
+  // Mode & Song Loading
+  // ============================================================
+  function populateSongSelect() {
+    $songSelect.innerHTML = '';
+    SONGS.forEach((s, idx) => {
+      const opt = document.createElement('option');
+      opt.value = s.file;
+      opt.textContent = `${idx + 1}. ${s.title} — ${s.artist}`;
+      $songSelect.appendChild(opt);
+    });
+  }
+
+  async function loadExistingSong(slug, { ignoreDraft = false } = {}) {
+    const meta = SONGS.find((s) => s.file === slug) || SONGS[0];
+    if (!meta) return;
+    $songSelect.value = meta.file;
+    clearStatus();
+
+    try {
+      const res = await fetch(`songs/${meta.file}.md`, { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const text = await res.text();
+      const parsed = parseSongMd(text);
+
+      const tags = new Set();
+      let original = '';
+      (meta.tags || []).forEach((t) => {
+        if (t.startsWith('original:')) original = t.slice('original:'.length);
+        else tags.add(t);
+      });
+
+      originalSnapshot = {
+        youtube: parsed.front.videoId || meta.id,
+        title: parsed.front.title || meta.title,
+        artist: parsed.front.artist || meta.artist,
+        slug: meta.file,
+        duration: String(parsed.front.duration || meta.duration || ''),
+        original,
+        tags: [...tags],
+        lines: parsed.lines.length ? parsed.lines : [{ start: 0, poj: '' }],
+      };
+
+      const restored = !ignoreDraft && loadDraft();
+      if (!restored) {
+        $youtubeInput.value = originalSnapshot.youtube;
+        $titleInput.value = originalSnapshot.title;
+        $artistInput.value = originalSnapshot.artist;
+        $slugInput.value = originalSnapshot.slug;
+        $durationInput.value = originalSnapshot.duration;
+        $originalInput.value = originalSnapshot.original;
+        selectedTags = new Set(originalSnapshot.tags);
+        lines = originalSnapshot.lines.map((l) => ({ ...l }));
+        $draftBadge.textContent = '';
+      }
+
+      activeRowIndex = 0;
+      renderTagPicker();
+      renderLinesEditor();
+      if (viewTab === 'bulk') $bulkTextarea.value = linesToBulkText(lines);
+      refreshOutputs();
+      loadPreviewVideo(extractYouTubeId($youtubeInput.value));
+    } catch (err) {
+      console.error(err);
+      showStatus(tr('loadError'), true);
+    }
+  }
+
+  function setMode(nextMode, { targetSlug = null } = {}) {
+    mode = nextMode === 'new' ? 'new' : 'edit';
+    $btnModeEdit.setAttribute('aria-pressed', String(mode === 'edit'));
+    $btnModeNew.setAttribute('aria-pressed', String(mode === 'new'));
+    $songPickerWrap.hidden = mode !== 'edit';
+    $slugInput.readOnly = mode === 'edit';
+    $btnRevert.hidden = mode !== 'edit';
+    clearStatus();
+
+    if (mode === 'edit') {
+      const slug = targetSlug || $songSelect.value || (SONGS[0] && SONGS[0].file);
+      loadExistingSong(slug);
+    } else {
+      originalSnapshot = null;
+      const restored = loadDraft();
+      if (!restored) {
+        $youtubeInput.value = '';
+        $titleInput.value = '';
+        $artistInput.value = '';
+        $slugInput.value = '';
+        $durationInput.value = '';
+        $originalInput.value = '';
+        selectedTags = new Set();
+        lines = [{ start: 0, poj: '' }];
+        $draftBadge.textContent = '';
+      }
+      activeRowIndex = 0;
+      renderTagPicker();
+      renderLinesEditor();
+      if (viewTab === 'bulk') $bulkTextarea.value = linesToBulkText(lines);
+      refreshOutputs();
+      const vid = extractYouTubeId($youtubeInput.value);
+      if (vid) loadPreviewVideo(vid);
+    }
+  }
+
+  // ============================================================
+  // GitHub PR / Download / Issue Actions
+  // ============================================================
+  async function copyText(str) {
+    try {
+      await navigator.clipboard.writeText(str);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  $btnPrimaryPr.addEventListener('click', async () => {
+    if (viewTab === 'bulk') setViewTab('lines');
+    const v = getValidation();
+    if (!v.ready) {
+      showStatus(tr('edFixChecklistFirst'), true);
+      return;
+    }
+    const md = generateMarkdown();
+    await copyText(md);
+
+    if (mode === 'edit') {
+      const editUrl = `https://github.com/${REPO}/edit/main/songs/${encodeURIComponent(v.slug)}.md`;
+      window.open(editUrl, '_blank', 'noopener,noreferrer');
+      showStatus(tr('edStatusCopiedEdit'));
+    } else {
+      const commitMsg = tr('edCommitMsgNew', { title: $titleInput.value.trim(), slug: v.slug });
+      const base = `https://github.com/${REPO}/new/main/songs?filename=${encodeURIComponent(`${v.slug}.md`)}&message=${encodeURIComponent(commitMsg)}`;
+      const fullUrl = `${base}&value=${encodeURIComponent(md)}`;
+      window.open(fullUrl.length <= 7500 ? fullUrl : base, '_blank', 'noopener,noreferrer');
+      showStatus(tr('edStatusOpenedNew'));
+    }
+  });
+
+  $btnCopyMd.addEventListener('click', async () => {
+    if (viewTab === 'bulk') setViewTab('lines');
+    const md = generateMarkdown();
+    await copyText(md);
+    showStatus(tr('edStatusCopiedMd'));
+  });
+
+  $btnDownloadMd.addEventListener('click', () => {
+    if (viewTab === 'bulk') setViewTab('lines');
+    const slug = sanitizeSlug($slugInput.value) || 'taigi-song';
+    const blob = new Blob([generateMarkdown()], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${slug}.md`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  $btnSubmitIssue.addEventListener('click', async () => {
+    if (viewTab === 'bulk') setViewTab('lines');
+    const v = getValidation();
+    if (!v.ready) {
+      showStatus(tr('edFixChecklistFirst'), true);
+      return;
+    }
+    const md = generateMarkdown();
+    const titleStr = $titleInput.value.trim();
+    const issueTitle = mode === 'edit'
+      ? `[Edit Song] ${titleStr} (${v.slug})`
+      : `[New Song] ${titleStr} (${v.slug})`;
+    const parts = [
+      mode === 'edit' ? `### Update \`songs/${v.slug}.md\`` : `### New song \`songs/${v.slug}.md\``,
+      '',
+    ];
+    if (mode === 'new') {
+      parts.push('#### `js/songs-catalog.js` entry', '```js', generateCatalogSnippet(), '```', '');
+    }
+    parts.push('#### Markdown file', '```markdown', md.trim(), '```');
+    const body = parts.join('\n');
+    await copyText(body);
+
+    const issueUrl = `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(issueTitle)}&body=${encodeURIComponent(body.length <= 5500 ? body : '(Markdown copied to your clipboard — please paste here!)')}`;
+    window.open(issueUrl, '_blank', 'noopener,noreferrer');
+  });
+
+  $btnCopyCatalog.addEventListener('click', async () => {
+    await copyText(generateCatalogSnippet());
+    showStatus(tr('edStatusCopiedCatalog'));
+  });
+
+  // ============================================================
+  // Event Listeners
+  // ============================================================
+  $btnModeEdit.addEventListener('click', () => setMode('edit'));
+  $btnModeNew.addEventListener('click', () => setMode('new'));
+  $songSelect.addEventListener('change', () => loadExistingSong($songSelect.value));
+
+  $btnLoadVideo.addEventListener('click', () => {
+    const id = extractYouTubeId($youtubeInput.value);
+    if (!id) {
+      showStatus(tr('edInvalidYoutube'), true);
+      return;
+    }
+    clearStatus();
+    $youtubeInput.value = id;
+    loadPreviewVideo(id);
+    saveDraft();
+    refreshOutputs();
+  });
+
+  [$youtubeInput, $titleInput, $artistInput, $slugInput, $durationInput, $originalInput].forEach((input) => {
+    input.addEventListener('input', () => {
+      saveDraft();
+      refreshOutputs();
+    });
+  });
+
+  $btnPlayPause.addEventListener('click', () => {
+    if (!player || !playerReady) return;
+    try {
+      if (player.getPlayerState() === 1) player.pauseVideo();
+      else player.playVideo();
+    } catch (_) {}
+  });
+
+  $btnStampActive.addEventListener('click', () => stampRow(activeRowIndex));
+  $btnNudgeBack.addEventListener('click', () => nudgeActive(-1));
+  $btnNudgeFwd.addEventListener('click', () => nudgeActive(1));
+
+  $btnTabLines.addEventListener('click', () => setViewTab('lines'));
+  $btnTabBulk.addEventListener('click', () => setViewTab('bulk'));
+  $btnBulkApply.addEventListener('click', () => setViewTab('lines'));
+
+  $btnAddLine.addEventListener('click', () => {
+    if (viewTab === 'bulk') setViewTab('lines');
+    const lastStart = lines.length ? lines[lines.length - 1].start : 0;
+    lines.push({ start: lastStart, poj: '' });
+    activeRowIndex = lines.length - 1;
+    renderLinesEditor();
+    setActiveRow(activeRowIndex, true);
+    saveDraft();
+    refreshOutputs();
+    const lastInput = $linesList.children[activeRowIndex]?.querySelector('.ed-poj-input');
+    if (lastInput) lastInput.focus();
+  });
+
+  $btnAutoCap.addEventListener('click', () => {
+    if (viewTab === 'bulk') lines = parseBulkText($bulkTextarea.value);
+    lines = lines.map((l) => ({ ...l, poj: capitalizePojLine(l.poj.trim()) }));
+    if (viewTab === 'bulk') $bulkTextarea.value = linesToBulkText(lines);
+    else renderLinesEditor();
+    saveDraft();
+    refreshOutputs();
+    showStatus(tr('edStatusCapped'));
+  });
+
+  $btnSortTime.addEventListener('click', () => {
+    if (viewTab === 'bulk') lines = parseBulkText($bulkTextarea.value);
+    lines.sort((a, b) => a.start - b.start);
+    if (viewTab === 'bulk') $bulkTextarea.value = linesToBulkText(lines);
+    else renderLinesEditor();
+    saveDraft();
+    refreshOutputs();
+    showStatus(tr('edStatusSorted'));
+  });
+
+  $btnRevert.addEventListener('click', () => {
+    if (mode !== 'edit' || !originalSnapshot) return;
+    clearDraft();
+    loadExistingSong($songSelect.value, { ignoreDraft: true }).then(() => {
+      showStatus(tr('edStatusReverted'));
+    });
+  });
+
+  $btnClearDraft.addEventListener('click', () => {
+    clearDraft();
+    if (mode === 'edit') {
+      loadExistingSong($songSelect.value, { ignoreDraft: true });
+    } else {
+      $youtubeInput.value = '';
+      $titleInput.value = '';
+      $artistInput.value = '';
+      $slugInput.value = '';
+      $durationInput.value = '';
+      $originalInput.value = '';
+      selectedTags = new Set();
+      lines = [{ start: 0, poj: '' }];
+      renderTagPicker();
+      renderLinesEditor();
+      if (viewTab === 'bulk') $bulkTextarea.value = '';
+      refreshOutputs();
+    }
+    showStatus(tr('edStatusCleared'));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target.isContentEditable) return;
+    if (document.querySelector('dialog[open]')) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+    if (e.key === 't' || e.key === 'T') {
+      e.preventDefault();
+      stampRow(activeRowIndex);
+    } else if (e.key === ' ' && tag !== 'BUTTON' && tag !== 'A') {
+      e.preventDefault();
+      $btnPlayPause.click();
+    }
+  });
+
+  if (window.PehoejiI18n) {
+    window.PehoejiI18n.onChange(() => {
+      renderTagPicker();
+      renderLinesEditor();
+      updatePlayLabel();
+      refreshOutputs();
+    });
+  }
+
+  // ============================================================
+  // Boot
+  // ============================================================
+  function boot() {
+    populateSongSelect();
+    const params = new URLSearchParams(window.location.search);
+    const paramMode = params.get('mode');
+    const paramSong = params.get('song');
+
+    if (paramMode === 'new') {
+      setMode('new');
+    } else if (paramSong && SONGS.some((s) => s.file === paramSong)) {
+      setMode('edit', { targetSlug: paramSong });
+    } else {
+      setMode('edit');
+    }
+
+    const ytScript = document.createElement('script');
+    ytScript.src = 'https://www.youtube.com/iframe_api';
+    ytScript.async = true;
+    document.head.appendChild(ytScript);
+  }
+
+  boot();
+})();
