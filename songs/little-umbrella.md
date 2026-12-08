@@ -26,9 +26,9 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-[0:00] lán nn̄g lâng chòe-tīn gia̍h tio̍h chi̍t ki sió hō͘-sòaⁿ | 咱兩人，做陣攑著一支小雨傘
-[0:05] hō͘ lú tōa góa lâi chiàu-kò͘ lí lí lâi chiàu-kò͘ góa | 雨愈大，我來照顧你，你來照顧我。
-[0:10] sui-liân siang-lâng kiâⁿ sio-óa tú-tio̍h hong-hō͘ chiah-nī tōa | 雖然雙人行相倚，拄著風雨遮爾大
-[0:15] khám-khia̍t sió-lō͘ iū pháiⁿ kiâⁿ lán tio̍h sió-sim kiâⁿ | 坎坷小路又歹行，咱著小心行。
-[0:20] lí kah góa chòe-tīn gia̍h tio̍h chi̍t ki sió hō͘-sòaⁿ | 你佮我，做陣攑著一支小雨傘
-[0:25] hō͘ lú tōa ak kah tâm-kô͘-kô͘ sim-chêng iā khùiⁿ-oa̍h | 雨愈大，沃甲澹糊糊，心情也快活。
+[0:00] lán nn̄g lâng chòe-tīn gia̍h tio̍h chi̍t ki sió hō͘-sòaⁿ
+[0:05] hō͘ lú tōa góa lâi chiàu-kò͘ lí lí lâi chiàu-kò͘ góa
+[0:10] sui-liân siang-lâng kiâⁿ sio-óa tú-tio̍h hong-hō͘ chiah-nī tōa
+[0:15] khám-khia̍t sió-lō͘ iū pháiⁿ kiâⁿ lán tio̍h sió-sim kiâⁿ
+[0:20] lí kah góa chòe-tīn gia̍h tio̍h chi̍t ki sió hō͘-sòaⁿ
+[0:25] hō͘ lú tōa ak kah tâm-kô͘-kô͘ sim-chêng iā khùiⁿ-oa̍h

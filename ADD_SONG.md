@@ -23,15 +23,15 @@ Playlist: PLca1AlwOy10o-paLGvYApojmyLtusmPCw
 ## Lyrics (POJ / Pe̍h-ōe-jī)
 
 [0:30] lán nn̄g lâng chòe-tīn gia̍h tio̍h chi̍t ki sió hō͘-sòaⁿ
-[0:35] lán nn̄g lâng chòe-tīn gia̍h tio̍h chi̍t ki sió hō͘-sòaⁿ | 咱兩人，做陣攑著一支小雨傘
-[0:41] hō͘ lú tōa góa lâi chiàu-kò͘ lí
+[0:35] hō͘ lú tōa góa lâi chiàu-kò͘ lí lí lâi chiàu-kò͘ góa
+[0:41] khám-khia̍t sió-lō͘ iū pháiⁿ kiâⁿ lán tio̍h sió-sim kiâⁿ
 ```
 
 Rules:
 - One line per POJ sentence, in order.
 - Tag format: `[M:SS]` or `[MM:SS]` — start time of that sentence.
 - The line displays until the next tag (or song end).
-- Optional ` | hanji` after the POJ adds a Hanji gloss in muted text.
+- Pure Pe̍h-ōe-jī (POJ) lyrics only (no Hanji glosses).
 - Keep `status: timestamps-needed` until you've added real times, then change to `status: done`.
 
 ## 2. Register the song
@@ -65,6 +65,6 @@ git push origin main
 
 The parser in `js/app.js` (`parseSongMd`) reads:
 - YAML front matter between `---` ... `---` (videoId, title, artist, duration).
-- Body lines matching `^[MM:SS] POJ text` or `^[MM:SS] POJ text | hanji`.
+- Body lines matching `^[MM:SS] POJ text`.
 
 No build step, no database — just static HTML/CSS/JS + markdown.

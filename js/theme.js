@@ -4,7 +4,6 @@
 (() => {
   const THEME_KEY = 'color-scheme';
   const SIZE_KEY = 'poj-lyric-size';
-  const HANJI_KEY = 'poj-show-hanji';
   const AUTOSCROLL_KEY = 'poj-autoscroll';
 
   const metaScheme = document.querySelector('meta[name="color-scheme"]');
@@ -64,29 +63,6 @@
     applyLyricSize(size);
   }
 
-  function getShowHanji() {
-    const val = safeGet(HANJI_KEY);
-    return val === null ? true : val === 'true';
-  }
-
-  function applyShowHanji(show) {
-    if (show) document.documentElement.removeAttribute('data-hide-hanji');
-    else document.documentElement.setAttribute('data-hide-hanji', 'true');
-
-    const cb = document.getElementById('prefShowHanji');
-    if (cb) cb.checked = show;
-    const quickBtn = document.getElementById('btnToggleHanji');
-    if (quickBtn) {
-      quickBtn.setAttribute('aria-pressed', String(show));
-      quickBtn.textContent = show ? 'Hanji: On' : 'Hanji: Off';
-    }
-  }
-
-  function setShowHanji(show) {
-    safeSet(HANJI_KEY, String(Boolean(show)));
-    applyShowHanji(Boolean(show));
-  }
-
   function getAutoScroll() {
     const val = safeGet(AUTOSCROLL_KEY);
     return val === null ? true : val === 'true';
@@ -131,8 +107,6 @@
 
   // Expose minimal API for app.js
   window.PehoejiPrefs = {
-    getShowHanji,
-    setShowHanji,
     getAutoScroll,
     setAutoScroll,
     getLyricSize,
@@ -144,7 +118,6 @@
   function init() {
     applyTheme(getStoredTheme());
     applyLyricSize(getLyricSize());
-    applyShowHanji(getShowHanji());
     applyAutoScroll(getAutoScroll());
 
     document.querySelectorAll('[data-theme-choice]').forEach((btn) => {
@@ -154,11 +127,6 @@
     document.querySelectorAll('[data-lyric-size-choice]').forEach((btn) => {
       btn.addEventListener('click', () => setLyricSize(btn.dataset.lyricSizeChoice));
     });
-
-    const hanjiCb = document.getElementById('prefShowHanji');
-    if (hanjiCb) {
-      hanjiCb.addEventListener('change', (e) => setShowHanji(e.target.checked));
-    }
 
     const autoScrollCb = document.getElementById('prefAutoScroll');
     if (autoScrollCb) {
@@ -172,7 +140,6 @@
     window.addEventListener('storage', (e) => {
       if (e.key === THEME_KEY) applyTheme(getStoredTheme());
       if (e.key === SIZE_KEY) applyLyricSize(getLyricSize());
-      if (e.key === HANJI_KEY) applyShowHanji(getShowHanji());
       if (e.key === AUTOSCROLL_KEY) applyAutoScroll(getAutoScroll());
     });
 

@@ -80,7 +80,6 @@ const $btnReplay = document.getElementById('btnReplayLine');
 const $btnNext = document.getElementById('btnNextLine');
 const $btnLoop = document.getElementById('btnLoopLine');
 const $btnReload = document.getElementById('btnReload');
-const $btnToggleHanji = document.getElementById('btnToggleHanji');
 
 const $playerFallback = document.getElementById('playerFallback');
 const $playerFallbackMsg = document.getElementById('playerFallbackMsg');
@@ -173,7 +172,6 @@ function parseSongMd(text) {
 
   const segs = [];
   const pojLines = [];
-  const hanjiLines = [];
 
   body.split(/\r?\n/).forEach((raw) => {
     const line = raw.trim();
@@ -184,17 +182,11 @@ function parseSongMd(text) {
     if (start === null) return;
 
     const rest = tsMatch[2];
-    let poj = rest;
-    let hanji = null;
     const pipe = rest.indexOf(' | ');
-    if (pipe > 0) {
-      poj = rest.slice(0, pipe).trim();
-      hanji = rest.slice(pipe + 3).trim() || null;
-    }
+    const poj = (pipe > 0 ? rest.slice(0, pipe) : rest).trim();
 
-    segs.push({ start, end: null, poj, hanji });
+    segs.push({ start, end: null, poj });
     pojLines.push(poj);
-    if (hanji) hanjiLines.push(hanji);
   });
 
   // Compute end timestamps (next strictly greater start time)
@@ -210,7 +202,6 @@ function parseSongMd(text) {
   }
 
   const pojText = pojLines.join(' ');
-  const hanjiText = hanjiLines.join(' ');
   const tokens = segmentPoJ(pojText);
   const normTokens = tokens.map((t) => normalize(t));
   const hasTimedLyrics = segs.some((s) => s.start > 0);
@@ -219,7 +210,6 @@ function parseSongMd(text) {
     front,
     segments: segs,
     pojText,
-    hanjiText,
     tokens,
     normTokens,
     hasTimedLyrics,
@@ -287,7 +277,6 @@ function searchSongs(query, tagFilter) {
       tagsNorm: normalize(meta.tags.join(' ')),
       pojNorm: '',
       pojLoose: '',
-      hanjiNorm: '',
       normTokens: [],
       segments: [],
     };
@@ -309,10 +298,6 @@ function searchSongs(query, tagFilter) {
         score = Math.max(score, 150 + Math.min(exactCount, 20) * 4);
       }
 
-      if (doc.hanjiNorm.includes(v)) {
-        score = Math.max(score, 145);
-      }
-
       if (doc.pojNorm.includes(v) || doc.pojLoose.includes(v)) {
         score = Math.max(score, 120);
       }
@@ -320,7 +305,7 @@ function searchSongs(query, tagFilter) {
 
     // Multi-word query across combined fields
     if (score === 0 && terms.length > 1) {
-      const combined = `${doc.titleNorm} ${doc.artistNorm} ${doc.tagsNorm} ${doc.pojLoose} ${doc.hanjiNorm}`;
+      const combined = `${doc.titleNorm} ${doc.artistNorm} ${doc.tagsNorm} ${doc.pojLoose}`;
       const allFound = terms.every((t) => combined.includes(t) || combined.includes(kplQueryToPoj(t)));
       if (allFound) score = 100;
     }
@@ -338,8 +323,7 @@ function searchSongs(query, tagFilter) {
         for (const seg of doc.segments) {
           const linePoj = normalize(seg.poj);
           const lineLoose = normalizeLoose(seg.poj);
-          const lineHan = normalize(seg.hanji || '');
-          if (variants.some((v) => linePoj.includes(v) || lineLoose.includes(v) || lineHan.includes(v))) {
+          if (variants.some((v) => linePoj.includes(v) || lineLoose.includes(v))) {
             matchLine = seg.poj;
             break;
           }
@@ -618,14 +602,6 @@ function renderLyrics(segs) {
     pojEl.appendChild(createHighlightedFragment(seg.poj, activeQuery));
     col.appendChild(pojEl);
 
-    if (seg.hanji) {
-      const hanEl = document.createElement('span');
-      hanEl.className = 'lyric-hanji';
-      hanEl.lang = 'zh-Hant-TW';
-      hanEl.appendChild(createHighlightedFragment(seg.hanji, activeQuery));
-      col.appendChild(hanEl);
-    }
-
     row.append(ts, col);
     row.addEventListener('click', () => {
       seekToLine(i, true);
@@ -731,7 +707,7 @@ async function loadSong(file, { autoplay = false } = {}) {
 
   try {
     let parsed;
-    if (searchIndex[file] && searchIndex[file].segments) {
+    if (searchIndex[file] && !searchIndex[file].fetchFailed && searchIndex[file].segments.length > 0) {
       parsed = searchIndex[file];
     } else {
       const res = await fetch(`songs/${file}.md`, { cache: 'no-cache' });
@@ -1059,13 +1035,6 @@ $btnReload.addEventListener('click', () => {
   if (currentSong) loadSong(currentSong.file, { autoplay: false });
 });
 
-$btnToggleHanji.addEventListener('click', () => {
-  if (!window.PehoejiPrefs) return;
-  const next = !window.PehoejiPrefs.getShowHanji();
-  window.PehoejiPrefs.setShowHanji(next);
-  announce(next ? 'Hanji gloss shown' : 'Hanji gloss hidden');
-});
-
 // Double-click or Alt-click on any lyric line inspects the clicked POJ word
 $lyrics.addEventListener('dblclick', (e) => {
   const row = e.target.closest('.lyric-row');
@@ -1105,9 +1074,6 @@ document.addEventListener('keydown', (e) => {
   } else if (e.key === 'l' || e.key === 'L') {
     e.preventDefault();
     $btnLoop.click();
-  } else if (e.key === 'h' || e.key === 'H') {
-    e.preventDefault();
-    $btnToggleHanji.click();
   }
 });
 
@@ -1173,14 +1139,13 @@ async function buildSearchIndex() {
         tagsNorm: normalize(s.tags.join(' ')),
         pojNorm: normalize(parsed.pojText),
         pojLoose: normalizeLoose(parsed.pojText),
-        hanjiNorm: normalize(parsed.hanjiText),
       };
     } catch (_) {
       searchIndex[s.file] = {
         front: {},
         segments: [],
+        fetchFailed: true,
         pojText: '',
-        hanjiText: '',
         tokens: [],
         normTokens: [],
         hasTimedLyrics: false,
@@ -1189,7 +1154,6 @@ async function buildSearchIndex() {
         tagsNorm: normalize(s.tags.join(' ')),
         pojNorm: '',
         pojLoose: '',
-        hanjiNorm: '',
       };
     }
   });

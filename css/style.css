@@ -1272,18 +1272,6 @@ a:hover {
   font-weight: 700;
 }
 
-.lyric-hanji {
-  font-family: var(--font-hanji);
-  font-size: var(--lyric-hanji-size);
-  line-height: 1.5;
-  color: var(--ink-secondary);
-  word-break: break-word;
-}
-
-html[data-hide-hanji="true"] .lyric-hanji {
-  display: none;
-}
-
 .poj-token {
   border-radius: 3px;
   padding-inline: 1px;

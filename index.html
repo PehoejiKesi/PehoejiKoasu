@@ -14,19 +14,16 @@
       if (sz === 'sm' || sz === 'lg') {
         document.documentElement.setAttribute('data-lyric-size', sz);
       }
-      if (localStorage.getItem('poj-show-hanji') === 'false') {
-        document.documentElement.setAttribute('data-hide-hanji', 'true');
-      }
     } catch (_) {}
   </script>
   <title>Pehoeji Koasu — Taigi Pe̍h-ōe-jī Song Lyrics</title>
-  <meta name="description" content="Sing and learn Taigi with time-coded Pe̍h-ōe-jī (POJ) song lyrics, optional Hanji glosses, and a searchable vocabulary wall synced to YouTube cover performances.">
+  <meta name="description" content="Sing and learn Taigi with time-coded Pe̍h-ōe-jī (POJ) song lyrics and a searchable vocabulary wall synced to YouTube cover performances.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Unified POJ Gentium Plus subset (keeps U+030D, U+0358, U+207F, U+0131 & all tones in one WOFF2 per weight) -->
   <link href="https://fonts.googleapis.com/css2?family=Gentium+Plus:ital,wght@0,400;0,700;1,400&display=swap&text=%20%21%22%23%26%27%28%29%2B%2C-.%2F0123456789%3A%3B%3D%3FABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5D_%60abcdefghijklmnopqrstuvwxyz%7C~%C2%B7%C3%80%C3%81%C3%82%C3%88%C3%89%C3%8A%C3%8C%C3%8D%C3%8E%C3%92%C3%93%C3%94%C3%99%C3%9A%C3%9B%C3%A0%C3%A1%C3%A2%C3%A8%C3%A9%C3%AA%C3%AC%C3%AD%C3%AE%C3%B2%C3%B3%C3%B4%C3%B9%C3%BA%C3%BB%C4%80%C4%81%C4%92%C4%93%C4%AA%C4%AB%C4%B1%C5%83%C5%84%C5%8C%C5%8D%C5%AA%C5%AB%C7%B8%C7%B9%CC%80%CC%81%CC%82%CC%84%CC%86%CC%8D%CD%98%E1%B8%BE%E1%B8%BF%E2%80%93%E2%80%94%E2%80%98%E2%80%99%E2%80%9C%E2%80%9D%E2%80%A2%E2%81%BF" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
   <a href="#songTitle" class="skip-link visually-hidden">Skip to song player</a>
@@ -85,7 +82,7 @@
         </div>
 
         <div class="search-field">
-          <label for="songSearch" class="visually-hidden">Search songs by title, artist, tag, Hanji, or POJ lyrics</label>
+          <label for="songSearch" class="visually-hidden">Search songs by title, artist, tag, or POJ lyrics</label>
           <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -95,7 +92,7 @@
             name="q"
             type="search"
             class="search-input"
-            placeholder="Search title, artist, POJ, Hanji…"
+            placeholder="Search title, artist, or POJ lyrics…"
             autocomplete="off"
             spellcheck="false"
           >
@@ -123,7 +120,6 @@
         </div>
 
         <div class="stage-quick-actions">
-          <button type="button" id="btnToggleHanji" class="pill-toggle" aria-pressed="true">Hanji: On</button>
           <button type="button" id="btnReload" class="icon-btn" aria-label="Reload current song" title="Reload song">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="23 4 23 10 17 10"></polyline>
@@ -151,7 +147,7 @@
           <button type="button" id="btnLoopLine" class="ctrl-btn" aria-pressed="false" disabled>Loop line</button>
 
           <div class="transport-readout">
-            <span class="shortcut-hint">Space play / ← → lines / L loop / H Hanji</span>
+            <span class="shortcut-hint">Space play / ← → lines / L loop</span>
             <span id="timeReadout" class="num">0:00</span>
           </div>
         </div>
@@ -230,14 +226,6 @@
       </div>
 
       <div class="pref-group">
-        <label class="pref-switch-row" for="prefShowHanji">
-          <span>
-            <strong class="pref-label">Show Hanji gloss</strong>
-            <span class="pref-hint" style="display:block;">Hide Hanji to practice reading pure <span class="poj">Pe̍h-ōe-jī</span>.</span>
-          </span>
-          <input type="checkbox" id="prefShowHanji" checked>
-        </label>
-
         <label class="pref-switch-row" for="prefAutoScroll">
           <span>
             <strong class="pref-label">Auto-scroll active line</strong>
@@ -260,7 +248,7 @@
         <span class="poj">Pe̍h-ōe-jī Koa-sû</span> is a static site powered by Markdown song files in <code>songs/</code>.
       </p>
       <ol class="guide-steps">
-        <li>Create <code>songs/&lt;slug&gt;.md</code> with YAML front matter (<code>videoId</code>, <code>title</code>, <code>artist</code>, <code>duration</code>) and <code>[M:SS] POJ | Hanji</code> lyric lines.</li>
+        <li>Create <code>songs/&lt;slug&gt;.md</code> with YAML front matter (<code>videoId</code>, <code>title</code>, <code>artist</code>, <code>duration</code>) and <code>[M:SS] POJ</code> lyric lines.</li>
         <li>Register the song entry in <code>js/app.js</code> under <code>SONGS</code>.</li>
         <li>Run <code>python3 scripts/build_words.py</code> to refresh the Word Wall index (<code>data/words.json</code>).</li>
         <li>Commit and push to <code>main</code> — GitHub Pages publishes automatically.</li>
@@ -273,15 +261,15 @@ duration: 163
 status: done
 ---
 
-[0:00] lán nn̄g lâng chòe-tīn gia̍h tio̍h chi̍t ki sió hō͘-sòaⁿ | 咱兩人，做陣攑著一支小雨傘
-[0:05] hō͘ lú tōa góa lâi chiàu-kò͘ lí | 雨愈大我來照顧你</code></pre>
+[0:00] lán nn̄g lâng chòe-tīn gia̍h tio̍h chi̍t ki sió hō͘-sòaⁿ
+[0:05] hō͘ lú tōa góa lâi chiàu-kò͘ lí</code></pre>
       <div>
         <a href="ADD_SONG.md" target="_blank" rel="noopener noreferrer">View full ADD_SONG.md source</a>
       </div>
     </div>
   </dialog>
 
-  <script src="js/theme.js?v=4"></script>
-  <script src="js/app.js?v=4"></script>
+  <script src="js/theme.js?v=5"></script>
+  <script src="js/app.js?v=5"></script>
 </body>
 </html>
