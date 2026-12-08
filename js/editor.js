@@ -37,7 +37,7 @@
   const $titleInput = document.getElementById('edTitleInput');
   const $artistInput = document.getElementById('edArtistInput');
   const $coverArtistsInput = document.getElementById('edCoverArtistsInput');
-  const $slugInput = document.getElementById('edSlugInput');
+  const $songIdInput = document.getElementById('edSongIdInput');
   const $durationInput = document.getElementById('edDurationInput');
   const $draftBadge = document.getElementById('edDraftBadge');
 
@@ -108,21 +108,30 @@
     if (!val) return '';
     if (/^[A-Za-z0-9_-]{11}$/.test(val)) return val;
     try {
-      const u = new URL(val);
-      if (u.hostname.includes('youtu.be')) {
-        const id = u.pathname.replace(/^\/+/, '').split('/')[0];
-        if (/^[A-Za-z0-9_-]{11}$/.test(id)) return id;
+      const url = new URL(val.includes('://') ? val : `https://${val}`);
+      if (!['http:', 'https:'].includes(url.protocol)) return '';
+      const [, page, pathId] = url.pathname.split('/');
+      let id = '';
+      if (url.hostname === 'youtu.be') {
+        id = page;
+      } else if (/(^|\.)youtube\.com$/.test(url.hostname)) {
+        if (page === 'watch') id = url.searchParams.get('v');
+        else if (['embed', 'shorts', 'live', 'v'].includes(page)) id = pathId;
+      } else if (/(^|\.)youtube-nocookie\.com$/.test(url.hostname) && page === 'embed') {
+        id = pathId;
       }
-      const v = u.searchParams.get('v');
-      if (v && /^[A-Za-z0-9_-]{11}$/.test(v)) return v;
-      const parts = u.pathname.split('/').filter(Boolean);
-      const embedIdx = parts.findIndex((p) => p === 'embed' || p === 'shorts' || p === 'live');
-      if (embedIdx >= 0 && parts[embedIdx + 1] && /^[A-Za-z0-9_-]{11}$/.test(parts[embedIdx + 1])) {
-        return parts[embedIdx + 1];
-      }
+      return /^[A-Za-z0-9_-]{11}$/.test(id ?? '') ? id : '';
     } catch (_) {}
-    const m = val.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
-    return m ? m[1] : '';
+    return '';
+  }
+
+  function youtubeSongId(videoId) {
+    return videoId ? `yt-${videoId}` : '';
+  }
+
+  function updateNewSongId() {
+    $songIdInput.value = youtubeSongId(extractYouTubeId($youtubeInput.value));
+    refreshOutputs();
   }
 
   function capitalizePojLine(line) {
@@ -131,16 +140,6 @@
       const nfd = cluster.normalize('NFD');
       return (nfd[0].toUpperCase() + nfd.slice(1)).normalize('NFC');
     });
-  }
-
-  function sanitizeSlug(raw) {
-    return String(raw || '')
-      .trim()
-      .toLowerCase()
-      .replace(/\.md$/, '')
-      .replace(/[^a-z0-9-]+/g, '-')
-      .replace(/-+/g, '-')
-      .replace(/^-|-$/g, '');
   }
 
   function parseSongMd(text) {
@@ -273,10 +272,10 @@
   }
 
   function generateWordJson() {
-    const slug = sanitizeSlug($slugInput.value);
+    const songId = $songIdInput.value;
     const videoId = extractYouTubeId($youtubeInput.value);
     return `${JSON.stringify({
-      slug,
+      songId,
       videoId,
       mode: 'word',
       lines: wordLines,
@@ -289,19 +288,44 @@
 
   function generateCatalogSnippet() {
     const videoId = extractYouTubeId($youtubeInput.value);
-    const slug = sanitizeSlug($slugInput.value);
+    const songId = $songIdInput.value;
     const title = $titleInput.value.trim().replace(/'/g, "\\'");
     const artist = $artistInput.value.trim().replace(/'/g, "\\'");
     const duration = Math.max(0, Math.round(Number($durationInput.value) || 0));
-    return `  { id: '${videoId}', file: '${slug}', title: '${title}', artist: '${artist}', duration: ${duration} },`;
+    return `  { id: '${songId}', videoId: '${videoId}', title: '${title}', artist: '${artist}', duration: ${duration} },`;
   }
 
   // ============================================================
   // Draft Persistence (localStorage)
   // ============================================================
   function draftKey() {
-    const slug = mode === 'edit' ? ($songSelect.value || 'unknown') : 'new-song';
-    return `poj-editor-draft:${mode}:${slug}`;
+    const songId = mode === 'edit' ? ($songSelect.value || 'unknown') : 'new-song';
+    return `poj-editor-draft:${mode}:${songId}`;
+  }
+
+  function readDraft() {
+    const key = draftKey();
+    const saved = localStorage.getItem(key);
+    if (saved || mode !== 'edit') return saved;
+
+    // Older edit drafts used the old filename or hash in the key.
+    const prefix = 'poj-editor-draft:edit:';
+    const videoId = extractYouTubeId(originalSnapshot.youtube);
+    for (const oldKey of Object.keys(localStorage)) {
+      if (!oldKey.startsWith(prefix) || oldKey.startsWith(prefix + 'yt-')) continue;
+      const draft = localStorage.getItem(oldKey);
+      let parsed;
+      try {
+        parsed = JSON.parse(draft);
+      } catch (_) {
+        continue;
+      }
+      if (extractYouTubeId(parsed?.youtube) !== videoId) continue;
+      localStorage.setItem(key, draft);
+      localStorage.removeItem(oldKey);
+      return draft;
+    }
+    return null;
   }
 
   function saveDraft() {
@@ -311,7 +335,6 @@
         title: $titleInput.value,
         artist: $artistInput.value,
         coverArtists: $coverArtistsInput.value,
-        slug: $slugInput.value,
         duration: $durationInput.value,
         lines,
         wordLines,
@@ -323,14 +346,14 @@
 
   function loadDraft() {
     try {
-      const raw = localStorage.getItem(draftKey());
+      const raw = readDraft();
       if (!raw) return false;
       const d = JSON.parse(raw);
-      $youtubeInput.value = d.youtube || '';
+      $youtubeInput.value = mode === 'edit' ? originalSnapshot.youtube : (d.youtube || '');
       $titleInput.value = d.title || '';
       $artistInput.value = d.artist || '';
       $coverArtistsInput.value = d.coverArtists ?? originalSnapshot?.coverArtists ?? '';
-      $slugInput.value = d.slug || '';
+      $songIdInput.value = mode === 'edit' ? originalSnapshot.songId : '';
       $durationInput.value = d.duration || '';
       lines = Array.isArray(d.lines) && d.lines.length ? d.lines : [{ start: 0, poj: '' }];
       wordLines = Array.isArray(d.wordLines) ? d.wordLines : [];
@@ -363,8 +386,9 @@
     const titleOk = Boolean($titleInput.value.trim() && $artistInput.value.trim());
     const videoId = extractYouTubeId($youtubeInput.value);
     const videoOk = /^[A-Za-z0-9_-]{11}$/.test(videoId);
-    const slug = sanitizeSlug($slugInput.value);
-    const slugOk = /^[a-z0-9][a-z0-9-]*$/.test(slug);
+    const songId = $songIdInput.value;
+    const duplicateSongId = mode === 'new' && SONGS.some((song) => song.id === songId);
+    const songIdOk = videoOk && songId === youtubeSongId(videoId) && !duplicateSongId;
     const cleanLines = lines.filter((l) => l.poj.trim());
     const linesOk = cleanLines.length > 0;
     // Require real per-sentence timecodes (at least progressing timestamps when >1 line)
@@ -381,14 +405,15 @@
     return {
       titleOk,
       videoOk,
-      slugOk,
+      songIdOk,
+      duplicateSongId,
       linesOk,
       timedOk,
       orderOk,
       lineCount: cleanLines.length,
       videoId,
-      slug,
-      ready: titleOk && videoOk && slugOk && linesOk && timedOk && orderOk,
+      songId,
+      ready: titleOk && videoOk && songIdOk && linesOk && timedOk && orderOk,
     };
   }
 
@@ -402,11 +427,14 @@
     const checks = [
       { ok: v.titleOk, text: tr('edCheckTitle') },
       { ok: v.videoOk, text: tr('edCheckVideo') },
-      { ok: v.slugOk, text: tr('edCheckSlug') },
+      { ok: v.songIdOk, text: tr(v.duplicateSongId ? 'edSongIdDuplicate' : 'edCheckSongId') },
       isWord
         ? { ok: wordTotal > 0, text: tr('edWordCheckLines', { lines: wordLines.length, words: wordTotal }) }
         : { ok: v.linesOk, text: tr('edCheckLines', { count: v.lineCount }) },
     ];
+    $btnCopyCatalog.disabled = !v.songIdOk;
+    $btnDownloadMd.disabled = mode === 'new' && !v.songIdOk;
+    $btnCopyMd.disabled = mode === 'new' && isWord && !v.songIdOk;
     if (!isWord) {
       checks.push({ ok: v.timedOk, text: v.timedOk ? tr('edCheckTimed') : tr('edCheckTimedWarn') });
       checks.push({ ok: v.orderOk, text: v.orderOk ? tr('edCheckOrder') : tr('edCheckOrderWarn') });
@@ -718,14 +746,14 @@
     clearStatus();
 
     if (timecodeLayer === 'word') {
-      const slug = sanitizeSlug($slugInput.value);
-      const meta = SONGS.find((s) => s.file === slug);
+      const songId = $songIdInput.value;
+      const meta = SONGS.find((s) => s.id === songId);
       wordHasExactFile = Boolean(meta && meta.wordTiming);
 
       if (!wordLines.length) {
         if (wordHasExactFile) {
           try {
-            const res = await fetch(`songs-words/${slug}.json`, { cache: 'no-cache' });
+            const res = await fetch(`songs-words/${songId}.json`, { cache: 'no-cache' });
             if (res.ok) {
               const data = await res.json();
               if (Array.isArray(data.lines) && data.lines.length) {
@@ -942,30 +970,35 @@
     $songSelect.innerHTML = '';
     SONGS.forEach((s, idx) => {
       const opt = document.createElement('option');
-      opt.value = s.file;
+      opt.value = s.id;
       opt.textContent = `${idx + 1}. ${s.title} — ${s.artist}`;
       $songSelect.appendChild(opt);
     });
   }
 
-  async function loadExistingSong(slug, { ignoreDraft = false } = {}) {
-    const meta = SONGS.find((s) => s.file === slug) || SONGS[0];
+  async function loadExistingSong(songId, { ignoreDraft = false } = {}) {
+    const meta = SONGS.find((s) => s.id === songId) || SONGS[0];
     if (!meta) return;
-    $songSelect.value = meta.file;
+    $songSelect.value = meta.id;
     clearStatus();
 
     try {
-      const res = await fetch(`songs/${meta.file}.md`, { cache: 'no-cache' });
+      const res = await fetch(`songs/${meta.id}.md`, { cache: 'no-cache' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const text = await res.text();
+      if (mode !== 'edit' || $songSelect.value !== meta.id) return;
       const parsed = parseSongMd(text);
+      const url = new URL(window.location.href);
+      url.searchParams.delete('mode');
+      url.searchParams.set('song', meta.id);
+      window.history.replaceState(null, '', url);
 
       originalSnapshot = {
-        youtube: parsed.front.videoId || meta.id,
+        youtube: parsed.front.videoId || meta.videoId,
         title: parsed.front.title || meta.title,
         artist: parsed.front.artist || meta.artist,
         coverArtists: window.PEHOEJI_PARSE_COVER_ARTISTS(parsed.front.coverArtists).join(', '),
-        slug: meta.file,
+        songId: meta.id,
         duration: String(parsed.front.duration || meta.duration || ''),
         lines: parsed.lines.length ? parsed.lines : [{ start: 0, poj: '' }],
       };
@@ -976,7 +1009,7 @@
         $titleInput.value = originalSnapshot.title;
         $artistInput.value = originalSnapshot.artist;
         $coverArtistsInput.value = originalSnapshot.coverArtists;
-        $slugInput.value = originalSnapshot.slug;
+        $songIdInput.value = originalSnapshot.songId;
         $durationInput.value = originalSnapshot.duration;
         lines = originalSnapshot.lines.map((l) => ({ ...l }));
         wordLines = [];
@@ -999,19 +1032,25 @@
     }
   }
 
-  function setMode(nextMode, { targetSlug = null } = {}) {
+  function setMode(nextMode, { targetSongId = null } = {}) {
     mode = nextMode === 'new' ? 'new' : 'edit';
     $btnModeEdit.setAttribute('aria-pressed', String(mode === 'edit'));
     $btnModeNew.setAttribute('aria-pressed', String(mode === 'new'));
     $songPickerWrap.hidden = mode !== 'edit';
-    $slugInput.readOnly = mode === 'edit';
+    $youtubeInput.readOnly = mode === 'edit';
     $btnRevert.hidden = mode !== 'edit';
     clearStatus();
 
     if (mode === 'edit') {
-      const slug = targetSlug || $songSelect.value || (SONGS[0] && SONGS[0].file);
-      loadExistingSong(slug);
+      $songIdInput.value = '';
+      refreshOutputs();
+      const songId = targetSongId || $songSelect.value || (SONGS[0] && SONGS[0].id);
+      loadExistingSong(songId);
     } else {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('song');
+      url.searchParams.set('mode', 'new');
+      window.history.replaceState(null, '', url);
       originalSnapshot = null;
       const restored = loadDraft();
       if (!restored) {
@@ -1019,7 +1058,7 @@
         $titleInput.value = '';
         $artistInput.value = '';
         $coverArtistsInput.value = '';
-        $slugInput.value = '';
+        $songIdInput.value = '';
         $durationInput.value = '';
         lines = [{ start: 0, poj: '' }];
         wordLines = [];
@@ -1031,9 +1070,8 @@
       if (viewTab === 'bulk') $bulkTextarea.value = linesToBulkText(lines);
       if (timecodeLayer === 'word') {
         setTimecodeLayer('word');
-      } else {
-        refreshOutputs();
       }
+      updateNewSongId();
       const vid = extractYouTubeId($youtubeInput.value);
       if (vid) loadPreviewVideo(vid);
     }
@@ -1063,12 +1101,12 @@
       const jsonStr = generateWordJson();
       await copyText(jsonStr);
       if (wordHasExactFile) {
-        const editUrl = `https://github.com/${REPO}/edit/main/songs-words/${encodeURIComponent(v.slug)}.json`;
+        const editUrl = `https://github.com/${REPO}/edit/main/songs-words/${encodeURIComponent(v.songId)}.json`;
         window.open(editUrl, '_blank', 'noopener,noreferrer');
         showStatus(tr('edWordStatusCopiedEdit'));
       } else {
-        const commitMsg = `Add word timecodes for ${$titleInput.value.trim()} (${v.slug})`;
-        const base = `https://github.com/${REPO}/new/main/songs-words?filename=${encodeURIComponent(`${v.slug}.json`)}&message=${encodeURIComponent(commitMsg)}`;
+        const commitMsg = `Add word timecodes for ${$titleInput.value.trim()} (${v.songId})`;
+        const base = `https://github.com/${REPO}/new/main/songs-words?filename=${encodeURIComponent(`${v.songId}.json`)}&message=${encodeURIComponent(commitMsg)}`;
         const fullUrl = `${base}&value=${encodeURIComponent(jsonStr)}`;
         window.open(fullUrl.length <= 7500 ? fullUrl : base, '_blank', 'noopener,noreferrer');
         showStatus(tr('edWordStatusOpenedNew'));
@@ -1080,12 +1118,12 @@
     await copyText(md);
 
     if (mode === 'edit') {
-      const editUrl = `https://github.com/${REPO}/edit/main/songs/${encodeURIComponent(v.slug)}.md`;
+      const editUrl = `https://github.com/${REPO}/edit/main/songs/${encodeURIComponent(v.songId)}.md`;
       window.open(editUrl, '_blank', 'noopener,noreferrer');
       showStatus(tr('edStatusCopiedEdit'));
     } else {
-      const commitMsg = tr('edCommitMsgNew', { title: $titleInput.value.trim(), slug: v.slug });
-      const base = `https://github.com/${REPO}/new/main/songs?filename=${encodeURIComponent(`${v.slug}.md`)}&message=${encodeURIComponent(commitMsg)}`;
+      const commitMsg = tr('edCommitMsgNew', { title: $titleInput.value.trim(), songId: v.songId });
+      const base = `https://github.com/${REPO}/new/main/songs?filename=${encodeURIComponent(`${v.songId}.md`)}&message=${encodeURIComponent(commitMsg)}`;
       const fullUrl = `${base}&value=${encodeURIComponent(md)}`;
       window.open(fullUrl.length <= 7500 ? fullUrl : base, '_blank', 'noopener,noreferrer');
       showStatus(tr('edStatusOpenedNew'));
@@ -1106,7 +1144,7 @@
 
   $btnDownloadMd.addEventListener('click', () => {
     if (viewTab === 'bulk') setViewTab('lines');
-    const slug = sanitizeSlug($slugInput.value) || 'taigi-song';
+    const songId = $songIdInput.value || 'taigi-song';
     const isWord = timecodeLayer === 'word';
     const content = isWord ? generateWordJson() : generateMarkdown();
     const mime = isWord ? 'application/json;charset=utf-8' : 'text/markdown;charset=utf-8';
@@ -1115,7 +1153,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${slug}.${ext}`;
+    a.download = `${songId}.${ext}`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -1134,9 +1172,9 @@
     let body;
     if (timecodeLayer === 'word') {
       const jsonStr = generateWordJson().trim();
-      issueTitle = `[Word Timecodes] ${titleStr} (${v.slug})`;
+      issueTitle = `[Word Timecodes] ${titleStr} (${v.songId})`;
       body = [
-        `### Word timecode data \`songs-words/${v.slug}.json\``,
+        `### Word timecode data \`songs-words/${v.songId}.json\``,
         '',
         '```json',
         jsonStr,
@@ -1145,10 +1183,10 @@
     } else {
       const md = generateMarkdown();
       issueTitle = mode === 'edit'
-        ? `[Edit Song] ${titleStr} (${v.slug})`
-        : `[New Song] ${titleStr} (${v.slug})`;
+        ? `[Edit Song] ${titleStr} (${v.songId})`
+        : `[New Song] ${titleStr} (${v.songId})`;
       const parts = [
-        mode === 'edit' ? `### Update \`songs/${v.slug}.md\`` : `### New song \`songs/${v.slug}.md\``,
+        mode === 'edit' ? `### Update \`songs/${v.songId}.md\`` : `### New song \`songs/${v.songId}.md\``,
         '',
       ];
       if (mode === 'new') {
@@ -1182,13 +1220,18 @@
       return;
     }
     clearStatus();
-    $youtubeInput.value = id;
     loadPreviewVideo(id);
     saveDraft();
     refreshOutputs();
   });
 
-  [$youtubeInput, $titleInput, $artistInput, $coverArtistsInput, $slugInput, $durationInput].forEach((input) => {
+  $youtubeInput.addEventListener('input', () => {
+    if (mode === 'new') updateNewSongId();
+    else refreshOutputs();
+    saveDraft();
+  });
+
+  [$titleInput, $artistInput, $coverArtistsInput, $durationInput].forEach((input) => {
     input.addEventListener('input', () => {
       saveDraft();
       refreshOutputs();
@@ -1281,7 +1324,7 @@
       $titleInput.value = '';
       $artistInput.value = '';
       $coverArtistsInput.value = '';
-      $slugInput.value = '';
+      $songIdInput.value = '';
       $durationInput.value = '';
       lines = [{ start: 0, poj: '' }];
       renderLinesEditor();
@@ -1330,8 +1373,8 @@
 
     if (paramMode === 'new') {
       setMode('new');
-    } else if (paramSong && SONGS.some((s) => s.file === paramSong)) {
-      setMode('edit', { targetSlug: paramSong });
+    } else if (paramSong && SONGS.some((s) => s.id === paramSong)) {
+      setMode('edit', { targetSongId: paramSong });
     } else {
       setMode('edit');
     }

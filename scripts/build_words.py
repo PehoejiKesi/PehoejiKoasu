@@ -2,7 +2,7 @@
 """
 build_words.py
 
-Parse every songs/<slug>.md, segment the POJ lyric lines into words,
+Parse every songs/<song-id>.md, segment the POJ lyric lines into words,
 count frequencies, and write data/words.json.
 
 POJ (Pe̍h-ōe-jī) is Latin-based with spaces between words, so we split on
@@ -80,7 +80,7 @@ def main():
     for fname in sorted(os.listdir(SONG_DIR)):
         if not fname.endswith(".md"):
             continue
-        slug = fname[:-3]
+        song_id = fname[:-3]
         path = os.path.join(SONG_DIR, fname)
         with open(path, encoding="utf-8") as f:
             text = f.read()
@@ -88,7 +88,7 @@ def main():
         for line in lines:
             for tok in segment(line):
                 counter[tok] += 1
-                word_songs[tok].add(slug)
+                word_songs[tok].add(song_id)
         song_count += 1
 
     words = [

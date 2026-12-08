@@ -31,7 +31,7 @@ Playlist: PLca1AlwOy10o-paLGvYApojmyLtusmPCw. Every line below was fetched from 
 
 ## 1. 《無字的情批》 — 黃乙玲
 
-Repo file: `songs/wu-zi-de-qing-pi.md` · cover video: https://www.youtube.com/watch?v=Jb3z-jMUdBk
+Repo file: `songs/yt-Jb3z-jMUdBk.md` · cover video: https://www.youtube.com/watch?v=Jb3z-jMUdBk
 
 ### Primary source: Collection of Taiwanese Song Lyrics (taiwanesedivo.blogspot.com)
 
@@ -58,7 +58,7 @@ i kóng chêng-lîn beh ài bô ióng-khì chiah lâi iōng lī phiàn hun-khui 
 
 ## 2. 《浪流連》 — 茄子蛋 Eggplant Egg
 
-Repo file: `songs/waves-wandering.md` · cover video: https://www.youtube.com/watch?v=Yab1kdVR8KE
+Repo file: `songs/yt-Yab1kdVR8KE.md` · cover video: https://www.youtube.com/watch?v=Yab1kdVR8KE
 
 ### Primary source: cover video's own description (performer-posted lyrics)
 
@@ -114,7 +114,7 @@ hit-tang-chūn góa í-keng tòng-chòe, chit sè-kài góa chá tiō í-kēng k
 
 ## 3. 《人生的歌》 — 黃乙玲 ft. Bruce
 
-Repo file: `songs/song-of-life.md` · cover video: https://www.youtube.com/watch?v=DeDYZk992Lg
+Repo file: `songs/yt-DeDYZk992Lg.md` · cover video: https://www.youtube.com/watch?v=DeDYZk992Lg
 
 ### Primary source: cover video's own description (performer-posted lyrics)
 
@@ -171,7 +171,7 @@ in-ūi lí mā chai, lán éng-oán, ūi pa̍t-lâng teh oa̍h | 因為你嘛知
 
 ## 4. 《必巡》 — 曾瑋中
 
-Repo file: `songs/rift.md` · cover video: https://www.youtube.com/watch?v=pFcTW7j1K0E
+Repo file: `songs/yt-pFcTW7j1K0E.md` · cover video: https://www.youtube.com/watch?v=pFcTW7j1K0E
 
 ### Primary source: viewer comment on the cover video
 
@@ -197,7 +197,7 @@ chiong góa lêng-hûn, tûi kah pit-sûn, góa iá bô hiō-hóe | 將我靈魂
 
 ## 5. 《落雨聲》 — 江蕙
 
-Repo file: `songs/sound-of-rainfall.md` · cover video: https://www.youtube.com/watch?v=y1yEIgpq7GY
+Repo file: `songs/yt-y1yEIgpq7GY.md` · cover video: https://www.youtube.com/watch?v=y1yEIgpq7GY
 
 ### Primary source: 歌詞正字 kuasu.tgb.org.tw (李江却台語文教基金會), Wayback Machine copy
 
@@ -277,7 +277,7 @@ khàu chhut siaⁿ bô lâng sioh-miā-miā | 哭出聲無人惜命命。
 
 ## 6. 《心狠手辣》 — 江蕙
 
-Repo file: `songs/ruthless.md` · cover video: https://www.youtube.com/watch?v=hsqdQa_fUzY
+Repo file: `songs/yt-hsqdQa_fUzY.md` · cover video: https://www.youtube.com/watch?v=hsqdQa_fUzY
 
 ### Primary source: cover video's own description (performer-posted lyrics)
 
@@ -310,14 +310,14 @@ ba̍k-sái nā-sī lâu ta | 目屎若是流乾
 
 ## 7. 《請你保重》 — 施文彬+秀蘭瑪雅
 
-Repo file: `songs/please-take-care.md` · cover video: https://www.youtube.com/watch?v=z4HoPNWrmRY
+Repo file: `songs/yt-z4HoPNWrmRY.md` · cover video: https://www.youtube.com/watch?v=z4HoPNWrmRY
 
 **NOT FOUND** — no Roman Orthography lyrics located in any source checked.
 
 
 ## 8. 《愛你無條件》 — 黃乙玲
 
-Repo file: `songs/no-reason-to-love.md` · cover video: https://www.youtube.com/watch?v=lWpzoG_r9Xc
+Repo file: `songs/yt-lWpzoG_r9Xc.md` · cover video: https://www.youtube.com/watch?v=lWpzoG_r9Xc
 
 ### Primary source: cover video's own description (performer-posted lyrics)
 
@@ -344,7 +344,7 @@ ná kam ba̍k-chiu kim-kim, khòaⁿ lí khì ài pa̍t-lâng | 那甘目周金�
 
 ## 9. 《愛情的限時批》 — 伍佰&萬芳
 
-Repo file: `songs/express-love-letter.md` · cover video: https://www.youtube.com/watch?v=PaAQlKhJbH4
+Repo file: `songs/yt-PaAQlKhJbH4.md` · cover video: https://www.youtube.com/watch?v=PaAQlKhJbH4
 
 ### Primary source: cover video's own description (performer-posted lyrics)
 
@@ -370,7 +370,7 @@ hō͘ góa tūi-lo̍h lí bô piⁿ ê chêng-hái
 
 ## 10. 《阿嬤的話》 — 蕭煌奇
 
-Repo file: `songs/grandmas-words.md` · cover video: https://www.youtube.com/watch?v=FgsSsyIETTk
+Repo file: `songs/yt-FgsSsyIETTk.md` · cover video: https://www.youtube.com/watch?v=FgsSsyIETTk
 
 ### Primary source: cover video's own subtitle track (timed, performer-posted)
 
@@ -458,7 +458,7 @@ chò lí éng-oán ê sun-á koh kiò lí chi̍t-siaⁿ a-má | 作妳永遠的�
 
 ## 11. 《夢中的情話》 — 江蕙、阿杜 ft. Bruce
 
-Repo file: `songs/dream-love-words.md` · cover video: https://www.youtube.com/watch?v=YnpsrgZS4FQ
+Repo file: `songs/yt-YnpsrgZS4FQ.md` · cover video: https://www.youtube.com/watch?v=YnpsrgZS4FQ
 
 ### Primary source: 歌詞正字 kuasu.tgb.org.tw (李江却台語文教基金會), Wayback Machine copy
 
@@ -507,7 +507,7 @@ kám-siā thiⁿ ê sêng-choân thé-hōe hō͘ lán ū chi̍t pái siong-ài �
 
 ## 12. 《憂愁》 — 小安 ft. Morris+黃丞
 
-Repo file: `songs/you-chou.md` · cover video: https://www.youtube.com/watch?v=N0_1iFy91bc
+Repo file: `songs/yt-N0_1iFy91bc.md` · cover video: https://www.youtube.com/watch?v=N0_1iFy91bc
 
 ### Primary source: cover video's own description (performer-posted lyrics)
 
@@ -544,7 +544,7 @@ góa ài tio̍h lí | 我愛着汝
 
 ## 13. 《愛到才知痛》 — 黃乙玲
 
-Repo file: `songs/love-hurts.md` · cover video: https://www.youtube.com/watch?v=wCRJwwxFNNY
+Repo file: `songs/yt-wCRJwwxFNNY.md` · cover video: https://www.youtube.com/watch?v=wCRJwwxFNNY
 
 ### Primary source: Collection of Taiwanese Song Lyrics (taiwanesedivo.blogspot.com)
 
@@ -574,7 +574,7 @@ tán pa̍t-lâng tùi-thāi lí tio̍h chhin-chhiūⁿ lí tùi góa | 等別人
 
 ## 14. 《愛到無命不知驚》 — 王識賢
 
-Repo file: `songs/nothing-can-stop.md` · cover video: https://www.youtube.com/watch?v=wv3010ZfMxI
+Repo file: `songs/yt-wv3010ZfMxI.md` · cover video: https://www.youtube.com/watch?v=wv3010ZfMxI
 
 ### Primary source: cover video's own description (performer-posted lyrics)
 
@@ -613,7 +613,7 @@ Goân-lâi kin-seng ê ko͘-toaⁿ, tī lán chho͘ kìⁿ-bīn ê sî, tio̍h �
 
 ## 15. 《查某囡仔》 — 李千那 ft. Kris
 
-Repo file: `songs/chia-moe-nan-a.md` · cover video: https://www.youtube.com/watch?v=oGjSgb1c5fs
+Repo file: `songs/yt-oGjSgb1c5fs.md` · cover video: https://www.youtube.com/watch?v=oGjSgb1c5fs
 
 ### Primary source: cover video's own description (performer-posted lyrics)
 
@@ -698,7 +698,7 @@ hō͘ gún ji̍t-su iā-bāng, hit niá sin-niû-saⁿ | 予阮日思夜夢 彼�
 
 ## 16. 《無眠》 — 蘇打綠
 
-Repo file: `songs/wu-mian.md` · cover video: https://www.youtube.com/watch?v=wQbA60qD7rA
+Repo file: `songs/yt-wQbA60qD7rA.md` · cover video: https://www.youtube.com/watch?v=wQbA60qD7rA
 
 ### Primary source: Collection of Taiwanese Song Lyrics (taiwanesedivo.blogspot.com)
 
@@ -725,14 +725,14 @@ lí sī góa ûi-it ê ài | 你是我唯一的愛。
 
 ## 17. 《無根的日頭花》 — ninthchords (蘇明淵)
 
-Repo file: `songs/rootless-sunflower.md` · cover video: https://www.youtube.com/watch?v=0vEbSYjqYmw
+Repo file: `songs/yt-0vEbSYjqYmw.md` · cover video: https://www.youtube.com/watch?v=0vEbSYjqYmw
 
 **NOT FOUND** — no Roman Orthography lyrics located in any source checked.
 
 
 ## 18. 《家後》 — 江蕙 ft. 九粒
 
-Repo file: `songs/ke-au.md` · cover video: https://www.youtube.com/watch?v=fSjAyvVu4A4
+Repo file: `songs/yt-fSjAyvVu4A4.md` · cover video: https://www.youtube.com/watch?v=fSjAyvVu4A4
 
 ### Primary source: cover video's own description (performer-posted lyrics)
 
@@ -783,7 +783,7 @@ in-ūi góa ē m̄-kam khòaⁿ lí ūi góa ba̍k-sái lâu | 因為我會毋�
 
 ## 19. 《傷心酒店》 — 江蕙 & 施文彬
 
-Repo file: `songs/come-back-to-me.md` · cover video: https://www.youtube.com/watch?v=gn270DyRon4
+Repo file: `songs/yt-gn270DyRon4.md` · cover video: https://www.youtube.com/watch?v=gn270DyRon4
 
 ### Primary source: 歌詞正字 kuasu.tgb.org.tw (李江却台語文教基金會), Wayback Machine copy
 
@@ -838,7 +838,7 @@ kim iā phōaⁿ gún sī ko͘-toaⁿ | 今夜伴阮是孤單。
 
 ## 20. 《一支小雨傘》 — 阿卡貝拉 (闊樂集 BroadBand；原唱洪榮宏)
 
-Repo file: `songs/little-umbrella.md` · cover video: https://www.youtube.com/watch?v=XaGs8W6MNpM
+Repo file: `songs/yt-XaGs8W6MNpM.md` · cover video: https://www.youtube.com/watch?v=XaGs8W6MNpM
 
 ### Primary source: Collection of Taiwanese Song Lyrics (taiwanesedivo.blogspot.com)
 
@@ -877,7 +877,7 @@ hō͘ jú tōa, ak kah tâm-kô͘-kô͘, sim-chêng iā khùiⁿ-oa̍h | 雨愈�
 
 ## 21. 《含淚跳恰恰》 — 謝金燕
 
-Repo file: `songs/tearful-cha-cha.md` · cover video: https://www.youtube.com/watch?v=bguNfb1Owq4
+Repo file: `songs/yt-bguNfb1Owq4.md` · cover video: https://www.youtube.com/watch?v=bguNfb1Owq4
 
 ### Primary source: Pixnet blog post
 
@@ -935,7 +935,7 @@ góa kam-goān ko͘-toaⁿ chi̍t ê lâng | 我甘願孤單一个人。
 ## Notes
 
 - **Result: 19 of 21 found.** Not found: #7 《請你保重》 and #17 《無根的日頭花》. Their cover-video descriptions carry Hanji only (or nothing), and no Roman Orthography text turned up on any site checked.
-- **Title correction:** playlist item 2 (video `Yab1kdVR8KE`, repo file `songs/waves-wandering.md`) is 《浪流連》 by 茄子蛋, not 《人海孤鴻》. `js/app.js` and the task list both say 《人海孤鴻》.
+- **Title correction:** playlist item 2 (video `Yab1kdVR8KE`, repo file `songs/yt-Yab1kdVR8KE.md`) is 《浪流連》 by 茄子蛋, not 《人海孤鴻》. `js/app.js` and the task list both say 《人海孤鴻》.
 - **mojigeci.com** is a general Hanji lyric aggregator; it has no Roman Orthography text, so nothing here comes from it.
 - **Source ranking used:** (1) lyrics the performer posted on the cover video itself (description or subtitle track), (2) 歌詞正字 kuasu.tgb.org.tw, a crowd-edited site by 李江却台語文教基金會, read from the Wayback Machine because the live domain now serves unrelated spam, (3) the taiwanesedivo.blogspot.com collection and one Pixnet post, (4) a viewer comment (#4 only).
 - **Already POJ at source:** #2, 3, 4, 6, 8, 9, 10, 12, 14, 15. A few stray KPL spellings inside them (e.g. `goá`, `tuì`, `hōo`) were normalised by the converter.
@@ -950,7 +950,7 @@ góa kam-goān ko͘-toaⁿ chi̍t ê lâng | 我甘願孤單一个人。
 
 The lines below are **not** from a published source. They are the KPL text already in the repo files, run through the same mechanical converter, with the repo's existing time tags. Their accuracy is unverified.
 
-### 《請你保重》 (from `songs/please-take-care.md`)
+### 《請你保重》 (from `songs/yt-z4HoPNWrmRY.md`)
 
 ```
 [0:01] kim-iā ê iā-kng mî ī-hiong ê siâⁿ-chhī lī-khui lí ê sin-piⁿ iū-koh kòe chi̍t-nî
@@ -966,7 +966,7 @@ The lines below are **not** from a published source. They are the KPL text alrea
 [2:27] nā siūⁿ-khí gún su-liām kià goe̍h-kng
 ```
 
-### 《無根的日頭花》 (from `songs/rootless-sunflower.md`)
+### 《無根的日頭花》 (from `songs/yt-0vEbSYjqYmw.md`)
 
 ```
 [0:00] khí lâm-hong ê sî ná phīⁿ-tio̍h kò͘-hiong ê bī

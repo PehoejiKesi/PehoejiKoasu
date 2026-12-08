@@ -2,12 +2,12 @@
 """
 Align per-word Pe̍h-ōe-jī (POJ) karaoke timecodes for all songs in Pehoeji Koasu
 by combining:
-  1. On-screen subtitle OCR windows (scripts/ocr-subs/<slug>.json)
-  2. Sentence timecodes & POJ lyrics (songs/<slug>.md)
+  1. On-screen subtitle OCR windows (scripts/ocr-subs/<song-id>.json)
+  2. Sentence timecodes & POJ lyrics (songs/<song-id>.md)
   3. Real YouTube audio (vocal-bandpass energy + spectral flux syllable onset DP)
 
 Outputs separate word-timecode JSON files to:
-  songs-words/<slug>.json
+  songs-words/<song-id>.json
 
 Run via:
   uv run --with numpy --with scipy python3 scripts/align_word_timecodes.py
@@ -80,8 +80,8 @@ def parse_song_md(path: Path) -> tuple[dict[str, str], list[dict]]:
     return front, segs
 
 
-def load_ocr_events(slug: str) -> list[dict]:
-    p = OCR_DIR / f"{slug}.json"
+def load_ocr_events(song_id: str) -> list[dict]:
+    p = OCR_DIR / f"{song_id}.json"
     if not p.exists():
         return []
     try:
@@ -158,13 +158,13 @@ def split_poj_words_and_syllables(poj: str) -> tuple[list[str], list[dict]]:
     return raw_words, syllables
 
 
-def download_audio_wav(video_id: str, slug: str) -> Path:
+def download_audio_wav(video_id: str, song_id: str) -> Path:
     AUDIO_CACHE.mkdir(parents=True, exist_ok=True)
-    wav_path = AUDIO_CACHE / f"{slug}.wav"
+    wav_path = AUDIO_CACHE / f"{song_id}.wav"
     if wav_path.exists() and wav_path.stat().st_size > 10_000:
         return wav_path
 
-    raw_tmpl = str(AUDIO_CACHE / f"{slug}.%(ext)s")
+    raw_tmpl = str(AUDIO_CACHE / f"{song_id}.%(ext)s")
     url = f"https://www.youtube.com/watch?v={video_id}"
     cmd_dl = [
         "yt-dlp",
@@ -181,12 +181,12 @@ def download_audio_wav(video_id: str, slug: str) -> Path:
 
     # Find downloaded file
     downloaded = None
-    for f in AUDIO_CACHE.glob(f"{slug}.*"):
+    for f in AUDIO_CACHE.glob(f"{song_id}.*"):
         if f.suffix != ".wav" and not f.name.endswith(".part"):
             downloaded = f
             break
     if downloaded is None:
-        raise FileNotFoundError(f"Audio download failed for {slug} ({video_id})")
+        raise FileNotFoundError(f"Audio download failed for {song_id} ({video_id})")
 
     cmd_ff = [
         "ffmpeg",
@@ -411,15 +411,15 @@ def align_line_syllables_dp(
     ]
 
 
-def align_song(slug: str) -> dict:
-    md_path = SONGS_DIR / f"{slug}.md"
+def align_song(song_id: str) -> dict:
+    md_path = SONGS_DIR / f"{song_id}.md"
     front, segs = parse_song_md(md_path)
     video_id = front.get("videoId", "")
     if not video_id:
         raise ValueError(f"Missing videoId in {md_path}")
 
-    ocr_events = load_ocr_events(slug)
-    wav_path = download_audio_wav(video_id, slug)
+    ocr_events = load_ocr_events(song_id)
+    wav_path = download_audio_wav(video_id, song_id)
     energy, onset, hop_sec, total_dur = extract_vocal_features(wav_path)
 
     aligned_lines: list[dict] = []
@@ -474,14 +474,14 @@ def align_song(slug: str) -> dict:
         )
 
     result = {
-        "slug": slug,
+        "songId": song_id,
         "videoId": video_id,
         "mode": "word",
         "method": "audio-vocal-onset-dp+ocr-window",
         "lines": aligned_lines,
     }
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    out_path = OUT_DIR / f"{slug}.json"
+    out_path = OUT_DIR / f"{song_id}.json"
     out_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return result
 
@@ -490,13 +490,13 @@ def main() -> None:
     targets = sys.argv[1:] if len(sys.argv) > 1 else sorted(p.stem for p in SONGS_DIR.glob("*.md"))
     total_lines = 0
     total_words = 0
-    for idx, slug in enumerate(targets, 1):
-        res = align_song(slug)
+    for idx, song_id in enumerate(targets, 1):
+        res = align_song(song_id)
         n_lines = len(res["lines"])
         n_words = sum(len(l["words"]) for l in res["lines"])
         total_lines += n_lines
         total_words += n_words
-        print(f"[{idx:02d}/{len(targets):02d}] {slug}: {n_lines} lines, {n_words} words aligned", flush=True)
+        print(f"[{idx:02d}/{len(targets):02d}] {song_id}: {n_lines} lines, {n_words} words aligned", flush=True)
     print(f"DONE: {len(targets)} songs, {total_lines} lines, {total_words} timed POJ words.")
 
 

@@ -6,7 +6,11 @@ Pehoeji Koasu is a **static** site. Each song is one markdown file in `songs/`. 
 
 ## 1. Add a new song file
 
-Create `songs/<slug>.md` with this front matter:
+For a new song, paste its YouTube URL into the editor and use the generated song ID as `<id>`. Koasu prefixes the original, case-sensitive YouTube video ID with `yt-`. For example, `https://youtu.be/Jb3z-jMUdBk` becomes `yt-Jb3z-jMUdBk`. Watch URLs, share URLs, and bare video IDs for the same recording generate the same song ID.
+
+Song IDs use `<platform-prefix>-<native-id>`. Each future platform gets a distinct lowercase prefix and defines how to extract and validate its native ID for use in paths. A future Vimeo integration could use `vm-123456789`, for example. Koasu stores the prefixed `id` for its own files and links and keeps the native `videoId` for the embed.
+
+Create `songs/<id>.md` with this front matter:
 
 ```markdown
 ---
@@ -31,7 +35,7 @@ Playlist: PLca1AlwOy10o-paLGvYApojmyLtusmPCw
 ```
 
 Rules:
-- One line per POJ sentence, in order.
+- Match each horizontal lyric row or vertical column shown in the video to one POJ line, in sung order. Keep phrases on the same row or column together.
 - For a cover, list the credited vocalists and any group name in `coverArtists`. The site adds the Cover filter automatically. Omit the field for original recordings.
 - Tag format: `[M:SS]` or `[MM:SS]` — start time of that sentence.
 - The line displays until the next tag (or song end).
@@ -43,10 +47,10 @@ Rules:
 Open `js/songs-catalog.js` and add an entry to the `PEHOEJI_SONGS` array:
 
 ```js
-{ id: '<videoId>', file: '<slug>', title: '《歌名》', artist: '原唱歌手', duration: 240 },
+{ id: 'yt-<videoId>', videoId: '<videoId>', title: '《歌名》', artist: '原唱歌手', duration: 240 },
 ```
 
-The `file` must match the markdown filename (without `.md`).
+The `id` must match the markdown filename without `.md`.
 
 ## 3. Timestamp by ear (the part that needs a human)
 
@@ -60,7 +64,7 @@ The `file` must match the markdown filename (without `.md`).
 This site deploys via GitHub Pages from the `main` branch (root folder). Push to `main` and Pages rebuilds automatically.
 
 ```
-git add songs/<slug>.md js/app.js
+git add songs/<id>.md js/songs-catalog.js
 git commit -m "add song: 《歌名》"
 git push origin main
 ```
@@ -72,3 +76,7 @@ The parser in `js/app.js` (`parseSongMd`) reads:
 - Body lines matching `^[MM:SS] POJ text`.
 
 No build step, no database — just static HTML/CSS/JS + markdown.
+
+## Syllable karaoke
+
+Use the [karaoke timing workflow](songs-words/README.md) to generate reviewed syllable timings and export the corresponding word timings.

@@ -83,11 +83,11 @@
 
   function getTimecodeMode() {
     const val = safeGet(TIMECODE_MODE_KEY);
-    return val === 'sentence' ? 'sentence' : 'word';
+    return val === 'sentence' ? 'sentence' : 'syllable';
   }
 
   function applyTimecodeMode(mode) {
-    const resolved = mode === 'sentence' ? 'sentence' : 'word';
+    const resolved = mode === 'sentence' ? 'sentence' : 'syllable';
     document.querySelectorAll('[data-timecode-mode-choice]').forEach((btn) => {
       btn.setAttribute('aria-pressed', String(btn.dataset.timecodeModeChoice === resolved));
     });
@@ -95,7 +95,7 @@
   }
 
   function setTimecodeMode(mode) {
-    const resolved = mode === 'sentence' ? 'sentence' : 'word';
+    const resolved = mode === 'sentence' ? 'sentence' : 'syllable';
     safeSet(TIMECODE_MODE_KEY, resolved);
     applyTimecodeMode(resolved);
   }
@@ -133,7 +133,7 @@
     setAutoScroll,
     getTimecodeMode,
     setTimecodeMode,
-    getKaraokeBounce: () => getTimecodeMode() === 'word',
+    getKaraokeBounce: () => getTimecodeMode() === 'syllable',
     getLyricSize,
     setLyricSize,
     getStoredTheme,

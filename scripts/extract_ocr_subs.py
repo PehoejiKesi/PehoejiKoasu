@@ -4,7 +4,7 @@ extract_ocr_subs.py
 
 Extract deduplicated on-screen burned-in subtitle events (start_sec, end_sec, text, hanji)
 for all 21 songs using yt-dlp (360p) + ffmpeg (1 fps bottom crop) + macOS Vision OCR.
-Saves cached results to scripts/ocr-subs/<slug>.json so alignment can be iterated rapidly
+Saves cached results to scripts/ocr-subs/<song-id>.json so alignment can be iterated rapidly
 without re-downloading videos.
 """
 
@@ -138,25 +138,25 @@ def main():
     with open(POJ_JSON, encoding="utf-8") as f:
         songs = json.load(f)
 
-    targets = sys.argv[1:] if len(sys.argv) > 1 else [s["slug"] for s in songs]
-    by_slug = {s["slug"]: s for s in songs}
+    targets = sys.argv[1:] if len(sys.argv) > 1 else [s["songId"] for s in songs]
+    by_song_id = {s["songId"]: s for s in songs}
 
-    for slug in targets:
-        item = by_slug.get(slug)
+    for song_id in targets:
+        item = by_song_id.get(song_id)
         if not item:
-            print(f"[skip] {slug}")
+            print(f"[skip] {song_id}")
             continue
-        out_path = os.path.join(OUT_DIR, f"{slug}.json")
+        out_path = os.path.join(OUT_DIR, f"{song_id}.json")
         if os.path.exists(out_path) and "--force" not in sys.argv:
-            print(f"[cached] {slug}")
+            print(f"[cached] {song_id}")
             continue
         vid = item["videoId"]
-        print(f"Extracting {slug} ({vid})...", flush=True)
+        print(f"Extracting {song_id} ({vid})...", flush=True)
         try:
             frames = extract_frames_ocr(vid)
             events = group_subtitle_events(frames)
             payload = {
-                "slug": slug,
+                "songId": song_id,
                 "videoId": vid,
                 "title": item["title"],
                 "frameCount": len(frames),
@@ -167,7 +167,7 @@ def main():
                 json.dump(payload, f, ensure_ascii=False, indent=2)
             print(f"  -> {len(frames)} frames, {len(events)} subtitle events", flush=True)
         except Exception as e:
-            print(f"  [ERROR] {slug}: {e}", flush=True)
+            print(f"  [ERROR] {song_id}: {e}", flush=True)
 
 
 if __name__ == "__main__":

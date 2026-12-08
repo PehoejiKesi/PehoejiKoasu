@@ -70,9 +70,6 @@
         <ul class="nav-list">
           <li><a href="index.html" class="nav-link" data-i18n="navSongs">歌曲</a></li>
           <li><a href="words.html" class="nav-link" aria-current="page" data-i18n="navWords">字詞牆</a></li>
-          <li class="nav-item-guide">
-            <a href="editor.html" class="nav-link" data-i18n="navAddEdit">新增／編輯</a>
-          </li>
           <li>
             <select id="langSelect" class="lang-toggle-btn" aria-label="切換介面語言（POJ / 中文 / English）">
               <option value="poj">POJ</option>
@@ -177,8 +174,7 @@
         <strong class="poj" translate="no">Pe̍h-ōe-jī Koa-sû</strong>
         <a href="index.html" data-i18n="footerSongbook">歌單</a>
         <a href="words.html" data-i18n="footerWordWall">字詞牆</a>
-        <a href="editor.html" data-i18n="navAddEdit">新增／編輯</a>
-        <button type="button" class="filter-banner-reset" data-open-dialog="guideDialog" data-i18n="footerAddSong">如何新增歌曲</button>
+        <a href="editor.html?mode=new" data-i18n="footerAddSong">新增歌曲</a>
       </div>
       <p class="footer-notice" data-i18n-html="footerNotice">
         僅供台語 <span class="poj">Pe̍h-ōe-jī</span>（白話字／POJ）教學與學習使用。所有歌曲版權歸原創作者及演唱者所有，YouTube 影片依 YouTube 服務條款嵌入播放。
@@ -226,7 +222,7 @@
         <span class="poj">Pe̍h-ōe-jī Koa-sû</span> 為靜態網站，所有歌曲皆以 Markdown 檔案存放於 <code>songs/</code> 資料夾。
       </p>
       <ol class="guide-steps">
-        <li data-i18n-html="guideStep1">在 <code>songs/&lt;slug&gt;.md</code> 建立檔案，填入 YAML 標頭（<code>videoId</code>、<code>title</code>、<code>artist</code>、<code>duration</code>）與 <code>[M:SS] POJ</code> 歌詞。</li>
+        <li data-i18n-html="guideStep1">在 <code>songs/&lt;id&gt;.md</code> 建立檔案，填入 YAML 標頭（<code>videoId</code>、<code>title</code>、<code>artist</code>、<code>duration</code>）與 <code>[M:SS] POJ</code> 歌詞。</li>
         <li data-i18n-html="guideStep2">在 <code>js/app.js</code> 的 <code>SONGS</code> 陣列中登記該首歌曲。</li>
         <li data-i18n-html="guideStep3">執行 <code>python3 scripts/build_words.py</code> 更新字詞牆索引（<code>data/words.json</code>）。</li>
         <li data-i18n-html="guideStep4">提交並推送到 <code>main</code> 分支，GitHub Pages 會自動發布更新。</li>
@@ -237,9 +233,9 @@
     </div>
   </dialog>
 
-  <script src="i18n/poj.js?v=21"></script>
-  <script src="i18n/zh-TW.js?v=21"></script>
-  <script src="i18n/en.js?v=21"></script>
+  <script src="i18n/poj.js?v=22"></script>
+  <script src="i18n/zh-TW.js?v=22"></script>
+  <script src="i18n/en.js?v=22"></script>
   <script src="js/i18n.js?v=22"></script>
   <script src="js/theme.js?v=19"></script>
   <script src="js/words.js?v=19"></script>

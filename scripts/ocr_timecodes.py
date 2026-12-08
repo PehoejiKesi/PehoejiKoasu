@@ -14,8 +14,8 @@ Pipeline:
      first appears on screen.
 
 Usage:
-  python3 scripts/ocr_timecodes.py wu-zi-de-qing-pi            # check & print diff
-  python3 scripts/ocr_timecodes.py wu-zi-de-qing-pi --apply    # update songs/<slug>.md
+  python3 scripts/ocr_timecodes.py yt-Jb3z-jMUdBk            # check & print diff
+  python3 scripts/ocr_timecodes.py yt-Jb3z-jMUdBk --apply    # update songs/<song-id>.md
   python3 scripts/ocr_timecodes.py --all --apply               # update all songs with references
 """
 
@@ -216,8 +216,8 @@ def align_lines_monotonic(ref_lines, ocr_frames):
     return matched
 
 
-def load_song_md(slug):
-    path = os.path.join(SONG_DIR, f"{slug}.md")
+def load_song_md(song_id):
+    path = os.path.join(SONG_DIR, f"{song_id}.md")
     with open(path, encoding="utf-8") as f:
         lines = f.readlines()
     lyric_rows = []
@@ -232,9 +232,9 @@ def load_song_md(slug):
     return path, lines, video_id, lyric_rows
 
 
-def process_song(slug, poj_by_slug, apply=False):
-    path, raw_lines, video_id, lyric_rows = load_song_md(slug)
-    item = poj_by_slug.get(slug)
+def process_song(song_id, poj_by_song_id, apply=False):
+    path, raw_lines, video_id, lyric_rows = load_song_md(song_id)
+    item = poj_by_song_id.get(song_id)
     ref_lines = []
     if item and item.get("sources"):
         src_lines = item["sources"][0]["lines"]
@@ -243,7 +243,7 @@ def process_song(slug, poj_by_slug, apply=False):
     if not ref_lines:
         ref_lines = [{"poj": poj, "hanji": ""} for _, _, poj in lyric_rows]
 
-    print(f"== {slug} (videoId={video_id}, {len(lyric_rows)} lines) ==")
+    print(f"== {song_id} (videoId={video_id}, {len(lyric_rows)} lines) ==")
     ocr_frames = ocr_video_subtitles(video_id)
     non_empty = sum(1 for f in ocr_frames if f["text"].strip())
     print(f"  OCR extracted {len(ocr_frames)} frames ({non_empty} with on-screen text)")
@@ -286,21 +286,21 @@ def process_song(slug, poj_by_slug, apply=False):
 
 def main():
     parser = argparse.ArgumentParser(description="Check/update POJ lyric timecodes via on-screen subtitle OCR.")
-    parser.add_argument("slugs", nargs="*", help="Song slugs (e.g. wu-zi-de-qing-pi rift)")
+    parser.add_argument("song_ids", nargs="*", help="Song IDs (e.g. yt-Jb3z-jMUdBk yt-pFcTW7j1K0E)")
     parser.add_argument("--all", action="store_true", help="Process all songs")
-    parser.add_argument("--apply", action="store_true", help="Write updated timestamps to songs/<slug>.md")
+    parser.add_argument("--apply", action="store_true", help="Write updated timestamps to songs/<song-id>.md")
     args = parser.parse_args()
 
     with open(POJ_JSON, encoding="utf-8") as f:
-        poj_by_slug = {item["slug"]: item for item in json.load(f)}
+        poj_by_song_id = {item["songId"]: item for item in json.load(f)}
 
-    targets = sorted(poj_by_slug.keys()) if args.all else args.slugs
+    targets = sorted(poj_by_song_id.keys()) if args.all else args.song_ids
     if not targets:
         parser.print_help()
         sys.exit(1)
 
-    for slug in targets:
-        process_song(slug, poj_by_slug, apply=args.apply)
+    for song_id in targets:
+        process_song(song_id, poj_by_song_id, apply=args.apply)
 
 
 if __name__ == "__main__":

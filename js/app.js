@@ -2,22 +2,22 @@
    Pehoeji Koasu (Pe̍h-ōe-jī Koa-sû) — app.js
    YouTube IFrame Player + synced POJ/Hanji lyrics + ranked
    full-text search (POJ, ASCII, KPL-tolerant, Hanji) +
-   tag filters + line looping + corpus word inspector
+   tag filters + corpus word inspector
    ============================================================ */
 
 const SONGS = window.PEHOEJI_SONGS || [];
 const PLAYBACK_MODE_KEY = 'poj-playback-mode';
-const PLAYBACK_SPEED_KEY = 'poj-playback-speed';
 
 const tr = (key, params) => (window.PehoejiI18n ? window.PehoejiI18n.t(key, params) : key);
 const trTag = (tag) => (window.PehoejiI18n ? window.PehoejiI18n.formatTag(tag) : tag);
+const artistTagPrefix = 'artist:';
 
 let lastInspectedWord = null;
 let lastPlayerError = null;
-let ccClearedVideoId = null;
 
 // State
 let player = null;
+let localDraftVideo = null;
 let playerReady = false;
 let ytApiReady = false;
 let pendingVideo = null; // { id, autoplay }
@@ -25,15 +25,12 @@ let currentSong = null;
 let pendingSongLoad = null;
 let playingVideoId = null;
 let playbackMode = getStoredPlaybackMode();
-let playbackSpeedPending = true;
 let shuffleQueue = [];
 let pollTimer = null;
 let lastShownIndex = -1;
-let loopLine = false;
-let isScrubbing = false;
 let activeQuery = '';
 let activeTag = '';
-let searchIndex = {}; // slug -> parsed song document
+let searchIndex = {}; // song ID -> parsed song document
 let corpusWords = new Map(); // lowercased word -> { word, count, songCount, norm }
 
 // DOM refs
@@ -41,49 +38,33 @@ const $songList = document.getElementById('songList');
 const $catalogCount = document.getElementById('catalogCount');
 const $songSearch = document.getElementById('songSearch');
 const $btnClearSearch = document.getElementById('btnClearSearch');
-const $tagBar = document.getElementById('tagBar');
 const $filterBanner = document.getElementById('filterBanner');
 const $filterBannerText = document.getElementById('filterBannerText');
 const $btnResetFilters = document.getElementById('btnResetFilters');
 
 const $songTitle = document.getElementById('songTitle');
 const $songMeta = document.getElementById('songMeta');
-const $songTags = document.getElementById('songTags');
 const $lyrics = document.getElementById('lyrics');
-const $lyricsStatus = document.getElementById('lyricsStatus');
-const $timeElapsed = document.getElementById('timeElapsed');
-const $timeDuration = document.getElementById('timeDuration');
-const $seekSlider = document.getElementById('seekSlider');
-const $scrubberTicks = document.getElementById('scrubberTicks');
-
+const $lyricsScroll = document.getElementById('lyricsScroll');
 const $nowLyricTime = document.getElementById('nowLyricTime');
-const $nowLyricSourceBadge = document.getElementById('nowLyricSourceBadge');
-const $nowLyricPos = document.getElementById('nowLyricPos');
+const $timingSourceBadge = document.getElementById('timingSourceBadge');
 const $nowLyricKaraokeWrap = document.getElementById('nowLyricKaraokeWrap');
 const $karaokeDot = document.getElementById('karaokeDot');
 const $nowLyricCurrent = document.getElementById('nowLyricCurrent');
 const $nowLyricNextBox = document.getElementById('nowLyricNextBox');
 const $nowLyricNext = document.getElementById('nowLyricNext');
 
-let karaokeState = null; // { segIndex, start, singEnd, words: [{ start, end, el }] }
+const previewOptions = new URLSearchParams(location.search);
+const previewDraftTiming = previewOptions.get('timing') === 'draft';
+const previewLocalMedia = previewDraftTiming && previewOptions.get('media') === 'local'
+  && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+let karaokeState = null;
 let karaokeRaf = null;
-let lastClockSec = 0;
-let lastClockPerf = 0;
-let lastPlaybackRate = 1;
 
-const $btnPlayPause = document.getElementById('btnPlayPause');
-const $iconPlay = document.getElementById('iconPlay');
-const $iconPause = document.getElementById('iconPause');
-const $playPauseLabel = document.getElementById('playPauseLabel');
-const $btnPrev = document.getElementById('btnPrevLine');
-const $btnReplay = document.getElementById('btnReplayLine');
-const $btnNext = document.getElementById('btnNextLine');
-const $btnLoop = document.getElementById('btnLoopLine');
 const $btnShuffleSongs = document.getElementById('btnShuffleSongs');
 const $btnRepeatSong = document.getElementById('btnRepeatSong');
-const $btnReload = document.getElementById('btnReload');
-const $btnEditSong = document.getElementById('btnEditSong');
-const $playbackSpeed = document.getElementById('playbackSpeed');
+const $linkAddEditSong = document.getElementById('linkAddEditSong');
+const $mediaWrap = document.getElementById('mediaWrap');
 
 const $playerFallback = document.getElementById('playerFallback');
 const $playerFallbackMsg = document.getElementById('playerFallbackMsg');
@@ -95,8 +76,6 @@ const $inspectorStats = document.getElementById('inspectorStats');
 const $btnFilterByWord = document.getElementById('btnFilterByWord');
 const $linkWordWall = document.getElementById('linkWordWall');
 const $btnCloseInspector = document.getElementById('btnCloseInspector');
-const $lineWordsBar = document.getElementById('lineWordsBar');
-const $lineWordsList = document.getElementById('lineWordsList');
 
 const $catalogPanel = document.getElementById('catalogPanel');
 const $btnMobileCatalog = document.getElementById('btnMobileCatalog');
@@ -271,6 +250,14 @@ function subsequenceScore(haystack, needle) {
   return 20 + bestStreak * 4;
 }
 
+function splitOriginalArtists(credit) {
+  return credit.split(/、|\s+[&+]\s+/).map((name) => name.trim()).filter(Boolean);
+}
+
+function artistFromTag(tag) {
+  return tag.startsWith(artistTagPrefix) ? tag.slice(artistTagPrefix.length) : '';
+}
+
 function searchSongs(query, tagFilter) {
   const qNorm = normalize(query);
   const qLoose = normalizeLoose(query);
@@ -278,17 +265,23 @@ function searchSongs(query, tagFilter) {
   const variants = [...new Set([qNorm, qLoose, qPoj].filter(Boolean))];
   const terms = qLoose ? qLoose.split(' ').filter(Boolean) : [];
   const results = [];
+  const artistFilter = artistFromTag(tagFilter);
 
   for (let i = 0; i < SONGS.length; i++) {
     const meta = SONGS[i];
-    if (tagFilter === 'cover' && !searchIndex[meta.file]?.coverArtists?.length) continue;
+    const indexed = searchIndex[meta.id];
+    if (tagFilter === 'cover' && !indexed?.coverArtists?.length) continue;
+    if (artistFilter) {
+      const originals = splitOriginalArtists(indexed?.front?.artist || meta.artist);
+      if (!originals.includes(artistFilter) && !indexed?.coverArtists?.includes(artistFilter)) continue;
+    }
 
     if (!variants.length) {
       results.push({ song: meta, score: SONGS.length - i, matchLine: null });
       continue;
     }
 
-    const doc = searchIndex[meta.file] || {
+    const doc = indexed || {
       titleNorm: normalize(meta.title),
       artistNorm: normalize(meta.artist),
       tagsNorm: '',
@@ -361,7 +354,7 @@ function searchSongs(query, tagFilter) {
 // ============================================================
 function updateUrlState() {
   const url = new URL(window.location.href);
-  if (currentSong) url.searchParams.set('song', currentSong.file);
+  if (currentSong) url.searchParams.set('song', currentSong.id);
   else url.searchParams.delete('song');
 
   if (activeQuery.trim()) url.searchParams.set('q', activeQuery.trim());
@@ -374,27 +367,10 @@ function updateUrlState() {
 }
 
 // ============================================================
-// Render Catalog & Tag Chips
+// Render Catalog
 // ============================================================
-function renderTagBar() {
-  const tagIds = ['', 'cover'];
-  const buttons = document.createDocumentFragment();
-  tagIds.forEach((id) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'tag-chip';
-    btn.textContent = trTag(id);
-    btn.setAttribute('aria-pressed', String(activeTag === id));
-    btn.addEventListener('click', () => {
-      activeTag = activeTag === id ? '' : id;
-      renderTagBar();
-      $tagBar.querySelector('[aria-pressed="true"]').focus();
-      applyFilters();
-      updateUrlState();
-    });
-    buttons.appendChild(btn);
-  });
-  $tagBar.replaceChildren(buttons);
+function formatSongTitle(title) {
+  return title.trim().replace(/^《(.+)》$/u, '$1');
 }
 
 function renderCatalog(results) {
@@ -410,7 +386,7 @@ function renderCatalog(results) {
   if (hasFilter) {
     const parts = [];
     if (activeQuery.trim()) parts.push(`“${activeQuery.trim()}”`);
-    if (activeTag) parts.push(`#${trTag(activeTag)}`);
+    if (activeTag) parts.push(artistFromTag(activeTag) || `#${trTag(activeTag)}`);
     $filterBannerText.textContent = tr('filteredBy', { parts: parts.join(' + '), shown });
     $filterBanner.hidden = false;
   } else {
@@ -439,10 +415,10 @@ function renderCatalog(results) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'song-btn';
-    btn.dataset.file = song.file;
-    btn.dataset.videoId = song.id;
+    btn.dataset.songId = song.id;
+    btn.dataset.videoId = song.videoId;
 
-    const isActive = currentSong && currentSong.file === song.file;
+    const isActive = currentSong && currentSong.id === song.id;
     if (isActive) btn.setAttribute('aria-current', 'true');
 
     const num = document.createElement('span');
@@ -451,7 +427,7 @@ function renderCatalog(results) {
 
     const name = document.createElement('span');
     name.className = 'song-name';
-    name.textContent = song.title;
+    name.textContent = formatSongTitle(song.title);
 
     const dur = document.createElement('span');
     dur.className = 'song-dur';
@@ -463,7 +439,7 @@ function renderCatalog(results) {
 
     btn.append(num, name, dur, artist);
 
-    const coverArtists = searchIndex[song.file]?.coverArtists || [];
+    const coverArtists = searchIndex[song.id]?.coverArtists || [];
     if (coverArtists.length) {
       const credit = document.createElement('span');
       credit.className = 'song-artist song-cover-credit';
@@ -480,7 +456,7 @@ function renderCatalog(results) {
     }
 
     btn.addEventListener('click', () => {
-      loadSong(song.file, { autoplay: true });
+      loadSong(song.id, { autoplay: true });
       collapseMobileCatalog();
     });
 
@@ -492,6 +468,9 @@ function renderCatalog(results) {
 function applyFilters(announceUpdate = false) {
   const results = searchSongs(activeQuery, activeTag);
   renderCatalog(results);
+  for (const button of $songMeta.querySelectorAll('.meta-tag')) {
+    button.setAttribute('aria-pressed', String(button.dataset.tag === activeTag));
+  }
   if ($btnClearSearch) $btnClearSearch.hidden = !activeQuery;
   if (announceUpdate) {
     announce(tr('annFiltered', { shown: results.length, total: SONGS.length }));
@@ -508,7 +487,6 @@ function resetFilters() {
   activeQuery = '';
   activeTag = '';
   if ($songSearch) $songSearch.value = '';
-  renderTagBar();
   applyFilters(true);
   updateUrlState();
 }
@@ -604,26 +582,27 @@ function createHighlightedFragment(text, query) {
   return frag;
 }
 
-function renderSongTags(isCover) {
-  $songTags.replaceChildren();
-  if (!isCover) return;
-
+function createSongMetaTag(tag, label) {
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'meta-tag';
-  const label = trTag('cover');
+  btn.dataset.tag = tag;
   btn.textContent = label;
-  btn.title = tr('filterByTagTitle', { tag: label });
+  btn.title = tr('filterByTagTitle', { tag: artistFromTag(tag) || label });
+  btn.setAttribute('aria-pressed', String(activeTag === tag));
   btn.addEventListener('click', () => {
-    activeTag = 'cover';
+    activeTag = activeTag === tag ? '' : tag;
     activeQuery = '';
     $songSearch.value = '';
-    renderTagBar();
+    if (focusMode) setFocusMode(false);
     applyFilters(true);
     updateUrlState();
-    if (isMobileLayout()) setMobileCatalogOpen(true);
+    if (isMobileLayout()) {
+      setMobileCatalogOpen(true);
+      ($filterBanner.hidden ? $btnCloseMobileCatalog : $btnResetFilters).focus();
+    }
   });
-  $songTags.appendChild(btn);
+  return btn;
 }
 
 function renderLyrics(segs) {
@@ -669,36 +648,6 @@ function renderLyrics(segs) {
   });
 }
 
-function renderLineWordsBar(lineIndex) {
-  if (!$lineWordsBar || !$lineWordsList) return;
-  if (!currentSong || !currentSong.segments.length) {
-    $lineWordsBar.hidden = true;
-    return;
-  }
-  const idx = lineIndex >= 0 ? lineIndex : 0;
-  const seg = currentSong.segments[idx];
-  if (!seg) {
-    $lineWordsBar.hidden = true;
-    return;
-  }
-  const uniqueTokens = [...new Set(segmentPoJ(seg.poj).map((t) => t.toLowerCase()))];
-  if (!uniqueTokens.length) {
-    $lineWordsBar.hidden = true;
-    return;
-  }
-  $lineWordsList.innerHTML = '';
-  uniqueTokens.forEach((tok) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'line-word-chip';
-    btn.lang = 'nan-Latn-pehoeji';
-    btn.textContent = tok;
-    btn.addEventListener('click', () => openWordInspector(tok));
-    $lineWordsList.appendChild(btn);
-  });
-  $lineWordsBar.hidden = false;
-}
-
 function openWordInspector(word) {
   lastInspectedWord = word;
   const key = word.toLowerCase().normalize('NFC');
@@ -713,7 +662,6 @@ function openWordInspector(word) {
     activeQuery = word;
     activeTag = '';
     $songSearch.value = word;
-    renderTagBar();
     applyFilters(true);
     updateUrlState();
     $wordInspector.hidden = true;
@@ -728,74 +676,56 @@ $btnCloseInspector.addEventListener('click', () => {
   lastInspectedWord = null;
 });
 
-function setControlsEnabled(enabled) {
-  [$btnPlayPause, $btnPrev, $btnReplay, $btnNext, $btnLoop, $seekSlider, $playbackSpeed].forEach((b) => {
-    if (b) b.disabled = !enabled;
+function validateSyllableTiming(data, segments, songId, videoId) {
+  if (data?.mode !== 'syllable' || (data.songId ?? data.slug) !== songId || data.videoId !== videoId
+    || !Array.isArray(data.lines) || data.lines.length !== segments.length
+    || (data.status !== 'reviewed' && !(previewDraftTiming && data.status === 'draft'))) return null;
+
+  let previousEnd = 0;
+  const timing = data.lines.map((line, index) => {
+    if (!line || typeof line.text !== 'string' || !Array.isArray(line.syllables)) return null;
+    const text = segments[index].poj;
+    if (capitalizePojLine(line.text).normalize('NFC') !== text.normalize('NFC')) return null;
+    const tokenPattern = /[\p{L}\p{M}\p{N}]+/gu;
+    const tokens = [...text.matchAll(tokenPattern)];
+    const sourceTokens = [...line.text.matchAll(tokenPattern)];
+    if (!tokens.length || tokens.length !== line.syllables.length) return null;
+    let end = previousEnd;
+    const syllables = line.syllables.map((unit, i) => {
+      const [token] = tokens[i];
+      if (typeof unit?.text !== 'string' || unit.text.normalize('NFC') !== sourceTokens[i]?.[0].normalize('NFC')
+        || !Number.isFinite(unit.start) || !Number.isFinite(unit.end)
+        || unit.start < end || unit.end <= unit.start) return null;
+      end = unit.end;
+      return { ...unit, offset: tokens[i].index, text: token };
+    });
+    if (syllables.includes(null)) return null;
+    previousEnd = end;
+    return { start: syllables[0].start, end, syllables };
   });
+  if (data.status === 'reviewed' && timing.includes(null)) return null;
+  return timing.some(Boolean) ? timing : null;
 }
 
-function syncSliderUI(now, duration) {
-  if (!$seekSlider) return;
-  const max = Math.max(1, Math.round(duration || 100));
-  const clamped = Math.max(0, Math.min(max, Number.isFinite(now) ? now : 0));
-  $seekSlider.min = '0';
-  $seekSlider.max = String(max);
-  if (!isScrubbing) {
-    $seekSlider.value = String(clamped);
-  }
-  $seekSlider.style.setProperty('--attr-min', '0');
-  $seekSlider.style.setProperty('--attr-max', String(max));
-  $seekSlider.style.setProperty('--control-value', String(isScrubbing ? Number($seekSlider.value) : clamped));
-  $seekSlider.setAttribute('aria-valuetext', tr('seekValueText', { cur: formatDuration(clamped), max: formatDuration(max) }));
-  if ($timeElapsed) $timeElapsed.textContent = formatDuration(isScrubbing ? Number($seekSlider.value) : clamped);
-  if ($timeDuration) $timeDuration.textContent = formatDuration(max);
+function hasSyllableTiming() {
+  return Boolean(currentSong?.syllableTiming);
 }
 
-function renderScrubberTicks(segs, duration) {
-  if (!$scrubberTicks) return;
-  $scrubberTicks.innerHTML = '';
-  if (!segs || !segs.length || !duration) return;
-  segs.forEach((seg) => {
-    if (seg.start <= 0 || seg.start >= duration) return;
-    const tick = document.createElement('span');
-    tick.className = 'scrubber-tick';
-    tick.style.left = `${(seg.start / duration) * 100}%`;
-    $scrubberTicks.appendChild(tick);
-  });
-}
-
-function hasSongWordData() {
-  return Boolean(
-    currentSong
-    && currentSong.wordData
-    && Array.isArray(currentSong.wordData.lines)
-    && currentSong.wordData.lines.length > 0
-  );
-}
-
-function getPreferredTimecodeMode() {
-  return window.PehoejiPrefs ? window.PehoejiPrefs.getTimecodeMode() : 'word';
-}
-
-// Effective mode: default per-word when data exists, auto-fallback to sentence mode when no per-word data
 function isKaraokeEnabled() {
-  return getPreferredTimecodeMode() === 'word' && hasSongWordData();
+  return hasSyllableTiming() && (window.PehoejiPrefs?.getTimecodeMode() ?? 'syllable') === 'syllable';
 }
 
 function updateSourceBadge() {
-  const hasWord = hasSongWordData();
-  const preferred = getPreferredTimecodeMode();
-  const effective = (preferred === 'word' && hasWord) ? 'word' : 'sentence';
+  const hasTiming = hasSyllableTiming();
+  const effective = isKaraokeEnabled() ? 'syllable' : 'sentence';
 
-  // Sync both the inline spotlight mini-switch and Display dialog toggle;
-  // gray out & disable per-word option when the current song lacks word timecodes
   document.querySelectorAll('[data-timecode-mode-choice]').forEach((btn) => {
     const choice = btn.dataset.timecodeModeChoice;
     btn.setAttribute('aria-pressed', String(choice === effective));
-    if (choice === 'word') {
-      btn.disabled = !hasWord;
-      btn.classList.toggle('is-unavailable', !hasWord);
-      btn.title = hasWord ? '' : tr('tcWordUnavailableTitle');
+    if (choice === 'syllable') {
+      btn.disabled = !hasTiming;
+      btn.classList.toggle('is-unavailable', !hasTiming);
+      btn.title = hasTiming ? '' : tr('tcSyllableUnavailableTitle');
     } else {
       btn.disabled = false;
       btn.classList.remove('is-unavailable');
@@ -803,23 +733,22 @@ function updateSourceBadge() {
   });
 
   if ($nowLyricKaraokeWrap) {
-    $nowLyricKaraokeWrap.classList.toggle('is-intro-mode', effective !== 'word' || !karaokeState);
+    $nowLyricKaraokeWrap.classList.toggle('is-intro-mode', effective !== 'syllable' || !karaokeState);
   }
-  if (effective !== 'word') {
+  if (effective !== 'syllable') {
     hideKaraokeDot();
   }
 
-  if (!$nowLyricSourceBadge) return;
+  if (!$timingSourceBadge) return;
   if (!currentSong || !currentSong.segments.length) {
-    $nowLyricSourceBadge.hidden = true;
+    $timingSourceBadge.hidden = true;
     return;
   }
-  if (effective === 'word') {
-    $nowLyricSourceBadge.textContent = tr('tcSourceExact');
-    $nowLyricSourceBadge.classList.add('is-exact');
-    $nowLyricSourceBadge.hidden = false;
+  if (effective === 'syllable' && karaokeState) {
+    $timingSourceBadge.textContent = tr(currentSong.timingStatus === 'draft' ? 'tcSyllableDraft' : 'tcSourceSyllable');
+    $timingSourceBadge.hidden = false;
   } else {
-    $nowLyricSourceBadge.hidden = true;
+    $timingSourceBadge.hidden = true;
   }
 }
 
@@ -827,97 +756,82 @@ function hideKaraokeDot() {
   if ($karaokeDot) $karaokeDot.hidden = true;
 }
 
-function clearKaraokeClasses() {
-  if (!karaokeState) return;
-  karaokeState.words.forEach((w) => {
-    w.el.classList.remove('is-sung', 'is-singing');
-  });
-}
+function buildKaraokeSyllables(seg, index) {
+  $nowLyricCurrent.replaceChildren();
+  const line = isKaraokeEnabled() ? currentSong.syllableTiming[index] : null;
+  const syllables = [];
+  const punctuation = [];
+  let unitIndex = 0;
 
-function buildKaraokeWords(seg, segIndex) {
-  $nowLyricCurrent.innerHTML = '';
-  const wordLine = currentSong && currentSong.wordData && Array.isArray(currentSong.wordData.lines)
-    ? currentSong.wordData.lines[segIndex]
-    : null;
+  function appendUntimedText(parent, text) {
+    if (!text) return;
+    if (!line || !/\p{P}/u.test(text)) {
+      parent.appendChild(createHighlightedFragment(text, activeQuery));
+      return;
+    }
 
-  // Use exact word timecode data from songs-words/<slug>.json when available
-  if (wordLine && Array.isArray(wordLine.words) && wordLine.words.length) {
-    const words = [];
-    wordLine.words.forEach((w, idx) => {
-      if (idx > 0) $nowLyricCurrent.appendChild(document.createTextNode(' '));
-      const span = document.createElement('span');
-      span.className = 'karaoke-word';
-      span.appendChild(createHighlightedFragment(w.text, activeQuery));
-      $nowLyricCurrent.appendChild(span);
-      words.push({
-        el: span,
-        start: Number(w.start) || seg.start,
-        end: Number(w.end) || ((Number(w.start) || seg.start) + 0.4),
-      });
-    });
-    const lastWord = words[words.length - 1];
-    karaokeState = {
-      segIndex,
-      source: 'exact',
-      start: words[0].start,
-      singEnd: lastWord ? lastWord.end : seg.start + 1,
-      words,
-    };
-    updateSourceBadge();
-    return;
-  }
-
-  // No per-word timecode data: render pure sentence mode cleanly (auto-fallback)
-  karaokeState = null;
-  $nowLyricCurrent.appendChild(createHighlightedFragment(seg.poj, activeQuery));
-  updateSourceBadge();
-}
-
-function renderKaraokeAtTime(nowSec, isPlaying) {
-  const enabled = isKaraokeEnabled();
-  if ($nowLyricKaraokeWrap) {
-    $nowLyricKaraokeWrap.classList.toggle('is-intro-mode', !karaokeState || !enabled);
-  }
-  if (!karaokeState || !karaokeState.words.length || !enabled) {
-    clearKaraokeClasses();
-    hideKaraokeDot();
-    return;
-  }
-
-  const { words, start, singEnd } = karaokeState;
-  let wIdx = 0;
-  let progress = 0;
-  let finished = false;
-
-  if (nowSec >= singEnd) {
-    wIdx = words.length - 1;
-    progress = 1;
-    finished = true;
-  } else if (nowSec > start) {
-    for (let i = 0; i < words.length; i++) {
-      if (nowSec <= words[i].end || i === words.length - 1) {
-        wIdx = i;
-        const spanDur = Math.max(0.05, words[i].end - words[i].start);
-        progress = Math.max(0, Math.min(1, (nowSec - words[i].start) / spanDur));
-        break;
+    for (const part of text.split(/(\p{P}+)/u)) {
+      if (!part) continue;
+      if (/^\p{P}/u.test(part)) {
+        const el = document.createElement('span');
+        el.className = 'karaoke-punctuation';
+        el.textContent = part;
+        parent.appendChild(el);
+        // Use the preceding syllable, or the first syllable for leading punctuation.
+        const end = line.syllables[Math.max(0, unitIndex - 1)].end;
+        punctuation.push({ el, end });
+      } else {
+        parent.appendChild(createHighlightedFragment(part, activeQuery));
       }
     }
   }
 
-  for (let i = 0; i < words.length; i++) {
-    const el = words[i].el;
-    if (finished) {
-      el.classList.add('is-sung');
-      el.classList.remove('is-singing');
-    } else if (i < wIdx) {
-      el.classList.add('is-sung');
-      el.classList.remove('is-singing');
-    } else if (i === wIdx) {
-      el.classList.remove('is-sung');
-      el.classList.add('is-singing');
-    } else {
-      el.classList.remove('is-sung', 'is-singing');
+  for (const match of seg.poj.matchAll(/\s+|\S+/g)) {
+    const [text] = match;
+    const hyphenated = text.includes('-');
+    const parent = hyphenated ? document.createElement('span') : $nowLyricCurrent;
+    const end = match.index + text.length;
+    let offset = match.index;
+
+    while (line && line.syllables[unitIndex]?.offset < end) {
+      const unit = line.syllables[unitIndex];
+      appendUntimedText(parent, seg.poj.slice(offset, unit.offset));
+      unitIndex += 1;
+      const el = document.createElement('span');
+      el.className = 'karaoke-syllable';
+      el.appendChild(createHighlightedFragment(unit.text, activeQuery));
+      parent.appendChild(el);
+      syllables.push({ ...unit, el });
+      offset = unit.offset + unit.text.length;
     }
+
+    appendUntimedText(parent, seg.poj.slice(offset, end));
+    if (hyphenated) {
+      parent.className = 'now-lyric-hyphenated';
+      $nowLyricCurrent.appendChild(parent);
+    }
+  }
+
+  karaokeState = line ? { syllables, punctuation } : null;
+  updateSourceBadge();
+}
+
+function renderKaraokeAtTime(nowSec, isPlaying) {
+  if (!karaokeState || !isKaraokeEnabled()) {
+    hideKaraokeDot();
+    return;
+  }
+
+  const { syllables, punctuation } = karaokeState;
+  const index = syllables.findIndex((unit) => unit.start <= nowSec && nowSec < unit.end);
+  syllables.forEach((unit, i) => {
+    unit.el.classList.toggle('is-singing', i === index);
+    unit.el.classList.toggle('is-sung', unit.end <= nowSec);
+  });
+  punctuation.forEach(({ el, end }) => el.classList.toggle('is-sung', end <= nowSec));
+  if (index < 0) {
+    hideKaraokeDot();
+    return;
   }
 
   if (!$karaokeDot || !$nowLyricKaraokeWrap) return;
@@ -927,40 +841,30 @@ function renderKaraokeAtTime(nowSec, isPlaying) {
     return;
   }
 
-  const curRect = words[wIdx].el.getBoundingClientRect();
-  const nextWord = words[wIdx + 1];
+  const unit = syllables[index];
+  const curRect = unit.el.getBoundingClientRect();
+  const nextUnit = syllables[index + 1];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isCompact = window.innerWidth < 860;
   const dotOffset = isCompact ? 10 : 12;
-  const arcHeight = reducedMotion ? 0 : (isCompact ? 9 : 12);
+  const arcHeight = isCompact ? 9 : 12;
+  let x = curRect.left - wrapRect.left + curRect.width / 2;
+  let y = curRect.top - wrapRect.top - dotOffset;
 
-  const curX = (curRect.left - wrapRect.left) + (curRect.width / 2);
-  const curY = (curRect.top - wrapRect.top) - dotOffset;
-
-  let x = curX;
-  let y = curY;
-  let sx = 1;
-  let sy = 1;
-
-  if (isPlaying && !finished) {
-    if (nextWord) {
-      const nextRect = nextWord.el.getBoundingClientRect();
-      const nextX = (nextRect.left - wrapRect.left) + (nextRect.width / 2);
-      const nextY = (nextRect.top - wrapRect.top) - dotOffset;
-      x = curX + (nextX - curX) * progress;
-      y = curY + (nextY - curY) * progress - Math.sin(Math.PI * progress) * arcHeight;
-    } else {
-      y = curY - Math.sin(Math.PI * Math.min(1, progress * 1.35)) * (arcHeight * 0.65);
+  if (isPlaying && !reducedMotion) {
+    const progress = (nowSec - unit.start) / (unit.end - unit.start);
+    const nextRect = nextUnit?.el.getBoundingClientRect();
+    const sameRow = nextRect?.top === curRect.top;
+    if (sameRow && nextUnit.start === unit.end) {
+      const nextX = nextRect.left - wrapRect.left + nextRect.width / 2;
+      x += (nextX - x) * progress;
     }
-    if (!reducedMotion && progress < 0.14) {
-      sx = 1.15;
-      sy = 0.86;
-    }
+    y -= Math.sin(Math.PI * progress) * arcHeight * (sameRow ? 1 : 0.65);
   }
 
   $karaokeDot.hidden = false;
-  $karaokeDot.classList.toggle('is-resting', finished || !isPlaying);
-  $karaokeDot.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${sx}, ${sy})`;
+  $karaokeDot.classList.toggle('is-resting', !isPlaying);
+  $karaokeDot.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
 }
 
 function stopKaraokeLoop() {
@@ -970,51 +874,46 @@ function stopKaraokeLoop() {
   }
 }
 
+function syncLyricAtTime(now, playing) {
+  if (!currentSong) return;
+  setActive(findActive(now), { scroll: playing });
+  if (isKaraokeEnabled()) {
+    renderKaraokeAtTime(now, playing);
+  }
+}
+
 function startKaraokeLoop() {
   stopKaraokeLoop();
+  if (!isKaraokeEnabled()) return;
   const tick = () => {
-    if (!player || !playerReady || !currentSong) {
-      karaokeRaf = null;
-      return;
-    }
-    let playing = false;
+    karaokeRaf = null;
+    if (!player || !playerReady || !isKaraokeEnabled()) return;
     try {
-      playing = player.getPlayerState() === 1;
-      const ytNow = player.getCurrentTime();
-      if (Number.isFinite(ytNow)) {
-        const nowPerf = performance.now();
-        // Smooth sub-frame interpolation between YouTube clock ticks
-        if (Math.abs(ytNow - lastClockSec) > 0.001) {
-          lastClockSec = ytNow;
-          lastClockPerf = nowPerf;
-        }
-        const elapsed = Math.min(0.35, (nowPerf - lastClockPerf) / 1000);
-        const smoothNow = playing ? lastClockSec + elapsed * lastPlaybackRate : ytNow;
-        renderKaraokeAtTime(smoothNow, playing);
-      }
+      const now = player.getCurrentTime();
+      const playing = player.getPlayerState() === 1;
+      if (Number.isFinite(now)) syncLyricAtTime(now, playing);
+      if (playing) karaokeRaf = requestAnimationFrame(tick);
     } catch (_) {}
-
-    if (playing) {
-      karaokeRaf = requestAnimationFrame(tick);
-    } else {
-      karaokeRaf = null;
-    }
   };
   karaokeRaf = requestAnimationFrame(tick);
 }
 
 function updateNowLyricStage(index) {
   if (!$nowLyricCurrent) return;
+  const next = currentSong?.segments[index + 1];
+  if ($nowLyricNextBox) {
+    if (next && $nowLyricNext.textContent !== next.poj) $nowLyricNext.textContent = next.poj;
+    $nowLyricNextBox.hidden = !next;
+  }
+
   if (!currentSong || !currentSong.segments.length) {
     karaokeState = null;
     updateSourceBadge();
     hideKaraokeDot();
     if ($nowLyricKaraokeWrap) $nowLyricKaraokeWrap.classList.add('is-intro-mode');
     $nowLyricTime.textContent = '0:00';
-    $nowLyricPos.textContent = tr('noLyrics');
     $nowLyricCurrent.textContent = tr('selectSongPrompt');
     $nowLyricCurrent.classList.add('is-intro');
-    if ($nowLyricNextBox) $nowLyricNextBox.hidden = true;
     return;
   }
 
@@ -1026,43 +925,17 @@ function updateNowLyricStage(index) {
     if ($nowLyricKaraokeWrap) $nowLyricKaraokeWrap.classList.add('is-intro-mode');
     const first = segs[0];
     $nowLyricTime.textContent = formatDuration(first.start);
-    $nowLyricPos.textContent = tr('introPos', { total: segs.length });
     $nowLyricCurrent.textContent = tr('introText', { start: formatDuration(first.start) });
     $nowLyricCurrent.classList.add('is-intro');
-    $nowLyricNext.textContent = first.poj;
-    if ($nowLyricNextBox) $nowLyricNextBox.hidden = false;
     return;
   }
 
   const seg = segs[index];
-  const nextSeg = segs[index + 1];
-  $nowLyricTime.textContent = formatDuration(seg.start);
-  $nowLyricPos.textContent = tr('linePos', { cur: index + 1, total: segs.length });
+  const start = isKaraokeEnabled() ? currentSong.syllableTiming[index]?.start ?? seg.start : seg.start;
+  $nowLyricTime.textContent = formatDuration(start);
   $nowLyricCurrent.classList.remove('is-intro');
-  buildKaraokeWords(seg, index);
-
-  if (isKaraokeEnabled() && karaokeState) {
-    let nowSec = seg.start;
-    let isPlaying = false;
-    if (player && playerReady) {
-      try {
-        const t = player.getCurrentTime();
-        if (Number.isFinite(t) && t >= seg.start) nowSec = t;
-        isPlaying = player.getPlayerState() === 1;
-      } catch (_) {}
-    }
-    requestAnimationFrame(() => renderKaraokeAtTime(nowSec, isPlaying));
-  } else {
-    if ($nowLyricKaraokeWrap) $nowLyricKaraokeWrap.classList.add('is-intro-mode');
-    hideKaraokeDot();
-  }
-
-  if (nextSeg) {
-    $nowLyricNext.textContent = nextSeg.poj;
-    if ($nowLyricNextBox) $nowLyricNextBox.hidden = false;
-  } else if ($nowLyricNextBox) {
-    $nowLyricNextBox.hidden = true;
-  }
+  buildKaraokeSyllables(seg, index);
+  if (!karaokeState) hideKaraokeDot();
 }
 
 function recomputeSegmentEnds(segs) {
@@ -1101,106 +974,100 @@ function showPlayerFallback(videoId, code) {
 
 function renderCurrentSongMeta() {
   if (!currentSong) return;
-  $songMeta.innerHTML = '';
-  const artistEl = document.createElement('span');
-  artistEl.textContent = currentSong.artist;
-  $songMeta.appendChild(artistEl);
-  if (currentSong.coverArtists.length) {
-    artistEl.textContent = tr('originalCredit', { name: currentSong.artist });
-    const credit = document.createElement('span');
-    credit.textContent = tr('coverCredit', { names: currentSong.coverArtists.join(', ') });
-    $songMeta.appendChild(credit);
+  const { artist, coverArtists } = currentSong;
+  const tags = splitOriginalArtists(artist).map((name) =>
+    createSongMetaTag(artistTagPrefix + name, coverArtists.length ? tr('originalCredit', { name }) : name)
+  );
+  for (const name of coverArtists) {
+    tags.push(createSongMetaTag(artistTagPrefix + name, tr('coverCredit', { names: name })));
   }
-  const durBadge = document.createElement('span');
-  durBadge.className = 'stage-meta-badge';
-  durBadge.textContent = formatDuration(currentSong.duration);
-  const linesBadge = document.createElement('span');
-  linesBadge.className = 'stage-meta-badge';
-  linesBadge.textContent = tr('linesBadge', { count: currentSong.segments.length });
-  $songMeta.append(durBadge, linesBadge);
-  renderSongTags(currentSong.coverArtists.length > 0);
-
-  if (currentSong.hasTimedLyrics) {
-    $lyricsStatus.textContent = tr('lyricsStatusTimed', { count: currentSong.segments.length });
-  } else {
-    $lyricsStatus.textContent = tr('lyricsStatusReading', { count: currentSong.segments.length });
+  if (coverArtists.length) {
+    tags.push(createSongMetaTag('cover', trTag('cover')));
   }
+  const details = document.createElement('span');
+  details.className = 'stage-meta-details';
+  const duration = formatDuration(currentSong.duration);
+  const lineCount = tr('linesBadge', { count: currentSong.segments.length });
+  details.textContent = `${duration} · ${lineCount}`;
+  $songMeta.replaceChildren(...tags, details);
 }
 
-async function loadSong(file, { autoplay = false } = {}) {
-  const meta = SONGS.find((s) => s.file === file);
+async function loadSong(songId, { autoplay = false } = {}) {
+  const meta = SONGS.find((s) => s.id === songId);
   if (!meta) return;
   const request = {};
   pendingSongLoad = request;
 
   lastShownIndex = -1;
-  loopLine = false;
-  $btnLoop.setAttribute('aria-pressed', 'false');
   $wordInspector.hidden = true;
   lastInspectedWord = null;
   clearPlayerFallback();
 
   $lyrics.innerHTML = `<li class="lyrics-placeholder">${tr('loadingLyrics')}</li>`;
+  $lyricsScroll.scrollTop = 0;
 
   try {
     let parsed;
-    if (searchIndex[file] && !searchIndex[file].fetchFailed && searchIndex[file].segments.length > 0) {
-      parsed = searchIndex[file];
+    if (searchIndex[songId] && !searchIndex[songId].fetchFailed && searchIndex[songId].segments.length > 0) {
+      parsed = searchIndex[songId];
     } else {
-      const res = await fetch(`songs/${file}.md`, { cache: 'no-cache' });
+      const res = await fetch(`songs/${songId}.md`, { cache: 'no-cache' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const text = await res.text();
       parsed = parseSongMd(text);
     }
 
-    const title = parsed.front?.title || meta.title;
+    const title = formatSongTitle(parsed.front?.title || meta.title);
     const artist = parsed.front?.artist || meta.artist;
     const coverArtists = parsed.coverArtists || window.PEHOEJI_PARSE_COVER_ARTISTS(parsed.front?.coverArtists);
-    const videoId = parsed.front?.videoId || meta.id;
+    const videoId = parsed.front?.videoId || meta.videoId;
     const duration = Number(parsed.front?.duration) || meta.duration;
 
     const liveSegs = parsed.segments.map((s) => ({ ...s }));
 
-    // Load separate word-level timecode JSON if declared on catalog entry
-    let wordData = null;
-    if (meta.wordTiming) {
+    let syllableTiming = null;
+    let timingStatus = null;
+    if (meta.syllableTiming || (previewDraftTiming && meta.syllableDraft)) {
       try {
-        const wRes = await fetch(`songs-words/${file}.json`, { cache: 'no-cache' });
-        if (wRes.ok) wordData = await wRes.json();
+        const timingResponse = await fetch(`songs-syllables/${songId}.json`, { cache: 'no-cache' });
+        if (timingResponse.ok) {
+          const data = await timingResponse.json();
+          syllableTiming = validateSyllableTiming(data, liveSegs, songId, videoId);
+          timingStatus = data.status;
+        }
       } catch (_) {}
     }
 
     if (pendingSongLoad !== request) return;
+    lastShownIndex = -1;
     currentSong = {
-      file,
-      id: videoId,
+      id: songId,
+      videoId,
       title,
       artist,
       coverArtists,
       duration,
       segments: liveSegs,
-      wordData,
+      syllableTiming,
+      timingStatus,
+      localDraftMedia: previewLocalMedia && Boolean(meta.syllableDraft),
       hasTimedLyrics: parsed.hasTimedLyrics,
     };
 
     $songTitle.textContent = title;
     $mobileCurrentSong.textContent = title;
-    if ($btnEditSong) {
-      $btnEditSong.href = `editor.html?song=${encodeURIComponent(file)}`;
+    if ($linkAddEditSong) {
+      $linkAddEditSong.href = `editor.html?song=${encodeURIComponent(songId)}`;
     }
     renderCurrentSongMeta();
 
-    syncSliderUI(0, duration);
-    renderScrubberTicks(liveSegs, duration);
     renderLyrics(currentSong.segments);
-    renderLineWordsBar(0);
     updateNowLyricStage(liveSegs.length && liveSegs[0].start === 0 ? 0 : -1);
-    setControlsEnabled(true);
 
     // Update active state in catalog without resetting active search/tag filter
     let activeCatalogBtn = null;
     $songList.querySelectorAll('.song-btn').forEach((btn) => {
-      if (btn.dataset.file === file) {
+      if (btn.dataset.songId === songId) {
         btn.setAttribute('aria-current', 'true');
         activeCatalogBtn = btn;
       } else {
@@ -1235,6 +1102,13 @@ function findActive(now) {
   if (!currentSong || !currentSong.segments.length) return -1;
   const segs = currentSong.segments;
   if (!currentSong.hasTimedLyrics) return 0;
+  if (isKaraokeEnabled()) {
+    const timing = currentSong.syllableTiming;
+    for (let i = segs.length - 1; i >= 0; i--) {
+      if (now >= (timing[i]?.start ?? segs[i].start)) return i;
+    }
+    return -1;
+  }
   if (now < segs[0].start) return -1;
 
   for (let i = 0; i < segs.length; i++) {
@@ -1257,18 +1131,20 @@ function highlightActiveRow(index, shouldScroll = true) {
     else el.removeAttribute('aria-current');
   });
 
-  if (shouldScroll && index >= 0 && rows[index]) {
+  if (shouldScroll && index >= 0 && rows[index] && document.activeElement !== $linkAddEditSong) {
     const allowScroll = window.PehoejiPrefs ? window.PehoejiPrefs.getAutoScroll() : true;
     if (allowScroll) {
-      // Scroll ONLY inside the lyrics container so the outer page never jumps
       const row = rows[index];
-      const containerTop = $lyrics.getBoundingClientRect().top;
-      const rowTop = row.getBoundingClientRect().top;
-      const targetScrollTop =
-        $lyrics.scrollTop + (rowTop - containerTop) - ($lyrics.clientHeight / 2) + (row.clientHeight / 2);
+      const leadRow = rows[Math.max(0, index - 2)];
+      const scrollRect = $lyricsScroll.getBoundingClientRect();
+      const topInset = parseFloat(getComputedStyle($lyricsScroll).paddingTop);
+      const rowRect = row.getBoundingClientRect();
+      const leadTop = leadRow.getBoundingClientRect().top;
+      // Keep up to two earlier lines above the current one, as space allows.
+      const targetTop = Math.min(rowRect.top, Math.max(leadTop - topInset, rowRect.bottom - $lyricsScroll.clientHeight));
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      $lyrics.scrollTo({
-        top: Math.max(0, targetScrollTop),
+      $lyricsScroll.scrollTo({
+        top: Math.max(0, $lyricsScroll.scrollTop + targetTop - scrollRect.top),
         behavior: reduced ? 'auto' : 'smooth',
       });
     }
@@ -1280,23 +1156,24 @@ function setActive(index, { scroll = true } = {}) {
   lastShownIndex = index;
   highlightActiveRow(index, scroll);
   updateNowLyricStage(index);
-  if (index >= 0) renderLineWordsBar(index);
 }
 
 function seekToLine(index, playAfterSeek = false) {
   if (!currentSong || !currentSong.segments.length) return;
   const clamped = Math.max(0, Math.min(currentSong.segments.length - 1, index));
   const seg = currentSong.segments[clamped];
+  const start = isKaraokeEnabled() ? currentSong.syllableTiming[clamped]?.start ?? seg.start : seg.start;
   setActive(clamped);
+  if (isKaraokeEnabled()) {
+    renderKaraokeAtTime(start, false);
+  }
 
   if (player && playerReady) {
     try {
-      player.seekTo(seg.start, true);
+      player.seekTo(start, true);
       if (playAfterSeek && player.getPlayerState() !== 1) {
         player.playVideo();
       }
-      const dur = player.getDuration() || currentSong.duration;
-      syncSliderUI(seg.start, dur);
     } catch (_) {}
   }
 }
@@ -1307,22 +1184,9 @@ function startPoll() {
     if (!player || !playerReady || !currentSong) return;
     try {
       const now = player.getCurrentTime();
-      const dur = player.getDuration() || currentSong.duration;
       if (Number.isFinite(now)) {
-        syncSliderUI(now, dur);
-
-        // Line loop check
-        if (loopLine && lastShownIndex >= 0 && currentSong.hasTimedLyrics) {
-          const seg = currentSong.segments[lastShownIndex];
-          if (seg && seg.end !== null && seg.end > seg.start && now >= seg.end - 0.15) {
-            player.seekTo(seg.start, true);
-            return;
-          }
-        }
-
         const isPlaying = player.getPlayerState && player.getPlayerState() === 1;
-        const idx = findActive(now);
-        setActive(idx, { scroll: isPlaying });
+        if (!isPlaying || !isKaraokeEnabled()) syncLyricAtTime(now, isPlaying);
       }
     } catch (_) {}
   }, 200);
@@ -1346,31 +1210,99 @@ function getEmbedOrigin() {
   return origin;
 }
 
-function disableYouTubeCaptions() {
-  if (!player || !playerReady) return;
-  try {
-    if (typeof player.setOption === 'function') {
-      player.setOption('captions', 'track', {});
-      player.setOption('cc', 'track', {});
-    }
-    if (typeof player.unloadModule === 'function') {
-      player.unloadModule('captions');
-      player.unloadModule('cc');
-    }
-  } catch (_) {}
+function clearMediaPlayer() {
+  stopPoll();
+  stopKaraokeLoop();
+  const previousPlayer = player;
+  player = null;
+  playerReady = false;
+  localDraftVideo = null;
+  previousPlayer?.destroy();
+  const mount = document.createElement('div');
+  mount.id = 'player';
+  $mediaWrap.replaceChildren(mount);
+}
+
+function loadLocalDraftVideo(videoId, autoplay) {
+  if (localDraftVideo && player.getVideoData().video_id === videoId) {
+    player.seekTo(0);
+    if (autoplay) player.playVideo();
+    else player.pauseVideo();
+    return;
+  }
+
+  clearMediaPlayer();
+  pendingVideo = null;
+  const video = document.createElement('video');
+  video.id = 'player';
+  video.width = 640;
+  video.height = 360;
+  video.preload = 'metadata';
+  video.playsInline = true;
+  video.controls = true;
+  video.setAttribute('aria-label', currentSong.title);
+  localDraftVideo = video;
+
+  let state = 5;
+  const adapter = {
+    getCurrentTime: () => video.currentTime,
+    getPlayerState: () => state,
+    getVideoData: () => ({ video_id: videoId }),
+    seekTo: (time) => { video.currentTime = time; },
+    playVideo: () => video.play().catch(() => announce(tr('annAutoplayBlocked'))),
+    pauseVideo: () => video.pause(),
+    destroy: () => {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    },
+  };
+
+  for (const [event, nextState] of [['playing', 1], ['pause', 2], ['waiting', 3], ['ended', 0]]) {
+    video.addEventListener(event, () => {
+      if (player !== adapter || (event === 'pause' && video.ended)) return;
+      state = nextState;
+      onPlayerStateChange({ target: adapter, data: state });
+    });
+  }
+  video.addEventListener('loadedmetadata', () => {
+    if (player !== adapter) return;
+    onPlayerReady({ target: adapter });
+    if (autoplay) adapter.playVideo();
+  }, { once: true });
+  video.addEventListener('seeked', () => {
+    if (player === adapter && video.paused) refreshKaraokeStatic();
+  });
+  video.addEventListener('error', () => {
+    if (player === adapter) showPlayerFallback(videoId, 5);
+  });
+
+  player = adapter;
+  $mediaWrap.replaceChildren(video);
+  video.src = `draft-media/${encodeURIComponent(videoId)}.mp4`;
+}
+
+function requestYouTubeApi() {
+  if (document.getElementById('youtube-iframe-api')) return;
+  const script = document.createElement('script');
+  script.id = 'youtube-iframe-api';
+  script.src = 'https://www.youtube.com/iframe_api';
+  script.async = true;
+  document.head.appendChild(script);
 }
 
 function loadVideo(videoId, autoplay) {
   if (!videoId) return;
-  playbackSpeedPending = true;
   playingVideoId = null;
-  ccClearedVideoId = null;
+  if (currentSong?.localDraftMedia) {
+    loadLocalDraftVideo(videoId, autoplay);
+    return;
+  }
+  if (localDraftVideo) clearMediaPlayer();
   if (player && playerReady) {
     try {
       if (autoplay) player.loadVideoById(videoId);
       else player.cueVideoById(videoId);
-      disableYouTubeCaptions();
-      updatePlayPauseText();
     } catch (e) {
       console.error('YouTube loadVideo error:', e);
     }
@@ -1380,6 +1312,8 @@ function loadVideo(videoId, autoplay) {
   pendingVideo = { id: videoId, autoplay };
   if (ytApiReady && !player) {
     initPlayer(videoId, autoplay);
+  } else if (!ytApiReady) {
+    requestYouTubeApi();
   }
 }
 
@@ -1390,10 +1324,9 @@ function initPlayer(videoId, autoplay = false) {
   }
   const playerVars = {
     autoplay: autoplay ? 1 : 0,
+    controls: 1,
     rel: 0,
     playsinline: 1,
-    cc_load_policy: 0,
-    iv_load_policy: 3,
   };
   const embedOrigin = getEmbedOrigin();
   if (embedOrigin) playerVars.origin = embedOrigin;
@@ -1406,29 +1339,23 @@ function initPlayer(videoId, autoplay = false) {
     events: {
       onReady: onPlayerReady,
       onStateChange: onPlayerStateChange,
-      onPlaybackRateChange: (e) => { lastPlaybackRate = e.data; },
-      onAutoplayBlocked: () => {
-        updatePlayPauseText();
+      onAutoplayBlocked: (e) => {
+        if (e.target !== player) return;
         announce(tr('annAutoplayBlocked'));
       },
-      onApiChange: () => {
-        const vid = currentSong ? currentSong.id : videoId;
-        if (ccClearedVideoId !== vid) {
-          disableYouTubeCaptions();
-        }
-      },
       onError: (e) => {
+        if (e.target !== player) return;
         console.warn('YouTube player error code:', e && e.data);
-        const vid = currentSong ? currentSong.id : videoId;
+        const vid = currentSong ? currentSong.videoId : videoId;
         showPlayerFallback(vid, e && e.data);
       },
     },
   });
 }
 
-function onPlayerReady() {
+function onPlayerReady(e) {
+  if (e.target !== player) return;
   playerReady = true;
-  disableYouTubeCaptions();
   if (pendingVideo) {
     const next = pendingVideo;
     pendingVideo = null;
@@ -1442,30 +1369,13 @@ function onPlayerReady() {
       }
     } catch (_) {}
   }
-  applyPlaybackSpeed();
   startPoll();
-  updatePlayPauseText();
 }
 
 function onPlayerStateChange(e) {
-  updatePlayPauseText();
-  if (playbackSpeedPending && (e.data === 1 || e.data === 5)) {
-    playbackSpeedPending = false;
-    applyPlaybackSpeed();
-  }
-  if (e.data === 1 || e.data === 3 || e.data === 5) {
-    const vid = currentSong ? currentSong.id : null;
-    if (vid && ccClearedVideoId !== vid) {
-      disableYouTubeCaptions();
-      if (e.data === 1) {
-        ccClearedVideoId = vid;
-        // Re-clear briefly after playback begins in case YT attaches CC asynchronously
-        window.setTimeout(disableYouTubeCaptions, 350);
-      }
-    }
-  }
+  if (e.target !== player) return;
   if (e.data === 1) {
-    playingVideoId = e.target.getVideoData?.()?.video_id || currentSong?.id;
+    playingVideoId = e.target.getVideoData?.()?.video_id || currentSong?.videoId;
     clearPlayerFallback();
     startPoll();
     startKaraokeLoop();
@@ -1473,10 +1383,10 @@ function onPlayerStateChange(e) {
     stopKaraokeLoop();
     if (e.data === 0 && currentSong && currentSong.segments.length) {
       setActive(currentSong.segments.length - 1);
-    }
-    if (player && playerReady) {
+      renderKaraokeAtTime(Infinity, false);
+    } else if (player && playerReady) {
       try {
-        renderKaraokeAtTime(player.getCurrentTime() || 0, false);
+        syncLyricAtTime(player.getCurrentTime() || 0, false);
       } catch (_) {}
     }
     if (e.data === 0) finishSong(e.target.getVideoData?.()?.video_id);
@@ -1484,24 +1394,18 @@ function onPlayerStateChange(e) {
 }
 
 function finishSong(endedVideoId) {
-  if (pendingSongLoad || !currentSong || playingVideoId !== currentSong.id) return;
-  if (endedVideoId && endedVideoId !== currentSong.id) return;
+  if (pendingSongLoad || !currentSong || playingVideoId !== currentSong.videoId) return;
+  if (endedVideoId && endedVideoId !== currentSong.videoId) return;
   playingVideoId = null;
-
-  if (loopLine && currentSong.hasTimedLyrics && lastShownIndex >= 0) {
-    seekToLine(lastShownIndex, true);
-    return;
-  }
 
   if (playbackMode === 'repeat') {
     setActive(-1, { scroll: false });
-    syncSliderUI(0, currentSong.duration);
-    loadVideo(currentSong.id, true);
+    loadVideo(currentSong.videoId, true);
   } else if (playbackMode === 'shuffle' && SONGS.length > 1) {
-    const currentFile = currentSong.file;
-    shuffleQueue = shuffleQueue.filter((file) => file !== currentFile);
+    const currentId = currentSong.id;
+    shuffleQueue = shuffleQueue.filter((file) => file !== currentId);
     if (!shuffleQueue.length) {
-      shuffleQueue = SONGS.map((song) => song.file).filter((file) => file !== currentFile);
+      shuffleQueue = SONGS.map((song) => song.id).filter((file) => file !== currentId);
     }
     const index = Math.floor(Math.random() * shuffleQueue.length);
     const [nextFile] = shuffleQueue.splice(index, 1);
@@ -1509,62 +1413,17 @@ function finishSong(endedVideoId) {
   }
 }
 
-function updatePlayPauseText() {
-  let playing = false;
-  if (player && playerReady) {
-    try {
-      playing = player.getPlayerState() === 1;
-    } catch (_) {}
-  }
-  if ($playPauseLabel) $playPauseLabel.textContent = playing ? tr('pause') : tr('play');
-  setSvgVisible($iconPlay, !playing);
-  setSvgVisible($iconPause, playing);
-  $btnPlayPause.setAttribute('aria-label', playing ? tr('pauseAria') : tr('playAria'));
-}
-
 window.onYouTubeIframeAPIReady = function onYouTubeIframeAPIReady() {
   ytApiReady = true;
-  const target = pendingVideo || (currentSong ? { id: currentSong.id, autoplay: false } : null);
+  const target = pendingVideo || (currentSong ? { id: currentSong.videoId, autoplay: false } : null);
   if (target && !player) {
     initPlayer(target.id, target.autoplay);
   }
 };
 
 // ============================================================
-// Transport, Keyboard Shortcuts & Word Lookup Controls
+// Playback Preferences, Keyboard Shortcuts & Word Lookup
 // ============================================================
-$btnPlayPause.addEventListener('click', () => {
-  if (!player || !playerReady) return;
-  try {
-    if (player.getPlayerState() === 1) player.pauseVideo();
-    else player.playVideo();
-  } catch (_) {}
-});
-
-$btnPrev.addEventListener('click', () => {
-  if (!currentSong) return;
-  const cur = lastShownIndex < 0 ? 0 : lastShownIndex;
-  seekToLine(Math.max(0, cur - 1), false);
-});
-
-$btnReplay.addEventListener('click', () => {
-  if (!currentSong) return;
-  const cur = lastShownIndex < 0 ? 0 : lastShownIndex;
-  seekToLine(cur, true);
-});
-
-$btnNext.addEventListener('click', () => {
-  if (!currentSong) return;
-  const cur = lastShownIndex < 0 ? -1 : lastShownIndex;
-  seekToLine(Math.min(currentSong.segments.length - 1, cur + 1), false);
-});
-
-$btnLoop.addEventListener('click', () => {
-  loopLine = !loopLine;
-  $btnLoop.setAttribute('aria-pressed', String(loopLine));
-  announce(loopLine ? tr('annLoopOn') : tr('annLoopOff'));
-});
-
 function getStoredPlaybackMode() {
   try {
     const mode = localStorage.getItem(PLAYBACK_MODE_KEY);
@@ -1588,74 +1447,24 @@ updatePlaybackModeButtons();
 $btnShuffleSongs.addEventListener('click', () => togglePlaybackMode('shuffle'));
 $btnRepeatSong.addEventListener('click', () => togglePlaybackMode('repeat'));
 
-$btnReload.addEventListener('click', () => {
-  if (currentSong) loadSong(currentSong.file, { autoplay: false });
-});
-
-// Scrubber range input events
-$seekSlider.addEventListener('input', () => {
-  isScrubbing = true;
-  const val = Number($seekSlider.value);
-  const max = Number($seekSlider.max) || (currentSong ? currentSong.duration : 100);
-  syncSliderUI(val, max);
-});
-
-$seekSlider.addEventListener('change', () => {
-  const val = Number($seekSlider.value);
-  isScrubbing = false;
-  if (player && playerReady) {
-    try {
-      player.seekTo(val, true);
-      setActive(findActive(val), { scroll: true });
-    } catch (_) {}
-  }
-});
-
-function applyPlaybackSpeed() {
-  if (!playerReady) return;
-  try { player.setPlaybackRate(Number($playbackSpeed.value)); } catch (_) {}
-}
-
-try {
-  const storedSpeed = localStorage.getItem(PLAYBACK_SPEED_KEY);
-  if (Array.from($playbackSpeed.options).some((option) => option.value === storedSpeed)) {
-    $playbackSpeed.value = storedSpeed;
-  }
-} catch (_) {}
-
-$playbackSpeed.addEventListener('change', () => {
-  const rate = $playbackSpeed.value;
-  try { localStorage.setItem(PLAYBACK_SPEED_KEY, rate); } catch (_) {}
-  applyPlaybackSpeed();
-  announce(tr('annSpeed', { rate }));
-});
-
 // Keep bouncing karaoke dot aligned on resize, focus mode toggle, or pref change
 function refreshKaraokeStatic() {
-  if (!karaokeState) return;
-  let nowSec = karaokeState.start;
-  let playing = false;
   if (player && playerReady) {
     try {
-      const t = player.getCurrentTime();
-      if (Number.isFinite(t)) nowSec = t;
-      playing = player.getPlayerState() === 1;
+      const now = player.getCurrentTime();
+      if (Number.isFinite(now)) syncLyricAtTime(now, player.getPlayerState() === 1);
     } catch (_) {}
   }
-  renderKaraokeAtTime(nowSec, playing);
 }
 
 window.addEventListener('resize', () => requestAnimationFrame(refreshKaraokeStatic));
 window.addEventListener('poj:timecode-mode', () => {
-  updateSourceBadge();
-  if (isKaraokeEnabled() && player && playerReady) {
-    try {
-      if (player.getPlayerState() === 1) startKaraokeLoop();
-    } catch (_) {}
-  } else {
-    stopKaraokeLoop();
-  }
-  requestAnimationFrame(refreshKaraokeStatic);
+  stopKaraokeLoop();
+  updateNowLyricStage(lastShownIndex);
+  refreshKaraokeStatic();
+  try {
+    if (player && playerReady && player.getPlayerState() === 1) startKaraokeLoop();
+  } catch (_) {}
 });
 
 // Double-click or Alt-click on any lyric line inspects the clicked POJ word
@@ -1682,21 +1491,6 @@ document.addEventListener('keydown', (e) => {
     e.preventDefault();
     $songSearch.focus();
     $songSearch.select();
-  } else if (e.key === ' ' && tag !== 'BUTTON' && tag !== 'A') {
-    e.preventDefault();
-    $btnPlayPause.click();
-  } else if (e.key === 'ArrowLeft' || e.key === '[') {
-    e.preventDefault();
-    $btnPrev.click();
-  } else if (e.key === 'ArrowRight' || e.key === ']') {
-    e.preventDefault();
-    $btnNext.click();
-  } else if (e.key === 'r' || e.key === 'R') {
-    e.preventDefault();
-    $btnReplay.click();
-  } else if (e.key === 'l' || e.key === 'L') {
-    e.preventDefault();
-    $btnLoop.click();
   } else if (e.key === 'f' || e.key === 'F') {
     e.preventDefault();
     setFocusMode(!focusMode);
@@ -1727,7 +1521,7 @@ $songSearch.addEventListener('keydown', (e) => {
     const results = applyFilters(true);
     updateUrlState();
     if (results.length > 0) {
-      loadSong(results[0].song.file, { autoplay: false });
+      loadSong(results[0].song.id, { autoplay: false });
       collapseMobileCatalog();
     }
   } else if (e.key === 'Escape' && activeQuery) {
@@ -1755,14 +1549,14 @@ $btnResetFilters.addEventListener('click', resetFilters);
 async function buildSearchIndex() {
   const fetches = SONGS.map(async (s) => {
     try {
-      const res = await fetch(`songs/${s.file}.md`, { cache: 'no-cache' });
+      const res = await fetch(`songs/${s.id}.md`, { cache: 'no-cache' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const text = await res.text();
       const parsed = parseSongMd(text);
       const title = parsed.front.title || s.title;
       const artist = parsed.front.artist || s.artist;
       const coverArtists = window.PEHOEJI_PARSE_COVER_ARTISTS(parsed.front.coverArtists);
-      searchIndex[s.file] = {
+      searchIndex[s.id] = {
         ...parsed,
         coverArtists,
         titleNorm: normalize(title),
@@ -1772,7 +1566,7 @@ async function buildSearchIndex() {
         pojLoose: normalizeLoose(parsed.pojText),
       };
     } catch (_) {
-      searchIndex[s.file] = {
+      searchIndex[s.id] = {
         front: {},
         segments: [],
         fetchFailed: true,
@@ -1813,11 +1607,10 @@ async function boot() {
     $songSearch.value = initialQ;
     $btnClearSearch.hidden = false;
   }
-  if (initialTag === 'cover') {
+  if (initialTag === 'cover' || artistFromTag(initialTag)) {
     activeTag = initialTag;
   }
 
-  renderTagBar();
   // Render initial catalog immediately while markdown files index in parallel
   renderCatalog(SONGS.map((song, i) => ({ song, score: SONGS.length - i, matchLine: null })));
 
@@ -1826,16 +1619,16 @@ async function boot() {
   const results = applyFilters(false);
 
   // Pick initial song: explicit ?song=, or top matching search result, or featured song #1
-  let targetSlug = null;
-  if (initialSong && SONGS.some((s) => s.file === initialSong)) {
-    targetSlug = initialSong;
+  let targetSongId = null;
+  if (initialSong && SONGS.some((s) => s.id === initialSong)) {
+    targetSongId = initialSong;
   } else if (results.length > 0) {
-    targetSlug = results[0].song.file;
+    targetSongId = results[0].song.id;
   } else {
-    targetSlug = SONGS[0].file;
+    targetSongId = SONGS[0].id;
   }
 
-  await loadSong(targetSlug, { autoplay: false });
+  await loadSong(targetSongId, { autoplay: false });
 
   // If arriving from Word Wall with ?q=<word>, open the word inspector if it's a corpus word
   if (initialQ && corpusWords.has(initialQ.toLowerCase().normalize('NFC'))) {
@@ -1846,19 +1639,11 @@ async function boot() {
   if (isMobileLayout()) {
     setMobileCatalogOpen(false);
   }
-
-  // Load YouTube IFrame API asynchronously
-  const ytScript = document.createElement('script');
-  ytScript.src = 'https://www.youtube.com/iframe_api';
-  ytScript.async = true;
-  document.head.appendChild(ytScript);
 }
 
 if (window.PehoejiI18n) {
   window.PehoejiI18n.onChange(() => {
-    renderTagBar();
     renderCatalog(searchSongs(activeQuery, activeTag));
-    updatePlayPauseText();
     if ($focusModeLabel) $focusModeLabel.textContent = focusMode ? tr('exitFit') : tr('bestFit');
     if (currentSong) {
       renderCurrentSongMeta();
