@@ -26,16 +26,16 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-[0:00] A-má m̄ pat lī tān-sī i pat chin chōe ê tāi-chì
-[0:05] I kóng siám-tiān sī thiⁿ ê só-sî só-sî phah khui ū hō͘-chúi
-[0:10] A-má m̄ pat lī tān-sī ū chi̍t tiuⁿ chêng phoe siá hō͘ i
-[0:15] Keng-kè kúi cha̍p nî m̄ pat thiah khui i kóng siá-lī put-lû siuⁿ-si
-[0:20] Góa ài ê i beh lâi lī-khui i kóng ko͘-toaⁿ siōng sek-ha̍p i
-[0:25] Bô lâu pòaⁿ lī tio̍h tn̄g liáu kè-khì
-[0:30] M̄ kam-sim hù-chhut ūi i háu kui mî
-[0:35] Góa ài ê i beh lâi lī-khui i kóng ko͘-toaⁿ siōng sek-ha̍p i
-[0:40] San-bêng-hái-sè iā sit-khì ì-gī
-[0:45] Chêng phoe long bô lī chhi sim piàn chhiⁿ-mî
-[0:50] Góa kā a-má mn̄g a-má ê chêng phoe sī siá siáⁿ-mih
-[0:55] I kóng chêng-lîn beh ài bô ióng-khì chiah lâi iōng lī phiàn chêng-ì
-[1:00] I kóng chêng-lîn beh ài bô ióng-khì chiah lâi iōng lī phiàn hun-khui
+[0:27] A-má m̄ pat lī tān-sī i pat chin chōe ê tāi-chì
+[0:32] I kóng siám-tiān sī thiⁿ ê só-sî só-sî phah khui ū hō͘-chúi
+[0:47] A-má m̄ pat lī tān-sī ū chi̍t tiuⁿ chêng phoe siá hō͘ i
+[0:52] Keng-kè kúi cha̍p nî m̄ pat thiah khui i kóng siá-lī put-lû siuⁿ-si
+[1:04] Góa ài ê i beh lâi lī-khui i kóng ko͘-toaⁿ siōng sek-ha̍p i
+[1:14] Bô lâu pòaⁿ lī tio̍h tn̄g liáu kè-khì
+[1:20] M̄ kam-sim hù-chhut ūi i háu kui mî
+[1:24] Góa ài ê i beh lâi lī-khui i kóng ko͘-toaⁿ siōng sek-ha̍p i
+[1:37] San-bêng-hái-sè iā sit-khì ì-gī
+[1:41] Chêng phoe long bô lī chhi sim piàn chhiⁿ-mî
+[1:52] Góa kā a-má mn̄g a-má ê chêng phoe sī siá siáⁿ-mih
+[1:57] I kóng chêng-lîn beh ài bô ióng-khì chiah lâi iōng lī phiàn chêng-ì
+[2:01] I kóng chêng-lîn beh ài bô ióng-khì chiah lâi iōng lī phiàn hun-khui

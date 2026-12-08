@@ -26,15 +26,15 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-[0:00] Kóng chi̍t-kù pháiⁿ-sè, kóng-ōe bô sǹg ōe
-[0:00] Tī chit-ê lûn-hôe, chin-sim chhun siáⁿ-hòe
-[0:00] Lí khòaⁿ ji̍t-chhut ê chiáu-á leh thê, sī chū-jiân ê ūn-hêng chō-sè
-[0:00] Chhiūⁿ lâng-sim ná thiàⁿ, làng-káng siōng-chōe
-[0:00] Bián siuⁿ-chōe kái-soeh, hō͘-lâng sim tìn-tè
-[0:00] Sòe-goa̍t chài keng-kòe, siáng lóng bōe pàng-kòe
-[0:00] Ū-chi̍t-chiòng iân-hūn hō͘-lâng chò-hóe, iá tio̍h-ū oàn-hūn kim-seng kim-sè
-[0:00] Khó-sioh lán nn̄g-lâng, kòe chhian-bān-nî iá bōe-tàng sio-pôe
-[0:00] Thiⁿ-tē chi khoah hō͘ lán bih-sio-chhōe, sù-kùi lûn-thè thè bô lán nn̄g-ê
-[0:00] Góa m̄ kam-goān, ko͘-toaⁿ liû-loân, chhin-chhiūⁿ ko͘-chiáu thián-si̍t leh poe
-[0:00] Móa sì-kè chhōe lí ê lâng teh tōe, kám-kóng chù-tiāⁿ góa kah lí bô-iân
-[0:00] Chiong góa lêng-hûn, tûi kah pit-sûn, góa iá bô hiō-hóe
+[0:18] Kóng chi̍t-kù pháiⁿ-sè, kóng-ōe bô sǹg ōe
+[0:26] Tī chit-ê lûn-hôe, chin-sim chhun siáⁿ-hòe
+[0:33] Lí khòaⁿ ji̍t-chhut ê chiáu-á leh thê, sī chū-jiân ê ūn-hêng chō-sè
+[0:41] Chhiūⁿ lâng-sim ná thiàⁿ, làng-káng siōng-chōe
+[0:50] Bián siuⁿ-chōe kái-soeh, hō͘-lâng sim tìn-tè
+[0:58] Sòe-goa̍t chài keng-kòe, siáng lóng bōe pàng-kòe
+[1:05] Ū-chi̍t-chiòng iân-hūn hō͘-lâng chò-hóe, iá tio̍h-ū oàn-hūn kim-seng kim-sè
+[1:15] Khó-sioh lán nn̄g-lâng, kòe chhian-bān-nî iá bōe-tàng sio-pôe
+[1:20] Thiⁿ-tē chi khoah hō͘ lán bih-sio-chhōe, sù-kùi lûn-thè thè bô lán nn̄g-ê
+[1:28] Góa m̄ kam-goān, ko͘-toaⁿ liû-loân, chhin-chhiūⁿ ko͘-chiáu thián-si̍t leh poe
+[1:36] Móa sì-kè chhōe lí ê lâng teh tōe, kám-kóng chù-tiāⁿ góa kah lí bô-iân
+[1:44] Chiong góa lêng-hûn, tûi kah pit-sûn, góa iá bô hiō-hóe

@@ -52,6 +52,9 @@ let currentSong = null;
 let pollTimer = null;
 let lastShownIndex = -1;
 let loopLine = false;
+let syncMode = false;
+let isScrubbing = false;
+let originalSegments = [];
 let activeQuery = '';
 let activeTag = '';
 let searchIndex = {}; // slug -> parsed song document
@@ -72,14 +75,35 @@ const $songMeta = document.getElementById('songMeta');
 const $songTags = document.getElementById('songTags');
 const $lyrics = document.getElementById('lyrics');
 const $lyricsStatus = document.getElementById('lyricsStatus');
-const $timeReadout = document.getElementById('timeReadout');
+const $timeElapsed = document.getElementById('timeElapsed');
+const $timeDuration = document.getElementById('timeDuration');
+const $seekSlider = document.getElementById('seekSlider');
+const $scrubberTicks = document.getElementById('scrubberTicks');
+
+const $nowLyricTime = document.getElementById('nowLyricTime');
+const $nowLyricPos = document.getElementById('nowLyricPos');
+const $nowLyricCurrent = document.getElementById('nowLyricCurrent');
+const $nowLyricNext = document.getElementById('nowLyricNext');
 
 const $btnPlayPause = document.getElementById('btnPlayPause');
+const $iconPlay = document.getElementById('iconPlay');
+const $iconPause = document.getElementById('iconPause');
+const $playPauseLabel = document.getElementById('playPauseLabel');
 const $btnPrev = document.getElementById('btnPrevLine');
 const $btnReplay = document.getElementById('btnReplayLine');
 const $btnNext = document.getElementById('btnNextLine');
 const $btnLoop = document.getElementById('btnLoopLine');
 const $btnReload = document.getElementById('btnReload');
+const $playbackSpeed = document.getElementById('playbackSpeed');
+
+const $btnSyncMode = document.getElementById('btnSyncMode');
+const $syncPanel = document.getElementById('syncPanel');
+const $syncHint = document.getElementById('syncHint');
+const $btnStampLine = document.getElementById('btnStampLine');
+const $btnNudgeBack = document.getElementById('btnNudgeBack');
+const $btnNudgeFwd = document.getElementById('btnNudgeFwd');
+const $btnCopyTimedMd = document.getElementById('btnCopyTimedMd');
+const $btnResetTiming = document.getElementById('btnResetTiming');
 
 const $playerFallback = document.getElementById('playerFallback');
 const $playerFallbackMsg = document.getElementById('playerFallbackMsg');
@@ -96,9 +120,14 @@ const $lineWordsList = document.getElementById('lineWordsList');
 
 const $catalogPanel = document.getElementById('catalogPanel');
 const $btnMobileCatalog = document.getElementById('btnMobileCatalog');
-const $mobileCatalogLabel = document.getElementById('mobileCatalogLabel');
+const $btnCloseMobileCatalog = document.getElementById('btnCloseMobileCatalog');
 const $mobileCurrentSong = document.getElementById('mobileCurrentSong');
+const $btnFocusMode = document.getElementById('btnFocusMode');
+const $iconFocusEnter = document.getElementById('iconFocusEnter');
+const $iconFocusExit = document.getElementById('iconFocusExit');
+const $focusModeLabel = document.getElementById('focusModeLabel');
 const $liveAnnouncer = document.getElementById('liveAnnouncer');
+let focusMode = false;
 
 // ============================================================
 // Unicode POJ Normalization & Search Helpers
@@ -391,7 +420,6 @@ function renderCatalog(results) {
   const shown = results.length;
 
   $catalogCount.textContent = shown === total ? `${total} songs` : `${shown} of ${total}`;
-  $mobileCatalogLabel.textContent = shown === total ? `Songbook (${total})` : `Songbook (${shown}/${total})`;
 
   const hasFilter = Boolean(activeQuery.trim() || activeTag);
   if (hasFilter) {
@@ -514,6 +542,35 @@ $btnMobileCatalog.addEventListener('click', () => {
   const collapsed = $catalogPanel.getAttribute('data-mobile-collapsed') === 'true';
   setMobileCatalogOpen(collapsed);
 });
+
+if ($btnCloseMobileCatalog) {
+  $btnCloseMobileCatalog.addEventListener('click', () => setMobileCatalogOpen(false));
+}
+
+function setSvgVisible(el, visible) {
+  if (!el) return;
+  if (visible) el.removeAttribute('hidden');
+  else el.setAttribute('hidden', '');
+}
+
+function setFocusMode(enabled) {
+  focusMode = Boolean(enabled);
+  if (focusMode) {
+    document.documentElement.setAttribute('data-focus-mode', 'true');
+    setMobileCatalogOpen(false);
+  } else {
+    document.documentElement.removeAttribute('data-focus-mode');
+  }
+  if ($btnFocusMode) $btnFocusMode.setAttribute('aria-pressed', String(focusMode));
+  setSvgVisible($iconFocusEnter, !focusMode);
+  setSvgVisible($iconFocusExit, focusMode);
+  if ($focusModeLabel) $focusModeLabel.textContent = focusMode ? 'Exit fit' : 'Best fit';
+  announce(focusMode ? 'Entered best-fit full screen mode' : 'Exited best-fit mode');
+}
+
+if ($btnFocusMode) {
+  $btnFocusMode.addEventListener('click', () => setFocusMode(!focusMode));
+}
 
 // ============================================================
 // Load & Render Song + Lyrics
@@ -677,9 +734,91 @@ $btnCloseInspector.addEventListener('click', () => {
 });
 
 function setControlsEnabled(enabled) {
-  [$btnPlayPause, $btnPrev, $btnReplay, $btnNext, $btnLoop].forEach((b) => {
+  [$btnPlayPause, $btnPrev, $btnReplay, $btnNext, $btnLoop, $seekSlider, $playbackSpeed].forEach((b) => {
     if (b) b.disabled = !enabled;
   });
+}
+
+function syncSliderUI(now, duration) {
+  if (!$seekSlider) return;
+  const max = Math.max(1, Math.round(duration || 100));
+  const clamped = Math.max(0, Math.min(max, Number.isFinite(now) ? now : 0));
+  $seekSlider.min = '0';
+  $seekSlider.max = String(max);
+  if (!isScrubbing) {
+    $seekSlider.value = String(clamped);
+  }
+  $seekSlider.style.setProperty('--attr-min', '0');
+  $seekSlider.style.setProperty('--attr-max', String(max));
+  $seekSlider.style.setProperty('--control-value', String(isScrubbing ? Number($seekSlider.value) : clamped));
+  $seekSlider.setAttribute('aria-valuetext', `${formatDuration(clamped)} of ${formatDuration(max)}`);
+  if ($timeElapsed) $timeElapsed.textContent = formatDuration(isScrubbing ? Number($seekSlider.value) : clamped);
+  if ($timeDuration) $timeDuration.textContent = formatDuration(max);
+}
+
+function renderScrubberTicks(segs, duration) {
+  if (!$scrubberTicks) return;
+  $scrubberTicks.innerHTML = '';
+  if (!segs || !segs.length || !duration) return;
+  segs.forEach((seg) => {
+    if (seg.start <= 0 || seg.start >= duration) return;
+    const tick = document.createElement('span');
+    tick.className = 'scrubber-tick';
+    tick.style.left = `${(seg.start / duration) * 100}%`;
+    $scrubberTicks.appendChild(tick);
+  });
+}
+
+function updateNowLyricStage(index) {
+  if (!$nowLyricCurrent) return;
+  if (!currentSong || !currentSong.segments.length) {
+    $nowLyricTime.textContent = '0:00';
+    $nowLyricPos.textContent = 'No lyrics';
+    $nowLyricCurrent.textContent = 'Select a song to view Pe̍h-ōe-jī lyrics.';
+    $nowLyricCurrent.classList.add('is-intro');
+    $nowLyricNext.hidden = true;
+    return;
+  }
+
+  const segs = currentSong.segments;
+  if (index < 0) {
+    const first = segs[0];
+    $nowLyricTime.textContent = formatDuration(first.start);
+    $nowLyricPos.textContent = `Intro · ${segs.length} lines`;
+    $nowLyricCurrent.textContent = `Instrumental intro — first line at ${formatDuration(first.start)}`;
+    $nowLyricCurrent.classList.add('is-intro');
+    $nowLyricNext.textContent = `Next: ${first.poj}`;
+    $nowLyricNext.hidden = false;
+    return;
+  }
+
+  const seg = segs[index];
+  const nextSeg = segs[index + 1];
+  $nowLyricTime.textContent = formatDuration(seg.start);
+  $nowLyricPos.textContent = `Line ${index + 1} of ${segs.length}`;
+  $nowLyricCurrent.classList.remove('is-intro');
+  $nowLyricCurrent.innerHTML = '';
+  $nowLyricCurrent.appendChild(createHighlightedFragment(seg.poj, activeQuery));
+
+  if (nextSeg) {
+    $nowLyricNext.textContent = `Next: ${nextSeg.poj}`;
+    $nowLyricNext.hidden = false;
+  } else {
+    $nowLyricNext.hidden = true;
+  }
+}
+
+function recomputeSegmentEnds(segs) {
+  for (let i = 0; i < segs.length; i++) {
+    let nextEnd = null;
+    for (let j = i + 1; j < segs.length; j++) {
+      if (segs[j].start > segs[i].start) {
+        nextEnd = segs[j].start;
+        break;
+      }
+    }
+    segs[i].end = nextEnd;
+  }
 }
 
 function clearPlayerFallback() {
@@ -729,6 +868,10 @@ async function loadSong(file, { autoplay = false } = {}) {
     const videoId = parsed.front?.videoId || meta.id;
     const duration = Number(parsed.front?.duration) || meta.duration;
 
+    // Clone segments so live timecode edits don't mutate cached originals
+    const liveSegs = parsed.segments.map((s) => ({ ...s }));
+    originalSegments = parsed.segments.map((s) => ({ ...s }));
+
     currentSong = {
       file,
       id: videoId,
@@ -736,7 +879,7 @@ async function loadSong(file, { autoplay = false } = {}) {
       artist,
       duration,
       tags: meta.tags,
-      segments: parsed.segments,
+      segments: liveSegs,
       hasTimedLyrics: parsed.hasTimedLyrics,
     };
 
@@ -750,20 +893,22 @@ async function loadSong(file, { autoplay = false } = {}) {
     durBadge.textContent = formatDuration(duration);
     const linesBadge = document.createElement('span');
     linesBadge.className = 'stage-meta-badge';
-    linesBadge.textContent = `${parsed.segments.length} lines`;
+    linesBadge.textContent = `${liveSegs.length} lines`;
     $songMeta.append(artistEl, durBadge, linesBadge);
     $mobileCurrentSong.textContent = title;
     renderSongTags(meta.tags);
 
     if (parsed.hasTimedLyrics) {
-      $lyricsStatus.textContent = `${parsed.segments.length} synced POJ lines — select any line to jump`;
+      $lyricsStatus.textContent = `${liveSegs.length} synced POJ lines — select any line to jump`;
     } else {
-      $lyricsStatus.textContent = `${parsed.segments.length} POJ lines (reading order — exact timestamps pending)`;
+      $lyricsStatus.textContent = `${liveSegs.length} POJ lines (reading order — use Sync to stamp timestamps)`;
     }
 
-    $timeReadout.textContent = `0:00 / ${formatDuration(duration)}`;
+    syncSliderUI(0, duration);
+    renderScrubberTicks(liveSegs, duration);
     renderLyrics(currentSong.segments);
     renderLineWordsBar(0);
+    updateNowLyricStage(liveSegs.length && liveSegs[0].start === 0 ? 0 : -1);
     setControlsEnabled(true);
 
     // Update active state in catalog without resetting active search/tag filter
@@ -842,6 +987,7 @@ function setActive(index, { scroll = true } = {}) {
   if (index === lastShownIndex) return;
   lastShownIndex = index;
   highlightActiveRow(index, scroll);
+  updateNowLyricStage(index);
   if (index >= 0) renderLineWordsBar(index);
 }
 
@@ -857,7 +1003,8 @@ function seekToLine(index, playAfterSeek = false) {
       if (playAfterSeek && player.getPlayerState() !== 1) {
         player.playVideo();
       }
-      $timeReadout.textContent = `${formatDuration(seg.start)} / ${formatDuration(currentSong.duration)}`;
+      const dur = player.getDuration() || currentSong.duration;
+      syncSliderUI(seg.start, dur);
     } catch (_) {}
   }
 }
@@ -870,7 +1017,10 @@ function startPoll() {
       const now = player.getCurrentTime();
       const dur = player.getDuration() || currentSong.duration;
       if (Number.isFinite(now)) {
-        $timeReadout.textContent = `${formatDuration(now)} / ${formatDuration(dur)}`;
+        syncSliderUI(now, dur);
+
+        // In Sync mode, don't auto-jump active line away from the line the user is stamping
+        if (syncMode) return;
 
         // Line loop check
         if (loopLine && lastShownIndex >= 0 && currentSong.hasTimedLyrics) {
@@ -986,14 +1136,16 @@ function onPlayerStateChange(e) {
 }
 
 function updatePlayPauseText() {
-  if (!player || !playerReady) {
-    $btnPlayPause.textContent = 'Play';
-    return;
+  let playing = false;
+  if (player && playerReady) {
+    try {
+      playing = player.getPlayerState() === 1;
+    } catch (_) {}
   }
-  try {
-    const playing = player.getPlayerState() === 1;
-    $btnPlayPause.textContent = playing ? 'Pause' : 'Play';
-  } catch (_) {}
+  if ($playPauseLabel) $playPauseLabel.textContent = playing ? 'Pause' : 'Play';
+  setSvgVisible($iconPlay, !playing);
+  setSvgVisible($iconPause, playing);
+  $btnPlayPause.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
 }
 
 window.onYouTubeIframeAPIReady = function onYouTubeIframeAPIReady() {
@@ -1043,6 +1195,110 @@ $btnReload.addEventListener('click', () => {
   if (currentSong) loadSong(currentSong.file, { autoplay: false });
 });
 
+// Scrubber range input events
+$seekSlider.addEventListener('input', () => {
+  isScrubbing = true;
+  const val = Number($seekSlider.value);
+  const max = Number($seekSlider.max) || (currentSong ? currentSong.duration : 100);
+  syncSliderUI(val, max);
+});
+
+$seekSlider.addEventListener('change', () => {
+  const val = Number($seekSlider.value);
+  isScrubbing = false;
+  if (player && playerReady) {
+    try {
+      player.seekTo(val, true);
+      if (!syncMode) setActive(findActive(val), { scroll: true });
+    } catch (_) {}
+  }
+});
+
+// Playback speed selector
+$playbackSpeed.addEventListener('change', () => {
+  const rate = Number($playbackSpeed.value) || 1;
+  if (player && playerReady && typeof player.setPlaybackRate === 'function') {
+    try {
+      player.setPlaybackRate(rate);
+      announce(`Playback speed ${rate}x`);
+    } catch (_) {}
+  }
+});
+
+// Live On-Screen Subtitle Timecode Sync Mode
+function setSyncMode(enabled) {
+  syncMode = Boolean(enabled);
+  $btnSyncMode.setAttribute('aria-pressed', String(syncMode));
+  $syncPanel.hidden = !syncMode;
+  if (syncMode && currentSong && lastShownIndex < 0) {
+    setActive(0, { scroll: true });
+  }
+  announce(syncMode ? 'Timecode sync editor opened' : 'Timecode sync editor closed');
+}
+
+function refreshAfterTimingEdit(targetIndex) {
+  if (!currentSong) return;
+  recomputeSegmentEnds(currentSong.segments);
+  currentSong.hasTimedLyrics = currentSong.segments.some((s) => s.start > 0);
+  renderLyrics(currentSong.segments);
+  renderScrubberTicks(currentSong.segments, currentSong.duration);
+  lastShownIndex = -1;
+  setActive(targetIndex, { scroll: true });
+}
+
+function stampActiveLine() {
+  if (!currentSong || !currentSong.segments.length) return;
+  const idx = lastShownIndex < 0 ? 0 : lastShownIndex;
+  let now = 0;
+  if (player && playerReady) {
+    try { now = Math.max(0, Math.round(player.getCurrentTime())); } catch (_) {}
+  }
+  currentSong.segments[idx].start = now;
+  const nextIdx = Math.min(currentSong.segments.length - 1, idx + 1);
+  refreshAfterTimingEdit(nextIdx);
+  $syncHint.textContent = `Stamped line ${idx + 1} at ${formatDuration(now)}. Ready for line ${nextIdx + 1}.`;
+}
+
+function nudgeActiveLine(deltaSec) {
+  if (!currentSong || !currentSong.segments.length) return;
+  const idx = lastShownIndex < 0 ? 0 : lastShownIndex;
+  const cur = currentSong.segments[idx].start;
+  const updated = Math.max(0, Math.round(cur + deltaSec));
+  currentSong.segments[idx].start = updated;
+  refreshAfterTimingEdit(idx);
+  if (player && playerReady) {
+    try { player.seekTo(updated, true); } catch (_) {}
+  }
+  $syncHint.textContent = `Line ${idx + 1} adjusted to ${formatDuration(updated)}.`;
+}
+
+$btnSyncMode.addEventListener('click', () => setSyncMode(!syncMode));
+$btnStampLine.addEventListener('click', stampActiveLine);
+$btnNudgeBack.addEventListener('click', () => nudgeActiveLine(-1));
+$btnNudgeFwd.addEventListener('click', () => nudgeActiveLine(1));
+
+$btnCopyTimedMd.addEventListener('click', async () => {
+  if (!currentSong) return;
+  const lines = currentSong.segments
+    .map((s) => `[${formatDuration(s.start)}] ${s.poj}`)
+    .join('\n');
+  try {
+    await navigator.clipboard.writeText(lines);
+    $syncHint.textContent = `Copied ${currentSong.segments.length} timed lines for songs/${currentSong.file}.md.`;
+    announce('Copied timed lyrics to clipboard');
+  } catch (_) {
+    $syncHint.textContent = 'Clipboard unavailable — copy manually from console.';
+    console.log(lines);
+  }
+});
+
+$btnResetTiming.addEventListener('click', () => {
+  if (!currentSong || !originalSegments.length) return;
+  currentSong.segments = originalSegments.map((s) => ({ ...s }));
+  refreshAfterTimingEdit(Math.max(0, lastShownIndex));
+  $syncHint.textContent = 'Restored original timestamps.';
+});
+
 // Double-click or Alt-click on any lyric line inspects the clicked POJ word
 $lyrics.addEventListener('dblclick', (e) => {
   const row = e.target.closest('.lyric-row');
@@ -1082,6 +1338,15 @@ document.addEventListener('keydown', (e) => {
   } else if (e.key === 'l' || e.key === 'L') {
     e.preventDefault();
     $btnLoop.click();
+  } else if (e.key === 'f' || e.key === 'F') {
+    e.preventDefault();
+    setFocusMode(!focusMode);
+  } else if (e.key === 'Escape' && focusMode) {
+    e.preventDefault();
+    setFocusMode(false);
+  } else if ((e.key === 't' || e.key === 'T') && syncMode) {
+    e.preventDefault();
+    stampActiveLine();
   }
 });
 
