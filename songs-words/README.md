@@ -33,6 +33,6 @@ This directory stores optional **word-level karaoke timecode JSON files** (`song
 
 ## Contributing Word Timecodes via PR
 
-Use the web **[Add / Edit PR Studio](https://jiboo.poj.tw/editor.html)** → switch to **詞時間碼 (`songs-words/*.json`)** → play the video and tap **`T`** as each Pe̍h-ōe-jī word is sung → click **Open Pre-filled Word Timecode PR on GitHub**.
+Use the web **[Add / Edit PR Studio](https://koasu.poj.tw/editor)** → switch to **詞時間碼 (`songs-words/*.json`)** → play the video and tap **`T`** as each Pe̍h-ōe-jī word is sung → click **Open Pre-filled Word Timecode PR on GitHub**.
 
 When adding a song's first `songs-words/<slug>.json`, also set `wordTiming: true` on that song's entry in `js/songs-catalog.js`.

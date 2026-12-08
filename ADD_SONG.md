@@ -1,6 +1,6 @@
 # How to add or edit a song (PR Studio & manual guide)
 
-> **Quickest way:** Use the built-in web **[Add / Edit PR Studio](https://jiboo.poj.tw/editor.html)** to edit lyrics, stamp timestamps while watching the video, and open a pre-filled GitHub Pull Request or Issue in one click.
+> **Quickest way:** Use the built-in web **[Add / Edit PR Studio](https://koasu.poj.tw/editor)** to edit lyrics, stamp timestamps while watching the video, and open a pre-filled GitHub Pull Request or Issue in one click.
 
 Pehoeji Koasu is a **static** site. Each song is one markdown file in `songs/`. The site parses the `[M:SS]` time tags and highlights the current POJ line as the YouTube video plays.
 
