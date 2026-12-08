@@ -7,6 +7,7 @@
 
 const SONGS = window.PEHOEJI_SONGS || [];
 const PLAYBACK_MODE_KEY = 'poj-playback-mode';
+const PLAYBACK_SPEED_KEY = 'poj-playback-speed';
 
 const tr = (key, params) => (window.PehoejiI18n ? window.PehoejiI18n.t(key, params) : key);
 const trTag = (tag) => (window.PehoejiI18n ? window.PehoejiI18n.formatTag(tag) : tag);
@@ -24,6 +25,7 @@ let currentSong = null;
 let pendingSongLoad = null;
 let playingVideoId = null;
 let playbackMode = getStoredPlaybackMode();
+let playbackSpeedPending = true;
 let shuffleQueue = [];
 let pollTimer = null;
 let lastShownIndex = -1;
@@ -1360,6 +1362,7 @@ function disableYouTubeCaptions() {
 
 function loadVideo(videoId, autoplay) {
   if (!videoId) return;
+  playbackSpeedPending = true;
   playingVideoId = null;
   ccClearedVideoId = null;
   if (player && playerReady) {
@@ -1403,6 +1406,7 @@ function initPlayer(videoId, autoplay = false) {
     events: {
       onReady: onPlayerReady,
       onStateChange: onPlayerStateChange,
+      onPlaybackRateChange: (e) => { lastPlaybackRate = e.data; },
       onAutoplayBlocked: () => {
         updatePlayPauseText();
         announce(tr('annAutoplayBlocked'));
@@ -1438,12 +1442,17 @@ function onPlayerReady() {
       }
     } catch (_) {}
   }
+  applyPlaybackSpeed();
   startPoll();
   updatePlayPauseText();
 }
 
 function onPlayerStateChange(e) {
   updatePlayPauseText();
+  if (playbackSpeedPending && (e.data === 1 || e.data === 5)) {
+    playbackSpeedPending = false;
+    applyPlaybackSpeed();
+  }
   if (e.data === 1 || e.data === 3 || e.data === 5) {
     const vid = currentSong ? currentSong.id : null;
     if (vid && ccClearedVideoId !== vid) {
@@ -1602,16 +1611,23 @@ $seekSlider.addEventListener('change', () => {
   }
 });
 
-// Playback speed selector
-$playbackSpeed.addEventListener('change', () => {
-  const rate = Number($playbackSpeed.value) || 1;
-  lastPlaybackRate = rate;
-  if (player && playerReady && typeof player.setPlaybackRate === 'function') {
-    try {
-      player.setPlaybackRate(rate);
-      announce(tr('annSpeed', { rate }));
-    } catch (_) {}
+function applyPlaybackSpeed() {
+  if (!playerReady) return;
+  try { player.setPlaybackRate(Number($playbackSpeed.value)); } catch (_) {}
+}
+
+try {
+  const storedSpeed = localStorage.getItem(PLAYBACK_SPEED_KEY);
+  if (Array.from($playbackSpeed.options).some((option) => option.value === storedSpeed)) {
+    $playbackSpeed.value = storedSpeed;
   }
+} catch (_) {}
+
+$playbackSpeed.addEventListener('change', () => {
+  const rate = $playbackSpeed.value;
+  try { localStorage.setItem(PLAYBACK_SPEED_KEY, rate); } catch (_) {}
+  applyPlaybackSpeed();
+  announce(tr('annSpeed', { rate }));
 });
 
 // Keep bouncing karaoke dot aligned on resize, focus mode toggle, or pref change
