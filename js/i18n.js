@@ -39,7 +39,7 @@
     } catch (_) {}
     const stored = resolveLangParam(safeGet(LANG_KEY));
     if (stored) return stored;
-    return 'zh-TW';
+    return 'en';
   })();
 
   const listeners = new Set();
@@ -52,7 +52,7 @@
 
   function t(key, params = {}) {
     const all = getStrings();
-    const dict = all[currentLang] || all['zh-TW'] || {};
+    const dict = all[currentLang] || all.en || {};
     if (key === 'themeSystem') {
       const subKey = params.mode === 'dark' ? 'themeSystemDark' : 'themeSystemLight';
       return t(subKey, params);
@@ -64,7 +64,7 @@
 
   function formatTag(tag) {
     const all = getStrings();
-    const dict = all[currentLang] || all['zh-TW'] || {};
+    const dict = all[currentLang] || all.en || {};
     if (tag && tag.startsWith('original:')) {
       return (dict.originalPrefix || 'Original: ') + tag.slice('original:'.length);
     }
