@@ -1,13 +1,13 @@
 /* ============================================================
    Pehoeji Koasu — i18n Runtime Engine
    Editable UI text lives in:
-     - i18n/poj.js     (Pe̍h-ōe-jī / POJ)
-     - i18n/zh-Hant.js (中文)
-     - i18n/en.js      (English)
+     - i18n/poj.js   (Pe̍h-ōe-jī / POJ)
+     - i18n/zh-TW.js (中文 / Taiwan)
+     - i18n/en.js    (English)
    ============================================================ */
 (() => {
   const LANG_KEY = 'poj-lang';
-  const SUPPORTED_LANGS = ['poj', 'zh-Hant', 'en'];
+  const SUPPORTED_LANGS = ['poj', 'zh-TW', 'en'];
 
   function getStrings() {
     return window.PEHOEJI_I18N || {};
@@ -28,7 +28,7 @@
     const v = String(raw).toLowerCase();
     if (v === 'poj' || v === 'nan' || v === 'taigi') return 'poj';
     if (v === 'en' || v.startsWith('en-')) return 'en';
-    if (v === 'zh-hant' || v === 'zh' || v === 'zh-tw') return 'zh-Hant';
+    if (v === 'zh-tw' || v === 'zh-hant' || v === 'zh-hant-tw' || v === 'zh') return 'zh-TW';
     return null;
   }
 
@@ -37,9 +37,9 @@
       const fromUrl = resolveLangParam(new URLSearchParams(window.location.search).get('lang'));
       if (fromUrl) return fromUrl;
     } catch (_) {}
-    const stored = safeGet(LANG_KEY);
-    if (SUPPORTED_LANGS.includes(stored)) return stored;
-    return 'zh-Hant';
+    const stored = resolveLangParam(safeGet(LANG_KEY));
+    if (stored) return stored;
+    return 'zh-TW';
   })();
 
   const listeners = new Set();
@@ -52,19 +52,19 @@
 
   function t(key, params = {}) {
     const all = getStrings();
-    const dict = all[currentLang] || all['zh-Hant'] || {};
+    const dict = all[currentLang] || all['zh-TW'] || {};
     if (key === 'themeSystem') {
       const subKey = params.mode === 'dark' ? 'themeSystemDark' : 'themeSystemLight';
       return t(subKey, params);
     }
     if (dict[key] !== undefined) return interpolate(dict[key], params);
-    const fb = (all.en && all.en[key] !== undefined) ? all.en[key] : (all['zh-Hant'] && all['zh-Hant'][key]);
+    const fb = (all.en && all.en[key] !== undefined) ? all.en[key] : (all['zh-TW'] && all['zh-TW'][key]);
     return fb !== undefined ? interpolate(fb, params) : key;
   }
 
   function formatTag(tag) {
     const all = getStrings();
-    const dict = all[currentLang] || all['zh-Hant'] || {};
+    const dict = all[currentLang] || all['zh-TW'] || {};
     if (tag && tag.startsWith('original:')) {
       return (dict.originalPrefix || 'Original: ') + tag.slice('original:'.length);
     }
@@ -74,7 +74,7 @@
   function applyStaticDom() {
     document.documentElement.lang =
       currentLang === 'poj' ? 'nan-Latn-pehoeji' :
-      currentLang === 'zh-Hant' ? 'zh-Hant-TW' : 'en';
+      currentLang === 'zh-TW' ? 'zh-TW' : 'en';
 
     const pageTitleKey = document.body && document.body.dataset.pageTitle;
     if (pageTitleKey && !document.body.dataset.customTitle) {
@@ -110,9 +110,10 @@
   }
 
   function setLang(lang) {
-    if (!SUPPORTED_LANGS.includes(lang)) return;
-    currentLang = lang;
-    safeSet(LANG_KEY, lang);
+    const resolved = resolveLangParam(lang);
+    if (!resolved) return;
+    currentLang = resolved;
+    safeSet(LANG_KEY, resolved);
     applyStaticDom();
     listeners.forEach((fn) => {
       try { fn(currentLang); } catch (_) {}
@@ -148,8 +149,8 @@
 
     window.addEventListener('storage', (e) => {
       if (e.key === LANG_KEY) {
-        const stored = safeGet(LANG_KEY);
-        if (SUPPORTED_LANGS.includes(stored)) {
+        const stored = resolveLangParam(safeGet(LANG_KEY));
+        if (stored) {
           currentLang = stored;
           applyStaticDom();
           listeners.forEach((fn) => { try { fn(currentLang); } catch (_) {} });

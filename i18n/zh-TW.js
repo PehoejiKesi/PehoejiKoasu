@@ -1,10 +1,10 @@
 /* ============================================================
-   Traditional Chinese (中文) UI Text — i18n/zh-Hant.js
+   Traditional Chinese (中文 / zh-TW) UI Text — i18n/zh-TW.js
    Edit any string below directly; keep {placeholders} intact.
    ============================================================ */
 window.PEHOEJI_I18N = window.PEHOEJI_I18N || {};
 
-window.PEHOEJI_I18N['zh-Hant'] = {
+window.PEHOEJI_I18N['zh-TW'] = {
   // Brand & Navigation
   brandSubSongs: '白話字台語歌詞',
   brandSubWords: '白話字字彙',
