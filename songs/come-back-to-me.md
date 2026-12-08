@@ -26,19 +26,46 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-[0:00] Léng-tām ê kng-sòaⁿ, ai-oàn ê koa-siaⁿ
-[0:00] Lim-chiú ê lâng bô-sim-chiâⁿ
-[0:00] Sè-kan ê hoân-hôa, chhin-chhiūⁿ bāng chi̍t thoaⁿ
-[0:00] Iā-sī bô-khah-choa̍h
-[0:00] Àm-tām chiú-tiàm-lāi, pi-siong siáⁿ-lâng chai
-[0:25] Thòng-khó͘ thun pak-lāi
-[0:30] Chi̍t poe koh-chài lâi, lí nā ū liáu-kái
-[0:35] Mài mn̄g gún tùi tó-ūi lâi
-[0:40] M̄-goān kóng chhut-lâi, ut-chut khǹg sim-lāi
-[0:45] Kám-chêng sit-lo̍h ê bô-nāi
-[0:50] Khó͘-khó͘ teh tán-thāi, iā-sī tán bô ài
-[0:55] Hi-chêng ê tùi-thāi
-[1:00] To-chêng ê sè-kài, chhōe-bô chin chêng-ài
-[1:05] Ín gún sim pi-ai
-[1:10] Ū ài iā pā, bô ài mā khùiⁿ-oa̍h
-[1:15] Kim-iā phōaⁿ gún sī ko͘-toaⁿ
+[0:20] Léng-tām ê kng-sòaⁿ
+[0:24] Ai-oàn ê koa-siaⁿ
+[0:26] Lim-chiú ê lâng bô-sim-chiâⁿ
+[0:32] Sè-kan ê hoân-hôa
+[0:35] Chhin-chhiūⁿ bāng chi̍t thoaⁿ
+[0:38] Iā-sī bô-khah-choa̍h
+[0:44] Àm-tām chiú-tiàm-lāi
+[0:47] Pi-siong siáⁿ-lâng chai
+[0:50] Thòng-khó͘ thun pak-lāi
+[0:55] Chi̍t poe koh-chài lâi
+[0:58] Lí nā ū liáu-kái
+[1:01] Mài mn̄g gún tùi tó-ūi lâi
+[1:07] M̄-goān kóng chhut-lâi
+[1:10] Ut-chut khǹg sim-lāi
+[1:13] Kám-chêng sit-lo̍h ê bô-nāi
+[1:19] Khó͘-khó͘ teh tán-thāi
+[1:21] Iā-sī tán bô ài
+[1:24] Hi-chêng ê tùi-thāi
+[1:30] To-chêng ê sè-kài
+[1:33] Chhōe-bô chin chêng-ài
+[1:36] Ín gún sim pi-ai
+[1:42] Ū ài iā pā
+[1:45] Bô ài mā khùiⁿ-oa̍h
+[1:47] Kim-iā phōaⁿ gún sī ko͘-toaⁿ
+[2:05] Léng-tām ê kng-sòaⁿ
+[2:08] Ai-oàn ê koa-siaⁿ
+[2:10] Lim-chiú ê lâng bô-sim-chiâⁿ
+[2:16] Sè-kan ê hoân-hôa
+[2:19] Chhin-chhiūⁿ bāng chi̍t thoaⁿ
+[2:22] Iā-sī bô-khah-choa̍h
+[2:28] Àm-tām chiú-tiàm-lāi
+[2:31] Pi-siong siáⁿ-lâng chai
+[2:34] Thòng-khó͘ thun pak-lāi
+[2:39] Chi̍t poe koh-chài lâi
+[2:42] Lí nā ū liáu-kái
+[2:45] Mài mn̄g gún tùi tó-ūi lâi
+[3:14] To-chêng ê sè-kài
+[3:17] Chhōe-bô chin chêng-ài
+[3:20] Ín gún sim pi-ai
+[3:26] Ū ài iā pā
+[3:29] Bô ài mā khùiⁿ-oa̍h
+[3:32] Kim-iā phōaⁿ gún sī ko͘-toaⁿ
+[3:37] Kim-iā phōaⁿ gún sī ko͘-toaⁿ

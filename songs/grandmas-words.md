@@ -26,50 +26,65 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-[0:15] Tī sè-hàn ê sî-chūn gún a-má tùi góa siōng-hó
-[0:32] Kā siōng-hó ê mi̍h-kiāⁿ lóng ē lâu hō͘ góa
-[0:43] I tiāⁿ-tiāⁿ kā gún kóng
-[0:55] Kiò gún tio̍h-ài hó-hó-á tha̍k chheh
-[1:05] M̄ thang tōa-hàn chhiūⁿ lín lāu-bú hiah-ni̍h-á liông-pōe--o͘h
-[1:16] Tī hit-ê sî-chūn gún lóng thiaⁿ lóng bô
-[1:26] A-má lí tàu-té sī teh kóng siáⁿ-hòe
-[1:34] Tōa-hàn liáu-āu chiah chai-iáⁿ a-má ê ōe
-[1:46] Góa ē kā éng-oán éng-oán khǹg teh sim-koaⁿ-té
-[1:56] Siūⁿ-tio̍h chi̍t-pō͘ chi̍t-pō͘ ê kòe-khì
-[2:06] Tiāⁿ-tiāⁿ lóng ē hō͘ lâng chin lân-bông
-[0:55] Sî-kan chi̍t-hun chi̍t-bió teh kòe-khì
-[1:00] Tī gún ê sim-lāi
-[1:05] Tiāⁿ-tiāⁿ lóng ē siūⁿ-tio̍h i
-[1:10] A-má lí chím-má tī tó-ūi
-[1:15] Gún leh kiò lí, lí kám ū thiaⁿ-tio̍h
-[1:20] Gún ê jīn-chin kah gún ê sêng-kong
-[1:25] Lí kám ū khòaⁿ-tio̍h
-[1:30] Gún teh kiò lí, lí chai-iáⁿ bô
-[1:35] A-má lí chím-má kòe-liáu hó bô
-[1:40] Kám ū-lâng teh kā lí chiàu-kò͘
-[1:45] Hi-bāng āu-sì-lâng gún koh ē-tng lâi hō͘ lí thiàⁿ
-[1:50] Chò lí éng-oán ê sun-á
-[1:55] Koh kiò lí chi̍t-siaⁿ a-má
-[2:00] Siūⁿ-tio̍h chi̍t-pō͘ chi̍t-pō͘ ê kòe-khì
-[2:05] Tiāⁿ-tiāⁿ lóng ē hō͘ lâng chin lân-bông
-[2:10] Sî-kan chi̍t-hun chi̍t-bió teh kòe-khì
-[2:15] Tī gún ê sim-lāi
-[2:20] Tiāⁿ-tiāⁿ lóng ē siūⁿ-tio̍h i
-[2:25] A-má lí chím-má tī tó-ūi
-[2:30] Gún leh kiò lí, lí kám ū thiaⁿ-tio̍h
-[2:35] Gún ê jīn-chin kah gún ê sêng-kong
-[2:40] Lí kám ū khòaⁿ-tio̍h
-[2:45] Gún teh kiò lí
-[2:50] Lí chai-iáⁿ bô
-[2:55] A-má lí chím-má
-[3:00] Kòe-liáu hó bô
-[3:05] Kám ū-lâng teh kā lí chiàu-kò͘
-[3:10] Hi-bāng āu-sì-lâng gún koh ē-tng
-[3:15] Lâi hō͘ lí thiàⁿ
-[3:20] Chò lí éng-oán ê sun-á
-[3:25] A-má lí chím-má
-[3:30] Kòe-liáu hó bô
-[3:35] Kám ū-lâng teh kā lí chiàu-kò͘
-[3:40] Hi-bāng āu-sì-lâng gún koh ē-tng lâi hō͘ lí thiàⁿ
-[3:45] Chò lí éng-oán ê sun-á
-[3:50] Koh kiò lí chi̍t-siaⁿ a-má
+[0:22] Tī sè-hàn ê sî-chūn
+[0:24] Gún a-má tùi góa siōng-hó
+[0:27] Kā siōng-hó ê mi̍h-kiāⁿ
+[0:29] Lóng ē lâu hō͘ góa
+[0:33] I tiāⁿ-tiāⁿ kā gún kóng
+[0:35] Kiò gún tio̍h-ài hó-hó-á tha̍k chheh
+[0:39] M̄ thang tōa-hàn chhiūⁿ lín lāu-bú
+[0:42] Hiah-ni̍h-á liông-pōe--o͘h
+[0:44] Tī hit-ê sî-chūn
+[0:46] Gún lóng thiaⁿ lóng bô
+[0:50] A-má
+[0:51] Lí tàu-té sī teh kóng siáⁿ-hòe
+[0:55] Tōa-hàn liáu-āu
+[0:57] Chiah chai-iáⁿ a-má ê ōe
+[1:00] Góa ē kā éng-oán éng-oán
+[1:02] Khǹg teh sim-koaⁿ-té
+[1:06] Siūⁿ-tio̍h chi̍t-pō͘ chi̍t-pō͘ ê kòe-khì
+[1:11] Tiāⁿ-tiāⁿ lóng ē hō͘ lâng chin lân-bông
+[1:17] Sî-kan chi̍t-hun chi̍t-bió teh kòe-khì
+[1:22] Tī gún ê sim-lāi
+[1:26] Tiāⁿ-tiāⁿ lóng ē siūⁿ-tio̍h i
+[1:34] A-má lí chím-má tī tó-ūi
+[1:39] Gún leh kiò lí
+[1:40] Lí kám ū thiaⁿ-tio̍h
+[1:44] Gún ê jīn-chin
+[1:46] Kah gún ê sêng-kong
+[1:48] Lí kám ū khòaⁿ-tio̍h
+[1:50] Gún teh kiò lí
+[1:51] Lí chai-iáⁿ bô
+[1:56] A-má lí chím-má
+[1:59] Kòe-liáu hó bô
+[2:01] Kám ū-lâng teh kā lí chiàu-kò͘
+[2:06] Hi-bāng āu-sì-lâng
+[2:08] Gún koh ē-tng lâi hō͘ lí thiàⁿ
+[2:12] Chò lí éng-oán ê sun-á
+[2:19] Koh kiò lí chi̍t-siaⁿ a-má
+[2:48] Siūⁿ-tio̍h chi̍t-pō͘ chi̍t-pō͘ ê kòe-khì
+[2:53] Tiāⁿ-tiāⁿ lóng ē hō͘ lâng chin lân-bông
+[2:59] Sî-kan chi̍t-hun chi̍t-bió teh kòe-khì
+[3:04] Tī gún ê sim-lāi
+[3:08] Tiāⁿ-tiāⁿ lóng ē siūⁿ-tio̍h i
+[3:16] A-má lí chím-má tī tó-ūi
+[3:21] Gún leh kiò lí
+[3:23] Lí kám ū thiaⁿ-tio̍h
+[3:26] Gún ê jīn-chin
+[3:28] Kah gún ê sêng-kong
+[3:30] Lí kám ū khòaⁿ-tio̍h
+[3:32] Gún teh kiò lí
+[3:33] Lí chai-iáⁿ bô
+[3:38] A-má lí chím-má
+[3:41] Kòe-liáu hó bô
+[3:43] Kám ū-lâng teh kā lí chiàu-kò͘
+[3:48] Hi-bāng āu-sì-lâng
+[3:50] Gún koh ē-tng lâi hō͘ lí thiàⁿ
+[3:54] Chò lí éng-oán ê sun-á
+[4:03] A-má lí chím-má
+[4:06] Kòe-liáu hó bô
+[4:08] Kám ū-lâng teh kā lí chiàu-kò͘
+[4:13] Hi-bāng āu-sì-lâng
+[4:15] Gún koh ē-tng lâi hō͘ lí thiàⁿ
+[4:19] Chò lí éng-oán ê sun-á
+[4:26] Koh kiò lí chi̍t-siaⁿ a-má

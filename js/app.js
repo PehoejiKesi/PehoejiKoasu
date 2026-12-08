@@ -83,6 +83,7 @@ const $scrubberTicks = document.getElementById('scrubberTicks');
 const $nowLyricTime = document.getElementById('nowLyricTime');
 const $nowLyricPos = document.getElementById('nowLyricPos');
 const $nowLyricCurrent = document.getElementById('nowLyricCurrent');
+const $nowLyricNextBox = document.getElementById('nowLyricNextBox');
 const $nowLyricNext = document.getElementById('nowLyricNext');
 
 const $btnPlayPause = document.getElementById('btnPlayPause');
@@ -776,7 +777,7 @@ function updateNowLyricStage(index) {
     $nowLyricPos.textContent = 'No lyrics';
     $nowLyricCurrent.textContent = 'Select a song to view Pe̍h-ōe-jī lyrics.';
     $nowLyricCurrent.classList.add('is-intro');
-    $nowLyricNext.hidden = true;
+    if ($nowLyricNextBox) $nowLyricNextBox.hidden = true;
     return;
   }
 
@@ -787,8 +788,8 @@ function updateNowLyricStage(index) {
     $nowLyricPos.textContent = `Intro · ${segs.length} lines`;
     $nowLyricCurrent.textContent = `Instrumental intro — first line at ${formatDuration(first.start)}`;
     $nowLyricCurrent.classList.add('is-intro');
-    $nowLyricNext.textContent = `Next: ${first.poj}`;
-    $nowLyricNext.hidden = false;
+    $nowLyricNext.textContent = first.poj;
+    if ($nowLyricNextBox) $nowLyricNextBox.hidden = false;
     return;
   }
 
@@ -801,10 +802,10 @@ function updateNowLyricStage(index) {
   $nowLyricCurrent.appendChild(createHighlightedFragment(seg.poj, activeQuery));
 
   if (nextSeg) {
-    $nowLyricNext.textContent = `Next: ${nextSeg.poj}`;
-    $nowLyricNext.hidden = false;
-  } else {
-    $nowLyricNext.hidden = true;
+    $nowLyricNext.textContent = nextSeg.poj;
+    if ($nowLyricNextBox) $nowLyricNextBox.hidden = false;
+  } else if ($nowLyricNextBox) {
+    $nowLyricNextBox.hidden = true;
   }
 }
 
@@ -958,9 +959,12 @@ function findActive(now) {
 
 function highlightActiveRow(index, shouldScroll = true) {
   const rows = $lyrics.querySelectorAll('.lyric-row');
+  const nextIdx = index + 1;
   rows.forEach((el, i) => {
     const active = i === index;
+    const isNext = i === nextIdx && nextIdx >= 0;
     el.classList.toggle('active', active);
+    el.classList.toggle('is-next', isNext);
     if (active) el.setAttribute('aria-current', 'location');
     else el.removeAttribute('aria-current');
   });

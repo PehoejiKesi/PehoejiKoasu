@@ -26,24 +26,33 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-[0:00] Siūⁿ beh phō lí phō kah ân ân ân
-[0:00] M̄-thang phō góa phō kah chiah ûi-lân
-[0:00] Mài mn̄g kám sī ū lâng
-[0:15] Ū lâng hō͘ góa sit-loân
-[0:20] Bô ài bô hūn bô oàn-thàn
-[0:25] Sui-liân chit-má thò͘ kah chiah chhi-chhám
-[0:30] Sui-liân kha-pō͘ ta̍h kah chiah-nī loān
-[0:35] Góa mā iu-goân m̄-kiaⁿ
-[0:40] M̄-kiaⁿ lîn-chêng léng loán
-[0:45] Gún ê siang-chhiú ū lí khan
-[0:50] Tiàm chāi lí ê sin-piⁿ
-[0:55] Kiaⁿ hō͘ lâng chai-iáⁿ
-[1:00] Sī kau tio̍h chu-lūi thiàu chhiah chhiah
-[1:05] Phian-phian góa sī chi̍t ê
-[1:10] Chi̍t ê bōe chùi ê lâng
-[1:15] In-ūi chóng ū chi̍t kang
-[1:20] Ah... chòe ài ê lâng ōaⁿ
-[1:25] Bô chêng ê lâng
+[0:34] Siūⁿ beh phō lí phō kah ân ân ân
+[0:38] M̄-thang phō góa phō kah chiah ûi-lân
+[0:42] Mài mn̄g kám sī ū lâng, ū lâng hō͘ góa sit-loân
+[0:47] Bô ài bô hūn bô oàn-thàn
+[0:51] Sui-liân chit-má thò͘ kah chiah chhi-chhám
+[0:55] Sui-liân kha-pō͘ ta̍h kah chiah-nī loān
+[0:59] Góa mā iu-goân m̄-kiaⁿ, m̄-kiaⁿ lîn-chêng léng loán
+[1:04] Gún ê siang-chhiú ū lí khan
+[1:10] Tiàm chāi lí ê sin-piⁿ, kiaⁿ hō͘ lâng chai-iáⁿ
+[1:15] Sī kâm tio̍h chu-lūi thiàu chhiah chhiah
+[1:18] Phian-phian góa sī chi̍t ê, chi̍t ê bōe chùi ê lâng
+[1:23] In-ūi chóng ū chi̍t kang
+[1:25] Ah... chòe ài ê lâng
+[1:27] Ōaⁿ bô chêng ê lâng
 [1:30] Ah... bāng, ah... khang
-[1:35] Ah... bâng-bâng bâng-bâng
-[1:40] Góa kam-goān ko͘-toaⁿ chi̍t ê lâng
+[1:32] Ah... bâng-bâng bâng-bâng, khin-khin-sang-sang
+[1:35] Góa kam-goān ko͘-toaⁿ chi̍t ê lâng
+[1:53] Sui-liân chit-má thò͘ kah chiah chhi-chhám
+[1:57] Sui-liân kha-pō͘ ta̍h kah chiah-nī loān
+[2:01] Góa mā iu-goân m̄-kiaⁿ, m̄-kiaⁿ lîn-chêng léng loán
+[2:06] Gún ê siang-chhiú ū lí khan
+[2:12] Tiàm chāi lí ê sin-piⁿ, kiaⁿ hō͘ lâng chai-iáⁿ
+[2:17] Sī kâm tio̍h chu-lūi thiàu chhiah chhiah
+[2:21] Phian-phian góa sī chi̍t ê, chi̍t ê bōe chùi ê lâng
+[2:25] In-ūi chóng ū chi̍t kang
+[2:27] Ah... chòe ài ê lâng
+[2:29] Ōaⁿ bô chêng ê lâng
+[2:32] Ah... bāng, ah... khang
+[2:34] Ah... bâng-bâng bâng-bâng, khin-khin-sang-sang
+[2:37] Góa kam-goān ko͘-toaⁿ chi̍t ê lâng

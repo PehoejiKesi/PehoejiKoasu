@@ -26,14 +26,63 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-[0:01] Kim-iā ê iā-kng mî ī-hiong ê siâⁿ-chhī lī-khui lí ê sin-piⁿ iū-koh kòe chi̍t-nî
-[0:08] Thàn tio̍h thang-gōa goe̍h-kng siūⁿ-beh kià hō͘ lí sim-ài--ê chhiáⁿ pó-tiōng chài saⁿ-kìⁿ
-[0:47] Goe̍h-kng chiò tio̍h thang-mn̂g chhù-lāi lâng bōe khùn gún sī su-liām tio̍h lí ko͘-toaⁿ tiám âng-chng
-[1:01] Gia̍h-thâu bāng tio̍h goe̍h-kng siaⁿ-siaⁿ sò͘ iu-būn goe̍h-kng--ah kám chai gún sim-thâu sng
-[1:41] Chhiáⁿ lí, chhiáⁿ lí ài siong-sìn khoân-kéng chō-sêng chiām-sî ê hun-lī
-[1:48] Tān-sī góa tùi lí ê sim khó-pí thiⁿ koân hái-té chhim
-[1:53] Chhiáⁿ lí, chhiáⁿ lí ài hun-bêng bô-lūn chóaⁿ-iūⁿ kam-goān lâi hi-seng
-[2:02] M̄-thang ūi-tio̍h góa tiàm-chāi thaⁿ-hiong teh siong-pi
-[2:13] Goe̍h-kng chiò tio̍h ū góa ū lí ê só͘-chāi chhin-chhiūⁿ lán ê bī-lâi un-loán chāi sim-lāi
-[2:20] Thang-gōa lō͘-chúi léng-léng thiaⁿ lí sò͘ pi-chêng
-[2:27] Nā siūⁿ-khí gún su-liām kià goe̍h-kng
+[0:36] Kim-iā ê goe̍h-kng mî
+[0:39] Ī-hiong ê siâⁿ-chhī
+[0:42] Lī-khui lí ê sin-piⁿ
+[0:46] Iū-koh kòe chi̍t-nî
+[0:49] Thàn tio̍h thang-gōa goe̍h-kng
+[0:52] Siūⁿ-beh kià hō͘ lí
+[0:55] Sim-ài--ê chhiáⁿ pó-tiōng chài saⁿ-kìⁿ
+[1:02] Goe̍h-kng chiò tio̍h thang-mn̂g
+[1:05] Chhù-lāi lâng bōe khùn
+[1:08] Gún sī su-liām tio̍h lí
+[1:12] Ko͘-toaⁿ tiám âng-chng
+[1:15] Gia̍h-thâu bāng tio̍h goe̍h-kng
+[1:18] Siaⁿ-siaⁿ sò͘ iu-būn
+[1:21] Goe̍h-kng--ah kám chai gún sim-thâu sng
+[1:28] Chhiáⁿ lí, chhiáⁿ lí ài siong-sìn
+[1:31] Khoân-kéng chō-sêng chiām-sî ê hun-lī
+[1:34] Tān-sī góa tùi lí ê sim
+[1:37] Khó-pí thiⁿ koân hái-té chhim
+[1:41] Chhiáⁿ lí, chhiáⁿ lí ài hun-bêng
+[1:44] Bô-lūn chóaⁿ-iūⁿ kam-goān lâi hi-seng
+[1:47] M̄-thang ūi-tio̍h góa
+[1:50] Tiàm-chāi thaⁿ-hiong teh siong-pi
+[1:54] Goe̍h-kng chiò tio̍h ū góa
+[1:57] Ū lí ê só͘-chāi
+[2:00] Chhin-chhiūⁿ lán ê bī-lâi
+[2:03] Un-loán chāi sim-lāi
+[2:07] Thang-gōa lō͘-chúi léng-léng
+[2:10] Thiaⁿ lí sò͘ pi-chêng
+[2:13] Nā siūⁿ-khí
+[2:14] Gún su-liām kià goe̍h-kng
+[2:36] Kim-iā ê goe̍h-kng mî
+[2:39] Ī-hiong ê siâⁿ-chhī
+[2:42] Lī-khui lí ê sin-piⁿ
+[2:47] Iū-koh kòe chi̍t-nî
+[2:49] Thàn tio̍h thang-gōa goe̍h-kng
+[2:52] Siūⁿ-beh kià hō͘ lí
+[2:55] Sim-ài--ê chhiáⁿ pó-tiōng chài saⁿ-kìⁿ
+[3:02] Goe̍h-kng chiò tio̍h thang-mn̂g
+[3:05] Chhù-lāi lâng bōe khùn
+[3:08] Gún sī su-liām tio̍h lí
+[3:12] Ko͘-toaⁿ tiám âng-chng
+[3:15] Gia̍h-thâu bāng tio̍h goe̍h-kng
+[3:18] Siaⁿ-siaⁿ sò͘ iu-būn
+[3:21] Goe̍h-kng--ah kám chai gún sim-thâu sng
+[3:28] Chhiáⁿ lí, chhiáⁿ lí ài siong-sìn
+[3:31] Khoân-kéng chō-sêng chiām-sî ê hun-lī
+[3:34] Tān-sī góa tùi lí ê sim
+[3:37] Khó-pí thiⁿ koân hái-té chhim
+[3:41] Chhiáⁿ lí, chhiáⁿ lí ài hun-bêng
+[3:44] Bô-lūn chóaⁿ-iūⁿ kam-goān lâi hi-seng
+[3:47] M̄-thang ūi-tio̍h góa
+[3:50] Tiàm-chāi thaⁿ-hiong teh siong-pi
+[3:54] Goe̍h-kng chiò tio̍h ū góa
+[3:57] Ū lí ê só͘-chāi
+[4:00] Chhin-chhiūⁿ lán ê bī-lâi
+[4:03] Un-loán chāi sim-lāi
+[4:07] Thang-gōa lō͘-chúi léng-léng
+[4:10] Thiaⁿ lí sò͘ pi-chêng
+[4:13] Nā siūⁿ-khí
+[4:14] Gún su-liām kià goe̍h-kng

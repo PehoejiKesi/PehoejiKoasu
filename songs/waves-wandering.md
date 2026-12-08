@@ -26,20 +26,55 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-[0:27] Chit ê hong-hong-ú-ú ê siā-hōe
-[0:36] Beh chóaⁿ-iūⁿ khui hoe, siàu-liân-ke chóaⁿ-iūⁿ lo̍h tē
-[0:44] Lán lóng sī ūi tio̍h ài-chêng lâi lōng-liú-lian (Kám ū lâng ài--góa)
-[0:52] Góa í-keng koat-tēng, beh chòe chi̍t ê siān-liông ê pháiⁿ kiáⁿ
-[1:00] Hun mài koh chia̍h, chiú bōe koh ta
-[1:07] Siūⁿ--lí ê hit àm, tī lín tau ê têng-á-kha
-[1:19] Siūⁿ--lí ê hit àm, tī lín tau ê thang-á gōa
-[1:25] Siūⁿ--lí ê hit àm, tī lín tau ê têng-á-kha
-[1:36] Siūⁿ--lí ê hit àm, tī lín tau ê thang-á gōa
-[1:46] Kî-si̍t góa seng-oa̍h kah bô hó góa ka-kī lóng chai-iáⁿ
-[1:56] Lín lóng liáu-kái góa ē am-khàm góa ê nńg-chiáⁿ
-[2:06] Pêng-hoân--ê, pháiⁿ-miā--ê, lán piàⁿ sí chòe, o͘h
-[2:16] Tòng-chòe kóng chhiò-khoe, o͘h
-[2:26] Lóng sī pe̍h-chha̍t-ōe
-[1:10] Iu-goân ē kì-tit góa siàu-liân sî só͘ thau-thau o͘-pe̍h siá ê goān-bāng
-[1:15] Hit-tang-chūn góa í-keng tòng-chòe chit sè-kài góa chá tio̍h í-keng khòaⁿ phòa
-[1:20] Āu-sì-lâng, bōe koh ūi tio̍h lí lâi lōng-liú-lian
+[0:01] Chit ê hong-hong-ú-ú ê siā-hōe
+[0:03] Beh chóaⁿ-iūⁿ khui hoe
+[0:05] Siàu-liân-ke chóaⁿ-iūⁿ lo̍h tē
+[0:08] Lán lóng sī ūi tio̍h ài-chêng lâi lōng-liú-lian
+[0:16] Góa í-keng koat-tēng
+[0:19] Beh chòe chi̍t ê siān-liông ê pháiⁿ kiáⁿ
+[0:24] Hun mài koh chia̍h, chiú bōe koh ta
+[0:32] Siūⁿ--lí ê hit àm
+[0:35] Tī lín tau ê têng-á-kha
+[0:40] Siūⁿ--lí ê hit àm
+[0:42] Tī lín tau ê thang-á gōa
+[0:47] Siūⁿ--lí ê hit àm
+[0:50] Tī lín tau ê têng-á-kha
+[0:55] Siūⁿ--lí ê hit àm
+[0:58] Tī lín tau ê thang-á gōa
+[1:02] Kî-si̍t góa seng-oa̍h kah bô hó
+[1:05] Góa ka-kī lóng chai-iáⁿ
+[1:10] Lín lóng liáu-kái góa ē am-khàm
+[1:12] Góa ê nńg-chiáⁿ
+[1:18] Pêng-hoân--ê, pháiⁿ-miā--ê
+[1:21] Lán piàⁿ sí chòe, o͘h
+[1:27] Tòng-chòe kóng chhiò-khoe, o͘h
+[1:34] Lóng sī pe̍h-chha̍t-ōe
+[2:08] Chit ê hong-hong-ú-ú ê siā-hōe
+[2:11] Beh chóaⁿ-iūⁿ khui hoe
+[2:13] Siàu-liân-ke chóaⁿ-iūⁿ lo̍h tē
+[2:16] Lán lóng sī ūi tio̍h ài-chêng lâi lōng-liú-lian
+[2:22] Kám ū lâng ài--góa
+[2:24] Góa í-keng koat-tēng
+[2:27] Beh chòe chi̍t ê siān-liông ê pháiⁿ kiáⁿ
+[2:31] Hun mài koh chia̍h, chiú bōe koh ta
+[2:39] Chit ê hong-hong-ú-ú ê siā-hōe
+[2:42] Beh chóaⁿ-iūⁿ khui hoe
+[2:44] Siàu-liân-ke chóaⁿ-iūⁿ lo̍h tē
+[2:46] Lán lóng sī ūi tio̍h ài-chêng lâi lōng-liú-lian
+[2:53] Kám ū lâng ài--góa
+[2:55] Góa í-keng koat-tēng
+[2:57] Beh chòe chi̍t ê siān-liông ê pháiⁿ kiáⁿ
+[3:03] Hun mài koh chia̍h, chiú bōe koh ta
+[3:10] Iu-goân ē kì-tit góa siàu-liân sî
+[3:12] Só͘ thau-thau o͘-pe̍h siá ê goān-bāng
+[3:18] Hit-tang-chūn góa í-keng tòng-chòe
+[3:19] Chit sè-kài góa chá tio̍h í-keng khòaⁿ phòa
+[3:25] Āu-sì-lâng
+[3:27] Bōe koh ūi tio̍h lí lâi lōng-liú-lian
+[3:39] Chit ê hong-hong-ú-ú ê siā-hōe
+[3:42] Beh chóaⁿ-iūⁿ khui hoe
+[3:44] Siàu-liân-ke chóaⁿ-iūⁿ lo̍h tē
+[3:47] Lán lóng sī ūi tio̍h ài-chêng lâi lōng-liú-lian
+[3:55] Góa í-keng koat-tēng
+[3:58] Beh chòe chi̍t ê siān-liông ê pháiⁿ kiáⁿ
+[4:03] Hun mài koh chia̍h, chiú bōe koh ta
