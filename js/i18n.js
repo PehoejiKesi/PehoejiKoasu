@@ -77,7 +77,7 @@
       currentLang === 'zh-TW' ? 'zh-TW' : 'en';
 
     const pageTitleKey = document.body && document.body.dataset.pageTitle;
-    if (pageTitleKey && !document.body.dataset.customTitle) {
+    if (pageTitleKey) {
       document.title = t(pageTitleKey);
     }
 

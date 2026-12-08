@@ -9,7 +9,6 @@ window.PEHOEJI_I18N['zh-TW'] = {
   brandSubSongs: '白話字台語歌詞',
   brandSubWords: '白話字字彙',
   brandSubEditor: '新增／編輯歌曲 PR',
-  pageTitleSongs: 'Pe̍h-ōe-jī Koa-sû — 台語白話字歌詞',
   pageTitleWords: '字詞牆 — Pe̍h-ōe-jī Koa-sû 台語白話字字彙',
   pageTitleEditor: '新增／編輯歌曲 — Pe̍h-ōe-jī Koa-sû PR 工作台',
   skipToPlayer: '跳至歌曲播放器',

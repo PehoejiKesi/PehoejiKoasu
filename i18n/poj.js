@@ -9,7 +9,6 @@ window.PEHOEJI_I18N.poj = {
   brandSubSongs: 'Pe̍h-ōe-jī Tâi-gí Koa-sû',
   brandSubWords: 'Pe̍h-ōe-jī Jī-hōe',
   brandSubEditor: 'Ke / Kái Koa-khek PR',
-  pageTitleSongs: 'Pe̍h-ōe-jī Koa-sû — Tâi-gí Pe̍h-ōe-jī Koa-sû',
   pageTitleWords: 'Jī-sû-chhiûⁿ — Pe̍h-ōe-jī Koa-sû Jī-hōe',
   pageTitleEditor: 'Ke / Kái Koa-khek — Pe̍h-ōe-jī Koa-sû PR Kang-chok-tâi',
   skipToPlayer: 'Thiàu kàu pò͘-hòng-khì',

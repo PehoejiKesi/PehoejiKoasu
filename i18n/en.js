@@ -9,7 +9,6 @@ window.PEHOEJI_I18N.en = {
   brandSubSongs: 'Taigi POJ Song Lyrics',
   brandSubWords: 'POJ Vocabulary',
   brandSubEditor: 'Add / Edit Song PR',
-  pageTitleSongs: 'Pe̍h-ōe-jī Koa-sû — Taigi POJ Song Lyrics',
   pageTitleWords: 'Word Wall — Pe̍h-ōe-jī Koa-sû Vocabulary',
   pageTitleEditor: 'Add / Edit Song — Pe̍h-ōe-jī Koa-sû PR Studio',
   skipToPlayer: 'Skip to song player',

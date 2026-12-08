@@ -1155,8 +1155,6 @@ async function loadSong(file, { autoplay = false } = {}) {
       hasTimedLyrics: parsed.hasTimedLyrics,
     };
 
-    document.body.dataset.customTitle = 'true';
-    document.title = `${title} — Pe̍h-ōe-jī Koa-sû`;
     $songTitle.textContent = title;
     $mobileCurrentSong.textContent = title;
     if ($btnEditSong) {
