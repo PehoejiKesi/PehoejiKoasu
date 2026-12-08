@@ -6,6 +6,7 @@
    ============================================================ */
 
 const SONGS = window.PEHOEJI_SONGS || [];
+const PLAYBACK_MODE_KEY = 'poj-playback-mode';
 
 const tr = (key, params) => (window.PehoejiI18n ? window.PehoejiI18n.t(key, params) : key);
 const trTag = (tag) => (window.PehoejiI18n ? window.PehoejiI18n.formatTag(tag) : tag);
@@ -22,7 +23,7 @@ let pendingVideo = null; // { id, autoplay }
 let currentSong = null;
 let pendingSongLoad = null;
 let playingVideoId = null;
-let playbackMode = 'shuffle';
+let playbackMode = getStoredPlaybackMode();
 let shuffleQueue = [];
 let pollTimer = null;
 let lastShownIndex = -1;
@@ -1555,12 +1556,26 @@ $btnLoop.addEventListener('click', () => {
   announce(loopLine ? tr('annLoopOn') : tr('annLoopOff'));
 });
 
-function togglePlaybackMode(mode) {
-  playbackMode = playbackMode === mode ? 'off' : mode;
+function getStoredPlaybackMode() {
+  try {
+    const mode = localStorage.getItem(PLAYBACK_MODE_KEY);
+    if (mode === 'repeat' || mode === 'off') return mode;
+  } catch (_) {}
+  return 'shuffle';
+}
+
+function updatePlaybackModeButtons() {
   $btnShuffleSongs.setAttribute('aria-pressed', String(playbackMode === 'shuffle'));
   $btnRepeatSong.setAttribute('aria-pressed', String(playbackMode === 'repeat'));
 }
 
+function togglePlaybackMode(mode) {
+  playbackMode = playbackMode === mode ? 'off' : mode;
+  updatePlaybackModeButtons();
+  try { localStorage.setItem(PLAYBACK_MODE_KEY, playbackMode); } catch (_) {}
+}
+
+updatePlaybackModeButtons();
 $btnShuffleSongs.addEventListener('click', () => togglePlaybackMode('shuffle'));
 $btnRepeatSong.addEventListener('click', () => togglePlaybackMode('repeat'));
 
