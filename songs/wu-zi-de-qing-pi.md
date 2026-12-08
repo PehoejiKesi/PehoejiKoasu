@@ -1,13 +1,13 @@
 ---
 videoId: Jb3z-jMUdBk
-title: 《無字的情批》
+title: 無字的情批
 tags: [cover, original:黃乙玲, female, 1980s, love]
 artist: 黃乙玲 (COVER)
 duration: 260
 status: done
 ---
 
-# 《無字的情批》
+# 無字的情批
 Artist: 黃乙玲 (COVER)
 Video ID: Jb3z-jMUdBk
 Playlist: PLca1AlwOy10o-paLGvYApojmyLtusmPCw (Tristan's Taiwanese Covers)

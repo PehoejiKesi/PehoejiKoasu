@@ -5,7 +5,7 @@
 window.PEHOEJI_REPO = 'PehoejiKesi/PehoejiKoasu';
 
 window.PEHOEJI_SONGS = [
-  { id: 'Jb3z-jMUdBk', file: 'wu-zi-de-qing-pi',    title: '《無字的情批》',     artist: '黃乙玲 (COVER)',                 duration: 260, wordTiming: true, tags: ['1980s', 'female', 'love', 'original:黃乙玲'] },
+  { id: 'Jb3z-jMUdBk', file: 'wu-zi-de-qing-pi',    title: '無字的情批',         artist: '黃乙玲 (COVER)',                 duration: 260, wordTiming: true, tags: ['1980s', 'female', 'love', 'original:黃乙玲'] },
   { id: 'Yab1kdVR8KE', file: 'waves-wandering',     title: '《浪流連》',         artist: '茄子蛋 (COVER)',                 duration: 258, wordTiming: true, tags: ['group', 'folk', 'rock'] },
   { id: 'DeDYZk992Lg', file: 'song-of-life',        title: '《人生的歌》',       artist: '黃乙玲 ft. Bruce (COVER)',       duration: 275, wordTiming: true, tags: ['1980s', 'duet', 'life', 'original:黃乙玲'] },
   { id: 'pFcTW7j1K0E', file: 'rift',                title: '《必巡》',           artist: '曾瑋中 (COVER)',                 duration: 265, wordTiming: true, tags: ['1990s', 'female', 'original:曾瑋中'] },
