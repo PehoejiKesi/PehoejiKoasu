@@ -48,6 +48,7 @@ const trTag = (tag) => (window.PehoejiI18n ? window.PehoejiI18n.formatTag(tag) :
 
 let lastInspectedWord = null;
 let lastPlayerError = null;
+let ccClearedVideoId = null;
 
 // State
 let player = null;
@@ -1082,12 +1083,28 @@ function getEmbedOrigin() {
   return origin;
 }
 
+function disableYouTubeCaptions() {
+  if (!player || !playerReady) return;
+  try {
+    if (typeof player.setOption === 'function') {
+      player.setOption('captions', 'track', {});
+      player.setOption('cc', 'track', {});
+    }
+    if (typeof player.unloadModule === 'function') {
+      player.unloadModule('captions');
+      player.unloadModule('cc');
+    }
+  } catch (_) {}
+}
+
 function loadVideo(videoId, autoplay) {
   if (!videoId) return;
+  ccClearedVideoId = null;
   if (player && playerReady) {
     try {
       if (autoplay) player.loadVideoById(videoId);
       else player.cueVideoById(videoId);
+      disableYouTubeCaptions();
       updatePlayPauseText();
     } catch (e) {
       console.error('YouTube loadVideo error:', e);
@@ -1110,6 +1127,8 @@ function initPlayer(videoId, autoplay = false) {
     autoplay: autoplay ? 1 : 0,
     rel: 0,
     playsinline: 1,
+    cc_load_policy: 0,
+    iv_load_policy: 3,
   };
   const embedOrigin = getEmbedOrigin();
   if (embedOrigin) playerVars.origin = embedOrigin;
@@ -1122,6 +1141,12 @@ function initPlayer(videoId, autoplay = false) {
     events: {
       onReady: onPlayerReady,
       onStateChange: onPlayerStateChange,
+      onApiChange: () => {
+        const vid = currentSong ? currentSong.id : videoId;
+        if (ccClearedVideoId !== vid) {
+          disableYouTubeCaptions();
+        }
+      },
       onError: (e) => {
         console.warn('YouTube player error code:', e && e.data);
         const vid = currentSong ? currentSong.id : videoId;
@@ -1133,6 +1158,7 @@ function initPlayer(videoId, autoplay = false) {
 
 function onPlayerReady() {
   playerReady = true;
+  disableYouTubeCaptions();
   if (pendingVideo) {
     const next = pendingVideo;
     pendingVideo = null;
@@ -1152,6 +1178,17 @@ function onPlayerReady() {
 
 function onPlayerStateChange(e) {
   updatePlayPauseText();
+  if (e.data === 1 || e.data === 3 || e.data === 5) {
+    const vid = currentSong ? currentSong.id : null;
+    if (vid && ccClearedVideoId !== vid) {
+      disableYouTubeCaptions();
+      if (e.data === 1) {
+        ccClearedVideoId = vid;
+        // Re-clear briefly after playback begins in case YT attaches CC asynchronously
+        window.setTimeout(disableYouTubeCaptions, 350);
+      }
+    }
+  }
   if (e.data === 1) {
     clearPlayerFallback();
     startPoll();
