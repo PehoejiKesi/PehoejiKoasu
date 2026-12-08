@@ -22,9 +22,9 @@ Playlist: PLca1AlwOy10o-paLGvYApojmyLtusmPCw
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
 
-[0:30] lán nn̄g lâng chòe-tīn gia̍h tio̍h chi̍t ki sió hō͘-sòaⁿ
-[0:35] hō͘ lú tōa góa lâi chiàu-kò͘ lí lí lâi chiàu-kò͘ góa
-[0:41] khám-khia̍t sió-lō͘ iū pháiⁿ kiâⁿ lán tio̍h sió-sim kiâⁿ
+[0:30] Lán nn̄g lâng chòe-tīn gia̍h tio̍h chi̍t ki sió hō͘-sòaⁿ
+[0:35] Hō͘ lú tōa góa lâi chiàu-kò͘ lí lí lâi chiàu-kò͘ góa
+[0:41] Khám-khia̍t sió-lō͘ iū pháiⁿ kiâⁿ lán tio̍h sió-sim kiâⁿ
 ```
 
 Rules:

@@ -26,26 +26,26 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-[0:00] iū-koh khùn bōe khì
-[0:05] iu-goân koh siūⁿ tio̍h lí
-[0:10] chhin-chhiūⁿ lí tī góa ê sin-piⁿ
-[0:15] chêng-goān m̄ bat lí
-[0:20] hō͘ nn̄g lâng ê tāi-chì
-[0:25] sûi it-chhè chiām chiām ê kòe khì
-[0:30] siūⁿ tio̍h tong-chho͘-sî
-[0:35] lí khan tio̍h góa ê chhiú
-[0:40] kóng éng-oán bōe pàng bōe kì
-[0:45] tiō sī pàng bōe khì
-[0:50] lâi hō͘ lí lâu tī gún ê sim
-[0:55] múi ji̍t siong-kìⁿ
-[1:00] ūi lí siong-hāi chú-ki
-[1:05] nā m̄ sī ūi tio̍h lí
-[1:10] góa ná ē chiah-nī iu-chhiû
-[1:15] lâi hō͘ lâng khòaⁿ bōe khí
-[1:20] lâi ūi lí khùn bōe khì
-[1:25] nā m̄ sī in ūi lí
-[1:30] góa chá tiō pàng teh hō͘ khì
-[1:35] in ūi lí m̄ ta̍t góa
-[1:40] chiong sio-chiú lim ·lòe ·khì
-[1:45] góa siūⁿ bōe khui
-[1:50] góa ài tio̍h lí
+[0:00] Iū-koh khùn bōe khì
+[0:05] Iu-goân koh siūⁿ tio̍h lí
+[0:10] Chhin-chhiūⁿ lí tī góa ê sin-piⁿ
+[0:15] Chêng-goān m̄ bat lí
+[0:20] Hō͘ nn̄g lâng ê tāi-chì
+[0:25] Sûi it-chhè chiām chiām ê kòe khì
+[0:30] Siūⁿ tio̍h tong-chho͘-sî
+[0:35] Lí khan tio̍h góa ê chhiú
+[0:40] Kóng éng-oán bōe pàng bōe kì
+[0:45] Tiō sī pàng bōe khì
+[0:50] Lâi hō͘ lí lâu tī gún ê sim
+[0:55] Múi ji̍t siong-kìⁿ
+[1:00] Ūi lí siong-hāi chú-ki
+[1:05] Nā m̄ sī ūi tio̍h lí
+[1:10] Góa ná ē chiah-nī iu-chhiû
+[1:15] Lâi hō͘ lâng khòaⁿ bōe khí
+[1:20] Lâi ūi lí khùn bōe khì
+[1:25] Nā m̄ sī in ūi lí
+[1:30] Góa chá tiō pàng teh hō͘ khì
+[1:35] In ūi lí m̄ ta̍t góa
+[1:40] Chiong sio-chiú lim ·lòe ·khì
+[1:45] Góa siūⁿ bōe khui
+[1:50] Góa ài tio̍h lí

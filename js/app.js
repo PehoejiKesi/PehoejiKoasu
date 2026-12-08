@@ -156,6 +156,14 @@ function parseTime(str) {
   return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
 }
 
+function capitalizePojLine(line) {
+  if (!line) return '';
+  return line.replace(/(\p{L}\p{Mn}*)/u, (cluster) => {
+    const nfd = cluster.normalize('NFD');
+    return (nfd[0].toUpperCase() + nfd.slice(1)).normalize('NFC');
+  });
+}
+
 function parseSongMd(text) {
   const front = {};
   let body = text;
@@ -183,7 +191,7 @@ function parseSongMd(text) {
 
     const rest = tsMatch[2];
     const pipe = rest.indexOf(' | ');
-    const poj = (pipe > 0 ? rest.slice(0, pipe) : rest).trim();
+    const poj = capitalizePojLine((pipe > 0 ? rest.slice(0, pipe) : rest).trim());
 
     segs.push({ start, end: null, poj });
     pojLines.push(poj);

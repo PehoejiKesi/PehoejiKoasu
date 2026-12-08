@@ -26,15 +26,15 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-[0:00] khí lâm-hong ê sî ná phīⁿ-tio̍h kò͘-hiong ê bī
-[0:06] pha̍k chhek-á hang lêng-géng hoâi-liām ê khì-bī
-[0:12] pôaⁿ-soaⁿ-kòe-niá hong bî-bî sim-lāi ū sng-kam-tiⁿ
-[0:18] ē-káng lâi ê góa siūⁿ chhù ê sim hi-bî
-[0:24] chhin-chhiūⁿ bô-kin ê ji̍t-thâu-hoe tòe thiⁿ-kng tńg-se̍h ji̍t-thâu lo̍h-soaⁿ í-āu
-[0:30] i ê thâu lê-lê góa sī bô-kin ê ji̍t-thâu-hoe thàu-hong lo̍h-hō͘ ê àm-mî phah-lo̍h ê hoe-bān sûi hong khì beh poe khì toeh pak-siōng hiah chē nî
-[0:36] tiāⁿ bāng-tio̍h hit chat chhia-siuⁿ chi̍t-chām kòe koh chi̍t-chām cháu-chhōe góa ê bāng sî-kan hām lâng cháu-sio-lia̍h
-[0:42] chheng-chhun í-keng kòe--khì thâu-mn̂g iáu-bē pe̍h tiō phīⁿ bô hiong-chhiû ê bī chhin-chhiūⁿ bô-kin ê ji̍t-thâu-hoe
-[0:48] tòe thiⁿ-kng tńg-se̍h ji̍t-thâu lo̍h-soaⁿ í-āu i ê thâu lê-lê góa sī bô-kin ê ji̍t-thâu-hoe thàu-hong lo̍h-hō͘ ê àm-mî
-[0:54] phah-lo̍h ê hoe-bān sûi hong khì beh poe khì toeh chhin-chhiūⁿ bô-kin ê ji̍t-thâu-hoe ji̍t-chí bān-bān-á kòe hoe siā lo̍h-thô͘ í-āu
-[1:00] chhōe-bô kin tī toeh góa sī bô-kin ê ji̍t-thâu-hoe tiō-sǹg sim-lāi hoán-hóe to͘-chhī ê nî-âng-teng éng-oán chiò bô
-[1:06] hôe-hiong ê lō͘ ū-chi̍t-ji̍t góa ê gín-á mn̄g góa i ê kò͘-hiong tī tó-ūi góa hiông-hiông chiah kak-ngō͘ í-keng tī chia lo̍h-tē seⁿ-kin
+[0:00] Khí lâm-hong ê sî ná phīⁿ-tio̍h kò͘-hiong ê bī
+[0:06] Pha̍k chhek-á hang lêng-géng hoâi-liām ê khì-bī
+[0:12] Pôaⁿ-soaⁿ-kòe-niá hong bî-bî sim-lāi ū sng-kam-tiⁿ
+[0:18] Ē-káng lâi ê góa siūⁿ chhù ê sim hi-bî
+[0:24] Chhin-chhiūⁿ bô-kin ê ji̍t-thâu-hoe tòe thiⁿ-kng tńg-se̍h ji̍t-thâu lo̍h-soaⁿ í-āu
+[0:30] I ê thâu lê-lê góa sī bô-kin ê ji̍t-thâu-hoe thàu-hong lo̍h-hō͘ ê àm-mî phah-lo̍h ê hoe-bān sûi hong khì beh poe khì toeh pak-siōng hiah chē nî
+[0:36] Tiāⁿ bāng-tio̍h hit chat chhia-siuⁿ chi̍t-chām kòe koh chi̍t-chām cháu-chhōe góa ê bāng sî-kan hām lâng cháu-sio-lia̍h
+[0:42] Chheng-chhun í-keng kòe--khì thâu-mn̂g iáu-bē pe̍h tiō phīⁿ bô hiong-chhiû ê bī chhin-chhiūⁿ bô-kin ê ji̍t-thâu-hoe
+[0:48] Tòe thiⁿ-kng tńg-se̍h ji̍t-thâu lo̍h-soaⁿ í-āu i ê thâu lê-lê góa sī bô-kin ê ji̍t-thâu-hoe thàu-hong lo̍h-hō͘ ê àm-mî
+[0:54] Phah-lo̍h ê hoe-bān sûi hong khì beh poe khì toeh chhin-chhiūⁿ bô-kin ê ji̍t-thâu-hoe ji̍t-chí bān-bān-á kòe hoe siā lo̍h-thô͘ í-āu
+[1:00] Chhōe-bô kin tī toeh góa sī bô-kin ê ji̍t-thâu-hoe tiō-sǹg sim-lāi hoán-hóe to͘-chhī ê nî-âng-teng éng-oán chiò bô
+[1:06] Hôe-hiong ê lō͘ ū-chi̍t-ji̍t góa ê gín-á mn̄g góa i ê kò͘-hiong tī tó-ūi góa hiông-hiông chiah kak-ngō͘ í-keng tī chia lo̍h-tē seⁿ-kin

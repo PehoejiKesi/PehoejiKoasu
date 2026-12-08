@@ -26,24 +26,24 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-[0:00] siūⁿ beh phō lí phō kah ân ân ân
-[0:00] m̄-thang phō góa phō kah chiah ûi-lân
-[0:00] mài mn̄g kám sī ū lâng
-[0:15] ū lâng hō͘ góa sit-loân
-[0:20] bô ài bô hūn bô oàn-thàn
-[0:25] sui-liân chit-má thò͘ kah chiah chhi-chhám
-[0:30] sui-liân kha-pō͘ ta̍h kah chiah-nī loān
-[0:35] góa mā iu-goân m̄-kiaⁿ
-[0:40] m̄-kiaⁿ lîn-chêng léng loán
-[0:45] gún ê siang-chhiú ū lí khan
-[0:50] tiàm chāi lí ê sin-piⁿ
-[0:55] kiaⁿ hō͘ lâng chai-iáⁿ
-[1:00] sī kau tio̍h chu-lūi thiàu chhiah chhiah
-[1:05] phian-phian góa sī chi̍t ê
-[1:10] chi̍t ê bōe chùi ê lâng
-[1:15] in-ūi chóng ū chi̍t kang
-[1:20] ah... chòe ài ê lâng ōaⁿ
-[1:25] bô chêng ê lâng
-[1:30] ah... bāng, ah... khang
-[1:35] ah... bâng-bâng bâng-bâng
-[1:40] góa kam-goān ko͘-toaⁿ chi̍t ê lâng
+[0:00] Siūⁿ beh phō lí phō kah ân ân ân
+[0:00] M̄-thang phō góa phō kah chiah ûi-lân
+[0:00] Mài mn̄g kám sī ū lâng
+[0:15] Ū lâng hō͘ góa sit-loân
+[0:20] Bô ài bô hūn bô oàn-thàn
+[0:25] Sui-liân chit-má thò͘ kah chiah chhi-chhám
+[0:30] Sui-liân kha-pō͘ ta̍h kah chiah-nī loān
+[0:35] Góa mā iu-goân m̄-kiaⁿ
+[0:40] M̄-kiaⁿ lîn-chêng léng loán
+[0:45] Gún ê siang-chhiú ū lí khan
+[0:50] Tiàm chāi lí ê sin-piⁿ
+[0:55] Kiaⁿ hō͘ lâng chai-iáⁿ
+[1:00] Sī kau tio̍h chu-lūi thiàu chhiah chhiah
+[1:05] Phian-phian góa sī chi̍t ê
+[1:10] Chi̍t ê bōe chùi ê lâng
+[1:15] In-ūi chóng ū chi̍t kang
+[1:20] Ah... chòe ài ê lâng ōaⁿ
+[1:25] Bô chêng ê lâng
+[1:30] Ah... bāng, ah... khang
+[1:35] Ah... bâng-bâng bâng-bâng
+[1:40] Góa kam-goān ko͘-toaⁿ chi̍t ê lâng

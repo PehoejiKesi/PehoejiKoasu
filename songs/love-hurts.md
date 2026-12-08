@@ -26,19 +26,19 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-[0:40] ūi-tio̍h lí kin-á-li̍t beh lâi chhē góa
-[0:48] tùi chái-khí tán kàu chhim-iā
-[0:56] gún chóng-sī siong-sìn lí ē kah gún lâi chòe phōaⁿ
-[0:56] iu-goân bô-iáⁿ-bô-chiah
-[1:05] góa m̄ káⁿ siūⁿ nā-bô lí kám ē seng-oa̍h
-[1:05] án-chóaⁿ tō͘ góa ê sìⁿ-miā
-[1:14] hân hong iā leng bōe kè lí tùi góa ê sim-koaⁿ
-[1:14] ná kham chau ta̍p tio̍h góa
-[1:24] ài tio̍h lí sim kiaⁿ kiaⁿ siūⁿ-tio̍h lí sim thiàⁿ thiàⁿ
-[1:24] tān-sī góa bô-hoat-tō͘ chiong kám-chêng siu soah
-[1:34] khòaⁿ tio̍h lí ài pa̍t-lâng tio̍h chhin-chhiūⁿ lí ài góa
-[1:34] án-chóaⁿ lóng bōe sim thiàⁿ
-[1:39] ài tio̍h lí sim kiaⁿ kiaⁿ siūⁿ-tio̍h lí sim thiàⁿ thiàⁿ
-[1:44] góa í-keng bô chu-keh tùi lí kóng tiâu-kiāⁿ
-[1:44] tán pa̍t-lâng tùi-thāi lí tio̍h chhin-chhiūⁿ lí tùi góa
-[1:49] ài tio̍h chiah chai-iáⁿ thiàⁿ
+[0:40] Ūi-tio̍h lí kin-á-li̍t beh lâi chhē góa
+[0:48] Tùi chái-khí tán kàu chhim-iā
+[0:56] Gún chóng-sī siong-sìn lí ē kah gún lâi chòe phōaⁿ
+[0:56] Iu-goân bô-iáⁿ-bô-chiah
+[1:05] Góa m̄ káⁿ siūⁿ nā-bô lí kám ē seng-oa̍h
+[1:05] Án-chóaⁿ tō͘ góa ê sìⁿ-miā
+[1:14] Hân hong iā leng bōe kè lí tùi góa ê sim-koaⁿ
+[1:14] Ná kham chau ta̍p tio̍h góa
+[1:24] Ài tio̍h lí sim kiaⁿ kiaⁿ siūⁿ-tio̍h lí sim thiàⁿ thiàⁿ
+[1:24] Tān-sī góa bô-hoat-tō͘ chiong kám-chêng siu soah
+[1:34] Khòaⁿ tio̍h lí ài pa̍t-lâng tio̍h chhin-chhiūⁿ lí ài góa
+[1:34] Án-chóaⁿ lóng bōe sim thiàⁿ
+[1:39] Ài tio̍h lí sim kiaⁿ kiaⁿ siūⁿ-tio̍h lí sim thiàⁿ thiàⁿ
+[1:44] Góa í-keng bô chu-keh tùi lí kóng tiâu-kiāⁿ
+[1:44] Tán pa̍t-lâng tùi-thāi lí tio̍h chhin-chhiūⁿ lí tùi góa
+[1:49] Ài tio̍h chiah chai-iáⁿ thiàⁿ

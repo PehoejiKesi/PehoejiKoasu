@@ -26,15 +26,15 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-[0:00] beh án-chóaⁿ tùi lí kóng chhut sim-lāi ōe
-[0:08] siūⁿ liáu kui-mî khah siūⁿ mā pháiⁿ-sè
-[0:16] khòaⁿ tio̍h lí góa tiō oân-choân bōe kóng-ōe
-[0:15] chí-hó thâu lê-lê
-[0:20] beh án-chóaⁿ tùi lí kóng chhut sim-lāi ōe
-[0:25] kóng góa múi-ji̍t khah siūⁿ mā lí chi̍t-ê
-[0:30] sim-chêng chhin-chhiūⁿ chhun-thiⁿ ê hong teh chhoe
-[0:35] chí-hó siá tio̍h chi̍t-tiuⁿ ài-chêng ê hān-sî-phoe
-[0:40] phoe-chóa chiah ē oân-choân lâi piáu-ta̍t góa ê ì-ài
-[0:45] lí ê un-jiû lí ê khó-ài
-[0:50] lí ê bí-lē lí ê hong-chhái
-[0:55] hō͘ góa tūi-lo̍h lí bô piⁿ ê chêng-hái
+[0:00] Beh án-chóaⁿ tùi lí kóng chhut sim-lāi ōe
+[0:08] Siūⁿ liáu kui-mî khah siūⁿ mā pháiⁿ-sè
+[0:16] Khòaⁿ tio̍h lí góa tiō oân-choân bōe kóng-ōe
+[0:15] Chí-hó thâu lê-lê
+[0:20] Beh án-chóaⁿ tùi lí kóng chhut sim-lāi ōe
+[0:25] Kóng góa múi-ji̍t khah siūⁿ mā lí chi̍t-ê
+[0:30] Sim-chêng chhin-chhiūⁿ chhun-thiⁿ ê hong teh chhoe
+[0:35] Chí-hó siá tio̍h chi̍t-tiuⁿ ài-chêng ê hān-sî-phoe
+[0:40] Phoe-chóa chiah ē oân-choân lâi piáu-ta̍t góa ê ì-ài
+[0:45] Lí ê un-jiû lí ê khó-ài
+[0:50] Lí ê bí-lē lí ê hong-chhái
+[0:55] Hō͘ góa tūi-lo̍h lí bô piⁿ ê chêng-hái

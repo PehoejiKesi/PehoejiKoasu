@@ -26,35 +26,35 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-[0:00] lo̍h-hō͘-siaⁿ, ná-chhin-chhiūⁿ chi̍t-tiâu koa
-[0:00] siáng chai-iáⁿ, gún oa̍t-thâu m̄-káⁿ thiaⁿ
-[0:00] ī-hiong ê góa, chi̍t-ê lâng khí ùi-kôaⁿ
-[0:00] siok-bo̍k ê hō͘-siaⁿ, tûi gún sim-koaⁿ
-[0:00] lâng ko͘-toaⁿ, chhiūⁿ tn̄g si̍t ê chiáu-chiah
-[0:00] poe bōe kiâⁿ, kám-kóng sī gún ê miā
-[0:00] kò͘-hiong ê soaⁿ, éng-oán lóng khiā tī hia
-[0:00] gún ê sim-chiâⁿ, chí-ū kóng hō͘ soaⁿ lâi thiaⁿ
-[0:00] lâi-kàu kò͘-hiong ê hái-hōaⁿ
-[0:00] kéng-sek iu-goân lóng-chóng bô piàn-hòa
-[0:00] tong-chho͘ lī-khui sī ūi siáⁿ
-[0:00] lí nā mn̄g gún, gún sim-koaⁿ tiō thiàⁿ
-[0:00] lí nā beh iú-hàu sī-tōa, m̄-bián tán hó-gia̍h
-[0:00] sè-kan ū a-bú sioh ê gín-á siōng hó-miā
-[0:00] m̄-thang tán sêng-kong, beh lâi chiap a-bú tòa
-[0:00] a-bú--ah, í-keng bô tī hia
-[0:00] lâng ko͘-toaⁿ, chhiūⁿ tn̄g si̍t ê chiáu-chiah
-[1:25] poe bōe kiâⁿ, kám-kóng sī gún ê miā
-[1:30] kò͘-hiong ê soaⁿ, éng-oán lóng khiā tī hia
-[1:35] gún ê sim-chiâⁿ, chí-ū kóng hō͘ soaⁿ lâi thiaⁿ
-[1:40] lâi-kàu kò͘-hiong ê hái-hōaⁿ
-[1:45] kéng-sek iu-goân lóng-chóng bô piàn-hòa
-[1:50] tong-chho͘ lī-khui sī ūi siáⁿ
-[1:55] lí nā mn̄g gún, gún sim-koaⁿ tiō thiàⁿ
-[2:00] lí nā beh iú-hàu sī-tōa, m̄-bián tán hó-gia̍h
-[2:05] sè-kan ū a-bú sioh ê gín-á siōng hó-miā
-[2:10] chhut-siā-hōe cháu-chông, teh kah lâng piàⁿ-su-iâⁿ
-[2:15] ūi-tio̍h siáⁿ, ka-kī m̄ chai-iáⁿ
-[2:20] lí nā beh iú-hàu sī-tōa, m̄-bián tán hó-gia̍h
-[2:25] sè-kan ū a-bú sioh ê gín-á siōng hó-miā
-[2:30] m̄-thang tán sêng-kong, beh lâi chiap a-bú tòa
-[2:35] a-bú--ah, í-keng bô tī hia, khàu chhut-siaⁿ, bô-lâng sioh-miā-miā
+[0:00] Lo̍h-hō͘-siaⁿ, ná-chhin-chhiūⁿ chi̍t-tiâu koa
+[0:00] Siáng chai-iáⁿ, gún oa̍t-thâu m̄-káⁿ thiaⁿ
+[0:00] Ī-hiong ê góa, chi̍t-ê lâng khí ùi-kôaⁿ
+[0:00] Siok-bo̍k ê hō͘-siaⁿ, tûi gún sim-koaⁿ
+[0:00] Lâng ko͘-toaⁿ, chhiūⁿ tn̄g si̍t ê chiáu-chiah
+[0:00] Poe bōe kiâⁿ, kám-kóng sī gún ê miā
+[0:00] Kò͘-hiong ê soaⁿ, éng-oán lóng khiā tī hia
+[0:00] Gún ê sim-chiâⁿ, chí-ū kóng hō͘ soaⁿ lâi thiaⁿ
+[0:00] Lâi-kàu kò͘-hiong ê hái-hōaⁿ
+[0:00] Kéng-sek iu-goân lóng-chóng bô piàn-hòa
+[0:00] Tong-chho͘ lī-khui sī ūi siáⁿ
+[0:00] Lí nā mn̄g gún, gún sim-koaⁿ tiō thiàⁿ
+[0:00] Lí nā beh iú-hàu sī-tōa, m̄-bián tán hó-gia̍h
+[0:00] Sè-kan ū a-bú sioh ê gín-á siōng hó-miā
+[0:00] M̄-thang tán sêng-kong, beh lâi chiap a-bú tòa
+[0:00] A-bú--ah, í-keng bô tī hia
+[0:00] Lâng ko͘-toaⁿ, chhiūⁿ tn̄g si̍t ê chiáu-chiah
+[1:25] Poe bōe kiâⁿ, kám-kóng sī gún ê miā
+[1:30] Kò͘-hiong ê soaⁿ, éng-oán lóng khiā tī hia
+[1:35] Gún ê sim-chiâⁿ, chí-ū kóng hō͘ soaⁿ lâi thiaⁿ
+[1:40] Lâi-kàu kò͘-hiong ê hái-hōaⁿ
+[1:45] Kéng-sek iu-goân lóng-chóng bô piàn-hòa
+[1:50] Tong-chho͘ lī-khui sī ūi siáⁿ
+[1:55] Lí nā mn̄g gún, gún sim-koaⁿ tiō thiàⁿ
+[2:00] Lí nā beh iú-hàu sī-tōa, m̄-bián tán hó-gia̍h
+[2:05] Sè-kan ū a-bú sioh ê gín-á siōng hó-miā
+[2:10] Chhut-siā-hōe cháu-chông, teh kah lâng piàⁿ-su-iâⁿ
+[2:15] Ūi-tio̍h siáⁿ, ka-kī m̄ chai-iáⁿ
+[2:20] Lí nā beh iú-hàu sī-tōa, m̄-bián tán hó-gia̍h
+[2:25] Sè-kan ū a-bú sioh ê gín-á siōng hó-miā
+[2:30] M̄-thang tán sêng-kong, beh lâi chiap a-bú tòa
+[2:35] A-bú--ah, í-keng bô tī hia, khàu chhut-siaⁿ, bô-lâng sioh-miā-miā

@@ -26,16 +26,16 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-[0:33] ài lí bô tiâu-kiāⁿ, ài góa iōng sim-koaⁿ
-[0:40] m̄-koán pa̍t-lâng án-chóaⁿ kóng, siong-sìn góa ài ê lâng bōe piàn-kòa
-[0:43] ài lí bô tiâu-kiāⁿ, iân-hūn choân khòaⁿ-phòa
-[0:47] ūi lí hi-seng chiah-nī tōa
-[0:54] kám-kóng lí ài góa khì sí chiah chai thiàⁿ
-[0:58] ah góa m̄-kam
-[1:09] góa m̄-kam ài lí ài kah chiong lí sàng pa̍t-lâng
-[1:28] iân-hūn iáu-bōe oân, oàn-hūn í-keng boán
-[1:32] san-bêng-hái-sè goân-lâi sī chi̍t-tiûⁿ bāng
-[1:39] ah góa m̄-kam
-[1:49] góa m̄-kam tit bōe tio̍h lí góa mā m̄-goān pàng
-[1:56] ū lí sī oàn-thàn, bô lí sī o͘-àm
-[2:00] ná kam ba̍k-chiu kim-kim, khòaⁿ lí khì ài pa̍t-lâng
+[0:33] Ài lí bô tiâu-kiāⁿ, ài góa iōng sim-koaⁿ
+[0:40] M̄-koán pa̍t-lâng án-chóaⁿ kóng, siong-sìn góa ài ê lâng bōe piàn-kòa
+[0:43] Ài lí bô tiâu-kiāⁿ, iân-hūn choân khòaⁿ-phòa
+[0:47] Ūi lí hi-seng chiah-nī tōa
+[0:54] Kám-kóng lí ài góa khì sí chiah chai thiàⁿ
+[0:58] Ah góa m̄-kam
+[1:09] Góa m̄-kam ài lí ài kah chiong lí sàng pa̍t-lâng
+[1:28] Iân-hūn iáu-bōe oân, oàn-hūn í-keng boán
+[1:32] San-bêng-hái-sè goân-lâi sī chi̍t-tiûⁿ bāng
+[1:39] Ah góa m̄-kam
+[1:49] Góa m̄-kam tit bōe tio̍h lí góa mā m̄-goān pàng
+[1:56] Ū lí sī oàn-thàn, bô lí sī o͘-àm
+[2:00] Ná kam ba̍k-chiu kim-kim, khòaⁿ lí khì ài pa̍t-lâng

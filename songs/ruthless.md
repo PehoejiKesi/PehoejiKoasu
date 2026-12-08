@@ -26,22 +26,22 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-[0:20] chhong-bêng ê lâng iā ē hô͘-tô͘
-[0:20] hù-chhut chin-chêng ōaⁿ bô khoài-lo̍k
-[0:34] piàn-sim kha-pō͘ éng-oán kiâⁿ bōe kàu hēng-hok
-[0:37] ūi lí kam-goān hiàn chhut góa ê choân-pō͘
-[0:44] chi̍t tiám chi̍t tih bô lâu thè-lō͘
-[0:49] lû-kim sim thiàⁿ ū siáⁿ-lâng pôe góa tō͘
-[0:53] góa bô-lūn hong-hō͘ koh khah kan-khó͘ lóng bô kè-kàu
-[0:58] kam-goān éng-oán pôe lí sin-piⁿ
-[1:04] lín siang-siang tùi-tùi tiⁿ-tiⁿ bi̍t-bi̍t chhut-chhut ji̍p-ji̍p
-[1:06] lâu hō͘ góa ê chí-ū móa-móa ê khang-hi
-[1:11] góa iá-bô chún-pī lí tio̍h lâi lī-khui
-[1:14] kòe-khì ê ài khǹg chi̍t-piⁿ
-[1:19] ko͘-toaⁿ sī góa chòe-āu ê hêng-lí
-[1:23] ūi-hô tùi góa chiah-nī sim hiông chhiú loa̍h
-[1:28] tong-chho͘ ê chiù-chōa lû-kim piàn-kòa
-[1:41] ba̍k-sái nā-sī lâu ta
-[1:44] iā kiù bōe tńg--lâi lí thiàⁿ góa
-[1:47] tong-chho͘ ê tiⁿ-bi̍t lû-kim thoa-bôa
-[1:50] ba̍k-sái nā-sī lâu ta
+[0:20] Chhong-bêng ê lâng iā ē hô͘-tô͘
+[0:20] Hù-chhut chin-chêng ōaⁿ bô khoài-lo̍k
+[0:34] Piàn-sim kha-pō͘ éng-oán kiâⁿ bōe kàu hēng-hok
+[0:37] Ūi lí kam-goān hiàn chhut góa ê choân-pō͘
+[0:44] Chi̍t tiám chi̍t tih bô lâu thè-lō͘
+[0:49] Lû-kim sim thiàⁿ ū siáⁿ-lâng pôe góa tō͘
+[0:53] Góa bô-lūn hong-hō͘ koh khah kan-khó͘ lóng bô kè-kàu
+[0:58] Kam-goān éng-oán pôe lí sin-piⁿ
+[1:04] Lín siang-siang tùi-tùi tiⁿ-tiⁿ bi̍t-bi̍t chhut-chhut ji̍p-ji̍p
+[1:06] Lâu hō͘ góa ê chí-ū móa-móa ê khang-hi
+[1:11] Góa iá-bô chún-pī lí tio̍h lâi lī-khui
+[1:14] Kòe-khì ê ài khǹg chi̍t-piⁿ
+[1:19] Ko͘-toaⁿ sī góa chòe-āu ê hêng-lí
+[1:23] Ūi-hô tùi góa chiah-nī sim hiông chhiú loa̍h
+[1:28] Tong-chho͘ ê chiù-chōa lû-kim piàn-kòa
+[1:41] Ba̍k-sái nā-sī lâu ta
+[1:44] Iā kiù bōe tńg--lâi lí thiàⁿ góa
+[1:47] Tong-chho͘ ê tiⁿ-bi̍t lû-kim thoa-bôa
+[1:50] Ba̍k-sái nā-sī lâu ta

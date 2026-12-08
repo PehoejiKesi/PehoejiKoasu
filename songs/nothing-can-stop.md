@@ -26,11 +26,11 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-[0:27] siau-sit ê jia̍t-chêng léng-tām ê un-chhûn
-[0:30] góa tiàm o͘-àm ê khong-khì tiong cháu-chhōe chòe-āu ê khó-lêng
-[0:34] chháu-nāu ê siaⁿ-im bô-liâu ê kio̍k-chêng
-[0:36] chi̍t-tōaⁿ kám-chêng chiām-chiām piàn-hòa sū-kàu-lû-kim góa chiah chai-iáⁿ
-[0:41] sī m̄ sī ài kah bô miā m̄ chai kiaⁿ liah khui siong-hûn chiah chai thiàⁿ
-[0:43] siá móa un-liû ê chhiò-iông sī bí-lē ê pōe-phòaⁿ
-[0:47] sī m̄ sī tàng kòe sng-seh m̄ chai kôaⁿ sit-khì liáu-āu chiah chai su-iâⁿ
-[0:50] goân-lâi kim-seng ê ko͘-toaⁿ tī lán chho͘ kìⁿ-bīn ê sî to̍h í-keng chù-tiāⁿ
+[0:27] Siau-sit ê jia̍t-chêng léng-tām ê un-chhûn
+[0:30] Góa tiàm o͘-àm ê khong-khì tiong cháu-chhōe chòe-āu ê khó-lêng
+[0:34] Chháu-nāu ê siaⁿ-im bô-liâu ê kio̍k-chêng
+[0:36] Chi̍t-tōaⁿ kám-chêng chiām-chiām piàn-hòa sū-kàu-lû-kim góa chiah chai-iáⁿ
+[0:41] Sī m̄ sī ài kah bô miā m̄ chai kiaⁿ liah khui siong-hûn chiah chai thiàⁿ
+[0:43] Siá móa un-liû ê chhiò-iông sī bí-lē ê pōe-phòaⁿ
+[0:47] Sī m̄ sī tàng kòe sng-seh m̄ chai kôaⁿ sit-khì liáu-āu chiah chai su-iâⁿ
+[0:50] Goân-lâi kim-seng ê ko͘-toaⁿ tī lán chho͘ kìⁿ-bīn ê sî to̍h í-keng chù-tiāⁿ

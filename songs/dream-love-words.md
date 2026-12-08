@@ -27,7 +27,7 @@ The line stays on screen until the next tag appears (or the song ends).
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
 [0:00] Bāng-tiong ê chêng-ōe, a--sī chin iah sī ké
-[0:08] m̄-koán hong-hō͘ chóaⁿ-iūⁿ tī chhoe, gún iû-goân m̄-kam chheng-chhéⁿ
+[0:08] M̄-koán hong-hō͘ chóaⁿ-iūⁿ tī chhoe, gún iû-goân m̄-kam chheng-chhéⁿ
 [0:10] Bāng-tiong teng-lêng ê ōe, sui-jiân chí-ū kúi kù ōe
 [0:15] Hō͘ góa un-loán chāi sim-té, chin-siūⁿ beh lâi iōng-sim kau-pôe
 [0:20] Bāng-tiong ê chêng-ōe, a--sī chin m̄-sī ké
