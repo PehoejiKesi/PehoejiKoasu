@@ -770,15 +770,27 @@ function updateSourceBadge() {
   const preferred = getPreferredTimecodeMode();
   const effective = (preferred === 'word' && hasWord) ? 'word' : 'sentence';
 
-  // Sync the inline spotlight mini-switch with effective mode & availability
-  document.querySelectorAll('.mode-mini-switch [data-timecode-mode-choice]').forEach((btn) => {
+  // Sync both the inline spotlight mini-switch and Display dialog toggle;
+  // gray out & disable per-word option when the current song lacks word timecodes
+  document.querySelectorAll('[data-timecode-mode-choice]').forEach((btn) => {
     const choice = btn.dataset.timecodeModeChoice;
     btn.setAttribute('aria-pressed', String(choice === effective));
     if (choice === 'word') {
       btn.disabled = !hasWord;
+      btn.classList.toggle('is-unavailable', !hasWord);
       btn.title = hasWord ? '' : tr('tcWordUnavailableTitle');
+    } else {
+      btn.disabled = false;
+      btn.classList.remove('is-unavailable');
     }
   });
+
+  if ($nowLyricKaraokeWrap) {
+    $nowLyricKaraokeWrap.classList.toggle('is-intro-mode', effective !== 'word' || !karaokeState);
+  }
+  if (effective !== 'word') {
+    hideKaraokeDot();
+  }
 
   if (!$nowLyricSourceBadge) return;
   if (!currentSong || !currentSong.segments.length) {
@@ -788,10 +800,6 @@ function updateSourceBadge() {
   if (effective === 'word') {
     $nowLyricSourceBadge.textContent = tr('tcSourceExact');
     $nowLyricSourceBadge.classList.add('is-exact');
-    $nowLyricSourceBadge.hidden = false;
-  } else if (preferred === 'word' && !hasWord) {
-    $nowLyricSourceBadge.textContent = tr('tcSourceFallback');
-    $nowLyricSourceBadge.classList.remove('is-exact');
     $nowLyricSourceBadge.hidden = false;
   } else {
     $nowLyricSourceBadge.hidden = true;

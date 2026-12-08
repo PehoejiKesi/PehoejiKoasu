@@ -1221,8 +1221,14 @@ a:hover {
   color: var(--accent-ink);
 }
 
-.mode-mini-switch button:disabled {
-  opacity: 0.42;
+.mode-mini-switch button:disabled,
+.mode-mini-switch button.is-unavailable,
+.segmented button:disabled,
+.segmented button.is-unavailable {
+  opacity: 0.38;
+  color: var(--muted);
+  background: transparent;
+  filter: grayscale(1);
   cursor: not-allowed;
 }
 
