@@ -536,7 +536,7 @@ a:hover {
   padding: 4px 10px;
   border-radius: 999px;
   border: 1px solid var(--border-strong);
-  background: var(--surface-subtle);
+  background-color: var(--surface-subtle);
   color: var(--ink);
   font-size: 0.8rem;
   font-weight: 700;
@@ -544,6 +544,10 @@ a:hover {
   white-space: nowrap;
   touch-action: manipulation;
   transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+select.lang-toggle-btn {
+  padding-inline: 8px 6px;
 }
 
 .lang-toggle-btn:hover {
