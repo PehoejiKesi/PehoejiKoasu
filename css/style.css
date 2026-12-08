@@ -89,10 +89,10 @@
   --danger: var(--danger-light);
   --danger-bg: var(--danger-bg-light);
 
-  /* Typography */
-  --font-ui: "Plus Jakarta Sans", "Noto Sans TC", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-poj: "Gentium Plus", "Noto Serif TC", Georgia, serif;
-  --font-hanji: "Noto Sans TC", system-ui, -apple-system, sans-serif;
+  /* Typography — Google Huninn for all text */
+  --font-ui: "Huninn", system-ui, -apple-system, sans-serif;
+  --font-poj: "Huninn", system-ui, -apple-system, sans-serif;
+  --font-hanji: "Huninn", system-ui, -apple-system, sans-serif;
 
   /* Lyric scale (user-adjustable via data-lyric-size on html) */
   --lyric-poj-size: clamp(1.125rem, 1.02rem + 0.4vw, 1.32rem);
@@ -216,7 +216,7 @@ img, svg {
   max-width: 100%;
 }
 
-button, input, select {
+button, input, select, code, pre {
   font-family: inherit;
   color: inherit;
 }
@@ -585,7 +585,7 @@ a:hover {
   border-radius: var(--radius-sm);
   background: var(--bg);
   color: var(--ink);
-  font-family: "Gentium Plus", "Noto Sans TC", var(--font-ui);
+  font-family: var(--font-ui);
   font-size: 0.96rem;
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
@@ -674,7 +674,7 @@ a:hover {
   padding: 8px 16px;
   background: var(--accent-soft);
   border-bottom: 1px solid var(--border);
-  font-family: "Gentium Plus", "Noto Sans TC", var(--font-ui);
+  font-family: var(--font-ui);
   font-size: 0.88rem;
   color: var(--ink);
 }
@@ -1691,10 +1691,10 @@ dialog.site-dialog::backdrop {
   border-radius: var(--radius-md);
   background: var(--surface-subtle);
   border: 1px solid var(--border);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.8rem;
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
   overflow-x: auto;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .guide-steps {
