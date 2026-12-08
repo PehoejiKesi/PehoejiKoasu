@@ -5,6 +5,7 @@
   const THEME_KEY = 'color-scheme';
   const SIZE_KEY = 'poj-lyric-size';
   const AUTOSCROLL_KEY = 'poj-autoscroll';
+  const TIMECODE_MODE_KEY = 'poj-timecode-mode';
 
   const metaScheme = document.querySelector('meta[name="color-scheme"]');
   const darkMql = window.matchMedia('(prefers-color-scheme: dark)');
@@ -80,6 +81,25 @@
     applyAutoScroll(Boolean(enabled));
   }
 
+  function getTimecodeMode() {
+    const val = safeGet(TIMECODE_MODE_KEY);
+    return val === 'sentence' ? 'sentence' : 'word';
+  }
+
+  function applyTimecodeMode(mode) {
+    const resolved = mode === 'sentence' ? 'sentence' : 'word';
+    document.querySelectorAll('[data-timecode-mode-choice]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.timecodeModeChoice === resolved));
+    });
+    window.dispatchEvent(new CustomEvent('poj:timecode-mode', { detail: resolved }));
+  }
+
+  function setTimecodeMode(mode) {
+    const resolved = mode === 'sentence' ? 'sentence' : 'word';
+    safeSet(TIMECODE_MODE_KEY, resolved);
+    applyTimecodeMode(resolved);
+  }
+
   // Wire native <dialog> helpers (click backdrop to dismiss)
   function wireDialog(triggerId, dialogId) {
     const dialog = document.getElementById(dialogId);
@@ -111,6 +131,9 @@
   window.PehoejiPrefs = {
     getAutoScroll,
     setAutoScroll,
+    getTimecodeMode,
+    setTimecodeMode,
+    getKaraokeBounce: () => getTimecodeMode() === 'word',
     getLyricSize,
     setLyricSize,
     getStoredTheme,
@@ -121,6 +144,7 @@
     applyTheme(getStoredTheme());
     applyLyricSize(getLyricSize());
     applyAutoScroll(getAutoScroll());
+    applyTimecodeMode(getTimecodeMode());
 
     document.querySelectorAll('[data-theme-choice]').forEach((btn) => {
       btn.addEventListener('click', () => setTheme(btn.dataset.themeChoice));
@@ -135,6 +159,10 @@
       autoScrollCb.addEventListener('change', (e) => setAutoScroll(e.target.checked));
     }
 
+    document.querySelectorAll('[data-timecode-mode-choice]').forEach((btn) => {
+      btn.addEventListener('click', () => setTimecodeMode(btn.dataset.timecodeModeChoice));
+    });
+
     // Keep system indicator current without ever erasing a user's stored override
     darkMql.addEventListener('change', () => applyTheme(getStoredTheme()));
 
@@ -147,6 +175,7 @@
       if (e.key === THEME_KEY) applyTheme(getStoredTheme());
       if (e.key === SIZE_KEY) applyLyricSize(getLyricSize());
       if (e.key === AUTOSCROLL_KEY) applyAutoScroll(getAutoScroll());
+      if (e.key === TIMECODE_MODE_KEY) applyTimecodeMode(getTimecodeMode());
     });
 
     wireDialog('btnOpenDisplay', 'displayDialog');

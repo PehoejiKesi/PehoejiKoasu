@@ -16,9 +16,13 @@
 
   // State
   let mode = 'edit'; // 'edit' | 'new'
+  let timecodeLayer = 'sentence'; // 'sentence' | 'word'
   let viewTab = 'lines'; // 'lines' | 'bulk'
   let activeRowIndex = 0;
   let lines = [{ start: 0, poj: '' }];
+  let wordLines = []; // [{ start, end, words: [{ text, start, end }] }]
+  let wordHasExactFile = false;
+  let activeWordLoc = { lineIdx: 0, wordIdx: 0 };
   let selectedTags = new Set();
   let originalSnapshot = null;
 
@@ -52,6 +56,16 @@
   const $btnNudgeBack = document.getElementById('btnEdNudgeBack');
   const $btnNudgeFwd = document.getElementById('btnEdNudgeFwd');
 
+  const $btnLayerSentence = document.getElementById('btnLayerSentence');
+  const $btnLayerWord = document.getElementById('btnLayerWord');
+  const $sentenceLayer = document.getElementById('edSentenceLayer');
+  const $wordLayer = document.getElementById('edWordLayer');
+  const $btnWordPrev = document.getElementById('btnWordPrev');
+  const $btnWordNext = document.getElementById('btnWordNext');
+  const $btnWordSeedAuto = document.getElementById('btnWordSeedAuto');
+  const $wordSourceNote = document.getElementById('edWordSourceNote');
+  const $wordLinesList = document.getElementById('edWordLinesList');
+
   const $btnTabLines = document.getElementById('btnTabLines');
   const $btnTabBulk = document.getElementById('btnTabBulk');
   const $linesList = document.getElementById('edLinesList');
@@ -72,8 +86,10 @@
   const $btnDownloadMd = document.getElementById('btnDownloadMd');
   const $btnSubmitIssue = document.getElementById('btnSubmitIssue');
   const $catalogBox = document.getElementById('edCatalogBox');
+  const $wordCatalogBox = document.getElementById('edWordCatalogBox');
   const $catalogSnippet = document.getElementById('edCatalogSnippet');
   const $btnCopyCatalog = document.getElementById('btnCopyCatalog');
+  const $previewSummary = document.getElementById('edPreviewSummary');
   const $mdPreview = document.getElementById('edMdPreview');
 
   // ============================================================
@@ -231,6 +247,58 @@
     ].join('\n');
   }
 
+  function round2(n) {
+    return Math.round((Number(n) || 0) * 100) / 100;
+  }
+
+  function seedWordLinesFromSentences() {
+    const clean = lines.filter((l) => l.poj.trim());
+    const songDur = Math.max(0, Number($durationInput.value) || 0);
+    wordLines = clean.map((l, idx) => {
+      const next = clean[idx + 1];
+      const rawEnd = (next && next.start > l.start)
+        ? next.start
+        : Math.max(l.start + 3, songDur || l.start + 5);
+      const rawWords = l.poj.trim().split(/\s+/).filter(Boolean);
+      const weights = rawWords.map((w) => {
+        const syl = Math.max(1, w.replace(/^[^A-Za-zÀ-ỹ]+|[^A-Za-zÀ-ỹⁿ]+$/g, '').split('-').filter(Boolean).length);
+        const pause = /[,，、.;；!?！？]$/.test(w) ? 0.35 : 0;
+        return syl + pause;
+      });
+      const totalW = weights.reduce((a, b) => a + b, 0) || 1;
+      const singDur = Math.max(0.8, Math.min(rawEnd - l.start, Math.max(2.6, totalW * 0.72)));
+      let cursor = l.start;
+      const words = rawWords.map((text, wi) => {
+        const dur = (weights[wi] / totalW) * singDur;
+        const start = round2(cursor);
+        const end = round2(cursor + dur);
+        cursor += dur;
+        return { text, start, end };
+      });
+      return {
+        start: round2(l.start),
+        end: round2(rawEnd),
+        words,
+      };
+    });
+    activeWordLoc = { lineIdx: 0, wordIdx: 0 };
+  }
+
+  function generateWordJson() {
+    const slug = sanitizeSlug($slugInput.value);
+    const videoId = extractYouTubeId($youtubeInput.value);
+    return `${JSON.stringify({
+      slug,
+      videoId,
+      mode: 'word',
+      lines: wordLines,
+    }, null, 2)}\n`;
+  }
+
+  function countWordTokens() {
+    return wordLines.reduce((sum, l) => sum + (l.words ? l.words.length : 0), 0);
+  }
+
   function generateCatalogSnippet() {
     const videoId = extractYouTubeId($youtubeInput.value);
     const slug = sanitizeSlug($slugInput.value);
@@ -260,6 +328,7 @@
         original: $originalInput.value,
         tags: [...selectedTags],
         lines,
+        wordLines,
       };
       localStorage.setItem(draftKey(), JSON.stringify(payload));
       $draftBadge.textContent = tr('edDraftSaved');
@@ -279,6 +348,7 @@
       $originalInput.value = d.original || '';
       selectedTags = new Set(Array.isArray(d.tags) ? d.tags : []);
       lines = Array.isArray(d.lines) && d.lines.length ? d.lines : [{ start: 0, poj: '' }];
+      wordLines = Array.isArray(d.wordLines) ? d.wordLines : [];
       $draftBadge.textContent = tr('edDraftRestored');
       return true;
     } catch (_) {
@@ -312,6 +382,8 @@
     const slugOk = /^[a-z0-9][a-z0-9-]*$/.test(slug);
     const cleanLines = lines.filter((l) => l.poj.trim());
     const linesOk = cleanLines.length > 0;
+    // Require real per-sentence timecodes (at least progressing timestamps when >1 line)
+    const timedOk = linesOk && (cleanLines.length === 1 || cleanLines.some((l) => l.start > 0));
 
     let orderOk = true;
     for (let i = 1; i < cleanLines.length; i++) {
@@ -326,11 +398,12 @@
       videoOk,
       slugOk,
       linesOk,
+      timedOk,
       orderOk,
       lineCount: cleanLines.length,
       videoId,
       slug,
-      ready: titleOk && videoOk && slugOk && linesOk,
+      ready: titleOk && videoOk && slugOk && linesOk && timedOk && orderOk,
     };
   }
 
@@ -338,13 +411,21 @@
     const v = getValidation();
     $checklist.innerHTML = '';
 
+    const isWord = timecodeLayer === 'word';
+    const wordTotal = countWordTokens();
+
     const checks = [
       { ok: v.titleOk, text: tr('edCheckTitle') },
       { ok: v.videoOk, text: tr('edCheckVideo') },
       { ok: v.slugOk, text: tr('edCheckSlug') },
-      { ok: v.linesOk, text: tr('edCheckLines', { count: v.lineCount }) },
-      { ok: v.orderOk, text: v.orderOk ? tr('edCheckOrder') : tr('edCheckOrderWarn') },
+      isWord
+        ? { ok: wordTotal > 0, text: tr('edWordCheckLines', { lines: wordLines.length, words: wordTotal }) }
+        : { ok: v.linesOk, text: tr('edCheckLines', { count: v.lineCount }) },
     ];
+    if (!isWord) {
+      checks.push({ ok: v.timedOk, text: v.timedOk ? tr('edCheckTimed') : tr('edCheckTimedWarn') });
+      checks.push({ ok: v.orderOk, text: v.orderOk ? tr('edCheckOrder') : tr('edCheckOrderWarn') });
+    }
 
     checks.forEach((c) => {
       const li = document.createElement('li');
@@ -353,12 +434,32 @@
       $checklist.appendChild(li);
     });
 
-    $mdPreview.textContent = generateMarkdown();
-    $catalogBox.hidden = mode !== 'new';
-    if (mode === 'new') {
-      $catalogSnippet.textContent = generateCatalogSnippet();
+    if (isWord) {
+      $mdPreview.textContent = generateWordJson();
+      $previewSummary.textContent = tr('edWordPreviewSummary');
+      $catalogBox.hidden = true;
+      $wordCatalogBox.hidden = wordHasExactFile;
+      $btnPrimaryPr.textContent = wordHasExactFile ? tr('edWordPrimaryEditPr') : tr('edWordPrimaryNewPr');
+      $btnCopyMd.textContent = tr('edWordCopyJson');
+      $btnDownloadMd.textContent = tr('edWordDownloadJson');
+      $btnStampActive.textContent = tr('edWordStampBtn');
+      $btnNudgeBack.textContent = '−0.1s';
+      $btnNudgeFwd.textContent = '+0.1s';
+    } else {
+      $mdPreview.textContent = generateMarkdown();
+      $previewSummary.textContent = tr('edMdPreviewSummary');
+      $catalogBox.hidden = mode !== 'new';
+      $wordCatalogBox.hidden = true;
+      if (mode === 'new') {
+        $catalogSnippet.textContent = generateCatalogSnippet();
+      }
+      $btnPrimaryPr.textContent = mode === 'edit' ? tr('edPrimaryEditPr') : tr('edPrimaryNewPr');
+      $btnCopyMd.textContent = tr('edCopyMd');
+      $btnDownloadMd.textContent = tr('edDownloadMd');
+      $btnStampActive.textContent = tr('edStampBtn');
+      $btnNudgeBack.textContent = '−1s';
+      $btnNudgeFwd.textContent = '+1s';
     }
-    $btnPrimaryPr.textContent = mode === 'edit' ? tr('edPrimaryEditPr') : tr('edPrimaryNewPr');
   }
 
   // ============================================================
@@ -513,6 +614,166 @@
       li.append(num, tsInput, pojInput, actions);
       $linesList.appendChild(li);
     });
+  }
+
+  function renderWordLinesEditor(scrollToActive = false) {
+    $wordLinesList.innerHTML = '';
+    if (!wordLines.length) seedWordLinesFromSentences();
+
+    wordLines.forEach((line, liIdx) => {
+      const li = document.createElement('li');
+      li.className = 'ed-word-line-card';
+
+      const head = document.createElement('div');
+      head.className = 'ed-word-line-head';
+      const label = document.createElement('span');
+      label.className = 'num';
+      label.textContent = `#${liIdx + 1} · ${formatTime(line.start)}`;
+      const jumpBtn = document.createElement('button');
+      jumpBtn.type = 'button';
+      jumpBtn.className = 'ed-mini-btn';
+      jumpBtn.textContent = '▶';
+      jumpBtn.title = tr('edRowJumpTitle');
+      jumpBtn.addEventListener('click', () => {
+        activeWordLoc = { lineIdx: liIdx, wordIdx: 0 };
+        renderWordLinesEditor(false);
+        seekPlayer(line.start, true);
+      });
+      head.append(label, jumpBtn);
+
+      const chips = document.createElement('div');
+      chips.className = 'ed-word-chips-wrap';
+
+      (line.words || []).forEach((w, wiIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isActive = activeWordLoc.lineIdx === liIdx && activeWordLoc.wordIdx === wiIdx;
+        btn.className = `ed-word-chip-btn${isActive ? ' is-active' : ''}`;
+        btn.lang = 'nan-Latn-pehoeji';
+
+        const pojSpan = document.createElement('span');
+        pojSpan.className = 'ed-word-chip-poj';
+        pojSpan.textContent = w.text;
+
+        const tsSpan = document.createElement('span');
+        tsSpan.className = 'ed-word-chip-ts';
+        tsSpan.textContent = `${Number(w.start).toFixed(2)}s`;
+
+        btn.append(pojSpan, tsSpan);
+        btn.addEventListener('click', () => {
+          activeWordLoc = { lineIdx: liIdx, wordIdx: wiIdx };
+          renderWordLinesEditor(false);
+          seekPlayer(w.start, false);
+        });
+        chips.appendChild(btn);
+
+        if (isActive && scrollToActive) {
+          requestAnimationFrame(() => {
+            const listTop = $wordLinesList.getBoundingClientRect().top;
+            const cardTop = li.getBoundingClientRect().top;
+            const nextTop = $wordLinesList.scrollTop + (cardTop - listTop) - ($wordLinesList.clientHeight / 2) + (li.clientHeight / 2);
+            $wordLinesList.scrollTo({ top: Math.max(0, nextTop), behavior: 'smooth' });
+          });
+        }
+      });
+
+      li.append(head, chips);
+      $wordLinesList.appendChild(li);
+    });
+  }
+
+  function stepActiveWord(delta) {
+    if (!wordLines.length) return;
+    let { lineIdx, wordIdx } = activeWordLoc;
+    wordIdx += delta;
+    while (lineIdx < wordLines.length && wordIdx >= (wordLines[lineIdx].words || []).length) {
+      wordIdx -= (wordLines[lineIdx].words || []).length;
+      lineIdx++;
+    }
+    while (lineIdx > 0 && wordIdx < 0) {
+      lineIdx--;
+      wordIdx += (wordLines[lineIdx].words || []).length;
+    }
+    lineIdx = Math.max(0, Math.min(wordLines.length - 1, lineIdx));
+    const maxW = Math.max(0, ((wordLines[lineIdx] && wordLines[lineIdx].words) || []).length - 1);
+    wordIdx = Math.max(0, Math.min(maxW, wordIdx));
+    activeWordLoc = { lineIdx, wordIdx };
+    renderWordLinesEditor(true);
+  }
+
+  function stampActiveWord() {
+    if (!wordLines.length) return;
+    const { lineIdx, wordIdx } = activeWordLoc;
+    const line = wordLines[lineIdx];
+    if (!line || !line.words || !line.words[wordIdx]) return;
+
+    let now = 0;
+    if (player && playerReady) {
+      try { now = round2(Math.max(0, player.getCurrentTime() || 0)); } catch (_) {}
+    }
+
+    const curWord = line.words[wordIdx];
+    const prevWord = wordIdx > 0 ? line.words[wordIdx - 1] : null;
+    curWord.start = now;
+    if (curWord.end <= now) curWord.end = round2(now + 0.45);
+    if (wordIdx === 0) line.start = now;
+    if (prevWord && now > prevWord.start) prevWord.end = now;
+
+    showStatus(tr('edWordStatusStamped', { word: curWord.text, ts: now.toFixed(2) }));
+    stepActiveWord(1);
+    saveDraft();
+    refreshOutputs();
+  }
+
+  function nudgeActiveWord(deltaSec) {
+    if (!wordLines.length) return;
+    const { lineIdx, wordIdx } = activeWordLoc;
+    const line = wordLines[lineIdx];
+    if (!line || !line.words || !line.words[wordIdx]) return;
+    const w = line.words[wordIdx];
+    w.start = round2(Math.max(0, w.start + deltaSec));
+    if (w.end <= w.start) w.end = round2(w.start + 0.35);
+    if (wordIdx === 0) line.start = w.start;
+    renderWordLinesEditor(false);
+    seekPlayer(w.start, false);
+    saveDraft();
+    refreshOutputs();
+  }
+
+  async function setTimecodeLayer(layer) {
+    if (layer === 'word' && viewTab === 'bulk') {
+      setViewTab('lines');
+    }
+    timecodeLayer = layer === 'word' ? 'word' : 'sentence';
+    $btnLayerSentence.setAttribute('aria-pressed', String(timecodeLayer === 'sentence'));
+    $btnLayerWord.setAttribute('aria-pressed', String(timecodeLayer === 'word'));
+    $sentenceLayer.hidden = timecodeLayer !== 'sentence';
+    $wordLayer.hidden = timecodeLayer !== 'word';
+    clearStatus();
+
+    if (timecodeLayer === 'word') {
+      const slug = sanitizeSlug($slugInput.value);
+      const meta = SONGS.find((s) => s.file === slug);
+      wordHasExactFile = Boolean(meta && meta.wordTiming);
+
+      if (!wordLines.length) {
+        if (wordHasExactFile) {
+          try {
+            const res = await fetch(`songs-words/${slug}.json`, { cache: 'no-cache' });
+            if (res.ok) {
+              const data = await res.json();
+              if (Array.isArray(data.lines) && data.lines.length) {
+                wordLines = data.lines;
+              }
+            }
+          } catch (_) {}
+        }
+        if (!wordLines.length) seedWordLinesFromSentences();
+      }
+      $wordSourceNote.textContent = wordHasExactFile ? tr('edWordSourceExact') : tr('edWordSourceSeeded');
+      renderWordLinesEditor(false);
+    }
+    refreshOutputs();
   }
 
   function setViewTab(tab) {
@@ -761,14 +1022,20 @@
         $originalInput.value = originalSnapshot.original;
         selectedTags = new Set(originalSnapshot.tags);
         lines = originalSnapshot.lines.map((l) => ({ ...l }));
+        wordLines = [];
         $draftBadge.textContent = '';
       }
 
       activeRowIndex = 0;
+      activeWordLoc = { lineIdx: 0, wordIdx: 0 };
       renderTagPicker();
       renderLinesEditor();
       if (viewTab === 'bulk') $bulkTextarea.value = linesToBulkText(lines);
-      refreshOutputs();
+      if (timecodeLayer === 'word') {
+        await setTimecodeLayer('word');
+      } else {
+        refreshOutputs();
+      }
       loadPreviewVideo(extractYouTubeId($youtubeInput.value));
     } catch (err) {
       console.error(err);
@@ -800,13 +1067,19 @@
         $originalInput.value = '';
         selectedTags = new Set();
         lines = [{ start: 0, poj: '' }];
+        wordLines = [];
         $draftBadge.textContent = '';
       }
       activeRowIndex = 0;
+      activeWordLoc = { lineIdx: 0, wordIdx: 0 };
       renderTagPicker();
       renderLinesEditor();
       if (viewTab === 'bulk') $bulkTextarea.value = linesToBulkText(lines);
-      refreshOutputs();
+      if (timecodeLayer === 'word') {
+        setTimecodeLayer('word');
+      } else {
+        refreshOutputs();
+      }
       const vid = extractYouTubeId($youtubeInput.value);
       if (vid) loadPreviewVideo(vid);
     }
@@ -831,6 +1104,24 @@
       showStatus(tr('edFixChecklistFirst'), true);
       return;
     }
+
+    if (timecodeLayer === 'word') {
+      const jsonStr = generateWordJson();
+      await copyText(jsonStr);
+      if (wordHasExactFile) {
+        const editUrl = `https://github.com/${REPO}/edit/main/songs-words/${encodeURIComponent(v.slug)}.json`;
+        window.open(editUrl, '_blank', 'noopener,noreferrer');
+        showStatus(tr('edWordStatusCopiedEdit'));
+      } else {
+        const commitMsg = `Add word timecodes for ${$titleInput.value.trim()} (${v.slug})`;
+        const base = `https://github.com/${REPO}/new/main/songs-words?filename=${encodeURIComponent(`${v.slug}.json`)}&message=${encodeURIComponent(commitMsg)}`;
+        const fullUrl = `${base}&value=${encodeURIComponent(jsonStr)}`;
+        window.open(fullUrl.length <= 7500 ? fullUrl : base, '_blank', 'noopener,noreferrer');
+        showStatus(tr('edWordStatusOpenedNew'));
+      }
+      return;
+    }
+
     const md = generateMarkdown();
     await copyText(md);
 
@@ -849,6 +1140,11 @@
 
   $btnCopyMd.addEventListener('click', async () => {
     if (viewTab === 'bulk') setViewTab('lines');
+    if (timecodeLayer === 'word') {
+      await copyText(generateWordJson());
+      showStatus(tr('edWordStatusCopied'));
+      return;
+    }
     const md = generateMarkdown();
     await copyText(md);
     showStatus(tr('edStatusCopiedMd'));
@@ -857,11 +1153,15 @@
   $btnDownloadMd.addEventListener('click', () => {
     if (viewTab === 'bulk') setViewTab('lines');
     const slug = sanitizeSlug($slugInput.value) || 'taigi-song';
-    const blob = new Blob([generateMarkdown()], { type: 'text/markdown;charset=utf-8' });
+    const isWord = timecodeLayer === 'word';
+    const content = isWord ? generateWordJson() : generateMarkdown();
+    const mime = isWord ? 'application/json;charset=utf-8' : 'text/markdown;charset=utf-8';
+    const ext = isWord ? 'json' : 'md';
+    const blob = new Blob([content], { type: mime });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${slug}.md`;
+    a.download = `${slug}.${ext}`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -875,23 +1175,37 @@
       showStatus(tr('edFixChecklistFirst'), true);
       return;
     }
-    const md = generateMarkdown();
     const titleStr = $titleInput.value.trim();
-    const issueTitle = mode === 'edit'
-      ? `[Edit Song] ${titleStr} (${v.slug})`
-      : `[New Song] ${titleStr} (${v.slug})`;
-    const parts = [
-      mode === 'edit' ? `### Update \`songs/${v.slug}.md\`` : `### New song \`songs/${v.slug}.md\``,
-      '',
-    ];
-    if (mode === 'new') {
-      parts.push('#### `js/songs-catalog.js` entry', '```js', generateCatalogSnippet(), '```', '');
+    let issueTitle;
+    let body;
+    if (timecodeLayer === 'word') {
+      const jsonStr = generateWordJson().trim();
+      issueTitle = `[Word Timecodes] ${titleStr} (${v.slug})`;
+      body = [
+        `### Word timecode data \`songs-words/${v.slug}.json\``,
+        '',
+        '```json',
+        jsonStr,
+        '```',
+      ].join('\n');
+    } else {
+      const md = generateMarkdown();
+      issueTitle = mode === 'edit'
+        ? `[Edit Song] ${titleStr} (${v.slug})`
+        : `[New Song] ${titleStr} (${v.slug})`;
+      const parts = [
+        mode === 'edit' ? `### Update \`songs/${v.slug}.md\`` : `### New song \`songs/${v.slug}.md\``,
+        '',
+      ];
+      if (mode === 'new') {
+        parts.push('#### `js/songs-catalog.js` entry', '```js', generateCatalogSnippet(), '```', '');
+      }
+      parts.push('#### Markdown file', '```markdown', md.trim(), '```');
+      body = parts.join('\n');
     }
-    parts.push('#### Markdown file', '```markdown', md.trim(), '```');
-    const body = parts.join('\n');
     await copyText(body);
 
-    const issueUrl = `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(issueTitle)}&body=${encodeURIComponent(body.length <= 5500 ? body : '(Markdown copied to your clipboard — please paste here!)')}`;
+    const issueUrl = `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(issueTitle)}&body=${encodeURIComponent(body.length <= 5500 ? body : '(File content copied to your clipboard — please paste here!)')}`;
     window.open(issueUrl, '_blank', 'noopener,noreferrer');
   });
 
@@ -935,9 +1249,29 @@
     } catch (_) {}
   });
 
-  $btnStampActive.addEventListener('click', () => stampRow(activeRowIndex));
-  $btnNudgeBack.addEventListener('click', () => nudgeActive(-1));
-  $btnNudgeFwd.addEventListener('click', () => nudgeActive(1));
+  $btnStampActive.addEventListener('click', () => {
+    if (timecodeLayer === 'word') stampActiveWord();
+    else stampRow(activeRowIndex);
+  });
+  $btnNudgeBack.addEventListener('click', () => {
+    if (timecodeLayer === 'word') nudgeActiveWord(-0.1);
+    else nudgeActive(-1);
+  });
+  $btnNudgeFwd.addEventListener('click', () => {
+    if (timecodeLayer === 'word') nudgeActiveWord(0.1);
+    else nudgeActive(1);
+  });
+
+  $btnLayerSentence.addEventListener('click', () => setTimecodeLayer('sentence'));
+  $btnLayerWord.addEventListener('click', () => setTimecodeLayer('word'));
+  $btnWordPrev.addEventListener('click', () => stepActiveWord(-1));
+  $btnWordNext.addEventListener('click', () => stepActiveWord(1));
+  $btnWordSeedAuto.addEventListener('click', () => {
+    seedWordLinesFromSentences();
+    renderWordLinesEditor(false);
+    saveDraft();
+    refreshOutputs();
+  });
 
   $btnTabLines.addEventListener('click', () => setViewTab('lines'));
   $btnTabBulk.addEventListener('click', () => setViewTab('bulk'));
@@ -1013,7 +1347,8 @@
 
     if (e.key === 't' || e.key === 'T') {
       e.preventDefault();
-      stampRow(activeRowIndex);
+      if (timecodeLayer === 'word') stampActiveWord();
+      else stampRow(activeRowIndex);
     } else if (e.key === ' ' && tag !== 'BUTTON' && tag !== 'A') {
       e.preventDefault();
       $btnPlayPause.click();
@@ -1024,6 +1359,10 @@
     window.PehoejiI18n.onChange(() => {
       renderTagPicker();
       renderLinesEditor();
+      if (timecodeLayer === 'word') {
+        $wordSourceNote.textContent = wordHasExactFile ? tr('edWordSourceExact') : tr('edWordSourceSeeded');
+        renderWordLinesEditor(false);
+      }
       updatePlayLabel();
       refreshOutputs();
     });
