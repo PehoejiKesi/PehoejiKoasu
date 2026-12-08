@@ -104,7 +104,8 @@ const $btnLoop = document.getElementById('btnLoopLine');
 const $btnReload = document.getElementById('btnReload');
 const $playbackSpeed = document.getElementById('playbackSpeed');
 
-const $btnSyncMode = document.getElementById('btnSyncMode');
+const $prefSyncMode = document.getElementById('prefSyncMode');
+const $btnCloseSyncPanel = document.getElementById('btnCloseSyncPanel');
 const $syncPanel = document.getElementById('syncPanel');
 const $syncHint = document.getElementById('syncHint');
 const $btnStampLine = document.getElementById('btnStampLine');
@@ -1287,10 +1288,10 @@ $playbackSpeed.addEventListener('change', () => {
   }
 });
 
-// Live On-Screen Subtitle Timecode Sync Mode
+// Live On-Screen Subtitle Timecode Sync Mode (toggled in Display settings)
 function setSyncMode(enabled) {
   syncMode = Boolean(enabled);
-  $btnSyncMode.setAttribute('aria-pressed', String(syncMode));
+  if ($prefSyncMode) $prefSyncMode.checked = syncMode;
   $syncPanel.hidden = !syncMode;
   if (syncMode && currentSong && lastShownIndex < 0) {
     setActive(0, { scroll: true });
@@ -1334,7 +1335,12 @@ function nudgeActiveLine(deltaSec) {
   $syncHint.textContent = tr('nudgedMsg', { idx: idx + 1, ts: formatDuration(updated) });
 }
 
-$btnSyncMode.addEventListener('click', () => setSyncMode(!syncMode));
+if ($prefSyncMode) {
+  $prefSyncMode.addEventListener('change', () => setSyncMode($prefSyncMode.checked));
+}
+if ($btnCloseSyncPanel) {
+  $btnCloseSyncPanel.addEventListener('click', () => setSyncMode(false));
+}
 $btnStampLine.addEventListener('click', stampActiveLine);
 $btnNudgeBack.addEventListener('click', () => nudgeActiveLine(-1));
 $btnNudgeFwd.addEventListener('click', () => nudgeActiveLine(1));

@@ -1361,10 +1361,10 @@ input[type="range"].seek-slider::-moz-range-thumb {
   background: var(--slider-thumb-color);
 }
 
-/* Single Full-Width Balanced Transport Row */
+/* Single Full-Width Balanced Transport Row (6 everyday controls) */
 .transport-row {
   display: grid;
-  grid-template-columns: auto minmax(82px, 1.35fr) auto repeat(2, minmax(0, 1fr)) auto minmax(0, 1fr);
+  grid-template-columns: auto minmax(88px, 1.45fr) auto repeat(2, minmax(0, 1fr)) auto;
   align-items: center;
   gap: 6px;
   width: 100%;
@@ -2329,8 +2329,8 @@ dialog.site-dialog::backdrop {
     block-size: 22px;
   }
   .transport-row {
-    gap: 4px;
-    grid-template-columns: auto minmax(72px, 1.35fr) auto repeat(2, minmax(0, 1fr)) auto minmax(0, 1fr);
+    gap: 5px;
+    grid-template-columns: auto minmax(80px, 1.45fr) auto repeat(2, minmax(0, 1fr)) auto;
   }
   .ctrl-play-btn {
     min-height: 34px;

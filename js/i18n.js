@@ -159,6 +159,9 @@
       sizeLg: '大字',
       prefAutoScroll: '自動捲動至當前句',
       prefAutoScrollHint: '播放時將正在唱的歌詞保持在畫面中央。',
+      prefSyncMode: '字幕對時工具',
+      prefSyncModeHint: '在播放器下方顯示時間碼標記與微調工具，供校對歌詞時間使用。',
+      closeSyncPanel: '關閉字幕對時工具',
 
       guideTitle: '如何新增台語歌曲',
       closeGuide: '關閉說明',
@@ -355,6 +358,9 @@
       sizeLg: 'Large',
       prefAutoScroll: 'Auto-scroll active line',
       prefAutoScrollHint: 'Keep the current lyric centered while playing.',
+      prefSyncMode: 'Timecode sync tool',
+      prefSyncModeHint: 'Show the lyric timestamp editor below the video to check or adjust timing.',
+      closeSyncPanel: 'Close timecode sync tool',
 
       guideTitle: 'How to add a Taigi song',
       closeGuide: 'Close guide',
