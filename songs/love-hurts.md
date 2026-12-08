@@ -1,14 +1,15 @@
 ---
 videoId: wCRJwwxFNNY
 title: 《愛到才知痛》
-tags: [cover, original:黃乙玲, female, heartbreak]
-artist: 黃乙玲 (COVER)
+artist: 黃乙玲
+coverArtists: ["Tristan H. 崔璀璨"]
 duration: 261
 status: done
 ---
 
 # 《愛到才知痛》
-Artist: 黃乙玲 (COVER)
+Artist: 黃乙玲
+Cover singers: Tristan H. 崔璀璨
 Video ID: wCRJwwxFNNY
 Playlist: PLca1AlwOy10o-paLGvYApojmyLtusmPCw (Tristan's Taiwanese Covers)
 

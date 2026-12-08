@@ -1,14 +1,15 @@
 ---
 videoId: FgsSsyIETTk
 title: 《阿嬤的話》
-tags: [cover, original:蕭煌奇, male, family]
-artist: 蕭煌奇 (COVER)
+artist: 蕭煌奇
+coverArtists: ["Tristan H. 崔璀璨", "Morris"]
 duration: 287
 status: done
 ---
 
 # 《阿嬤的話》
-Artist: 蕭煌奇 (COVER)
+Artist: 蕭煌奇
+Cover singers: Tristan H. 崔璀璨, Morris
 Video ID: FgsSsyIETTk
 Playlist: PLca1AlwOy10o-paLGvYApojmyLtusmPCw (Tristan's Taiwanese Covers)
 

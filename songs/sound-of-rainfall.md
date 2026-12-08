@@ -1,14 +1,15 @@
 ---
 videoId: y1yEIgpq7GY
 title: 《落雨聲》
-tags: [cover, original:江蕙, female, 1980s, taiwanese-ballad]
-artist: 江蕙 (COVER)
+artist: 江蕙
+coverArtists: ["Tristan H. 崔璀璨", "吳子龍 Giovanni Voneki", "杜力 Dooley"]
 duration: 294
 status: done
 ---
 
 # 《落雨聲》
-Artist: 江蕙 (COVER)
+Artist: 江蕙
+Cover singers: Tristan H. 崔璀璨, 吳子龍 Giovanni Voneki, 杜力 Dooley
 Video ID: y1yEIgpq7GY
 Playlist: PLca1AlwOy10o-paLGvYApojmyLtusmPCw (Tristan's Taiwanese Covers)
 

@@ -1,14 +1,15 @@
 ---
 videoId: Yab1kdVR8KE
 title: 《浪流連》
-tags: [cover, group, 1990s, folk]
-artist: 茄子蛋 (COVER)
+artist: 茄子蛋
+coverArtists: ["Tristan H. 崔璀璨", "Kim Lin 金琳"]
 duration: 258
 status: done
 ---
 
 # 《人海孤鴻》
-Artist: Eggplant Egg (COVER)
+Artist: 茄子蛋
+Cover singers: Tristan H. 崔璀璨, Kim Lin 金琳
 Video ID: Yab1kdVR8KE
 Playlist: PLca1AlwOy10o-paLGvYApojmyLtusmPCw (Tristan's Taiwanese Covers)
 

@@ -12,13 +12,14 @@ Create `songs/<slug>.md` with this front matter:
 ---
 videoId: <YouTube video ID>
 title: 《歌名》
-artist: 歌手 (COVER)
+artist: 原唱歌手
+coverArtists: ["翻唱歌手", "翻唱團體"]
 duration: <seconds>
 status: timestamps-needed
 ---
 
 # 《歌名》
-Artist: 歌手
+Artist: 原唱歌手
 Video ID: <YouTube video ID>
 Playlist: PLca1AlwOy10o-paLGvYApojmyLtusmPCw
 
@@ -31,6 +32,7 @@ Playlist: PLca1AlwOy10o-paLGvYApojmyLtusmPCw
 
 Rules:
 - One line per POJ sentence, in order.
+- For a cover, list the credited vocalists and any group name in `coverArtists`. The site adds the Cover filter automatically. Omit the field for original recordings.
 - Tag format: `[M:SS]` or `[MM:SS]` — start time of that sentence.
 - The line displays until the next tag (or song end).
 - Pure Pe̍h-ōe-jī (POJ) lyrics only (no Hanji glosses).
@@ -41,7 +43,7 @@ Rules:
 Open `js/songs-catalog.js` and add an entry to the `PEHOEJI_SONGS` array:
 
 ```js
-{ id: '<videoId>', file: '<slug>', title: '《歌名》', artist: '歌手 (COVER)', duration: 240, tags: ['1990s', 'female'] },
+{ id: '<videoId>', file: '<slug>', title: '《歌名》', artist: '原唱歌手', duration: 240 },
 ```
 
 The `file` must match the markdown filename (without `.md`).

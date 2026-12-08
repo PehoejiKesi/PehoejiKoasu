@@ -1,14 +1,15 @@
 ---
 videoId: pFcTW7j1K0E
 title: 《必巡》
-tags: [cover, original:曾瑋中, female, 1990s]
-artist: 曾瑋中 (COVER)
+artist: 曾瑋中
+coverArtists: ["Tristan H. 崔璀璨"]
 duration: 265
 status: done
 ---
 
 # 《必巡》
-Artist: 曾瑋中 (COVER)
+Artist: 曾瑋中
+Cover singers: Tristan H. 崔璀璨
 Video ID: pFcTW7j1K0E
 Playlist: PLca1AlwOy10o-paLGvYApojmyLtusmPCw (Tristan's Taiwanese Covers)
 

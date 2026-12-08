@@ -65,9 +65,6 @@
   function formatTag(tag) {
     const all = getStrings();
     const dict = all[currentLang] || all.en || {};
-    if (tag && tag.startsWith('original:')) {
-      return (dict.originalPrefix || 'Original: ') + tag.slice('original:'.length);
-    }
     return (dict.tags && dict.tags[tag]) || tag;
   }
 

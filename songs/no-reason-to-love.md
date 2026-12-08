@@ -1,14 +1,15 @@
 ---
 videoId: lWpzoG_r9Xc
 title: 《愛你無條件》
-tags: [cover, original:黃乙玲, female, love]
-artist: 黃乙玲 (COVER)
+artist: 黃乙玲
+coverArtists: ["Tristan H. 崔璀璨"]
 duration: 276
 status: done
 ---
 
 # 《愛你無條件》
-Artist: 黃乙玲 (COVER)
+Artist: 黃乙玲
+Cover singers: Tristan H. 崔璀璨
 Video ID: lWpzoG_r9Xc
 Playlist: PLca1AlwOy10o-paLGvYApojmyLtusmPCw (Tristan's Taiwanese Covers)
 

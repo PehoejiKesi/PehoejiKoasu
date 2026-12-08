@@ -1,14 +1,15 @@
 ---
 videoId: bguNfb1Owq4
 title: 《含淚跳恰恰》
-tags: [cover, original:謝金燕, female, dance, 1990s]
-artist: Jeannie Hsieh (COVER)
+artist: Jeannie Hsieh
+coverArtists: ["闊樂集 BroadBand", "Tristan H. 崔璀璨", "賴浩軒", "黃宇謙"]
 duration: 179
 status: done
 ---
 
 # 《含淚跳恰恰》
-Artist: Jeannie Hsieh (COVER)
+Artist: Jeannie Hsieh
+Cover singers: 闊樂集 BroadBand, Tristan H. 崔璀璨, 賴浩軒, 黃宇謙
 Video ID: bguNfb1Owq4
 Playlist: PLca1AlwOy10o-paLGvYApojmyLtusmPCw (Tristan's Taiwanese Covers)
 

@@ -1,14 +1,15 @@
 ---
 videoId: DeDYZk992Lg
 title: 《人生的歌》
-tags: [cover, original:黃乙玲, duet, 1980s, life]
-artist: 黃乙玲 ft. Bruce (COVER)
+artist: 黃乙玲
+coverArtists: ["Tristan H. 崔璀璨", "黃丞 Bruce Huang"]
 duration: 275
 status: done
 ---
 
 # 《人生的歌》
-Artist: 黃乙玲 ft. Bruce (COVER)
+Artist: 黃乙玲
+Cover singers: Tristan H. 崔璀璨, 黃丞 Bruce Huang
 Video ID: DeDYZk992Lg
 Playlist: PLca1AlwOy10o-paLGvYApojmyLtusmPCw (Tristan's Taiwanese Covers)
 

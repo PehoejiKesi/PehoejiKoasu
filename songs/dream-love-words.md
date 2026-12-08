@@ -1,14 +1,15 @@
 ---
 videoId: YnpsrgZS4FQ
 title: 《夢中的情話》
-tags: [cover, duet, 1990s]
-artist: 江蕙、阿杜 ft. Bruce (COVER)
+artist: 江蕙、阿杜
+coverArtists: ["Tristan H. 崔璀璨", "黃丞 Bruce Huang"]
 duration: 289
 status: done
 ---
 
 # 《夢中的情話》
-Artist: 江蕙、阿杜 ft. Bruce (COVER)
+Artist: 江蕙、阿杜
+Cover singers: Tristan H. 崔璀璨, 黃丞 Bruce Huang
 Video ID: YnpsrgZS4FQ
 Playlist: PLca1AlwOy10o-paLGvYApojmyLtusmPCw (Tristan's Taiwanese Covers)
 

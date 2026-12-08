@@ -1,14 +1,15 @@
 ---
 videoId: wQbA60qD7rA
 title: 《無眠》
-tags: [cover, group, 2000s, indie, mandarin-covered-in-poj]
-artist: 蘇打綠 (COVER)
+artist: 蘇打綠
+coverArtists: ["Tristan H. 崔璀璨"]
 duration: 228
 status: done
 ---
 
 # 《無眠》
-Artist: 蘇打綠 (COVER)
+Artist: 蘇打綠
+Cover singers: Tristan H. 崔璀璨
 Video ID: wQbA60qD7rA
 Playlist: PLca1AlwOy10o-paLGvYApojmyLtusmPCw (Tristan's Taiwanese Covers)
 

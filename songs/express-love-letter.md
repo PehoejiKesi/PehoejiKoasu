@@ -1,14 +1,15 @@
 ---
 videoId: PaAQlKhJbH4
 title: 《愛情的限時批》
-tags: [cover, duet, rock, 1990s]
-artist: 伍佰 & 萬芳 (COVER)
+artist: 伍佰 & 萬芳
+coverArtists: ["Tristan H. 崔璀璨", "吳子龍 Giovanni Voneki", "黃丞 Bruce Huang"]
 duration: 231
 status: done
 ---
 
 # 《愛情的限時批》
-Artist: 伍佰 & 萬芳 (COVER)
+Artist: 伍佰 & 萬芳
+Cover singers: Tristan H. 崔璀璨, 吳子龍 Giovanni Voneki, 黃丞 Bruce Huang
 Video ID: PaAQlKhJbH4
 Playlist: PLca1AlwOy10o-paLGvYApojmyLtusmPCw (Tristan's Taiwanese Covers)
 

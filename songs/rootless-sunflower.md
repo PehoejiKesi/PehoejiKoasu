@@ -1,14 +1,15 @@
 ---
 videoId: 0vEbSYjqYmw
 title: 《無根的日頭花》
-tags: [cover, band, award-winning]
-artist: ninthchords (COVER)
+artist: 蘇明淵
+coverArtists: ["Tristan H. 崔璀璨", "蘇明淵"]
 duration: 288
 status: done
 ---
 
 # 《無根的日頭花》
-Artist: ninthchords (COVER)
+Artist: 蘇明淵
+Cover singers: Tristan H. 崔璀璨, 蘇明淵
 Video ID: 0vEbSYjqYmw
 Playlist: PLca1AlwOy10o-paLGvYApojmyLtusmPCw (Tristan's Taiwanese Covers)
 

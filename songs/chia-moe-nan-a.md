@@ -1,14 +1,15 @@
 ---
 videoId: oGjSgb1c5fs
 title: 《查某囡仔》
-tags: [cover, female, jazz, 1990s]
-artist: 李千那 ft. Kris (COVER)
+artist: 李千那
+coverArtists: ["Tristan H. 崔璀璨"]
 duration: 305
 status: done
 ---
 
 # 《查某囡仔》
-Artist: 李千那 ft. Kris (COVER)
+Artist: 李千那
+Cover singers: Tristan H. 崔璀璨
 Video ID: oGjSgb1c5fs
 Playlist: PLca1AlwOy10o-paLGvYApojmyLtusmPCw (Tristan's Taiwanese Covers)
 

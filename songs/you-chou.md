@@ -1,14 +1,15 @@
 ---
 videoId: N0_1iFy91bc
 title: 《憂愁》
-tags: [cover, male, 1990s]
-artist: 小安 ft. Morris + 黃丞 (COVER)
+artist: 小安
+coverArtists: ["Tristan H. 崔璀璨", "Morris"]
 duration: 242
 status: done
 ---
 
 # 《憂愁》
-Artist: 小安 ft. Morris + 黃丞 (COVER)
+Artist: 小安
+Cover singers: Tristan H. 崔璀璨, Morris
 Video ID: N0_1iFy91bc
 Playlist: PLca1AlwOy10o-paLGvYApojmyLtusmPCw (Tristan's Taiwanese Covers)
 

@@ -1,14 +1,15 @@
 ---
 videoId: fSjAyvVu4A4
 title: 《家後》
-tags: [cover, original:江蕙, female, 1990s]
-artist: 江蕙 ft. 九粒 (COVER)
+artist: 江蕙
+coverArtists: ["Tristan H. 崔璀璨", "九粒 Jolie"]
 duration: 251
 status: done
 ---
 
 # 《家後》
-Artist: 江蕙 ft. 九粒 (COVER)
+Artist: 江蕙
+Cover singers: Tristan H. 崔璀璨, 九粒 Jolie
 Video ID: fSjAyvVu4A4
 Playlist: PLca1AlwOy10o-paLGvYApojmyLtusmPCw (Tristan's Taiwanese Covers)
 

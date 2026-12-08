@@ -6,7 +6,6 @@
    ============================================================ */
 
 const SONGS = window.PEHOEJI_SONGS || [];
-const FEATURED_TAGS = window.PEHOEJI_FEATURED_TAGS || [];
 
 const tr = (key, params) => (window.PehoejiI18n ? window.PehoejiI18n.t(key, params) : key);
 const trTag = (tag) => (window.PehoejiI18n ? window.PehoejiI18n.formatTag(tag) : tag);
@@ -273,7 +272,7 @@ function searchSongs(query, tagFilter) {
 
   for (let i = 0; i < SONGS.length; i++) {
     const meta = SONGS[i];
-    if (tagFilter && !meta.tags.includes(tagFilter)) continue;
+    if (tagFilter === 'cover' && !searchIndex[meta.file]?.coverArtists?.length) continue;
 
     if (!variants.length) {
       results.push({ song: meta, score: SONGS.length - i, matchLine: null });
@@ -283,7 +282,7 @@ function searchSongs(query, tagFilter) {
     const doc = searchIndex[meta.file] || {
       titleNorm: normalize(meta.title),
       artistNorm: normalize(meta.artist),
-      tagsNorm: normalize(meta.tags.join(' ')),
+      tagsNorm: '',
       pojNorm: '',
       pojLoose: '',
       normTokens: [],
@@ -369,8 +368,9 @@ function updateUrlState() {
 // Render Catalog & Tag Chips
 // ============================================================
 function renderTagBar() {
-  $tagBar.innerHTML = '';
-  FEATURED_TAGS.forEach(({ id }) => {
+  const tagIds = ['', 'cover'];
+  const buttons = document.createDocumentFragment();
+  tagIds.forEach((id) => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'tag-chip';
@@ -379,11 +379,13 @@ function renderTagBar() {
     btn.addEventListener('click', () => {
       activeTag = activeTag === id ? '' : id;
       renderTagBar();
+      $tagBar.querySelector('[aria-pressed="true"]').focus();
       applyFilters();
       updateUrlState();
     });
-    $tagBar.appendChild(btn);
+    buttons.appendChild(btn);
   });
+  $tagBar.replaceChildren(buttons);
 }
 
 function renderCatalog(results) {
@@ -451,6 +453,14 @@ function renderCatalog(results) {
     artist.textContent = song.artist;
 
     btn.append(num, name, dur, artist);
+
+    const coverArtists = searchIndex[song.file]?.coverArtists || [];
+    if (coverArtists.length) {
+      const credit = document.createElement('span');
+      credit.className = 'song-artist song-cover-credit';
+      credit.textContent = tr('coverCredit', { names: coverArtists.join(', ') });
+      btn.appendChild(credit);
+    }
 
     if (matchLine && activeQuery.trim()) {
       const snip = document.createElement('span');
@@ -585,28 +595,26 @@ function createHighlightedFragment(text, query) {
   return frag;
 }
 
-function renderSongTags(tags) {
-  $songTags.innerHTML = '';
-  tags.forEach((t) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'meta-tag';
-    const label = trTag(t);
-    btn.textContent = label;
-    btn.title = tr('filterByTagTitle', { tag: label });
-    btn.addEventListener('click', () => {
-      if (FEATURED_TAGS.some((ft) => ft.id === t)) {
-        activeTag = t;
-        renderTagBar();
-      } else {
-        activeQuery = t;
-        $songSearch.value = t;
-      }
-      applyFilters(true);
-      updateUrlState();
-    });
-    $songTags.appendChild(btn);
+function renderSongTags(isCover) {
+  $songTags.replaceChildren();
+  if (!isCover) return;
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'meta-tag';
+  const label = trTag('cover');
+  btn.textContent = label;
+  btn.title = tr('filterByTagTitle', { tag: label });
+  btn.addEventListener('click', () => {
+    activeTag = 'cover';
+    activeQuery = '';
+    $songSearch.value = '';
+    renderTagBar();
+    applyFilters(true);
+    updateUrlState();
+    if (isMobileLayout()) setMobileCatalogOpen(true);
   });
+  $songTags.appendChild(btn);
 }
 
 function renderLyrics(segs) {
@@ -1087,14 +1095,21 @@ function renderCurrentSongMeta() {
   $songMeta.innerHTML = '';
   const artistEl = document.createElement('span');
   artistEl.textContent = currentSong.artist;
+  $songMeta.appendChild(artistEl);
+  if (currentSong.coverArtists.length) {
+    artistEl.textContent = tr('originalCredit', { name: currentSong.artist });
+    const credit = document.createElement('span');
+    credit.textContent = tr('coverCredit', { names: currentSong.coverArtists.join(', ') });
+    $songMeta.appendChild(credit);
+  }
   const durBadge = document.createElement('span');
   durBadge.className = 'stage-meta-badge';
   durBadge.textContent = formatDuration(currentSong.duration);
   const linesBadge = document.createElement('span');
   linesBadge.className = 'stage-meta-badge';
   linesBadge.textContent = tr('linesBadge', { count: currentSong.segments.length });
-  $songMeta.append(artistEl, durBadge, linesBadge);
-  renderSongTags(currentSong.tags);
+  $songMeta.append(durBadge, linesBadge);
+  renderSongTags(currentSong.coverArtists.length > 0);
 
   if (currentSong.hasTimedLyrics) {
     $lyricsStatus.textContent = tr('lyricsStatusTimed', { count: currentSong.segments.length });
@@ -1129,6 +1144,7 @@ async function loadSong(file, { autoplay = false } = {}) {
 
     const title = parsed.front?.title || meta.title;
     const artist = parsed.front?.artist || meta.artist;
+    const coverArtists = parsed.coverArtists || window.PEHOEJI_PARSE_COVER_ARTISTS(parsed.front?.coverArtists);
     const videoId = parsed.front?.videoId || meta.id;
     const duration = Number(parsed.front?.duration) || meta.duration;
 
@@ -1148,8 +1164,8 @@ async function loadSong(file, { autoplay = false } = {}) {
       id: videoId,
       title,
       artist,
+      coverArtists,
       duration,
-      tags: meta.tags,
       segments: liveSegs,
       wordData,
       hasTimedLyrics: parsed.hasTimedLyrics,
@@ -1660,11 +1676,13 @@ async function buildSearchIndex() {
       const parsed = parseSongMd(text);
       const title = parsed.front.title || s.title;
       const artist = parsed.front.artist || s.artist;
+      const coverArtists = window.PEHOEJI_PARSE_COVER_ARTISTS(parsed.front.coverArtists);
       searchIndex[s.file] = {
         ...parsed,
+        coverArtists,
         titleNorm: normalize(title),
-        artistNorm: normalize(artist),
-        tagsNorm: normalize(s.tags.join(' ')),
+        artistNorm: normalize([artist, ...coverArtists].join(' ')),
+        tagsNorm: coverArtists.length ? 'cover' : '',
         pojNorm: normalize(parsed.pojText),
         pojLoose: normalizeLoose(parsed.pojText),
       };
@@ -1679,7 +1697,7 @@ async function buildSearchIndex() {
         hasTimedLyrics: false,
         titleNorm: normalize(s.title),
         artistNorm: normalize(s.artist),
-        tagsNorm: normalize(s.tags.join(' ')),
+        tagsNorm: '',
         pojNorm: '',
         pojLoose: '',
       };
@@ -1710,7 +1728,7 @@ async function boot() {
     $songSearch.value = initialQ;
     $btnClearSearch.hidden = false;
   }
-  if (initialTag) {
+  if (initialTag === 'cover') {
     activeTag = initialTag;
   }
 

@@ -1,14 +1,15 @@
 ---
 videoId: gn270DyRon4
 title: 《傷心酒店》
-tags: [cover, duet, 1990s]
-artist: 江蕙 & 施文彬 (COVER)
+artist: 江蕙 & 施文彬
+coverArtists: ["Tristan H. 崔璀璨", "金剛哥"]
 duration: 246
 status: done
 ---
 
 # 《傷心酒店》
-Artist: 江蕙 & 施文彬 (COVER)
+Artist: 江蕙 & 施文彬
+Cover singers: Tristan H. 崔璀璨, 金剛哥
 Video ID: gn270DyRon4
 Playlist: PLca1AlwOy10o-paLGvYApojmyLtusmPCw (Tristan's Taiwanese Covers)
 

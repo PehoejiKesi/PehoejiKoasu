@@ -1,14 +1,15 @@
 ---
 videoId: XaGs8W6MNpM
 title: 《一支小雨傘》
-tags: [cover, acapella, group, 1990s]
-artist: 阿卡貝拉 (COVER)
+artist: 洪榮宏
+coverArtists: ["闊樂集 BroadBand", "賴浩軒", "Tristan H. 崔璀璨", "張維麟", "黃宇謙"]
 duration: 163
 status: done
 ---
 
 # 《一支小雨傘》
-Artist: 阿卡貝拉 (COVER)
+Artist: 洪榮宏
+Cover singers: 闊樂集 BroadBand, 賴浩軒, Tristan H. 崔璀璨, 張維麟, 黃宇謙
 Video ID: XaGs8W6MNpM
 Playlist: PLca1AlwOy10o-paLGvYApojmyLtusmPCw (Tristan's Taiwanese Covers)
 

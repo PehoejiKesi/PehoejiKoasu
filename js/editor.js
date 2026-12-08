@@ -5,14 +5,8 @@
 (() => {
   const SONGS = window.PEHOEJI_SONGS || [];
   const REPO = window.PEHOEJI_REPO || 'PehoejiKesi/PehoejiKoasu';
-  const ALL_TAG_IDS = [
-    '1980s', '1990s', '2000s',
-    'duet', 'female', 'male', 'group',
-    'love', 'family', 'ballad', 'rock', 'folk', 'jazz', 'indie', 'acapella', 'dance', 'life',
-  ];
 
   const tr = (key, params) => (window.PehoejiI18n ? window.PehoejiI18n.t(key, params) : key);
-  const trTag = (tag) => (window.PehoejiI18n ? window.PehoejiI18n.formatTag(tag) : tag);
 
   // State
   let mode = 'edit'; // 'edit' | 'new'
@@ -23,7 +17,6 @@
   let wordLines = []; // [{ start, end, words: [{ text, start, end }] }]
   let wordHasExactFile = false;
   let activeWordLoc = { lineIdx: 0, wordIdx: 0 };
-  let selectedTags = new Set();
   let originalSnapshot = null;
 
   // YouTube player state
@@ -43,10 +36,9 @@
   const $btnLoadVideo = document.getElementById('btnEdLoadVideo');
   const $titleInput = document.getElementById('edTitleInput');
   const $artistInput = document.getElementById('edArtistInput');
+  const $coverArtistsInput = document.getElementById('edCoverArtistsInput');
   const $slugInput = document.getElementById('edSlugInput');
   const $durationInput = document.getElementById('edDurationInput');
-  const $originalInput = document.getElementById('edOriginalInput');
-  const $tagPicker = document.getElementById('edTagPicker');
   const $draftBadge = document.getElementById('edDraftBadge');
 
   const $videoTime = document.getElementById('edVideoTime');
@@ -207,17 +199,11 @@
       .join('\n');
   }
 
-  function getActiveTagsList() {
-    const list = ALL_TAG_IDS.filter((t) => selectedTags.has(t));
-    const orig = $originalInput.value.trim();
-    if (orig) list.push(`original:${orig}`);
-    return list;
-  }
-
   function generateMarkdown() {
     const videoId = extractYouTubeId($youtubeInput.value);
     const title = $titleInput.value.trim();
     const artist = $artistInput.value.trim();
+    const coverArtists = [...new Set($coverArtistsInput.value.split(/[,，]/).map((name) => name.trim().normalize('NFC')).filter(Boolean))];
     const duration = Math.max(0, Math.round(Number($durationInput.value) || 0));
     const cleanLines = lines.filter((l) => l.poj.trim());
     const hasTimes = cleanLines.some((l) => l.start > 0);
@@ -232,12 +218,14 @@
       `videoId: ${videoId}`,
       `title: ${title}`,
       `artist: ${artist}`,
+      ...(coverArtists.length ? [`coverArtists: ${JSON.stringify(coverArtists)}`] : []),
       `duration: ${duration}`,
       `status: ${status}`,
       '---',
       '',
       `# ${title}`,
       `Artist: ${artist}`,
+      ...(coverArtists.length ? [`Cover singers: ${coverArtists.join(', ')}`] : []),
       `Video ID: ${videoId}`,
       '',
       '## Lyrics (POJ / Pe̍h-ōe-jī)',
@@ -305,8 +293,7 @@
     const title = $titleInput.value.trim().replace(/'/g, "\\'");
     const artist = $artistInput.value.trim().replace(/'/g, "\\'");
     const duration = Math.max(0, Math.round(Number($durationInput.value) || 0));
-    const tags = getActiveTagsList().map((t) => `'${t.replace(/'/g, "\\'")}'`).join(', ');
-    return `  { id: '${videoId}', file: '${slug}', title: '${title}', artist: '${artist}', duration: ${duration}, tags: [${tags}] },`;
+    return `  { id: '${videoId}', file: '${slug}', title: '${title}', artist: '${artist}', duration: ${duration} },`;
   }
 
   // ============================================================
@@ -323,10 +310,9 @@
         youtube: $youtubeInput.value,
         title: $titleInput.value,
         artist: $artistInput.value,
+        coverArtists: $coverArtistsInput.value,
         slug: $slugInput.value,
         duration: $durationInput.value,
-        original: $originalInput.value,
-        tags: [...selectedTags],
         lines,
         wordLines,
       };
@@ -343,10 +329,9 @@
       $youtubeInput.value = d.youtube || '';
       $titleInput.value = d.title || '';
       $artistInput.value = d.artist || '';
+      $coverArtistsInput.value = d.coverArtists ?? originalSnapshot?.coverArtists ?? '';
       $slugInput.value = d.slug || '';
       $durationInput.value = d.duration || '';
-      $originalInput.value = d.original || '';
-      selectedTags = new Set(Array.isArray(d.tags) ? d.tags : []);
       lines = Array.isArray(d.lines) && d.lines.length ? d.lines : [{ start: 0, poj: '' }];
       wordLines = Array.isArray(d.wordLines) ? d.wordLines : [];
       $draftBadge.textContent = tr('edDraftRestored');
@@ -463,27 +448,8 @@
   }
 
   // ============================================================
-  // Render Tag Picker & Lines Editor
+  // Render Lines Editor
   // ============================================================
-  function renderTagPicker() {
-    $tagPicker.innerHTML = '';
-    ALL_TAG_IDS.forEach((id) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'tag-chip';
-      btn.textContent = trTag(id);
-      btn.setAttribute('aria-pressed', String(selectedTags.has(id)));
-      btn.addEventListener('click', () => {
-        if (selectedTags.has(id)) selectedTags.delete(id);
-        else selectedTags.add(id);
-        renderTagPicker();
-        saveDraft();
-        refreshOutputs();
-      });
-      $tagPicker.appendChild(btn);
-    });
-  }
-
   function setActiveRow(idx, scroll = false) {
     if (!lines.length) return;
     activeRowIndex = Math.max(0, Math.min(lines.length - 1, idx));
@@ -994,21 +960,13 @@
       const text = await res.text();
       const parsed = parseSongMd(text);
 
-      const tags = new Set();
-      let original = '';
-      (meta.tags || []).forEach((t) => {
-        if (t.startsWith('original:')) original = t.slice('original:'.length);
-        else tags.add(t);
-      });
-
       originalSnapshot = {
         youtube: parsed.front.videoId || meta.id,
         title: parsed.front.title || meta.title,
         artist: parsed.front.artist || meta.artist,
+        coverArtists: window.PEHOEJI_PARSE_COVER_ARTISTS(parsed.front.coverArtists).join(', '),
         slug: meta.file,
         duration: String(parsed.front.duration || meta.duration || ''),
-        original,
-        tags: [...tags],
         lines: parsed.lines.length ? parsed.lines : [{ start: 0, poj: '' }],
       };
 
@@ -1017,10 +975,9 @@
         $youtubeInput.value = originalSnapshot.youtube;
         $titleInput.value = originalSnapshot.title;
         $artistInput.value = originalSnapshot.artist;
+        $coverArtistsInput.value = originalSnapshot.coverArtists;
         $slugInput.value = originalSnapshot.slug;
         $durationInput.value = originalSnapshot.duration;
-        $originalInput.value = originalSnapshot.original;
-        selectedTags = new Set(originalSnapshot.tags);
         lines = originalSnapshot.lines.map((l) => ({ ...l }));
         wordLines = [];
         $draftBadge.textContent = '';
@@ -1028,7 +985,6 @@
 
       activeRowIndex = 0;
       activeWordLoc = { lineIdx: 0, wordIdx: 0 };
-      renderTagPicker();
       renderLinesEditor();
       if (viewTab === 'bulk') $bulkTextarea.value = linesToBulkText(lines);
       if (timecodeLayer === 'word') {
@@ -1062,17 +1018,15 @@
         $youtubeInput.value = '';
         $titleInput.value = '';
         $artistInput.value = '';
+        $coverArtistsInput.value = '';
         $slugInput.value = '';
         $durationInput.value = '';
-        $originalInput.value = '';
-        selectedTags = new Set();
         lines = [{ start: 0, poj: '' }];
         wordLines = [];
         $draftBadge.textContent = '';
       }
       activeRowIndex = 0;
       activeWordLoc = { lineIdx: 0, wordIdx: 0 };
-      renderTagPicker();
       renderLinesEditor();
       if (viewTab === 'bulk') $bulkTextarea.value = linesToBulkText(lines);
       if (timecodeLayer === 'word') {
@@ -1234,7 +1188,7 @@
     refreshOutputs();
   });
 
-  [$youtubeInput, $titleInput, $artistInput, $slugInput, $durationInput, $originalInput].forEach((input) => {
+  [$youtubeInput, $titleInput, $artistInput, $coverArtistsInput, $slugInput, $durationInput].forEach((input) => {
     input.addEventListener('input', () => {
       saveDraft();
       refreshOutputs();
@@ -1326,12 +1280,10 @@
       $youtubeInput.value = '';
       $titleInput.value = '';
       $artistInput.value = '';
+      $coverArtistsInput.value = '';
       $slugInput.value = '';
       $durationInput.value = '';
-      $originalInput.value = '';
-      selectedTags = new Set();
       lines = [{ start: 0, poj: '' }];
-      renderTagPicker();
       renderLinesEditor();
       if (viewTab === 'bulk') $bulkTextarea.value = '';
       refreshOutputs();
@@ -1357,7 +1309,6 @@
 
   if (window.PehoejiI18n) {
     window.PehoejiI18n.onChange(() => {
-      renderTagPicker();
       renderLinesEditor();
       if (timecodeLayer === 'word') {
         $wordSourceNote.textContent = wordHasExactFile ? tr('edWordSourceExact') : tr('edWordSourceSeeded');

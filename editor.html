@@ -27,7 +27,7 @@
   <!-- Google Huninn for all text: full CJK slices + unified POJ subset loaded second -->
   <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap&text=%20%21%22%23%26%27%28%29%2B%2C-.%2F0123456789%3A%3B%3D%3FABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5D_%60abcdefghijklmnopqrstuvwxyz%7C~%C2%B7%C3%80%C3%81%C3%82%C3%88%C3%89%C3%8A%C3%8C%C3%8D%C3%8E%C3%92%C3%93%C3%94%C3%99%C3%9A%C3%9B%C3%A0%C3%A1%C3%A2%C3%A8%C3%A9%C3%AA%C3%AC%C3%AD%C3%AE%C3%B2%C3%B3%C3%B4%C3%B9%C3%BA%C3%BB%C4%80%C4%81%C4%92%C4%93%C4%AA%C4%AB%C4%B1%C5%83%C5%84%C5%8C%C5%8D%C5%AA%C5%AB%C7%B8%C7%B9%CC%80%CC%81%CC%82%CC%84%CC%86%CC%8D%CD%98%E1%B8%BE%E1%B8%BF%E2%80%93%E2%80%94%E2%80%98%E2%80%99%E2%80%9C%E2%80%9D%E2%80%A2%E2%81%BF" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=19">
+  <link rel="stylesheet" href="css/style.css?v=20">
 </head>
 <body data-page-title="pageTitleEditor">
   <a href="#editorTitle" class="skip-link visually-hidden" data-i18n="skipToEditor">跳至新增／編輯工作台</a>
@@ -132,9 +132,14 @@
               <input id="edTitleInput" type="text" class="ed-input" placeholder="例：《一支小雨傘》" data-i18n-placeholder="edTitlePlaceholder">
             </div>
             <div class="ed-field">
-              <label for="edArtistInput" class="ed-label" data-i18n="edArtistLabel">歌手／翻唱</label>
-              <input id="edArtistInput" type="text" class="ed-input" placeholder="例：阿卡貝拉 (COVER)" data-i18n-placeholder="edArtistPlaceholder">
+              <label for="edArtistInput" class="ed-label" data-i18n="edArtistLabel">原唱歌手</label>
+              <input id="edArtistInput" type="text" class="ed-input" placeholder="例：黃乙玲" data-i18n-placeholder="edArtistPlaceholder">
             </div>
+          </div>
+
+          <div class="ed-field">
+            <label for="edCoverArtistsInput" class="ed-label" data-i18n="edCoverArtistsLabel">翻唱歌手或團體（選填，以逗號分隔）</label>
+            <input id="edCoverArtistsInput" type="text" class="ed-input">
           </div>
 
           <div class="ed-field-grid ed-field-grid-slug">
@@ -148,15 +153,6 @@
             </div>
           </div>
 
-          <div class="ed-field" id="edTagsWrap">
-            <label for="edOriginalInput" class="ed-label" data-i18n="edOriginalLabel">原唱（選填）</label>
-            <input id="edOriginalInput" type="text" class="ed-input" placeholder="例：江蕙" data-i18n-placeholder="edOriginalPlaceholder">
-          </div>
-
-          <div class="ed-field" id="edTagChipsField">
-            <span class="ed-label" data-i18n="edTagsLabel">分類標籤</span>
-            <div class="ed-tags-picker" id="edTagPicker" role="group"></div>
-          </div>
         </section>
 
         <section class="editor-card" aria-labelledby="edPreviewHeading">
@@ -321,12 +317,12 @@
     </div>
   </dialog>
 
-  <script src="i18n/poj.js?v=20"></script>
-  <script src="i18n/zh-TW.js?v=20"></script>
-  <script src="i18n/en.js?v=20"></script>
-  <script src="js/i18n.js?v=21"></script>
+  <script src="i18n/poj.js?v=21"></script>
+  <script src="i18n/zh-TW.js?v=21"></script>
+  <script src="i18n/en.js?v=21"></script>
+  <script src="js/i18n.js?v=22"></script>
   <script src="js/theme.js?v=19"></script>
-  <script src="js/songs-catalog.js?v=20"></script>
-  <script src="js/editor.js?v=19"></script>
+  <script src="js/songs-catalog.js?v=21"></script>
+  <script src="js/editor.js?v=20"></script>
 </body>
 </html>

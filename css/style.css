@@ -887,6 +887,10 @@ select.lang-toggle-btn {
   white-space: nowrap;
 }
 
+.song-cover-credit {
+  white-space: normal;
+}
+
 .song-match-snippet {
   grid-column: 2 / 4;
   font-family: var(--font-poj);
@@ -2939,12 +2943,6 @@ html[data-focus-mode="true"] .lyrics-list {
 .ed-input-row .ctrl-pill-btn {
   width: auto;
   flex-shrink: 0;
-}
-
-.ed-tags-picker {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
 }
 
 .ed-video-controls {

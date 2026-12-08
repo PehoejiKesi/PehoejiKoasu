@@ -1,14 +1,15 @@
 ---
 videoId: wv3010ZfMxI
 title: 《愛到無命不知驚》
-tags: [cover, original:王識賢, male, 1990s]
-artist: 王識賢 (COVER)
+artist: 王識賢
+coverArtists: ["Tristan H. 崔璀璨"]
 duration: 224
 status: done
 ---
 
 # 《愛到無命不知驚》
-Artist: 王識賢 (COVER)
+Artist: 王識賢
+Cover singers: Tristan H. 崔璀璨
 Video ID: wv3010ZfMxI
 Playlist: PLca1AlwOy10o-paLGvYApojmyLtusmPCw (Tristan's Taiwanese Covers)
 

@@ -1,14 +1,15 @@
 ---
 videoId: z4HoPNWrmRY
 title: 《請你保重》
-tags: [cover, duet, 1990s]
-artist: 施文彬 + 秀蘭瑪雅 (COVER)
+artist: 施文彬 + 秀蘭瑪雅
+coverArtists: ["Tristan H. 崔璀璨", "韋喆 Keril"]
 duration: 296
 status: done
 ---
 
 # 《請你保重》
-Artist: 施文彬 + 秀蘭瑪雅 (COVER)
+Artist: 施文彬 + 秀蘭瑪雅
+Cover singers: Tristan H. 崔璀璨, 韋喆 Keril
 Video ID: z4HoPNWrmRY
 Playlist: PLca1AlwOy10o-paLGvYApojmyLtusmPCw (Tristan's Taiwanese Covers)
 

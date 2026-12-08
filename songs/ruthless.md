@@ -1,14 +1,15 @@
 ---
 videoId: hsqdQa_fUzY
 title: 《心狠手辣》
-tags: [cover, original:江蕙, female, difficult-song]
-artist: 江蕙 (COVER)
+artist: 江蕙
+coverArtists: ["Tristan H. 崔璀璨"]
 duration: 300
 status: done
 ---
 
 # 《心狠手辣》
-Artist: 江蕙 (COVER)
+Artist: 江蕙
+Cover singers: Tristan H. 崔璀璨
 Video ID: hsqdQa_fUzY
 Playlist: PLca1AlwOy10o-paLGvYApojmyLtusmPCw (Tristan's Taiwanese Covers)
 
