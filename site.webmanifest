@@ -1,0 +1,20 @@
+{
+  "name": "Pe̍h-ōe-jī Koa-sû 白話字台語歌詞",
+  "short_name": "POJ Koa-sû",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fffaf5",
+  "theme_color": "#ff7e9d",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

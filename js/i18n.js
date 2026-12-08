@@ -24,7 +24,7 @@
       navAddEdit: '新增／編輯',
       navDisplay: '顯示',
       navDisplayAria: '顯示設定',
-      langToggleTitle: '切換介面語言（繁體中文 / English）',
+      langToggleTitle: '切換介面語言（中文 / English）',
       langToggleLabel: 'EN',
 
       // Songbook rail
@@ -343,8 +343,8 @@
       navAddEdit: 'Add / Edit',
       navDisplay: 'Display',
       navDisplayAria: 'Display settings',
-      langToggleTitle: 'Switch interface language (Traditional Chinese / English)',
-      langToggleLabel: '繁體',
+      langToggleTitle: 'Switch interface language (中文 / English)',
+      langToggleLabel: '中文',
 
       songbookTitle: 'Songbook',
       mobileSongbookDefault: 'Songbook (21)',
