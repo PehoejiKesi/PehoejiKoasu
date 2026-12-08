@@ -20,6 +20,10 @@ let playerReady = false;
 let ytApiReady = false;
 let pendingVideo = null; // { id, autoplay }
 let currentSong = null;
+let pendingSongLoad = null;
+let playingVideoId = null;
+let playbackMode = 'shuffle';
+let shuffleQueue = [];
 let pollTimer = null;
 let lastShownIndex = -1;
 let loopLine = false;
@@ -72,6 +76,8 @@ const $btnPrev = document.getElementById('btnPrevLine');
 const $btnReplay = document.getElementById('btnReplayLine');
 const $btnNext = document.getElementById('btnNextLine');
 const $btnLoop = document.getElementById('btnLoopLine');
+const $btnShuffleSongs = document.getElementById('btnShuffleSongs');
+const $btnRepeatSong = document.getElementById('btnRepeatSong');
 const $btnReload = document.getElementById('btnReload');
 const $btnEditSong = document.getElementById('btnEditSong');
 const $playbackSpeed = document.getElementById('playbackSpeed');
@@ -1121,6 +1127,8 @@ function renderCurrentSongMeta() {
 async function loadSong(file, { autoplay = false } = {}) {
   const meta = SONGS.find((s) => s.file === file);
   if (!meta) return;
+  const request = {};
+  pendingSongLoad = request;
 
   lastShownIndex = -1;
   loopLine = false;
@@ -1159,6 +1167,7 @@ async function loadSong(file, { autoplay = false } = {}) {
       } catch (_) {}
     }
 
+    if (pendingSongLoad !== request) return;
     currentSong = {
       file,
       id: videoId,
@@ -1208,8 +1217,11 @@ async function loadSong(file, { autoplay = false } = {}) {
     updateUrlState();
     announce(tr('annLoaded', { title }));
   } catch (err) {
+    if (pendingSongLoad !== request) return;
     console.error('Failed to load song:', err);
     $lyrics.innerHTML = `<li class="lyrics-placeholder">${tr('loadError')}</li>`;
+  } finally {
+    if (pendingSongLoad === request) pendingSongLoad = null;
   }
 }
 
@@ -1347,6 +1359,7 @@ function disableYouTubeCaptions() {
 
 function loadVideo(videoId, autoplay) {
   if (!videoId) return;
+  playingVideoId = null;
   ccClearedVideoId = null;
   if (player && playerReady) {
     try {
@@ -1389,6 +1402,10 @@ function initPlayer(videoId, autoplay = false) {
     events: {
       onReady: onPlayerReady,
       onStateChange: onPlayerStateChange,
+      onAutoplayBlocked: () => {
+        updatePlayPauseText();
+        announce(tr('annAutoplayBlocked'));
+      },
       onApiChange: () => {
         const vid = currentSong ? currentSong.id : videoId;
         if (ccClearedVideoId !== vid) {
@@ -1438,6 +1455,7 @@ function onPlayerStateChange(e) {
     }
   }
   if (e.data === 1) {
+    playingVideoId = e.target.getVideoData?.()?.video_id || currentSong?.id;
     clearPlayerFallback();
     startPoll();
     startKaraokeLoop();
@@ -1451,6 +1469,33 @@ function onPlayerStateChange(e) {
         renderKaraokeAtTime(player.getCurrentTime() || 0, false);
       } catch (_) {}
     }
+    if (e.data === 0) finishSong(e.target.getVideoData?.()?.video_id);
+  }
+}
+
+function finishSong(endedVideoId) {
+  if (pendingSongLoad || !currentSong || playingVideoId !== currentSong.id) return;
+  if (endedVideoId && endedVideoId !== currentSong.id) return;
+  playingVideoId = null;
+
+  if (loopLine && currentSong.hasTimedLyrics && lastShownIndex >= 0) {
+    seekToLine(lastShownIndex, true);
+    return;
+  }
+
+  if (playbackMode === 'repeat') {
+    setActive(-1, { scroll: false });
+    syncSliderUI(0, currentSong.duration);
+    loadVideo(currentSong.id, true);
+  } else if (playbackMode === 'shuffle' && SONGS.length > 1) {
+    const currentFile = currentSong.file;
+    shuffleQueue = shuffleQueue.filter((file) => file !== currentFile);
+    if (!shuffleQueue.length) {
+      shuffleQueue = SONGS.map((song) => song.file).filter((file) => file !== currentFile);
+    }
+    const index = Math.floor(Math.random() * shuffleQueue.length);
+    const [nextFile] = shuffleQueue.splice(index, 1);
+    loadSong(nextFile, { autoplay: true });
   }
 }
 
@@ -1509,6 +1554,15 @@ $btnLoop.addEventListener('click', () => {
   $btnLoop.setAttribute('aria-pressed', String(loopLine));
   announce(loopLine ? tr('annLoopOn') : tr('annLoopOff'));
 });
+
+function togglePlaybackMode(mode) {
+  playbackMode = playbackMode === mode ? 'off' : mode;
+  $btnShuffleSongs.setAttribute('aria-pressed', String(playbackMode === 'shuffle'));
+  $btnRepeatSong.setAttribute('aria-pressed', String(playbackMode === 'repeat'));
+}
+
+$btnShuffleSongs.addEventListener('click', () => togglePlaybackMode('shuffle'));
+$btnRepeatSong.addEventListener('click', () => togglePlaybackMode('repeat'));
 
 $btnReload.addEventListener('click', () => {
   if (currentSong) loadSong(currentSong.file, { autoplay: false });

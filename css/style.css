@@ -1510,6 +1510,16 @@ input[type="range"].seek-slider::-moz-range-thumb {
   width: 100%;
 }
 
+.playback-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.playback-modes .ctrl-pill-btn {
+  width: auto;
+}
+
 .ctrl-label {
   display: none;
 }
