@@ -26,20 +26,20 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-[0:27] Chit ê hong-hong-ú-ú ê siā-hōe | Chit ê hong-hong-ú-ú ê siā-hōe
-[0:36] Beh chóaⁿ-iūⁿ khui hoe, siàu-liân-ke chóaⁿ-iūⁿ lo̍h tē | Beh chóaⁿ-iūⁿ khui hoe, siàu-liân-ke chóaⁿ-iūⁿ lo̍h tē
-[0:44] Lán lóng sī ūi tio̍h ài-chêng lâi lōng-liú-lian (Kám ū lâng ài--góa) | Lán lóng sī ūi tio̍h ài-chêng lâi lōng-liú-lian (Kám ū lâng ài--góa)
-[0:52] Góa í-keng koat-tēng, beh chòe chi̍t ê siān-liông ê pháiⁿ kiáⁿ | Góa í-keng koat-tēng, beh chòe chi̍t ê siān-liông ê pháiⁿ kiáⁿ
-[1:00] Hun mài koh chia̍h, chiú bōe koh ta | Hun mài koh chia̍h, chiú bōe koh ta
-[1:07] Siūⁿ--lí ê hit àm, tī lín tau ê têng-á-kha | Siūⁿ--lí ê hit àm, tī lín tau ê têng-á-kha
-[1:19] Siūⁿ--lí ê hit àm, tī lín tau ê thang-á gōa | Siūⁿ--lí ê hit àm, tī lín tau ê thang-á gōa
-[1:25] Siūⁿ--lí ê hit àm, tī lín tau ê têng-á-kha | Siūⁿ--lí ê hit àm, tī lín tau ê têng-á-kha
-[1:36] Siūⁿ--lí ê hit àm, tī lín tau ê thang-á gōa | Siūⁿ--lí ê hit àm, tī lín tau ê thang-á gōa
-[1:46] Kî-si̍t góa seng-oa̍h kah bô hó góa ka-kī lóng chai-iáⁿ | Kî-si̍t góa seng-oa̍h kah bô hó góa ka-kī lóng chai-iáⁿ
-[1:56] Lín lóng liáu-kái góa ē am-khàm góa ê nńg-chiáⁿ | Lín lóng liáu-kái góa ē am-khàm góa ê nńg-chiáⁿ
-[2:06] Pêng-hoân--ê, pháiⁿ-miā--ê, lán piàⁿ sí chòe, o͘h | Pêng-hoân--ê, pháiⁿ-miā--ê, lán piàⁿ sí chòe, o͘h
-[2:16] Tòng-chòe kóng chhiò-khoe, o͘h | Tòng-chòe kóng chhiò-khoe, o͘h
-[2:26] Lóng sī pe̍h-chha̍t-ōe | Lóng sī pe̍h-chha̍t-ōe
-[1:10] Iu-goân ē kì-tit góa siàu-liân sî só͘ thau-thau o͘-pe̍h siá ê goān-bāng | Iu-goân ē kì-tit góa siàu-liân sî só͘ thau-thau o͘-pe̍h siá ê goān-bāng
-[1:15] Hit-tang-chūn góa í-keng tòng-chòe chit sè-kài góa chá tio̍h í-keng khòaⁿ phòa | Hit-tang-chūn góa í-keng tòng-chòe chit sè-kài góa chá tio̍h í-keng khòaⁿ phòa
-[1:20] Āu-sì-lâng, bōe koh ūi tio̍h lí lâi lōng-liú-lian | Āu-sì-lâng, bōe koh ūi tio̍h lí lâi lōng-liú-lian
+[0:27] Chit ê hong-hong-ú-ú ê siā-hōe | 這個風風雨雨的社會
+[0:36] Beh chóaⁿ-iūⁿ khui hoe, siàu-liân-ke chóaⁿ-iūⁿ lo̍h tē | 欲怎樣開花 少年家怎樣落地
+[0:44] Lán lóng sī ūi tio̍h ài-chêng lâi lōng-liú-lian (Kám ū lâng ài--góa) | 咱攏是為著愛情來浪流連 (敢有人愛我)
+[0:52] Góa í-keng koat-tēng, beh chòe chi̍t ê siān-liông ê pháiⁿ kiáⁿ | 我已經決定 欲做一個善良的歹囝
+[1:00] Hun mài koh chia̍h, chiú bōe koh ta | 薰莫閣食 酒袂閣焦
+[1:07] Siūⁿ--lí ê hit àm, tī lín tau ê têng-á-kha | 想妳的彼暗 佇恁兜的亭仔跤
+[1:19] Siūⁿ--lí ê hit àm, tī lín tau ê thang-á gōa | 想妳的彼暗 佇恁兜的窗仔外
+[1:25] Siūⁿ--lí ê hit àm, tī lín tau ê têng-á-kha | 想妳的彼暗 佇恁兜的亭仔跤
+[1:36] Siūⁿ--lí ê hit àm, tī lín tau ê thang-á gōa | 想妳的彼暗 佇恁兜的窗仔外
+[1:46] Kî-si̍t góa seng-oa̍h kah bô hó góa ka-kī lóng chai-iáⁿ | 其實我生活甲無好我家己攏知影
+[1:56] Lín lóng liáu-kái góa ē am-khàm góa ê nńg-chiáⁿ | 恁攏了解我會掩崁我的軟汫
+[2:06] Pêng-hoân--ê, pháiⁿ-miā--ê, lán piàⁿ sí chòe, o͘h | 平凡的 歹命的 咱拼死做 o͘h
+[2:16] Tòng-chòe kóng chhiò-khoe, o͘h | 當做講笑詼 o͘h
+[2:26] Lóng sī pe̍h-chha̍t-ōe | 攏是白賊話
+[1:10] Iu-goân ē kì-tit góa siàu-liân sî só͘ thau-thau o͘-pe̍h siá ê goān-bāng | 猶原會記得我少年時所偷偷烏白寫的願望
+[1:15] Hit-tang-chūn góa í-keng tòng-chòe chit sè-kài góa chá tio̍h í-keng khòaⁿ phòa | 彼當陣我已經當做這世界我早著已經看破
+[1:20] Āu-sì-lâng, bōe koh ūi tio̍h lí lâi lōng-liú-lian | 後世人 袂閣為著你來浪流連

@@ -22,9 +22,9 @@ Playlist: PLca1AlwOy10o-paLGvYApojmyLtusmPCw
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
 
-[0:30] tsi̍t-ê sio hé-sann
-[0:35] tsi̍t-ê sio hé-sann | 一支小雨傘
-[0:41] tsia̍h bē kuànn-iàu
+[0:30] lán nn̄g lâng chòe-tīn gia̍h tio̍h chi̍t ki sió hō͘-sòaⁿ
+[0:35] lán nn̄g lâng chòe-tīn gia̍h tio̍h chi̍t ki sió hō͘-sòaⁿ | 咱兩人，做陣攑著一支小雨傘
+[0:41] hō͘ lú tōa góa lâi chiàu-kò͘ lí
 ```
 
 Rules:

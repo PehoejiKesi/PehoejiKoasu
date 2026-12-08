@@ -26,14 +26,14 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-[0:01] kim-iā ê iā-kng mî ī-hiong ê siânn-tshī lī-khui lí ê sin-pinn iū-koh kuè tsi̍t-nî
-[0:08] thàn tio̍h thang-guā gue̍h-kng siūnn-beh kià hōo lí sim-ài--ê tshiánn pó-tiōng tsài sann-kìnn
-[0:47] gue̍h-kng tsiò tio̍h thang-mn̂g tshù-lāi lâng buē khùn gún sī su-liām tio̍h lí koo-tuann tiám âng-tsng
-[1:01] gia̍h-thâu bāng tio̍h gue̍h-kng siann-siann sòo iu-būn gue̍h-kng--ah kám tsai gún sim-thâu sng
-[1:41] tshiánn lí, tshiánn lí ài siong-sìn khuân-kíng tsō-sîng tsiām-sî ê hun-lī
-[1:48] tān-sī guá tuì lí ê sim khó-pí thinn kuân hái-té tshim
-[1:53] tshiánn lí, tshiánn lí ài hun-bîng bô-lūn tsuánn-iūnn kam-guān lâi hi-sing
-[2:02] m̄-thang uī-tio̍h guá tiàm-tsāi thann-hiong teh siong-pi
-[2:13] gue̍h-kng tsiò tio̍h ū guá ū lí ê sóo-tsāi tshin-tshiūnn lán ê bī-lâi un-luán tsāi sim-lāi
-[2:20] thang-guā lōo-tsuí líng-líng thiann lí sòo pi-tsîng
-[2:27] nā siūnn-khí gún su-liām kià gue̍h-kng
+[0:01] kim-iā ê iā-kng mî ī-hiong ê siâⁿ-chhī lī-khui lí ê sin-piⁿ iū-koh kòe chi̍t-nî
+[0:08] thàn tio̍h thang-gōa goe̍h-kng siūⁿ-beh kià hō͘ lí sim-ài--ê chhiáⁿ pó-tiōng chài saⁿ-kìⁿ
+[0:47] goe̍h-kng chiò tio̍h thang-mn̂g chhù-lāi lâng bōe khùn gún sī su-liām tio̍h lí ko͘-toaⁿ tiám âng-chng
+[1:01] gia̍h-thâu bāng tio̍h goe̍h-kng siaⁿ-siaⁿ sò͘ iu-būn goe̍h-kng--ah kám chai gún sim-thâu sng
+[1:41] chhiáⁿ lí, chhiáⁿ lí ài siong-sìn khoân-kéng chō-sêng chiām-sî ê hun-lī
+[1:48] tān-sī góa tùi lí ê sim khó-pí thiⁿ koân hái-té chhim
+[1:53] chhiáⁿ lí, chhiáⁿ lí ài hun-bêng bô-lūn chóaⁿ-iūⁿ kam-goān lâi hi-seng
+[2:02] m̄-thang ūi-tio̍h góa tiàm-chāi thaⁿ-hiong teh siong-pi
+[2:13] goe̍h-kng chiò tio̍h ū góa ū lí ê só͘-chāi chhin-chhiūⁿ lán ê bī-lâi un-loán chāi sim-lāi
+[2:20] thang-gōa lō͘-chúi léng-léng thiaⁿ lí sò͘ pi-chêng
+[2:27] nā siūⁿ-khí gún su-liām kià goe̍h-kng

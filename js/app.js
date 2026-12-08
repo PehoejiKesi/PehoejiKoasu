@@ -1,110 +1,155 @@
 /* ============================================================
-   Pehoeji Koasu — app.js
-   YouTube IFrame Player + time-coded POJ lyric display
-   + song tags + full-text fuzzy search + word tokens
+   Pehoeji Koasu (Pe̍h-ōe-jī Koa-sû) — app.js
+   YouTube IFrame Player + synced POJ/Hanji lyrics + ranked
+   full-text search (POJ, ASCII, KPL-tolerant, Hanji) +
+   tag filters + line looping + corpus word inspector
    ============================================================ */
 
 const SONGS = [
-  { id: 'Jb3z-jMUdBk',  file: 'wu-zi-de-qing-pi',          title: '《無字的情批》',          artist: '黃乙玲 (COVER)',          tags: ['cover','original:黃乙玲','female','1980s','love'] },
-  { id: 'Yab1kdVR8KE',  file: 'waves-wandering',          title: '《浪流連》',          artist: '茄子蛋 (COVER)',      tags: ['cover','group','1990s','folk'] },
-  { id: 'DeDYZk992Lg',  file: 'song-of-life',              title: '《人生的歌》',          artist: '黃乙玲 ft. Bruce (COVER)',  tags: ['cover','original:黃乙玲','duet','1980s','life'] },
-  { id: 'pFcTW7j1K0E',  file: 'rift',                      title: '《必巡》',              artist: '曾瑋中 (COVER)',             tags: ['cover','original:曾瑋中','female','1990s'] },
-  { id: 'y1yEIgpq7GY',  file: 'sound-of-rainfall',         title: '《落雨聲》',            artist: '江蕙 (COVER)',                tags: ['cover','original:江蕙','female','1980s','taiwanese-ballad'] },
-  { id: 'hsqdQa_fUzY',  file: 'ruthless',                  title: '《心狠手辣》',          artist: '江蕙 (COVER)',                tags: ['cover','original:江蕙','female','difficult-song'] },
-  { id: 'z4HoPNWrmRY',  file: 'please-take-care',          title: '《請你保重》',          artist: '施文彬 + 秀蘭瑪雅 (COVER)',   tags: ['cover','duet','1990s'] },
-  { id: 'lWpzoG_r9Xc',  file: 'no-reason-to-love',         title: '《愛你無條件》',        artist: '黃乙玲 (COVER)',              tags: ['cover','original:黃乙玲','female','love'] },
-  { id: 'PaAQlKhJbH4',  file: 'express-love-letter',       title: '《愛情的限時批》',      artist: '伍佰 & 萬芳 (COVER)',         tags: ['cover','duet','rock','1990s'] },
-  { id: 'FgsSsyIETTk',  file: 'grandmas-words',            title: '《阿嬤的話》',          artist: '蕭煌奇 (COVER)',              tags: ['cover','original:蕭煌奇','male','family'] },
-  { id: 'YnpsrgZS4FQ',  file: 'dream-love-words',          title: '《夢中的情話》',        artist: '江蕙、阿杜 ft. Bruce (COVER)', tags: ['cover','duet','1990s'] },
-  { id: 'N0_1iFy91bc',  file: 'you-chou',                  title: '《憂愁》',              artist: '小安 ft. Morris + 黃丞 (COVER)', tags: ['cover','male','1990s'] },
-  { id: 'wCRJwwxFNNY',  file: 'love-hurts',                title: '《愛到才知痛》',        artist: '黃乙玲 (COVER)',              tags: ['cover','original:黃乙玲','female','heartbreak'] },
-  { id: 'wv3010ZfMxI',  file: 'nothing-can-stop',          title: '《愛到無命不知驚》',    artist: '王識賢 (COVER)',              tags: ['cover','original:王識賢','male','1990s'] },
-  { id: 'oGjSgb1c5fs',  file: 'chia-moe-nan-a',            title: '《查某囡仔》',          artist: '李千那 ft. Kris (COVER)',     tags: ['cover','female','jazz','1990s'] },
-  { id: 'wQbA60qD7rA',  file: 'wu-mian',                   title: '《無眠》',              artist: '蘇打綠 (COVER)',              tags: ['cover','group','2000s','indie','mandarin-covered-in-poj'] },
-  { id: '0vEbSYjqYmw',  file: 'rootless-sunflower',        title: '《無根的日頭花》',      artist: 'ninthchords (COVER)',         tags: ['cover','band','award-winning'] },
-  { id: 'fSjAyvVu4A4',  file: 'ke-au',                     title: '《家後》',              artist: '江蕙 ft. 九粒 (COVER)',       tags: ['cover','original:江蕙','female','1990s'] },
-  { id: 'gn270DyRon4',  file: 'come-back-to-me',           title: '《傷心酒店》',          artist: '江蕙 & 施文彬 (COVER)',       tags: ['cover','duet','1990s'] },
-  { id: 'XaGs8W6MNpM',  file: 'little-umbrella',           title: '《一支小雨傘》',        artist: '阿卡貝拉 (COVER)',            tags: ['cover','acapella','group','1990s'] },
-  { id: 'bguNfb1Owq4',  file: 'tearful-cha-cha',           title: '《含淚跳恰恰》',        artist: 'Jeannie Hsieh (COVER)',       tags: ['cover','original:謝金燕','female','dance','1990s'] },
+  { id: 'Jb3z-jMUdBk', file: 'wu-zi-de-qing-pi',    title: '《無字的情批》',     artist: '黃乙玲 (COVER)',                 duration: 260, tags: ['1980s', 'female', 'love', 'original:黃乙玲'] },
+  { id: 'Yab1kdVR8KE', file: 'waves-wandering',     title: '《浪流連》',         artist: '茄子蛋 (COVER)',                 duration: 258, tags: ['group', 'folk', 'rock'] },
+  { id: 'DeDYZk992Lg', file: 'song-of-life',        title: '《人生的歌》',       artist: '黃乙玲 ft. Bruce (COVER)',       duration: 275, tags: ['1980s', 'duet', 'life', 'original:黃乙玲'] },
+  { id: 'pFcTW7j1K0E', file: 'rift',                title: '《必巡》',           artist: '曾瑋中 (COVER)',                 duration: 265, tags: ['1990s', 'female', 'original:曾瑋中'] },
+  { id: 'y1yEIgpq7GY', file: 'sound-of-rainfall',   title: '《落雨聲》',         artist: '江蕙 (COVER)',                   duration: 294, tags: ['1980s', 'female', 'ballad', 'original:江蕙'] },
+  { id: 'hsqdQa_fUzY', file: 'ruthless',            title: '《心狠手辣》',       artist: '江蕙 (COVER)',                   duration: 300, tags: ['female', 'ballad', 'original:江蕙'] },
+  { id: 'z4HoPNWrmRY', file: 'please-take-care',    title: '《請你保重》',       artist: '施文彬 + 秀蘭瑪雅 (COVER)',      duration: 296, tags: ['1990s', 'duet'] },
+  { id: 'lWpzoG_r9Xc', file: 'no-reason-to-love',   title: '《愛你無條件》',     artist: '黃乙玲 (COVER)',                 duration: 276, tags: ['female', 'love', 'original:黃乙玲'] },
+  { id: 'PaAQlKhJbH4', file: 'express-love-letter', title: '《愛情的限時批》',   artist: '伍佰 & 萬芳 (COVER)',            duration: 231, tags: ['1990s', 'duet', 'rock', 'love'] },
+  { id: 'FgsSsyIETTk', file: 'grandmas-words',      title: '《阿嬤的話》',       artist: '蕭煌奇 (COVER)',                 duration: 287, tags: ['male', 'family', 'original:蕭煌奇'] },
+  { id: 'YnpsrgZS4FQ', file: 'dream-love-words',    title: '《夢中的情話》',     artist: '江蕙、阿杜 ft. Bruce (COVER)',   duration: 289, tags: ['1990s', 'duet', 'love'] },
+  { id: 'N0_1iFy91bc', file: 'you-chou',            title: '《憂愁》',           artist: '小安 ft. Morris + 黃丞 (COVER)', duration: 242, tags: ['1990s', 'male', 'rock'] },
+  { id: 'wCRJwwxFNNY', file: 'love-hurts',          title: '《愛到才知痛》',     artist: '黃乙玲 (COVER)',                 duration: 261, tags: ['female', 'love', 'ballad', 'original:黃乙玲'] },
+  { id: 'wv3010ZfMxI', file: 'nothing-can-stop',    title: '《愛到無命不知驚》', artist: '王識賢 (COVER)',                 duration: 224, tags: ['1990s', 'male', 'original:王識賢'] },
+  { id: 'oGjSgb1c5fs', file: 'chia-moe-nan-a',      title: '《查某囡仔》',       artist: '李千那 ft. Kris (COVER)',        duration: 305, tags: ['1990s', 'female', 'jazz'] },
+  { id: 'wQbA60qD7rA', file: 'wu-mian',             title: '《無眠》',           artist: '蘇打綠 (COVER)',                 duration: 228, tags: ['2000s', 'group', 'indie'] },
+  { id: '0vEbSYjqYmw', file: 'rootless-sunflower',  title: '《無根的日頭花》',   artist: 'ninthchords (COVER)',            duration: 288, tags: ['group', 'indie'] },
+  { id: 'fSjAyvVu4A4', file: 'ke-au',               title: '《家後》',           artist: '江蕙 ft. 九粒 (COVER)',          duration: 251, tags: ['1990s', 'female', 'family', 'original:江蕙'] },
+  { id: 'gn270DyRon4', file: 'come-back-to-me',     title: '《傷心酒店》',       artist: '江蕙 & 施文彬 (COVER)',          duration: 246, tags: ['1990s', 'duet', 'ballad'] },
+  { id: 'XaGs8W6MNpM', file: 'little-umbrella',     title: '《一支小雨傘》',     artist: '阿卡貝拉 (COVER)',               duration: 163, tags: ['1990s', 'acapella', 'group'] },
+  { id: 'bguNfb1Owq4', file: 'tearful-cha-cha',     title: '《含淚跳恰恰》',     artist: 'Jeannie Hsieh (COVER)',          duration: 179, tags: ['1990s', 'female', 'dance', 'original:謝金燕'] },
 ];
 
+const FEATURED_TAGS = [
+  { id: '', label: 'All' },
+  { id: '1980s', label: '1980s' },
+  { id: '1990s', label: '1990s' },
+  { id: 'duet', label: 'Duet' },
+  { id: 'female', label: 'Female' },
+  { id: 'male', label: 'Male' },
+  { id: 'group', label: 'Group' },
+  { id: 'love', label: 'Love' },
+  { id: 'family', label: 'Family' },
+  { id: 'ballad', label: 'Ballad' },
+  { id: 'rock', label: 'Rock' },
+];
+
+// State
 let player = null;
-let currentSong = null;
-let segments = [];
 let playerReady = false;
+let ytApiReady = false;
+let pendingVideo = null; // { id, autoplay }
+let currentSong = null;
 let pollTimer = null;
 let lastShownIndex = -1;
+let loopLine = false;
+let activeQuery = '';
+let activeTag = '';
+let searchIndex = {}; // slug -> parsed song document
+let corpusWords = new Map(); // lowercased word -> { word, count, songCount, norm }
 
-let searchIndex = {};
+// DOM refs
+const $songList = document.getElementById('songList');
+const $catalogCount = document.getElementById('catalogCount');
+const $songSearch = document.getElementById('songSearch');
+const $btnClearSearch = document.getElementById('btnClearSearch');
+const $tagBar = document.getElementById('tagBar');
+const $filterBanner = document.getElementById('filterBanner');
+const $filterBannerText = document.getElementById('filterBannerText');
+const $btnResetFilters = document.getElementById('btnResetFilters');
 
-const DIACRITIC_MAP = {
-  'ā':'a','ē':'e','ī':'i','ō':'o','ū':'u',
-  'á':'a','é':'e','í':'i','ó':'o','ú':'u',
-  'à':'a','è':'e','ì':'i','ò':'o','ù':'u',
-  'â':'a','ê':'e','î':'i','ô':'o','û':'u',
-  'ǖ':'u','ǘ':'u','ǚ':'u','ǜ':'u',
-  'ṵ':'u','ṳ':'u','o͘':'o','ⁿ':'n',
-};
+const $songTitle = document.getElementById('songTitle');
+const $songMeta = document.getElementById('songMeta');
+const $songTags = document.getElementById('songTags');
+const $lyrics = document.getElementById('lyrics');
+const $lyricsStatus = document.getElementById('lyricsStatus');
+const $timeReadout = document.getElementById('timeReadout');
+
+const $btnPlayPause = document.getElementById('btnPlayPause');
+const $btnPrev = document.getElementById('btnPrevLine');
+const $btnReplay = document.getElementById('btnReplayLine');
+const $btnNext = document.getElementById('btnNextLine');
+const $btnLoop = document.getElementById('btnLoopLine');
+const $btnReload = document.getElementById('btnReload');
+const $btnToggleHanji = document.getElementById('btnToggleHanji');
+
+const $playerFallback = document.getElementById('playerFallback');
+const $playerFallbackMsg = document.getElementById('playerFallbackMsg');
+const $playerFallbackLink = document.getElementById('playerFallbackLink');
+
+const $wordInspector = document.getElementById('wordInspector');
+const $inspectorWord = document.getElementById('inspectorWord');
+const $inspectorStats = document.getElementById('inspectorStats');
+const $btnFilterByWord = document.getElementById('btnFilterByWord');
+const $linkWordWall = document.getElementById('linkWordWall');
+const $btnCloseInspector = document.getElementById('btnCloseInspector');
+const $lineWordsBar = document.getElementById('lineWordsBar');
+const $lineWordsList = document.getElementById('lineWordsList');
+
+const $catalogPanel = document.getElementById('catalogPanel');
+const $btnMobileCatalog = document.getElementById('btnMobileCatalog');
+const $mobileCatalogLabel = document.getElementById('mobileCatalogLabel');
+const $mobileCurrentSong = document.getElementById('mobileCurrentSong');
+const $liveAnnouncer = document.getElementById('liveAnnouncer');
+
+// ============================================================
+// Unicode POJ Normalization & Search Helpers
+// ============================================================
 function normalize(s) {
   if (!s) return '';
   return String(s)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[ⁿᴺ]/g, 'n')
     .toLowerCase()
-    .replace(/[āēīōūáéíóúàèìòùâêîôûǖǘǚǜṵṳo͘ⁿ]/g, m => DIACRITIC_MAP[m] || m)
-    .replace(/[^a-z0-9\u4e00-\u9fff\u3000-\u303f\uff00-\uffef ]/g, ' ')
+    .replace(/[^a-z0-9\u4e00-\u9fff\u3400-\u4dbf\- ]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
-const STRIP = ".,!?:;\"'“”‘’()[]{}……—–·";
+
+function normalizeLoose(s) {
+  return normalize(s).replace(/-/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+// Allow users typing KPL spellings (ts, tsh, oo, nn, ua, ue, ing, ik) to match POJ
+function kplQueryToPoj(normStr) {
+  if (!normStr) return '';
+  return normStr
+    .replace(/\btsh/g, 'chh')
+    .replace(/\bts/g, 'ch')
+    .replace(/oo/g, 'o')
+    .replace(/nn\b/g, 'n')
+    .replace(/ua/g, 'oa')
+    .replace(/ue/g, 'oe')
+    .replace(/ing\b/g, 'eng')
+    .replace(/ik\b/g, 'ek');
+}
+
+const STRIP_RE = /^[\s.,!?:;"'“”‘’「」『』()\[\]{}……—–·~]+|[\s.,!?:;"'“”‘’「」『』()\[\]{}……—–·~]+$/g;
+
 function segmentPoJ(text) {
   if (!text) return [];
-  return text.split(/\s+/).map(tok => {
-    let t = tok.replace(new RegExp("^[\\" + STRIP.split("").join("\\") + "]+|[\\" + STRIP.split("").join("\\") + "]+$", "g"), "");
-    return t;
-  }).filter(tok => tok && !/^[\d:\[\]]+$/.test(tok));
+  return text
+    .split(/\s+/)
+    .map((tok) => tok.replace(STRIP_RE, '').normalize('NFC'))
+    .filter((tok) => tok && !/^[\d:\[\]]+$/.test(tok));
 }
 
-function fuzzyScore(haystack, needle) {
-  if (!needle) return 0;
-  let hIdx = 0, matches = 0, consecutive = 0, maxConsecutive = 0;
-  for (let nIdx = 0; nIdx < needle.length; nIdx++) {
-    const ch = needle[nIdx];
-    let found = false;
-    while (hIdx < haystack.length) {
-      if (haystack[hIdx] === ch) { matches++; consecutive++; maxConsecutive = Math.max(maxConsecutive, consecutive); hIdx++; found = true; break; }
-      consecutive = 0; hIdx++;
-    }
-    if (!found) consecutive = 0;
-  }
-  const ratio = matches / needle.length;
-  if (ratio < 0.5) return 0;
-  return matches * 10 - (haystack.length - needle.length) * 0.5 + maxConsecutive * 2;
+function formatDuration(sec) {
+  if (typeof sec !== 'number' || !Number.isFinite(sec) || sec < 0) return '0:00';
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${String(s).padStart(2, '0')}`;
 }
-
-function searchSongs(query) {
-  const n = normalize(query);
-  const results = [];
-  for (const [slug, doc] of Object.entries(searchIndex)) {
-    let score = 0;
-    if (n) {
-      const haystack = normalize(`${doc.title} ${doc.artist} ${doc.tags.join(' ')} ${doc.pojText} ${doc.tokens.join(' ')}`);
-      score = fuzzyScore(haystack, n);
-    } else {
-      score = 1;
-    }
-    if (score > 0) results.push({ slug, score });
-  }
-  results.sort((a, b) => b.score - a.score);
-  return results;
-}
-
-const $songList = document.getElementById('songList');
-const $songTitle = document.getElementById('songTitle');
-const $lyrics = document.getElementById('lyrics');
-const $controls = document.getElementById('controls');
-const $btnPlayPause = document.getElementById('btnPlayPause');
-const $btnPrev = document.getElementById('btnPrevLine');
-const $btnNext = document.getElementById('btnNextLine');
-const $btnReload = document.getElementById('btnReload');
 
 function parseTime(str) {
   const m = String(str).trim().match(/^(\d+):(\d{2})$/);
@@ -113,16 +158,23 @@ function parseTime(str) {
 }
 
 function parseSongMd(text) {
-  let front = {}, body = text;
+  const front = {};
+  let body = text;
   const fmMatch = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (fmMatch) {
-    fmMatch[1].split('\n').forEach((line) => {
+    fmMatch[1].split(/\r?\n/).forEach((line) => {
       const idx = line.indexOf(':');
-      if (idx > 0) { front[line.slice(0, idx).trim()] = line.slice(idx + 1).trim(); }
+      if (idx > 0) {
+        front[line.slice(0, idx).trim()] = line.slice(idx + 1).trim();
+      }
     });
     body = text.slice(fmMatch[0].length);
   }
-  const segs = [], pojLines = [];
+
+  const segs = [];
+  const pojLines = [];
+  const hanjiLines = [];
+
   body.split(/\r?\n/).forEach((raw) => {
     const line = raw.trim();
     if (!line) return;
@@ -130,237 +182,1081 @@ function parseSongMd(text) {
     if (!tsMatch) return;
     const start = parseTime(tsMatch[1]);
     if (start === null) return;
-    let content = tsMatch[2], hanji = null;
-    const pipe = content.indexOf(' | ');
-    if (pipe > 0) { hanji = content.slice(0, pipe).trim(); content = content.slice(pipe + 3).trim(); }
-    segs.push({ start, end: null, poj: content, hanji });
-    pojLines.push(content);
-  });
-  for (let i = 0; i < segs.length; i++) segs[i].end = segs[i + 1] ? segs[i + 1].start : null;
-  const pojText = pojLines.join(' ');
-  return { front, segments: segs, pojText, tokens: segmentPoJ(pojText) };
-}
 
-function renderSongButton(s, active) {
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'song-btn' + (active ? ' active' : '');
-  btn.textContent = `${s.title} — ${s.artist}`;
-  btn.dataset.file = s.file;
-  btn.dataset.videoId = s.id;
-  btn.dataset.title = s.title;
-  btn.dataset.artist = s.artist;
-  btn.addEventListener('click', () => loadSong(s.file));
-  const tagWrap = document.createElement('div');
-  tagWrap.className = 'song-tags';
-  s.tags.forEach((t) => {
-    const pill = document.createElement('span');
-    pill.className = 'tag';
-    pill.textContent = t;
-    tagWrap.appendChild(pill);
-  });
-  btn.appendChild(tagWrap);
-  return btn;
-}
+    const rest = tsMatch[2];
+    let poj = rest;
+    let hanji = null;
+    const pipe = rest.indexOf(' | ');
+    if (pipe > 0) {
+      poj = rest.slice(0, pipe).trim();
+      hanji = rest.slice(pipe + 3).trim() || null;
+    }
 
-function buildPicker(slugs) {
-  $songList.innerHTML = '';
-  const list = slugs || Object.keys(searchIndex).map(s => s);
-  const order = new Map(list.map((s, i) => [s, i]));
-  const sorted = [...SONGS].filter(s => order.has(s.file)).sort((a, b) => order.get(a.file) - order.get(b.file));
-  if (sorted.length === 0) {
-    $songList.innerHTML = '<p class="hint">No songs match your search.</p>';
-    return;
+    segs.push({ start, end: null, poj, hanji });
+    pojLines.push(poj);
+    if (hanji) hanjiLines.push(hanji);
+  });
+
+  // Compute end timestamps (next strictly greater start time)
+  for (let i = 0; i < segs.length; i++) {
+    let nextEnd = null;
+    for (let j = i + 1; j < segs.length; j++) {
+      if (segs[j].start > segs[i].start) {
+        nextEnd = segs[j].start;
+        break;
+      }
+    }
+    segs[i].end = nextEnd;
   }
-  sorted.forEach((s) => {
-    $songList.appendChild(renderSongButton(s, currentSong && currentSong.file === s.file));
+
+  const pojText = pojLines.join(' ');
+  const hanjiText = hanjiLines.join(' ');
+  const tokens = segmentPoJ(pojText);
+  const normTokens = tokens.map((t) => normalize(t));
+  const hasTimedLyrics = segs.some((s) => s.start > 0);
+
+  return {
+    front,
+    segments: segs,
+    pojText,
+    hanjiText,
+    tokens,
+    normTokens,
+    hasTimedLyrics,
+  };
+}
+
+function announce(msg) {
+  if (!$liveAnnouncer) return;
+  $liveAnnouncer.textContent = '';
+  requestAnimationFrame(() => {
+    $liveAnnouncer.textContent = msg;
   });
 }
 
-async function buildSearchIndex() {
-  searchIndex = {};
-  for (const s of SONGS) {
-    try {
-      const res = await fetch(`songs/${s.file}.md`);
-      if (!res.ok) continue;
-      const text = await res.text();
-      const parsed = parseSongMd(text);
-      searchIndex[s.file] = {
-        title: parsed.front.title || s.title,
-        artist: parsed.front.artist || s.artist,
-        tags: s.tags,
-        pojText: parsed.pojText,
-        tokens: parsed.tokens,
-      };
-    } catch (e) {
-      searchIndex[s.file] = { title: s.title, artist: s.artist, tags: s.tags, pojText: '', tokens: [] };
+// ============================================================
+// Ranked Search (POJ, ASCII, KPL-tolerant, Hanji, Tags)
+// ============================================================
+function subsequenceScore(haystack, needle) {
+  if (!needle || !haystack || needle.length < 2) return 0;
+  let h = 0;
+  let matched = 0;
+  let streak = 0;
+  let bestStreak = 0;
+  for (let n = 0; n < needle.length; n++) {
+    const ch = needle[n];
+    let found = false;
+    while (h < haystack.length) {
+      if (haystack[h] === ch) {
+        matched++;
+        streak++;
+        if (streak > bestStreak) bestStreak = streak;
+        h++;
+        found = true;
+        break;
+      }
+      streak = 0;
+      h++;
+    }
+    if (!found) break;
+  }
+  if (matched < needle.length) return 0;
+  return 20 + bestStreak * 4;
+}
+
+function searchSongs(query, tagFilter) {
+  const qNorm = normalize(query);
+  const qLoose = normalizeLoose(query);
+  const qPoj = kplQueryToPoj(qNorm);
+  const variants = [...new Set([qNorm, qLoose, qPoj].filter(Boolean))];
+  const terms = qLoose ? qLoose.split(' ').filter(Boolean) : [];
+  const results = [];
+
+  for (let i = 0; i < SONGS.length; i++) {
+    const meta = SONGS[i];
+    if (tagFilter && !meta.tags.includes(tagFilter)) continue;
+
+    if (!variants.length) {
+      results.push({ song: meta, score: SONGS.length - i, matchLine: null });
+      continue;
+    }
+
+    const doc = searchIndex[meta.file] || {
+      titleNorm: normalize(meta.title),
+      artistNorm: normalize(meta.artist),
+      tagsNorm: normalize(meta.tags.join(' ')),
+      pojNorm: '',
+      pojLoose: '',
+      hanjiNorm: '',
+      normTokens: [],
+      segments: [],
+    };
+
+    let score = 0;
+    let matchLine = null;
+
+    for (const v of variants) {
+      if (doc.titleNorm.includes(v)) score = Math.max(score, 260);
+      if (doc.artistNorm.includes(v)) score = Math.max(score, 200);
+      if (doc.tagsNorm.includes(v)) score = Math.max(score, 170);
+
+      // Exact POJ token count (critical for Word Wall ?q=<word> clicks)
+      let exactCount = 0;
+      for (const tok of doc.normTokens) {
+        if (tok === v) exactCount++;
+      }
+      if (exactCount > 0) {
+        score = Math.max(score, 150 + Math.min(exactCount, 20) * 4);
+      }
+
+      if (doc.hanjiNorm.includes(v)) {
+        score = Math.max(score, 145);
+      }
+
+      if (doc.pojNorm.includes(v) || doc.pojLoose.includes(v)) {
+        score = Math.max(score, 120);
+      }
+    }
+
+    // Multi-word query across combined fields
+    if (score === 0 && terms.length > 1) {
+      const combined = `${doc.titleNorm} ${doc.artistNorm} ${doc.tagsNorm} ${doc.pojLoose} ${doc.hanjiNorm}`;
+      const allFound = terms.every((t) => combined.includes(t) || combined.includes(kplQueryToPoj(t)));
+      if (allFound) score = 100;
+    }
+
+    // Gentle fuzzy fallback on title + artist + tags only
+    if (score === 0 && qNorm.length >= 2) {
+      const shortMeta = `${doc.titleNorm} ${doc.artistNorm} ${doc.tagsNorm}`;
+      const fz = subsequenceScore(shortMeta, qNorm);
+      if (fz > 0) score = fz;
+    }
+
+    if (score > 0) {
+      // Find first lyric line matching the query to show as a preview snippet
+      if (doc.segments && doc.segments.length) {
+        for (const seg of doc.segments) {
+          const linePoj = normalize(seg.poj);
+          const lineLoose = normalizeLoose(seg.poj);
+          const lineHan = normalize(seg.hanji || '');
+          if (variants.some((v) => linePoj.includes(v) || lineLoose.includes(v) || lineHan.includes(v))) {
+            matchLine = seg.poj;
+            break;
+          }
+        }
+      }
+      results.push({ song: meta, score, matchLine });
     }
   }
-  buildPicker();
-}
 
-function runSearch(query) {
-  const results = searchSongs(query);
-  buildPicker(results.map(r => r.slug));
-  [...$songList.querySelectorAll('.song-btn')].forEach((b) => {
-    b.classList.toggle('active', b.dataset.file === (currentSong ? currentSong.file : ''));
-  });
-  const $input = document.getElementById('songSearch');
-  if ($input) $input.value = query;
-}
-
-function setupSearch() {
-  let input = document.getElementById('songSearch');
-  if (!input) {
-    input = document.createElement('input');
-    input.id = 'songSearch';
-    input.type = 'search';
-    input.placeholder = 'Search title, artist, tags, or lyrics…';
-    input.className = 'search-input';
-    $songList.parentNode.insertBefore(input, $songList);
+  if (variants.length) {
+    results.sort((a, b) => b.score - a.score);
   }
-  // honor ?q= URL param (e.g. from word wall)
-  const params = new URLSearchParams(location.search);
-  const q = params.get('q');
-  if (q) {
-    input.value = q;
-    runSearch(q);
-  }
-  let t = null;
-  input.addEventListener('input', (e) => {
-    clearTimeout(t);
-    t = setTimeout(() => runSearch(e.target.value), 120);
+  return results;
+}
+
+// ============================================================
+// URL State Sync
+// ============================================================
+function updateUrlState() {
+  const url = new URL(window.location.href);
+  if (currentSong) url.searchParams.set('song', currentSong.file);
+  else url.searchParams.delete('song');
+
+  if (activeQuery.trim()) url.searchParams.set('q', activeQuery.trim());
+  else url.searchParams.delete('q');
+
+  if (activeTag) url.searchParams.set('tag', activeTag);
+  else url.searchParams.delete('tag');
+
+  window.history.replaceState(null, '', url.toString());
+}
+
+// ============================================================
+// Render Catalog & Tag Chips
+// ============================================================
+function renderTagBar() {
+  $tagBar.innerHTML = '';
+  FEATURED_TAGS.forEach(({ id, label }) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tag-chip';
+    btn.textContent = label;
+    btn.setAttribute('aria-pressed', String(activeTag === id));
+    btn.addEventListener('click', () => {
+      activeTag = activeTag === id ? '' : id;
+      renderTagBar();
+      applyFilters();
+      updateUrlState();
+    });
+    $tagBar.appendChild(btn);
   });
 }
 
-async function loadSong(file) {
-  $lyrics.innerHTML = '<p class="placeholder">Loading…</p>';
-  $controls.setAttribute('aria-hidden', 'true');
-  lastShownIndex = -1;
-  try {
-    const res = await fetch(`songs/${file}.md`);
-    if (!res.ok) throw new Error('song not found');
-    const text = await res.text();
-    const parsed = parseSongMd(text);
-    currentSong = { file, ...parsed.front, segments: parsed.segments };
-    $songTitle.textContent = `${currentSong.title} — ${currentSong.artist}`;
+function renderCatalog(results) {
+  $songList.innerHTML = '';
+  const total = SONGS.length;
+  const shown = results.length;
+
+  $catalogCount.textContent = shown === total ? `${total} songs` : `${shown} of ${total}`;
+  $mobileCatalogLabel.textContent = shown === total ? `Songbook (${total})` : `Songbook (${shown}/${total})`;
+
+  const hasFilter = Boolean(activeQuery.trim() || activeTag);
+  if (hasFilter) {
+    const parts = [];
+    if (activeQuery.trim()) parts.push(`“${activeQuery.trim()}”`);
+    if (activeTag) parts.push(`#${activeTag}`);
+    $filterBannerText.textContent = `Filtered by ${parts.join(' + ')} (${shown} ${shown === 1 ? 'song' : 'songs'})`;
+    $filterBanner.hidden = false;
+  } else {
+    $filterBanner.hidden = true;
+  }
+
+  if (!shown) {
+    const li = document.createElement('li');
+    li.className = 'song-empty';
+    const msg = document.createElement('p');
+    msg.textContent = 'No songs match your filter.';
+    const resetBtn = document.createElement('button');
+    resetBtn.type = 'button';
+    resetBtn.textContent = 'Show all 21 songs';
+    resetBtn.addEventListener('click', resetFilters);
+    li.appendChild(msg);
+    li.appendChild(resetBtn);
+    $songList.appendChild(li);
+    return;
+  }
+
+  results.forEach(({ song, matchLine }, idx) => {
+    const li = document.createElement('li');
+    li.className = 'song-item';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'song-btn';
+    btn.dataset.file = song.file;
+    btn.dataset.videoId = song.id;
+
+    const isActive = currentSong && currentSong.file === song.file;
+    if (isActive) btn.setAttribute('aria-current', 'true');
+
+    const num = document.createElement('span');
+    num.className = 'song-num';
+    num.textContent = String(idx + 1);
+
+    const name = document.createElement('span');
+    name.className = 'song-name';
+    name.textContent = song.title;
+
+    const dur = document.createElement('span');
+    dur.className = 'song-dur';
+    dur.textContent = formatDuration(song.duration);
+
+    const artist = document.createElement('span');
+    artist.className = 'song-artist';
+    artist.textContent = song.artist;
+
+    btn.append(num, name, dur, artist);
+
+    if (matchLine && activeQuery.trim()) {
+      const snip = document.createElement('span');
+      snip.className = 'song-match-snippet';
+      snip.lang = 'nan-Latn-pehoeji';
+      snip.textContent = matchLine;
+      btn.appendChild(snip);
+    }
+
+    btn.addEventListener('click', () => {
+      loadSong(song.file, { autoplay: true });
+      collapseMobileCatalog();
+    });
+
+    li.appendChild(btn);
+    $songList.appendChild(li);
+  });
+}
+
+function applyFilters(announceUpdate = false) {
+  const results = searchSongs(activeQuery, activeTag);
+  renderCatalog(results);
+  if ($btnClearSearch) $btnClearSearch.hidden = !activeQuery;
+  if (announceUpdate) {
+    announce(`Showing ${results.length} of ${SONGS.length} songs`);
+  }
+  // Re-highlight search terms in currently loaded song lyrics
+  if (currentSong) {
     renderLyrics(currentSong.segments);
-    const vid = currentSong.videoId || SONGS.find(s => s.file === file).id;
-    if (player) player.loadVideoById(vid);
-    else initPlayer(vid);
-    $controls.setAttribute('aria-hidden', 'false');
-    $btnPlayPause.textContent = '▶ Play';
-    buildPicker();
-  } catch (err) {
-    console.error(err);
-    $lyrics.innerHTML = '<p class="placeholder">Failed to load song.</p>';
+    if (lastShownIndex >= 0) highlightActiveRow(lastShownIndex, false);
   }
+  return results;
+}
+
+function resetFilters() {
+  activeQuery = '';
+  activeTag = '';
+  if ($songSearch) $songSearch.value = '';
+  renderTagBar();
+  applyFilters(true);
+  updateUrlState();
+}
+
+// ============================================================
+// Mobile Catalog Drawer Toggle
+// ============================================================
+function isMobileLayout() {
+  return window.matchMedia('(max-width: 859px)').matches;
+}
+
+function setMobileCatalogOpen(open) {
+  $catalogPanel.setAttribute('data-mobile-collapsed', String(!open));
+  $btnMobileCatalog.setAttribute('aria-expanded', String(open));
+}
+
+function collapseMobileCatalog() {
+  if (isMobileLayout()) {
+    setMobileCatalogOpen(false);
+  }
+}
+
+$btnMobileCatalog.addEventListener('click', () => {
+  const collapsed = $catalogPanel.getAttribute('data-mobile-collapsed') === 'true';
+  setMobileCatalogOpen(collapsed);
+});
+
+// ============================================================
+// Load & Render Song + Lyrics
+// ============================================================
+function createHighlightedFragment(text, query) {
+  const frag = document.createDocumentFragment();
+  if (!query || !query.trim() || !text) {
+    frag.appendChild(document.createTextNode(text || ''));
+    return frag;
+  }
+
+  const qNorm = normalize(query);
+  const qPoj = kplQueryToPoj(qNorm);
+  const targets = [...new Set([qNorm, qPoj].filter(Boolean))];
+  if (!targets.length) {
+    frag.appendChild(document.createTextNode(text));
+    return frag;
+  }
+
+  // Split by whitespace while preserving separators so POJ words highlight cleanly
+  const parts = text.split(/(\s+)/);
+  parts.forEach((part) => {
+    if (!part || /^\s+$/.test(part)) {
+      frag.appendChild(document.createTextNode(part));
+      return;
+    }
+    const pNorm = normalize(part);
+    const hit = targets.some((t) => pNorm === t || (t.length >= 2 && pNorm.includes(t)));
+    if (hit) {
+      const mark = document.createElement('mark');
+      mark.className = 'search-hit';
+      mark.textContent = part;
+      frag.appendChild(mark);
+    } else {
+      frag.appendChild(document.createTextNode(part));
+    }
+  });
+  return frag;
+}
+
+function renderSongTags(tags) {
+  $songTags.innerHTML = '';
+  tags.forEach((t) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'meta-tag';
+    btn.textContent = t;
+    btn.title = `Filter songbook by ${t}`;
+    btn.addEventListener('click', () => {
+      if (FEATURED_TAGS.some((ft) => ft.id === t)) {
+        activeTag = t;
+        renderTagBar();
+      } else {
+        activeQuery = t;
+        $songSearch.value = t;
+      }
+      applyFilters(true);
+      updateUrlState();
+    });
+    $songTags.appendChild(btn);
+  });
 }
 
 function renderLyrics(segs) {
   $lyrics.innerHTML = '';
+  if (!segs || !segs.length) {
+    const li = document.createElement('li');
+    li.className = 'lyrics-placeholder';
+    li.textContent = 'No lyrics available for this song yet.';
+    $lyrics.appendChild(li);
+    return;
+  }
+
   segs.forEach((seg, i) => {
-    const div = document.createElement('div');
-    div.className = 'lyric-line poj';
-    div.dataset.index = i;
-    div.textContent = seg.poj;
+    const li = document.createElement('li');
+    li.className = 'lyric-item';
+
+    const row = document.createElement('button');
+    row.type = 'button';
+    row.className = 'lyric-row';
+    row.dataset.index = String(i);
+    row.setAttribute('aria-label', `Jump to ${formatDuration(seg.start)}: ${seg.poj}`);
+
+    const ts = document.createElement('span');
+    ts.className = 'lyric-ts';
+    ts.textContent = formatDuration(seg.start);
+
+    const col = document.createElement('span');
+    col.className = 'lyric-text-col';
+
+    const pojEl = document.createElement('span');
+    pojEl.className = 'lyric-poj';
+    pojEl.lang = 'nan-Latn-pehoeji';
+    pojEl.appendChild(createHighlightedFragment(seg.poj, activeQuery));
+    col.appendChild(pojEl);
+
     if (seg.hanji) {
-      const han = document.createElement('span');
-      han.className = 'hanji';
-      han.style.fontSize = '0.85em';
-      han.style.color = 'var(--muted)';
-      han.style.marginLeft = '8px';
-      han.textContent = ' ' + seg.hanji;
-      div.appendChild(han);
+      const hanEl = document.createElement('span');
+      hanEl.className = 'lyric-hanji';
+      hanEl.lang = 'zh-Hant-TW';
+      hanEl.appendChild(createHighlightedFragment(seg.hanji, activeQuery));
+      col.appendChild(hanEl);
     }
-    div.addEventListener('click', () => seekTo(seg.start));
-    $lyrics.appendChild(div);
+
+    row.append(ts, col);
+    row.addEventListener('click', () => {
+      seekToLine(i, true);
+    });
+
+    li.appendChild(row);
+    $lyrics.appendChild(li);
   });
 }
-function lyricEls() { return $lyrics.querySelectorAll('.lyric-line'); }
 
-function setActive(index) {
-  if (index === lastShownIndex) return;
-  const els = lyricEls();
-  els.forEach((el, i) => el.classList.toggle('active', i === index));
-  if (els[index]) els[index].scrollIntoView({ behavior: 'smooth', block: 'center' });
-  lastShownIndex = index;
+function renderLineWordsBar(lineIndex) {
+  if (!$lineWordsBar || !$lineWordsList) return;
+  if (!currentSong || !currentSong.segments.length) {
+    $lineWordsBar.hidden = true;
+    return;
+  }
+  const idx = lineIndex >= 0 ? lineIndex : 0;
+  const seg = currentSong.segments[idx];
+  if (!seg) {
+    $lineWordsBar.hidden = true;
+    return;
+  }
+  const uniqueTokens = [...new Set(segmentPoJ(seg.poj).map((t) => t.toLowerCase()))];
+  if (!uniqueTokens.length) {
+    $lineWordsBar.hidden = true;
+    return;
+  }
+  $lineWordsList.innerHTML = '';
+  uniqueTokens.forEach((tok) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'line-word-chip';
+    btn.lang = 'nan-Latn-pehoeji';
+    btn.textContent = tok;
+    btn.addEventListener('click', () => openWordInspector(tok));
+    $lineWordsList.appendChild(btn);
+  });
+  $lineWordsBar.hidden = false;
 }
 
-function findActive(now) {
-  for (let i = 0; i < segments.length; i++) {
-    const s = segments[i];
-    const end = s.end !== null ? s.end : Infinity;
-    if (now >= s.start && now < end) return i;
+function openWordInspector(word) {
+  const key = word.toLowerCase().normalize('NFC');
+  const info = corpusWords.get(key);
+  $inspectorWord.textContent = word;
+  if (info) {
+    $inspectorStats.textContent = ` — ${info.count} uses across ${info.songCount} ${info.songCount === 1 ? 'song' : 'songs'}`;
+  } else {
+    $inspectorStats.textContent = ' — Pe̍h-ōe-jī vocabulary token';
   }
-  return Math.max(0, segments.length - 1);
+  $btnFilterByWord.onclick = () => {
+    activeQuery = word;
+    activeTag = '';
+    $songSearch.value = word;
+    renderTagBar();
+    applyFilters(true);
+    updateUrlState();
+    $wordInspector.hidden = true;
+  };
+  $linkWordWall.href = `words.html?q=${encodeURIComponent(word)}`;
+  $wordInspector.hidden = false;
+}
+
+$btnCloseInspector.addEventListener('click', () => {
+  $wordInspector.hidden = true;
+});
+
+function setControlsEnabled(enabled) {
+  [$btnPlayPause, $btnPrev, $btnReplay, $btnNext, $btnLoop].forEach((b) => {
+    if (b) b.disabled = !enabled;
+  });
+}
+
+function clearPlayerFallback() {
+  $playerFallback.hidden = true;
+}
+
+function showPlayerFallback(videoId, code) {
+  const reasonMap = {
+    2: 'Invalid video ID.',
+    5: 'HTML5 player error in this browser.',
+    100: 'This YouTube video was removed or marked private.',
+    101: 'Embedding is restricted by the video owner.',
+    150: 'Embedding is restricted by the video owner.',
+    153: 'YouTube rejected the embed origin on this local address. Try opening via localhost or directly on YouTube.',
+  };
+  const detail = reasonMap[code] || `YouTube player reported error ${code}.`;
+  $playerFallbackMsg.textContent = detail;
+  $playerFallbackLink.href = `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
+  $playerFallback.hidden = false;
+}
+
+async function loadSong(file, { autoplay = false } = {}) {
+  const meta = SONGS.find((s) => s.file === file);
+  if (!meta) return;
+
+  lastShownIndex = -1;
+  loopLine = false;
+  $btnLoop.setAttribute('aria-pressed', 'false');
+  $wordInspector.hidden = true;
+  clearPlayerFallback();
+
+  $lyrics.innerHTML = '<li class="lyrics-placeholder">Loading lyrics…</li>';
+
+  try {
+    let parsed;
+    if (searchIndex[file] && searchIndex[file].segments) {
+      parsed = searchIndex[file];
+    } else {
+      const res = await fetch(`songs/${file}.md`, { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const text = await res.text();
+      parsed = parseSongMd(text);
+    }
+
+    const title = parsed.front?.title || meta.title;
+    const artist = parsed.front?.artist || meta.artist;
+    const videoId = parsed.front?.videoId || meta.id;
+    const duration = Number(parsed.front?.duration) || meta.duration;
+
+    currentSong = {
+      file,
+      id: videoId,
+      title,
+      artist,
+      duration,
+      tags: meta.tags,
+      segments: parsed.segments,
+      hasTimedLyrics: parsed.hasTimedLyrics,
+    };
+
+    document.title = `${title} — Pe̍h-ōe-jī Koa-sû`;
+    $songTitle.textContent = title;
+    $songMeta.innerHTML = '';
+    const artistEl = document.createElement('span');
+    artistEl.textContent = artist;
+    const durBadge = document.createElement('span');
+    durBadge.className = 'stage-meta-badge';
+    durBadge.textContent = formatDuration(duration);
+    const linesBadge = document.createElement('span');
+    linesBadge.className = 'stage-meta-badge';
+    linesBadge.textContent = `${parsed.segments.length} lines`;
+    $songMeta.append(artistEl, durBadge, linesBadge);
+    $mobileCurrentSong.textContent = title;
+    renderSongTags(meta.tags);
+
+    if (parsed.hasTimedLyrics) {
+      $lyricsStatus.textContent = `${parsed.segments.length} synced POJ lines — select any line to jump`;
+    } else {
+      $lyricsStatus.textContent = `${parsed.segments.length} POJ lines (reading order — exact timestamps pending)`;
+    }
+
+    $timeReadout.textContent = `0:00 / ${formatDuration(duration)}`;
+    renderLyrics(currentSong.segments);
+    renderLineWordsBar(0);
+    setControlsEnabled(true);
+
+    // Update active state in catalog without resetting active search/tag filter
+    let activeCatalogBtn = null;
+    $songList.querySelectorAll('.song-btn').forEach((btn) => {
+      if (btn.dataset.file === file) {
+        btn.setAttribute('aria-current', 'true');
+        activeCatalogBtn = btn;
+      } else {
+        btn.removeAttribute('aria-current');
+      }
+    });
+    if (activeCatalogBtn && !isMobileLayout()) {
+      const listRect = $songList.getBoundingClientRect();
+      const btnRect = activeCatalogBtn.getBoundingClientRect();
+      if (btnRect.top < listRect.top || btnRect.bottom > listRect.bottom) {
+        const target = $songList.scrollTop + (btnRect.top - listRect.top) - ($songList.clientHeight / 2) + (btnRect.height / 2);
+        $songList.scrollTo({ top: Math.max(0, target), behavior: 'auto' });
+      }
+    }
+
+    loadVideo(videoId, autoplay);
+    updateUrlState();
+    announce(`Loaded ${title}`);
+  } catch (err) {
+    console.error('Failed to load song:', err);
+    $lyrics.innerHTML = '<li class="lyrics-placeholder">Could not load this song file. Try reloading or choosing another song.</li>';
+  }
+}
+
+// ============================================================
+// Lyric Sync, Seeking & Line Looping
+// ============================================================
+function findActive(now) {
+  if (!currentSong || !currentSong.segments.length) return -1;
+  const segs = currentSong.segments;
+  if (!currentSong.hasTimedLyrics) return 0;
+  if (now < segs[0].start) return -1;
+
+  for (let i = 0; i < segs.length; i++) {
+    const seg = segs[i];
+    const end = seg.end !== null ? seg.end : Infinity;
+    if (now >= seg.start && now < end) return i;
+  }
+  return segs.length - 1;
+}
+
+function highlightActiveRow(index, shouldScroll = true) {
+  const rows = $lyrics.querySelectorAll('.lyric-row');
+  rows.forEach((el, i) => {
+    const active = i === index;
+    el.classList.toggle('active', active);
+    if (active) el.setAttribute('aria-current', 'location');
+    else el.removeAttribute('aria-current');
+  });
+
+  if (shouldScroll && index >= 0 && rows[index]) {
+    const allowScroll = window.PehoejiPrefs ? window.PehoejiPrefs.getAutoScroll() : true;
+    if (allowScroll) {
+      // Scroll ONLY inside the lyrics container so the outer page never jumps
+      const row = rows[index];
+      const containerTop = $lyrics.getBoundingClientRect().top;
+      const rowTop = row.getBoundingClientRect().top;
+      const targetScrollTop =
+        $lyrics.scrollTop + (rowTop - containerTop) - ($lyrics.clientHeight / 2) + (row.clientHeight / 2);
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      $lyrics.scrollTo({
+        top: Math.max(0, targetScrollTop),
+        behavior: reduced ? 'auto' : 'smooth',
+      });
+    }
+  }
+}
+
+function setActive(index, { scroll = true } = {}) {
+  if (index === lastShownIndex) return;
+  lastShownIndex = index;
+  highlightActiveRow(index, scroll);
+  if (index >= 0) renderLineWordsBar(index);
+}
+
+function seekToLine(index, playAfterSeek = false) {
+  if (!currentSong || !currentSong.segments.length) return;
+  const clamped = Math.max(0, Math.min(currentSong.segments.length - 1, index));
+  const seg = currentSong.segments[clamped];
+  setActive(clamped);
+
+  if (player && playerReady) {
+    try {
+      player.seekTo(seg.start, true);
+      if (playAfterSeek && player.getPlayerState() !== 1) {
+        player.playVideo();
+      }
+      $timeReadout.textContent = `${formatDuration(seg.start)} / ${formatDuration(currentSong.duration)}`;
+    } catch (_) {}
+  }
 }
 
 function startPoll() {
   stopPoll();
-  pollTimer = setInterval(() => {
+  pollTimer = window.setInterval(() => {
     if (!player || !playerReady || !currentSong) return;
     try {
-      const idx = findActive(player.getCurrentTime());
-      setActive(idx);
-    } catch (e) {}
-  }, 250);
-}
-function stopPoll() { if (pollTimer) { clearInterval(pollTimer); pollTimer = null; } }
+      const now = player.getCurrentTime();
+      const dur = player.getDuration() || currentSong.duration;
+      if (Number.isFinite(now)) {
+        $timeReadout.textContent = `${formatDuration(now)} / ${formatDuration(dur)}`;
 
-function seekTo(sec) {
-  if (player && playerReady) {
-    player.seekTo(sec, true);
-    setActive(findActive(sec));
+        // Line loop check
+        if (loopLine && lastShownIndex >= 0 && currentSong.hasTimedLyrics) {
+          const seg = currentSong.segments[lastShownIndex];
+          if (seg && seg.end !== null && seg.end > seg.start && now >= seg.end - 0.15) {
+            player.seekTo(seg.start, true);
+            return;
+          }
+        }
+
+        const isPlaying = player.getPlayerState && player.getPlayerState() === 1;
+        const idx = findActive(now);
+        setActive(idx, { scroll: isPlaying });
+      }
+    } catch (_) {}
+  }, 200);
+}
+
+function stopPoll() {
+  if (pollTimer) {
+    clearInterval(pollTimer);
+    pollTimer = null;
   }
 }
+
+// ============================================================
+// YouTube IFrame Player Integration
+// ============================================================
+function getEmbedOrigin() {
+  const { protocol, hostname, origin } = window.location;
+  if (protocol !== 'http:' && protocol !== 'https:') return undefined;
+  // Numeric loopback 127.0.0.1 triggers YouTube error 153 when passed as origin
+  if (/^\d+\.\d+\.\d+\.\d+$/.test(hostname)) return undefined;
+  return origin;
+}
+
+function loadVideo(videoId, autoplay) {
+  if (!videoId) return;
+  if (player && playerReady) {
+    try {
+      if (autoplay) player.loadVideoById(videoId);
+      else player.cueVideoById(videoId);
+      updatePlayPauseText();
+    } catch (e) {
+      console.error('YouTube loadVideo error:', e);
+    }
+    return;
+  }
+
+  pendingVideo = { id: videoId, autoplay };
+  if (ytApiReady && !player) {
+    initPlayer(videoId, autoplay);
+  }
+}
+
+function initPlayer(videoId, autoplay = false) {
+  if (!window.YT || !window.YT.Player) {
+    pendingVideo = { id: videoId, autoplay };
+    return;
+  }
+  const playerVars = {
+    autoplay: autoplay ? 1 : 0,
+    rel: 0,
+    playsinline: 1,
+  };
+  const embedOrigin = getEmbedOrigin();
+  if (embedOrigin) playerVars.origin = embedOrigin;
+
+  player = new window.YT.Player('player', {
+    width: '100%',
+    height: '100%',
+    videoId,
+    playerVars,
+    events: {
+      onReady: onPlayerReady,
+      onStateChange: onPlayerStateChange,
+      onError: (e) => {
+        console.warn('YouTube player error code:', e && e.data);
+        const vid = currentSong ? currentSong.id : videoId;
+        showPlayerFallback(vid, e && e.data);
+      },
+    },
+  });
+}
+
+function onPlayerReady() {
+  playerReady = true;
+  if (pendingVideo) {
+    const next = pendingVideo;
+    pendingVideo = null;
+    try {
+      const currentVid = player.getVideoData && player.getVideoData().video_id;
+      if (currentVid !== next.id) {
+        if (next.autoplay) player.loadVideoById(next.id);
+        else player.cueVideoById(next.id);
+      } else if (next.autoplay) {
+        player.playVideo();
+      }
+    } catch (_) {}
+  }
+  startPoll();
+  updatePlayPauseText();
+}
+
+function onPlayerStateChange(e) {
+  updatePlayPauseText();
+  if (e.data === 1) {
+    clearPlayerFallback();
+    startPoll();
+  } else if (e.data === 0 && currentSong && currentSong.segments.length) {
+    setActive(currentSong.segments.length - 1);
+  }
+}
+
+function updatePlayPauseText() {
+  if (!player || !playerReady) {
+    $btnPlayPause.textContent = 'Play';
+    return;
+  }
+  try {
+    const playing = player.getPlayerState() === 1;
+    $btnPlayPause.textContent = playing ? 'Pause' : 'Play';
+  } catch (_) {}
+}
+
+window.onYouTubeIframeAPIReady = function onYouTubeIframeAPIReady() {
+  ytApiReady = true;
+  const target = pendingVideo || (currentSong ? { id: currentSong.id, autoplay: false } : null);
+  if (target && !player) {
+    initPlayer(target.id, target.autoplay);
+  }
+};
+
+// ============================================================
+// Transport, Keyboard Shortcuts & Word Lookup Controls
+// ============================================================
 $btnPlayPause.addEventListener('click', () => {
   if (!player || !playerReady) return;
-  const st = player.getPlayerState();
-  if (st === 1) player.pauseVideo(); else player.playVideo();
+  try {
+    if (player.getPlayerState() === 1) player.pauseVideo();
+    else player.playVideo();
+  } catch (_) {}
 });
+
 $btnPrev.addEventListener('click', () => {
   if (!currentSong) return;
   const cur = lastShownIndex < 0 ? 0 : lastShownIndex;
-  seekTo(currentSong.segments[Math.max(0, cur - 1)].start);
+  seekToLine(Math.max(0, cur - 1), false);
 });
-$btnNext.addEventListener('click', () => {
+
+$btnReplay.addEventListener('click', () => {
   if (!currentSong) return;
   const cur = lastShownIndex < 0 ? 0 : lastShownIndex;
-  seekTo(currentSong.segments[Math.min(currentSong.segments.length - 1, cur + 1)].start);
+  seekToLine(cur, true);
 });
-$btnReload.addEventListener('click', () => { if (currentSong) loadSong(currentSong.file); });
 
-function onYouTubeIframeAPIReady() {
-  initPlayer(currentSong ? (currentSong.videoId || SONGS[0].id) : SONGS[0].id);
-}
-function initPlayer(videoId) {
-  player = new YT.Player('player', {
-    width: '100%', height: '100%', videoId,
-    playerVars: { autoplay: 0, modestbranding: 1, rel: 0, playsinline: 1, origin: window.location.origin },
-    events: { onReady: onPlayerReady, onStateChange: onPlayerStateChange, onError: (e) => console.error('YouTube error', e) },
+$btnNext.addEventListener('click', () => {
+  if (!currentSong) return;
+  const cur = lastShownIndex < 0 ? -1 : lastShownIndex;
+  seekToLine(Math.min(currentSong.segments.length - 1, cur + 1), false);
+});
+
+$btnLoop.addEventListener('click', () => {
+  loopLine = !loopLine;
+  $btnLoop.setAttribute('aria-pressed', String(loopLine));
+  announce(loopLine ? 'Line loop enabled' : 'Line loop disabled');
+});
+
+$btnReload.addEventListener('click', () => {
+  if (currentSong) loadSong(currentSong.file, { autoplay: false });
+});
+
+$btnToggleHanji.addEventListener('click', () => {
+  if (!window.PehoejiPrefs) return;
+  const next = !window.PehoejiPrefs.getShowHanji();
+  window.PehoejiPrefs.setShowHanji(next);
+  announce(next ? 'Hanji gloss shown' : 'Hanji gloss hidden');
+});
+
+// Double-click or Alt-click on any lyric line inspects the clicked POJ word
+$lyrics.addEventListener('dblclick', (e) => {
+  const row = e.target.closest('.lyric-row');
+  if (!row) return;
+  const sel = window.getSelection && window.getSelection().toString().trim();
+  if (sel) {
+    const cleaned = sel.replace(STRIP_RE, '');
+    if (cleaned) openWordInspector(cleaned);
+  }
+});
+
+// Global keyboard shortcuts (never hijack inputs, textareas, or open dialogs)
+document.addEventListener('keydown', (e) => {
+  const tag = (e.target && e.target.tagName) || '';
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target.isContentEditable) {
+    return;
+  }
+  if (document.querySelector('dialog[open]')) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+  if (e.key === '/') {
+    e.preventDefault();
+    $songSearch.focus();
+    $songSearch.select();
+  } else if (e.key === ' ' && tag !== 'BUTTON' && tag !== 'A') {
+    e.preventDefault();
+    $btnPlayPause.click();
+  } else if (e.key === 'ArrowLeft' || e.key === '[') {
+    e.preventDefault();
+    $btnPrev.click();
+  } else if (e.key === 'ArrowRight' || e.key === ']') {
+    e.preventDefault();
+    $btnNext.click();
+  } else if (e.key === 'r' || e.key === 'R') {
+    e.preventDefault();
+    $btnReplay.click();
+  } else if (e.key === 'l' || e.key === 'L') {
+    e.preventDefault();
+    $btnLoop.click();
+  } else if (e.key === 'h' || e.key === 'H') {
+    e.preventDefault();
+    $btnToggleHanji.click();
+  }
+});
+
+// Search input with IME-safe Enter handling
+let searchDebounce = null;
+$songSearch.addEventListener('input', (e) => {
+  activeQuery = e.target.value;
+  $btnClearSearch.hidden = !activeQuery;
+  clearTimeout(searchDebounce);
+  searchDebounce = setTimeout(() => {
+    applyFilters(true);
+    updateUrlState();
+  }, 120);
+});
+
+$songSearch.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    // IME-safe check (standard isComposing + Safari keyCode 229 fallback)
+    if (e.isComposing || e.keyCode === 229) return;
+    clearTimeout(searchDebounce);
+    const results = applyFilters(true);
+    updateUrlState();
+    if (results.length > 0) {
+      loadSong(results[0].song.file, { autoplay: false });
+      collapseMobileCatalog();
+    }
+  } else if (e.key === 'Escape' && activeQuery) {
+    e.preventDefault();
+    activeQuery = '';
+    $songSearch.value = '';
+    applyFilters(true);
+    updateUrlState();
+  }
+});
+
+$btnClearSearch.addEventListener('click', () => {
+  activeQuery = '';
+  $songSearch.value = '';
+  applyFilters(true);
+  updateUrlState();
+  $songSearch.focus();
+});
+
+$btnResetFilters.addEventListener('click', resetFilters);
+
+// ============================================================
+// Initialization: Index Songs + Corpus Vocabulary + Initial Song
+// ============================================================
+async function buildSearchIndex() {
+  const fetches = SONGS.map(async (s) => {
+    try {
+      const res = await fetch(`songs/${s.file}.md`, { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const text = await res.text();
+      const parsed = parseSongMd(text);
+      const title = parsed.front.title || s.title;
+      const artist = parsed.front.artist || s.artist;
+      searchIndex[s.file] = {
+        ...parsed,
+        titleNorm: normalize(title),
+        artistNorm: normalize(artist),
+        tagsNorm: normalize(s.tags.join(' ')),
+        pojNorm: normalize(parsed.pojText),
+        pojLoose: normalizeLoose(parsed.pojText),
+        hanjiNorm: normalize(parsed.hanjiText),
+      };
+    } catch (_) {
+      searchIndex[s.file] = {
+        front: {},
+        segments: [],
+        pojText: '',
+        hanjiText: '',
+        tokens: [],
+        normTokens: [],
+        hasTimedLyrics: false,
+        titleNorm: normalize(s.title),
+        artistNorm: normalize(s.artist),
+        tagsNorm: normalize(s.tags.join(' ')),
+        pojNorm: '',
+        pojLoose: '',
+        hanjiNorm: '',
+      };
+    }
   });
-}
-function onPlayerReady() {
-  playerReady = true;
-  $controls.setAttribute('aria-hidden', 'false');
-  if (currentSong) setActive(findActive(player.getCurrentTime()));
-  startPoll(); updatePlayPauseText();
-}
-function onPlayerStateChange(e) {
-  updatePlayPauseText();
-  if (e.data === 1) startPoll();
-  else if (e.data === 0) setActive(segments.length - 1);
-}
-function updatePlayPauseText() {
-  if (!player) return;
-  try { $btnPlayPause.textContent = (player.getPlayerState() === 1) ? '⏸ Pause' : '▶ Play'; } catch (e) {}
+  await Promise.all(fetches);
 }
 
-buildSearchIndex().then(setupSearch);
+async function loadCorpusVocabulary() {
+  try {
+    const res = await fetch('data/words.json', { cache: 'no-cache' });
+    if (!res.ok) return;
+    const data = await res.json();
+    (data.words || []).forEach((w) => {
+      corpusWords.set(w.word.toLowerCase().normalize('NFC'), w);
+    });
+  } catch (_) {}
+}
 
-const tag = document.createElement('script');
-tag.src = 'https://www.youtube.com/iframe_api';
-const first = document.getElementsByTagName('script')[0];
-first.parentNode.insertBefore(tag, first);
-window.onYouTubeIframeAPIReady = onYouTubeIframeAPIReady;
+async function boot() {
+  const params = new URLSearchParams(window.location.search);
+  const initialQ = params.get('q') || '';
+  const initialTag = params.get('tag') || '';
+  const initialSong = params.get('song') || '';
+
+  if (initialQ) {
+    activeQuery = initialQ;
+    $songSearch.value = initialQ;
+    $btnClearSearch.hidden = false;
+  }
+  if (initialTag) {
+    activeTag = initialTag;
+  }
+
+  renderTagBar();
+  // Render initial catalog immediately while markdown files index in parallel
+  renderCatalog(SONGS.map((song, i) => ({ song, score: SONGS.length - i, matchLine: null })));
+
+  await Promise.all([buildSearchIndex(), loadCorpusVocabulary()]);
+
+  const results = applyFilters(false);
+
+  // Pick initial song: explicit ?song=, or top matching search result, or featured song #1
+  let targetSlug = null;
+  if (initialSong && SONGS.some((s) => s.file === initialSong)) {
+    targetSlug = initialSong;
+  } else if (results.length > 0) {
+    targetSlug = results[0].song.file;
+  } else {
+    targetSlug = SONGS[0].file;
+  }
+
+  await loadSong(targetSlug, { autoplay: false });
+
+  // If arriving from Word Wall with ?q=<word>, open the word inspector if it's a corpus word
+  if (initialQ && corpusWords.has(initialQ.toLowerCase().normalize('NFC'))) {
+    openWordInspector(initialQ);
+  }
+
+  // On mobile, collapse the catalog once a song is auto-loaded so player & lyrics are front-and-center
+  if (isMobileLayout()) {
+    setMobileCatalogOpen(false);
+  }
+
+  // Load YouTube IFrame API asynchronously
+  const ytScript = document.createElement('script');
+  ytScript.src = 'https://www.youtube.com/iframe_api';
+  ytScript.async = true;
+  document.head.appendChild(ytScript);
+}
+
+boot();

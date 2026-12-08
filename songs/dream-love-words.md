@@ -26,17 +26,17 @@ The line stays on screen until the next tag appears (or the song ends).
 5. Commit and push; the site will highlight the line whose time range contains "now".
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
-[0:00] Bāng-tiong ê chêng-ōe, a--sī chin iah sī ké | Bāng-tiong ê tsîng-uē, a--sī tsin iah sī ké
-[0:08] m̄-koán hong-hō͘ chóaⁿ-iūⁿ tī chhoe, gún iû-goân m̄-kam chheng-chhéⁿ | m̄-kuán hong-hōo tsuánn-iūnn tī tshue, gún iû-guân m̄-kam tshing-tshénn
-[0:10] Bāng-tiong teng-lêng ê ōe, sui-jiân chí-ū kúi kù ōe | Bāng-tiong ting-lîng ê uē, sui-jiân tsí-ū kuí kù uē
-[0:15] Hō͘ góa un-loán chāi sim-té, chin-siūⁿ beh lâi iōng-sim kau-pôe | Hōo guá un-luán tsāi sim-té, tsin-siūnn beh lâi iōng-sim kau-puê
-[0:20] Bāng-tiong ê chêng-ōe, a--sī chin m̄-sī ké | Bāng-tiong ê tsîng-uē, a--sī tsin m̄-sī ké
-[0:25] Sui-jiân bāng-kéng hiah-ní té, ài lí éng-oán bōe hoán-hóe | Sui-jiân bāng-kíng hiah-ní té, ài lí íng-uán buē huán-hué
-[0:30] Bāng-tiong teng-lêng ê ōe, san-bêng-hái-sè chi̍t-kù-ōe | Bāng-tiong ting-lîng ê uē, san-bîng-hái-sè tsi̍t-kù-uē
-[0:35] Bāng lí kín-kì chāi sim-té, góa ē iōng chin-sim lâi kau-pôe | Bāng lí kín-kì tsāi sim-té, guá ē iōng tsin-sim lâi kau-puê
-[0:40] Kám-siā lí tùi góa chiah thán-pe̍h, hō͘ góa ū tiông-sin chhut-hoat ê ki-hōe | Kám-siā lí tuì guá tsiah thán-pe̍h, hōo guá ū tiông-sin tshut-huat ê ki-huē
-[0:45] Chho͘-loân ê chu-bī iá chhì-kòe, tio̍h hō͘ kám-chêng lâi léng-chēng thiat-té | Tshoo-luân ê tsu-bī iá tshì-kuè, tio̍h hōo kám-tsîng lâi líng-tsīng thiat-té
-[0:50] Chí-iau lán siōng-ài kòe-têng bí-lē | Tsí-iau lán siōng-ài kuè-tîng bí-lē
-[0:55] Tō sûi iân-hūn an-pâi chi̍t-chhè | Tō suî iân-hūn an-pâi tsi̍t-tshè
-[1:00] Kám-siā thiⁿ ê sêng-choân thé-hōe, hō͘-lán ū chi̍t-pái | Kám-siā thinn ê sîng-tsuân thé-huē, hōo-lán ū tsi̍t-pái
-[1:05] Siong-ài ê ki-hōe | Siong-ài ê ki-huē
+[0:00] Bāng-tiong ê chêng-ōe, a--sī chin iah sī ké | 夢中的情話 啊~是真抑是假
+[0:08] m̄-koán hong-hō͘ chóaⁿ-iūⁿ tī chhoe, gún iû-goân m̄-kam chheng-chhéⁿ | 毋管風雨怎樣佇吹 阮猶原毋甘清醒
+[0:10] Bāng-tiong teng-lêng ê ōe, sui-jiân chí-ū kúi kù ōe | 夢中叮嚀的話 雖然只有幾句話
+[0:15] Hō͘ góa un-loán chāi sim-té, chin-siūⁿ beh lâi iōng-sim kau-pôe | 予我溫暖在心底 真想要來用心交陪
+[0:20] Bāng-tiong ê chêng-ōe, a--sī chin m̄-sī ké | 夢中的情話 啊~是真毋是假
+[0:25] Sui-jiân bāng-kéng hiah-ní té, ài lí éng-oán bōe hoán-hóe | 雖然夢境遐爾短 愛你永遠袂反悔
+[0:30] Bāng-tiong teng-lêng ê ōe, san-bêng-hái-sè chi̍t-kù-ōe | 夢中叮嚀的話 山盟海誓一句話
+[0:35] Bāng lí kín-kì chāi sim-té, góa ē iōng chin-sim lâi kau-pôe | 望你謹記在心底 我會用真心來交陪
+[0:40] Kám-siā lí tùi góa chiah thán-pe̍h, hō͘ góa ū tiông-sin chhut-hoat ê ki-hōe | 感謝你對我遮坦白 予我有重新出發的機會
+[0:45] Chho͘-loân ê chu-bī iá chhì-kòe, tio̍h hō͘ kám-chêng lâi léng-chēng thiat-té | 初戀的滋味也試過 著予感情來冷靜澈底
+[0:50] Chí-iau lán siōng-ài kòe-têng bí-lē | 只要咱相愛過程美麗
+[0:55] Tō sûi iân-hūn an-pâi chi̍t-chhè | 就隨緣份安排一切
+[1:00] Kám-siā thiⁿ ê sêng-choân thé-hōe, hō͘-lán ū chi̍t-pái | 感謝天的成全體會 予咱有一擺
+[1:05] Siong-ài ê ki-hōe | 相愛的機會

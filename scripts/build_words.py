@@ -22,30 +22,21 @@ Output: data/words.json
   }
 """
 
-import json, os, re, string
-from collections import Counter
+import json, os, re, string, unicodedata
+from collections import Counter, defaultdict
 
-REPO = "/Volumes/AI4TB/githubs/PehoejiKesi/PehoejiKoasu"
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SONG_DIR = os.path.join(REPO, "songs")
 OUT = os.path.join(REPO, "data", "words.json")
 
 # Characters to strip from the start/end of a token.
-STRIP = string.punctuation + "“”‘’「」『』（）—–…"
+STRIP = string.punctuation + "“”‘’「」『』（）—–…~"
 
-DIACRITIC_MAP = {
-    'ā':'a','ē':'e','ī':'i','ō':'o','ū':'u',
-    'á':'a','é':'e','í':'i','ó':'o','ú':'u',
-    'à':'a','è':'e','ì':'i','ò':'o','ù':'u',
-    'â':'a','ê':'e','î':'i','ô':'o','û':'u',
-    'ǖ':'u','ǘ':'u','ǚ':'u','ǜ':'u','ṵ':'u','ṳ':'u',
-    'o͘':'o','ⁿ':'n',
-}
 def normalize(word):
-    w = word.lower()
-    out = []
-    for ch in w:
-        out.append(DIACRITIC_MAP.get(ch, ch))
-    return "".join(out)
+    """Strip POJ tone marks, U+0358 dot-right, and map ⁿ -> n for diacritic-free search."""
+    nfd = unicodedata.normalize("NFD", word.lower())
+    stripped = "".join(ch for ch in nfd if unicodedata.category(ch) != "Mn")
+    return stripped.replace("ⁿ", "n").replace("ᴺ", "n")
 
 def parse_poj_lines(text):
     """Return list of POJ text strings (one per [M:SS] line), stripping hanji gloss."""
@@ -79,15 +70,17 @@ def segment(text):
         # skip pure digits/time remnants
         if re.fullmatch(r"[\d:\[\]]+", tok):
             continue
-        tokens.append(tok)
+        tokens.append(unicodedata.normalize("NFC", tok.lower()))
     return tokens
 
 def main():
     counter = Counter()
+    word_songs = defaultdict(set)
     song_count = 0
     for fname in sorted(os.listdir(SONG_DIR)):
         if not fname.endswith(".md"):
             continue
+        slug = fname[:-3]
         path = os.path.join(SONG_DIR, fname)
         with open(path, encoding="utf-8") as f:
             text = f.read()
@@ -95,10 +88,17 @@ def main():
         for line in lines:
             for tok in segment(line):
                 counter[tok] += 1
+                word_songs[tok].add(slug)
         song_count += 1
 
     words = [
-        {"word": w, "count": c, "norm": normalize(w)}
+        {
+            "word": w,
+            "count": c,
+            "songCount": len(word_songs[w]),
+            "songs": sorted(word_songs[w]),
+            "norm": normalize(w),
+        }
         for w, c in counter.items()
     ]
     words.sort(key=lambda d: (-d["count"], d["word"]))
@@ -116,7 +116,7 @@ def main():
     print(f"total tokens: {data['totalTokens']}, unique words: {data['uniqueWords']}")
     print("top 20:")
     for w in words[:20]:
-        print(f"  {w['count']:>4}  {w['word']}  (norm={w['norm']})")
+        print(f"  {w['count']:>4} ({w['songCount']:>2} songs)  {w['word']}  (norm={w['norm']})")
     print(f"wrote {OUT}")
 
 if __name__ == "__main__":

@@ -1,4396 +1,8079 @@
 {
   "songs": 21,
   "totalTokens": 2727,
-  "uniqueWords": 878,
+  "uniqueWords": 812,
   "words": [
     {
       "word": "ê",
       "count": 172,
+      "songCount": 20,
+      "songs": [
+        "chia-moe-nan-a",
+        "come-back-to-me",
+        "dream-love-words",
+        "express-love-letter",
+        "grandmas-words",
+        "ke-au",
+        "love-hurts",
+        "no-reason-to-love",
+        "nothing-can-stop",
+        "please-take-care",
+        "rift",
+        "rootless-sunflower",
+        "ruthless",
+        "song-of-life",
+        "sound-of-rainfall",
+        "tearful-cha-cha",
+        "waves-wandering",
+        "wu-mian",
+        "wu-zi-de-qing-pi",
+        "you-chou"
+      ],
       "norm": "e"
     },
     {
       "word": "lí",
-      "count": 122,
+      "count": 123,
+      "songCount": 17,
+      "songs": [
+        "come-back-to-me",
+        "dream-love-words",
+        "express-love-letter",
+        "grandmas-words",
+        "ke-au",
+        "little-umbrella",
+        "love-hurts",
+        "no-reason-to-love",
+        "please-take-care",
+        "rift",
+        "ruthless",
+        "song-of-life",
+        "sound-of-rainfall",
+        "tearful-cha-cha",
+        "waves-wandering",
+        "wu-mian",
+        "you-chou"
+      ],
       "norm": "li"
     },
     {
       "word": "góa",
-      "count": 84,
+      "count": 99,
+      "songCount": 20,
+      "songs": [
+        "chia-moe-nan-a",
+        "dream-love-words",
+        "express-love-letter",
+        "grandmas-words",
+        "ke-au",
+        "little-umbrella",
+        "love-hurts",
+        "no-reason-to-love",
+        "nothing-can-stop",
+        "please-take-care",
+        "rift",
+        "rootless-sunflower",
+        "ruthless",
+        "song-of-life",
+        "sound-of-rainfall",
+        "tearful-cha-cha",
+        "waves-wandering",
+        "wu-mian",
+        "wu-zi-de-qing-pi",
+        "you-chou"
+      ],
       "norm": "goa"
     },
     {
       "word": "bô",
       "count": 43,
+      "songCount": 17,
+      "songs": [
+        "chia-moe-nan-a",
+        "come-back-to-me",
+        "express-love-letter",
+        "grandmas-words",
+        "ke-au",
+        "love-hurts",
+        "no-reason-to-love",
+        "nothing-can-stop",
+        "rift",
+        "rootless-sunflower",
+        "ruthless",
+        "song-of-life",
+        "sound-of-rainfall",
+        "tearful-cha-cha",
+        "waves-wandering",
+        "wu-mian",
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "bo"
     },
     {
       "word": "gún",
       "count": 42,
+      "songCount": 10,
+      "songs": [
+        "chia-moe-nan-a",
+        "come-back-to-me",
+        "dream-love-words",
+        "grandmas-words",
+        "love-hurts",
+        "please-take-care",
+        "sound-of-rainfall",
+        "tearful-cha-cha",
+        "wu-mian",
+        "you-chou"
+      ],
       "norm": "gun"
     },
     {
       "word": "sī",
       "count": 39,
+      "songCount": 18,
+      "songs": [
+        "chia-moe-nan-a",
+        "come-back-to-me",
+        "dream-love-words",
+        "grandmas-words",
+        "ke-au",
+        "no-reason-to-love",
+        "nothing-can-stop",
+        "please-take-care",
+        "rift",
+        "rootless-sunflower",
+        "ruthless",
+        "song-of-life",
+        "sound-of-rainfall",
+        "tearful-cha-cha",
+        "waves-wandering",
+        "wu-mian",
+        "wu-zi-de-qing-pi",
+        "you-chou"
+      ],
       "norm": "si"
     },
     {
       "word": "ū",
-      "count": 36,
+      "count": 38,
+      "songCount": 15,
+      "songs": [
+        "chia-moe-nan-a",
+        "come-back-to-me",
+        "dream-love-words",
+        "grandmas-words",
+        "ke-au",
+        "no-reason-to-love",
+        "please-take-care",
+        "rootless-sunflower",
+        "ruthless",
+        "song-of-life",
+        "sound-of-rainfall",
+        "tearful-cha-cha",
+        "waves-wandering",
+        "wu-mian",
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "u"
     },
     {
       "word": "tio̍h",
       "count": 35,
-      "norm": "tio̍h"
+      "songCount": 14,
+      "songs": [
+        "chia-moe-nan-a",
+        "dream-love-words",
+        "express-love-letter",
+        "little-umbrella",
+        "love-hurts",
+        "no-reason-to-love",
+        "please-take-care",
+        "ruthless",
+        "song-of-life",
+        "tearful-cha-cha",
+        "waves-wandering",
+        "wu-mian",
+        "wu-zi-de-qing-pi",
+        "you-chou"
+      ],
+      "norm": "tioh"
     },
     {
       "word": "ài",
-      "count": 34,
+      "count": 35,
+      "songCount": 13,
+      "songs": [
+        "chia-moe-nan-a",
+        "come-back-to-me",
+        "dream-love-words",
+        "love-hurts",
+        "no-reason-to-love",
+        "nothing-can-stop",
+        "please-take-care",
+        "ruthless",
+        "song-of-life",
+        "tearful-cha-cha",
+        "wu-mian",
+        "wu-zi-de-qing-pi",
+        "you-chou"
+      ],
       "norm": "ai"
     },
     {
       "word": "lâi",
       "count": 32,
+      "songCount": 15,
+      "songs": [
+        "come-back-to-me",
+        "dream-love-words",
+        "express-love-letter",
+        "grandmas-words",
+        "little-umbrella",
+        "love-hurts",
+        "please-take-care",
+        "rootless-sunflower",
+        "ruthless",
+        "song-of-life",
+        "sound-of-rainfall",
+        "waves-wandering",
+        "wu-mian",
+        "wu-zi-de-qing-pi",
+        "you-chou"
+      ],
       "norm": "lai"
     },
     {
       "word": "lâng",
       "count": 31,
+      "songCount": 16,
+      "songs": [
+        "chia-moe-nan-a",
+        "come-back-to-me",
+        "grandmas-words",
+        "ke-au",
+        "little-umbrella",
+        "no-reason-to-love",
+        "please-take-care",
+        "rift",
+        "rootless-sunflower",
+        "ruthless",
+        "song-of-life",
+        "sound-of-rainfall",
+        "tearful-cha-cha",
+        "waves-wandering",
+        "wu-mian",
+        "you-chou"
+      ],
       "norm": "lang"
+    },
+    {
+      "word": "hō͘",
+      "count": 26,
+      "songCount": 13,
+      "songs": [
+        "chia-moe-nan-a",
+        "dream-love-words",
+        "express-love-letter",
+        "grandmas-words",
+        "ke-au",
+        "little-umbrella",
+        "please-take-care",
+        "rift",
+        "ruthless",
+        "sound-of-rainfall",
+        "tearful-cha-cha",
+        "wu-zi-de-qing-pi",
+        "you-chou"
+      ],
+      "norm": "ho"
+    },
+    {
+      "word": "bōe",
+      "count": 25,
+      "songCount": 13,
+      "songs": [
+        "chia-moe-nan-a",
+        "dream-love-words",
+        "express-love-letter",
+        "love-hurts",
+        "no-reason-to-love",
+        "please-take-care",
+        "rift",
+        "ruthless",
+        "song-of-life",
+        "sound-of-rainfall",
+        "tearful-cha-cha",
+        "waves-wandering",
+        "you-chou"
+      ],
+      "norm": "boe"
     },
     {
       "word": "tī",
       "count": 25,
+      "songCount": 10,
+      "songs": [
+        "dream-love-words",
+        "grandmas-words",
+        "ke-au",
+        "nothing-can-stop",
+        "rift",
+        "rootless-sunflower",
+        "sound-of-rainfall",
+        "waves-wandering",
+        "wu-mian",
+        "you-chou"
+      ],
       "norm": "ti"
     },
     {
-      "word": "hō͘",
-      "count": 24,
-      "norm": "ho͘"
-    },
-    {
-      "word": "bōe",
-      "count": 23,
-      "norm": "boe"
-    },
-    {
       "word": "chi̍t",
-      "count": 23,
-      "norm": "chi̍t"
+      "count": 24,
+      "songCount": 9,
+      "songs": [
+        "chia-moe-nan-a",
+        "come-back-to-me",
+        "little-umbrella",
+        "ruthless",
+        "song-of-life",
+        "tearful-cha-cha",
+        "waves-wandering",
+        "wu-mian",
+        "wu-zi-de-qing-pi"
+      ],
+      "norm": "chit"
     },
     {
       "word": "i",
       "count": 22,
+      "songCount": 4,
+      "songs": [
+        "chia-moe-nan-a",
+        "grandmas-words",
+        "rootless-sunflower",
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "i"
     },
     {
       "word": "kóng",
       "count": 22,
+      "songCount": 13,
+      "songs": [
+        "chia-moe-nan-a",
+        "come-back-to-me",
+        "express-love-letter",
+        "grandmas-words",
+        "ke-au",
+        "love-hurts",
+        "no-reason-to-love",
+        "rift",
+        "sound-of-rainfall",
+        "waves-wandering",
+        "wu-mian",
+        "wu-zi-de-qing-pi",
+        "you-chou"
+      ],
       "norm": "kong"
+    },
+    {
+      "word": "lóng",
+      "count": 22,
+      "songCount": 9,
+      "songs": [
+        "chia-moe-nan-a",
+        "grandmas-words",
+        "love-hurts",
+        "rift",
+        "ruthless",
+        "song-of-life",
+        "sound-of-rainfall",
+        "waves-wandering",
+        "wu-mian"
+      ],
+      "norm": "long"
     },
     {
       "word": "ē",
       "count": 22,
+      "songCount": 10,
+      "songs": [
+        "chia-moe-nan-a",
+        "dream-love-words",
+        "express-love-letter",
+        "grandmas-words",
+        "ke-au",
+        "love-hurts",
+        "ruthless",
+        "waves-wandering",
+        "wu-mian",
+        "you-chou"
+      ],
       "norm": "e"
     },
     {
       "word": "ūi",
       "count": 22,
+      "songCount": 10,
+      "songs": [
+        "chia-moe-nan-a",
+        "ke-au",
+        "no-reason-to-love",
+        "ruthless",
+        "song-of-life",
+        "sound-of-rainfall",
+        "waves-wandering",
+        "wu-mian",
+        "wu-zi-de-qing-pi",
+        "you-chou"
+      ],
       "norm": "ui"
-    },
-    {
-      "word": "lóng",
-      "count": 21,
-      "norm": "long"
     },
     {
       "word": "m̄",
       "count": 21,
-      "norm": "m̄"
-    },
-    {
-      "word": "kah",
-      "count": 19,
-      "norm": "kah"
+      "songCount": 10,
+      "songs": [
+        "chia-moe-nan-a",
+        "grandmas-words",
+        "love-hurts",
+        "nothing-can-stop",
+        "rift",
+        "song-of-life",
+        "sound-of-rainfall",
+        "wu-mian",
+        "wu-zi-de-qing-pi",
+        "you-chou"
+      ],
+      "norm": "m"
     },
     {
       "word": "beh",
-      "count": 18,
+      "count": 19,
+      "songCount": 9,
+      "songs": [
+        "dream-love-words",
+        "express-love-letter",
+        "love-hurts",
+        "rootless-sunflower",
+        "sound-of-rainfall",
+        "tearful-cha-cha",
+        "waves-wandering",
+        "wu-mian",
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "beh"
     },
     {
       "word": "chiah",
-      "count": 18,
+      "count": 19,
+      "songCount": 12,
+      "songs": [
+        "chia-moe-nan-a",
+        "dream-love-words",
+        "express-love-letter",
+        "grandmas-words",
+        "ke-au",
+        "love-hurts",
+        "no-reason-to-love",
+        "nothing-can-stop",
+        "rootless-sunflower",
+        "song-of-life",
+        "tearful-cha-cha",
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "chiah"
+    },
+    {
+      "word": "kah",
+      "count": 19,
+      "songCount": 12,
+      "songs": [
+        "chia-moe-nan-a",
+        "grandmas-words",
+        "ke-au",
+        "little-umbrella",
+        "love-hurts",
+        "no-reason-to-love",
+        "nothing-can-stop",
+        "rift",
+        "song-of-life",
+        "sound-of-rainfall",
+        "tearful-cha-cha",
+        "waves-wandering"
+      ],
+      "norm": "kah"
     },
     {
       "word": "teh",
       "count": 18,
+      "songCount": 10,
+      "songs": [
+        "chia-moe-nan-a",
+        "come-back-to-me",
+        "express-love-letter",
+        "grandmas-words",
+        "please-take-care",
+        "rift",
+        "song-of-life",
+        "sound-of-rainfall",
+        "wu-mian",
+        "you-chou"
+      ],
       "norm": "teh"
     },
     {
       "word": "sim",
       "count": 17,
+      "songCount": 10,
+      "songs": [
+        "chia-moe-nan-a",
+        "come-back-to-me",
+        "love-hurts",
+        "please-take-care",
+        "rift",
+        "rootless-sunflower",
+        "ruthless",
+        "song-of-life",
+        "wu-zi-de-qing-pi",
+        "you-chou"
+      ],
       "norm": "sim"
     },
     {
       "word": "thiàⁿ",
       "count": 17,
+      "songCount": 8,
+      "songs": [
+        "grandmas-words",
+        "love-hurts",
+        "no-reason-to-love",
+        "nothing-can-stop",
+        "rift",
+        "ruthless",
+        "song-of-life",
+        "sound-of-rainfall"
+      ],
       "norm": "thian"
     },
     {
       "word": "lán",
-      "count": 15,
+      "count": 16,
+      "songCount": 9,
+      "songs": [
+        "dream-love-words",
+        "ke-au",
+        "little-umbrella",
+        "nothing-can-stop",
+        "please-take-care",
+        "rift",
+        "song-of-life",
+        "waves-wandering",
+        "wu-mian"
+      ],
       "norm": "lan"
     },
     {
       "word": "a-má",
       "count": 14,
+      "songCount": 2,
+      "songs": [
+        "grandmas-words",
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "a-ma"
+    },
+    {
+      "word": "chhin-chhiūⁿ",
+      "count": 14,
+      "songCount": 10,
+      "songs": [
+        "chia-moe-nan-a",
+        "come-back-to-me",
+        "express-love-letter",
+        "love-hurts",
+        "please-take-care",
+        "rift",
+        "rootless-sunflower",
+        "song-of-life",
+        "wu-mian",
+        "you-chou"
+      ],
+      "norm": "chhin-chhiun"
     },
     {
       "word": "khì",
       "count": 14,
+      "songCount": 5,
+      "songs": [
+        "no-reason-to-love",
+        "rootless-sunflower",
+        "song-of-life",
+        "wu-mian",
+        "you-chou"
+      ],
       "norm": "khi"
     },
     {
       "word": "tùi",
-      "count": 13,
+      "count": 14,
+      "songCount": 10,
+      "songs": [
+        "chia-moe-nan-a",
+        "come-back-to-me",
+        "dream-love-words",
+        "express-love-letter",
+        "grandmas-words",
+        "ke-au",
+        "love-hurts",
+        "please-take-care",
+        "ruthless",
+        "wu-mian"
+      ],
       "norm": "tui"
     },
     {
       "word": "éng-oán",
-      "count": 13,
+      "count": 14,
+      "songCount": 8,
+      "songs": [
+        "dream-love-words",
+        "grandmas-words",
+        "rootless-sunflower",
+        "ruthless",
+        "song-of-life",
+        "sound-of-rainfall",
+        "wu-mian",
+        "you-chou"
+      ],
       "norm": "eng-oan"
+    },
+    {
+      "word": "chai",
+      "count": 12,
+      "songCount": 7,
+      "songs": [
+        "come-back-to-me",
+        "ke-au",
+        "no-reason-to-love",
+        "nothing-can-stop",
+        "please-take-care",
+        "song-of-life",
+        "wu-mian"
+      ],
+      "norm": "chai"
     },
     {
       "word": "koh",
       "count": 12,
+      "songCount": 6,
+      "songs": [
+        "grandmas-words",
+        "rootless-sunflower",
+        "ruthless",
+        "waves-wandering",
+        "wu-mian",
+        "you-chou"
+      ],
       "norm": "koh"
     },
     {
-      "word": "chai",
-      "count": 11,
-      "norm": "chai"
+      "word": "kám",
+      "count": 12,
+      "songCount": 6,
+      "songs": [
+        "grandmas-words",
+        "love-hurts",
+        "please-take-care",
+        "tearful-cha-cha",
+        "waves-wandering",
+        "wu-mian"
+      ],
+      "norm": "kam"
     },
     {
       "word": "chai-iáⁿ",
       "count": 11,
+      "songCount": 8,
+      "songs": [
+        "grandmas-words",
+        "love-hurts",
+        "nothing-can-stop",
+        "song-of-life",
+        "sound-of-rainfall",
+        "tearful-cha-cha",
+        "waves-wandering",
+        "wu-mian"
+      ],
       "norm": "chai-ian"
     },
     {
-      "word": "guá",
+      "word": "ko͘-toaⁿ",
       "count": 11,
-      "norm": "gua"
-    },
-    {
-      "word": "kám",
-      "count": 11,
-      "norm": "kam"
+      "songCount": 9,
+      "songs": [
+        "come-back-to-me",
+        "nothing-can-stop",
+        "please-take-care",
+        "rift",
+        "ruthless",
+        "song-of-life",
+        "sound-of-rainfall",
+        "tearful-cha-cha",
+        "wu-zi-de-qing-pi"
+      ],
+      "norm": "ko-toan"
     },
     {
       "word": "nā",
       "count": 11,
+      "songCount": 5,
+      "songs": [
+        "come-back-to-me",
+        "ke-au",
+        "please-take-care",
+        "sound-of-rainfall",
+        "you-chou"
+      ],
       "norm": "na"
     },
     {
-      "word": "chhin-chhiūⁿ",
-      "count": 10,
-      "norm": "chhin-chhiun"
+      "word": "í-keng",
+      "count": 11,
+      "songCount": 7,
+      "songs": [
+        "ke-au",
+        "love-hurts",
+        "no-reason-to-love",
+        "nothing-can-stop",
+        "rootless-sunflower",
+        "sound-of-rainfall",
+        "waves-wandering"
+      ],
+      "norm": "i-keng"
     },
     {
-      "word": "ko͘-toaⁿ",
+      "word": "kòe",
       "count": 10,
-      "norm": "ko͘-toan"
+      "songCount": 7,
+      "songs": [
+        "chia-moe-nan-a",
+        "nothing-can-stop",
+        "please-take-care",
+        "rift",
+        "rootless-sunflower",
+        "song-of-life",
+        "you-chou"
+      ],
+      "norm": "koe"
     },
     {
       "word": "kā",
       "count": 10,
+      "songCount": 4,
+      "songs": [
+        "grandmas-words",
+        "ke-au",
+        "wu-mian",
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "ka"
+    },
+    {
+      "word": "siūⁿ",
+      "count": 10,
+      "songCount": 6,
+      "songs": [
+        "express-love-letter",
+        "love-hurts",
+        "rootless-sunflower",
+        "tearful-cha-cha",
+        "wu-mian",
+        "you-chou"
+      ],
+      "norm": "siun"
     },
     {
       "word": "tán",
       "count": 10,
+      "songCount": 4,
+      "songs": [
+        "come-back-to-me",
+        "love-hurts",
+        "sound-of-rainfall",
+        "wu-mian"
+      ],
       "norm": "tan"
     },
     {
       "word": "hit",
       "count": 9,
+      "songCount": 4,
+      "songs": [
+        "chia-moe-nan-a",
+        "rootless-sunflower",
+        "waves-wandering",
+        "wu-mian"
+      ],
       "norm": "hit"
     },
     {
       "word": "hó",
       "count": 9,
+      "songCount": 4,
+      "songs": [
+        "chia-moe-nan-a",
+        "grandmas-words",
+        "ke-au",
+        "waves-wandering"
+      ],
       "norm": "ho"
+    },
+    {
+      "word": "lín",
+      "count": 9,
+      "songCount": 4,
+      "songs": [
+        "grandmas-words",
+        "ke-au",
+        "ruthless",
+        "waves-wandering"
+      ],
+      "norm": "lin"
     },
     {
       "word": "mā",
       "count": 9,
+      "songCount": 7,
+      "songs": [
+        "come-back-to-me",
+        "express-love-letter",
+        "ke-au",
+        "no-reason-to-love",
+        "song-of-life",
+        "tearful-cha-cha",
+        "wu-mian"
+      ],
       "norm": "ma"
-    },
-    {
-      "word": "siūⁿ",
-      "count": 9,
-      "norm": "siun"
     },
     {
       "word": "sî",
       "count": 9,
+      "songCount": 5,
+      "songs": [
+        "chia-moe-nan-a",
+        "nothing-can-stop",
+        "rootless-sunflower",
+        "song-of-life",
+        "waves-wandering"
+      ],
       "norm": "si"
     },
     {
-      "word": "í-keng",
-      "count": 9,
-      "norm": "i-keng"
+      "word": "bāng",
+      "count": 8,
+      "songCount": 8,
+      "songs": [
+        "chia-moe-nan-a",
+        "come-back-to-me",
+        "dream-love-words",
+        "no-reason-to-love",
+        "please-take-care",
+        "rootless-sunflower",
+        "tearful-cha-cha",
+        "wu-mian"
+      ],
+      "norm": "bang"
     },
     {
       "word": "khòaⁿ",
       "count": 8,
+      "songCount": 7,
+      "songs": [
+        "express-love-letter",
+        "love-hurts",
+        "no-reason-to-love",
+        "rift",
+        "song-of-life",
+        "waves-wandering",
+        "you-chou"
+      ],
       "norm": "khoan"
     },
     {
       "word": "lâu",
       "count": 8,
+      "songCount": 5,
+      "songs": [
+        "grandmas-words",
+        "ke-au",
+        "ruthless",
+        "wu-zi-de-qing-pi",
+        "you-chou"
+      ],
       "norm": "lau"
-    },
-    {
-      "word": "lín",
-      "count": 8,
-      "norm": "lin"
     },
     {
       "word": "ná",
       "count": 8,
+      "songCount": 7,
+      "songs": [
+        "chia-moe-nan-a",
+        "love-hurts",
+        "no-reason-to-love",
+        "rift",
+        "rootless-sunflower",
+        "wu-mian",
+        "you-chou"
+      ],
       "norm": "na"
     },
     {
       "word": "sim-lāi",
       "count": 8,
+      "songCount": 5,
+      "songs": [
+        "come-back-to-me",
+        "express-love-letter",
+        "grandmas-words",
+        "please-take-care",
+        "rootless-sunflower"
+      ],
       "norm": "sim-lai"
     },
     {
-      "word": "bāng",
+      "word": "chiong",
       "count": 7,
-      "norm": "bang"
+      "songCount": 6,
+      "songs": [
+        "chia-moe-nan-a",
+        "ke-au",
+        "love-hurts",
+        "no-reason-to-love",
+        "rift",
+        "you-chou"
+      ],
+      "norm": "chiong"
     },
     {
       "word": "iā",
       "count": 7,
+      "songCount": 6,
+      "songs": [
+        "chia-moe-nan-a",
+        "come-back-to-me",
+        "little-umbrella",
+        "love-hurts",
+        "ruthless",
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "ia"
+    },
+    {
+      "word": "kam-goān",
+      "count": 7,
+      "songCount": 6,
+      "songs": [
+        "chia-moe-nan-a",
+        "please-take-care",
+        "rift",
+        "ruthless",
+        "tearful-cha-cha",
+        "wu-mian"
+      ],
+      "norm": "kam-goan"
+    },
+    {
+      "word": "kiâⁿ",
+      "count": 7,
+      "songCount": 4,
+      "songs": [
+        "chia-moe-nan-a",
+        "little-umbrella",
+        "ruthless",
+        "sound-of-rainfall"
+      ],
+      "norm": "kian"
     },
     {
       "word": "kiò",
       "count": 7,
+      "songCount": 1,
+      "songs": [
+        "grandmas-words"
+      ],
       "norm": "kio"
     },
     {
       "word": "koa",
       "count": 7,
+      "songCount": 2,
+      "songs": [
+        "song-of-life",
+        "sound-of-rainfall"
+      ],
       "norm": "koa"
     },
     {
-      "word": "kòe",
+      "word": "pa̍t-lâng",
       "count": 7,
-      "norm": "koe"
+      "songCount": 3,
+      "songs": [
+        "chia-moe-nan-a",
+        "love-hurts",
+        "no-reason-to-love"
+      ],
+      "norm": "pat-lang"
     },
     {
       "word": "tiō",
       "count": 7,
+      "songCount": 5,
+      "songs": [
+        "express-love-letter",
+        "ke-au",
+        "rootless-sunflower",
+        "sound-of-rainfall",
+        "you-chou"
+      ],
       "norm": "tio"
     },
     {
       "word": "ōe",
       "count": 7,
+      "songCount": 4,
+      "songs": [
+        "dream-love-words",
+        "express-love-letter",
+        "grandmas-words",
+        "rift"
+      ],
       "norm": "oe"
     },
     {
       "word": "ah",
       "count": 6,
+      "songCount": 2,
+      "songs": [
+        "no-reason-to-love",
+        "tearful-cha-cha"
+      ],
       "norm": "ah"
     },
     {
       "word": "bô-kin",
       "count": 6,
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
       "norm": "bo-kin"
     },
     {
       "word": "chin",
       "count": 6,
+      "songCount": 4,
+      "songs": [
+        "come-back-to-me",
+        "dream-love-words",
+        "grandmas-words",
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "chin"
     },
     {
       "word": "chòe",
       "count": 6,
+      "songCount": 4,
+      "songs": [
+        "chia-moe-nan-a",
+        "love-hurts",
+        "tearful-cha-cha",
+        "waves-wandering"
+      ],
       "norm": "choe"
+    },
+    {
+      "word": "chóaⁿ-iūⁿ",
+      "count": 6,
+      "songCount": 4,
+      "songs": [
+        "dream-love-words",
+        "please-take-care",
+        "waves-wandering",
+        "wu-mian"
+      ],
+      "norm": "choan-iun"
     },
     {
       "word": "hi-bāng",
       "count": 6,
+      "songCount": 3,
+      "songs": [
+        "chia-moe-nan-a",
+        "grandmas-words",
+        "wu-mian"
+      ],
       "norm": "hi-bang"
     },
     {
-      "word": "ji̍t-thâu-hue",
+      "word": "iu-goân",
       "count": 6,
-      "norm": "ji̍t-thau-hue"
+      "songCount": 5,
+      "songs": [
+        "love-hurts",
+        "sound-of-rainfall",
+        "tearful-cha-cha",
+        "waves-wandering",
+        "you-chou"
+      ],
+      "norm": "iu-goan"
     },
     {
-      "word": "kam-goān",
+      "word": "ji̍t-thâu-hoe",
       "count": 6,
-      "norm": "kam-goan"
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "jit-thau-hoe"
     },
     {
       "word": "kiaⁿ",
       "count": 6,
+      "songCount": 3,
+      "songs": [
+        "love-hurts",
+        "nothing-can-stop",
+        "tearful-cha-cha"
+      ],
       "norm": "kian"
     },
     {
-      "word": "kiâⁿ",
+      "word": "kò͘-hiong",
       "count": 6,
-      "norm": "kian"
+      "songCount": 2,
+      "songs": [
+        "rootless-sunflower",
+        "sound-of-rainfall"
+      ],
+      "norm": "ko-hiong"
     },
     {
       "word": "lī",
       "count": 6,
+      "songCount": 1,
+      "songs": [
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "li"
     },
     {
       "word": "lī-khui",
       "count": 6,
+      "songCount": 4,
+      "songs": [
+        "please-take-care",
+        "ruthless",
+        "sound-of-rainfall",
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "li-khui"
     },
     {
       "word": "miā",
       "count": 6,
+      "songCount": 3,
+      "songs": [
+        "chia-moe-nan-a",
+        "nothing-can-stop",
+        "sound-of-rainfall"
+      ],
       "norm": "mia"
     },
     {
       "word": "mn̄g",
       "count": 6,
-      "norm": "mn̄g"
+      "songCount": 5,
+      "songs": [
+        "come-back-to-me",
+        "rootless-sunflower",
+        "sound-of-rainfall",
+        "tearful-cha-cha",
+        "wu-zi-de-qing-pi"
+      ],
+      "norm": "mng"
     },
     {
       "word": "m̄-kam",
       "count": 6,
-      "norm": "m̄-kam"
+      "songCount": 3,
+      "songs": [
+        "dream-love-words",
+        "ke-au",
+        "no-reason-to-love"
+      ],
+      "norm": "m-kam"
     },
     {
-      "word": "pa̍t-lâng",
+      "word": "poe",
       "count": 6,
-      "norm": "pa̍t-lang"
+      "songCount": 4,
+      "songs": [
+        "come-back-to-me",
+        "rift",
+        "rootless-sunflower",
+        "sound-of-rainfall"
+      ],
+      "norm": "poe"
     },
     {
       "word": "sim-koaⁿ",
       "count": 6,
+      "songCount": 4,
+      "songs": [
+        "love-hurts",
+        "no-reason-to-love",
+        "sound-of-rainfall",
+        "wu-mian"
+      ],
       "norm": "sim-koan"
+    },
+    {
+      "word": "siōng",
+      "count": 6,
+      "songCount": 3,
+      "songs": [
+        "chia-moe-nan-a",
+        "sound-of-rainfall",
+        "wu-zi-de-qing-pi"
+      ],
+      "norm": "siong"
     },
     {
       "word": "siūⁿ-tio̍h",
       "count": 6,
-      "norm": "siun-tio̍h"
+      "songCount": 2,
+      "songs": [
+        "grandmas-words",
+        "love-hurts"
+      ],
+      "norm": "siun-tioh"
     },
     {
       "word": "tau",
       "count": 6,
+      "songCount": 2,
+      "songs": [
+        "ke-au",
+        "waves-wandering"
+      ],
       "norm": "tau"
+    },
+    {
+      "word": "thiaⁿ",
+      "count": 6,
+      "songCount": 4,
+      "songs": [
+        "grandmas-words",
+        "ke-au",
+        "please-take-care",
+        "sound-of-rainfall"
+      ],
+      "norm": "thian"
     },
     {
       "word": "thâu",
       "count": 6,
+      "songCount": 3,
+      "songs": [
+        "express-love-letter",
+        "rootless-sunflower",
+        "song-of-life"
+      ],
       "norm": "thau"
     },
     {
       "word": "a-bú",
       "count": 5,
+      "songCount": 1,
+      "songs": [
+        "sound-of-rainfall"
+      ],
       "norm": "a-bu"
     },
     {
       "word": "bí-lē",
       "count": 5,
+      "songCount": 5,
+      "songs": [
+        "chia-moe-nan-a",
+        "dream-love-words",
+        "express-love-letter",
+        "nothing-can-stop",
+        "wu-mian"
+      ],
       "norm": "bi-le"
+    },
+    {
+      "word": "chhiáⁿ",
+      "count": 5,
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
+      "norm": "chhian"
     },
     {
       "word": "chhiùⁿ",
       "count": 5,
+      "songCount": 1,
+      "songs": [
+        "song-of-life"
+      ],
       "norm": "chhiun"
     },
     {
       "word": "chhiūⁿ",
       "count": 5,
+      "songCount": 4,
+      "songs": [
+        "grandmas-words",
+        "rift",
+        "song-of-life",
+        "sound-of-rainfall"
+      ],
       "norm": "chhiun"
     },
     {
       "word": "chiah-nī",
       "count": 5,
+      "songCount": 5,
+      "songs": [
+        "little-umbrella",
+        "no-reason-to-love",
+        "ruthless",
+        "tearful-cha-cha",
+        "you-chou"
+      ],
       "norm": "chiah-ni"
     },
     {
-      "word": "chiong",
+      "word": "chit",
       "count": 5,
-      "norm": "chiong"
+      "songCount": 2,
+      "songs": [
+        "song-of-life",
+        "waves-wandering"
+      ],
+      "norm": "chit"
     },
     {
       "word": "chiàu-kò͘",
       "count": 5,
-      "norm": "chiau-ko͘"
+      "songCount": 2,
+      "songs": [
+        "grandmas-words",
+        "little-umbrella"
+      ],
+      "norm": "chiau-ko"
     },
     {
       "word": "chím-má",
       "count": 5,
+      "songCount": 1,
+      "songs": [
+        "grandmas-words"
+      ],
       "norm": "chim-ma"
     },
     {
-      "word": "chóaⁿ-iūⁿ",
+      "word": "goe̍h-kng",
       "count": 5,
-      "norm": "choan-iun"
-    },
-    {
-      "word": "gue̍h-kng",
-      "count": 5,
-      "norm": "gue̍h-kng"
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
+      "norm": "goeh-kng"
     },
     {
       "word": "gín-á",
       "count": 5,
+      "songCount": 3,
+      "songs": [
+        "chia-moe-nan-a",
+        "rootless-sunflower",
+        "sound-of-rainfall"
+      ],
       "norm": "gin-a"
     },
     {
       "word": "gōa",
       "count": 5,
+      "songCount": 4,
+      "songs": [
+        "chia-moe-nan-a",
+        "ke-au",
+        "song-of-life",
+        "waves-wandering"
+      ],
       "norm": "goa"
     },
     {
       "word": "hong",
       "count": 5,
+      "songCount": 3,
+      "songs": [
+        "express-love-letter",
+        "love-hurts",
+        "rootless-sunflower"
+      ],
       "norm": "hong"
-    },
-    {
-      "word": "iu-goân",
-      "count": 5,
-      "norm": "iu-goan"
     },
     {
       "word": "iân-hūn",
       "count": 5,
+      "songCount": 4,
+      "songs": [
+        "chia-moe-nan-a",
+        "dream-love-words",
+        "no-reason-to-love",
+        "rift"
+      ],
       "norm": "ian-hun"
     },
     {
       "word": "iōng",
       "count": 5,
+      "songCount": 4,
+      "songs": [
+        "dream-love-words",
+        "no-reason-to-love",
+        "song-of-life",
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "iong"
     },
     {
       "word": "khui",
       "count": 5,
+      "songCount": 4,
+      "songs": [
+        "nothing-can-stop",
+        "waves-wandering",
+        "wu-zi-de-qing-pi",
+        "you-chou"
+      ],
       "norm": "khui"
     },
     {
       "word": "kòe-khì",
       "count": 5,
+      "songCount": 2,
+      "songs": [
+        "grandmas-words",
+        "ruthless"
+      ],
       "norm": "koe-khi"
     },
     {
       "word": "pàng",
       "count": 5,
+      "songCount": 3,
+      "songs": [
+        "ke-au",
+        "no-reason-to-love",
+        "you-chou"
+      ],
       "norm": "pang"
     },
     {
       "word": "seng-oa̍h",
       "count": 5,
-      "norm": "seng-oa̍h"
+      "songCount": 4,
+      "songs": [
+        "chia-moe-nan-a",
+        "love-hurts",
+        "song-of-life",
+        "waves-wandering"
+      ],
+      "norm": "seng-oah"
     },
     {
       "word": "siá",
       "count": 5,
+      "songCount": 4,
+      "songs": [
+        "express-love-letter",
+        "nothing-can-stop",
+        "waves-wandering",
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "sia"
     },
     {
       "word": "siú",
       "count": 5,
+      "songCount": 1,
+      "songs": [
+        "song-of-life"
+      ],
       "norm": "siu"
-    },
-    {
-      "word": "siōng",
-      "count": 5,
-      "norm": "siong"
     },
     {
       "word": "sî-chūn",
       "count": 5,
+      "songCount": 3,
+      "songs": [
+        "grandmas-words",
+        "ke-au",
+        "song-of-life"
+      ],
       "norm": "si-chun"
-    },
-    {
-      "word": "thiaⁿ",
-      "count": 5,
-      "norm": "thian"
     },
     {
       "word": "tiāⁿ-tiāⁿ",
       "count": 5,
+      "songCount": 1,
+      "songs": [
+        "grandmas-words"
+      ],
       "norm": "tian-tian"
-    },
-    {
-      "word": "tshiánn",
-      "count": 5,
-      "norm": "tshiann"
     },
     {
       "word": "án-chóaⁿ",
       "count": 5,
+      "songCount": 3,
+      "songs": [
+        "express-love-letter",
+        "love-hurts",
+        "no-reason-to-love"
+      ],
       "norm": "an-choan"
-    },
-    {
-      "word": "Bāng-tiong",
-      "count": 4,
-      "norm": "bang-tiong"
-    },
-    {
-      "word": "Góa",
-      "count": 4,
-      "norm": "goa"
-    },
-    {
-      "word": "Siūⁿ--lí",
-      "count": 4,
-      "norm": "siun--li"
     },
     {
       "word": "ba̍k-sái",
       "count": 4,
-      "norm": "ba̍k-sai"
+      "songCount": 3,
+      "songs": [
+        "ke-au",
+        "ruthless",
+        "wu-mian"
+      ],
+      "norm": "bak-sai"
     },
     {
-      "word": "chit",
+      "word": "bāng-tiong",
       "count": 4,
-      "norm": "chit"
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
+      "norm": "bang-tiong"
+    },
+    {
+      "word": "chiò",
+      "count": 4,
+      "songCount": 3,
+      "songs": [
+        "please-take-care",
+        "rootless-sunflower",
+        "wu-mian"
+      ],
+      "norm": "chio"
     },
     {
       "word": "chi̍t-pō͘",
       "count": 4,
-      "norm": "chi̍t-po͘"
+      "songCount": 1,
+      "songs": [
+        "grandmas-words"
+      ],
+      "norm": "chit-po"
     },
     {
       "word": "chêng",
       "count": 4,
+      "songCount": 2,
+      "songs": [
+        "tearful-cha-cha",
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "cheng"
     },
     {
       "word": "chí-ū",
       "count": 4,
+      "songCount": 3,
+      "songs": [
+        "dream-love-words",
+        "ruthless",
+        "sound-of-rainfall"
+      ],
       "norm": "chi-u"
     },
     {
       "word": "chò",
       "count": 4,
+      "songCount": 2,
+      "songs": [
+        "chia-moe-nan-a",
+        "grandmas-words"
+      ],
       "norm": "cho"
+    },
+    {
+      "word": "chāi",
+      "count": 4,
+      "songCount": 3,
+      "songs": [
+        "dream-love-words",
+        "please-take-care",
+        "tearful-cha-cha"
+      ],
+      "norm": "chai"
     },
     {
       "word": "hia",
       "count": 4,
+      "songCount": 1,
+      "songs": [
+        "sound-of-rainfall"
+      ],
       "norm": "hia"
     },
     {
       "word": "hó-miā",
       "count": 4,
+      "songCount": 2,
+      "songs": [
+        "chia-moe-nan-a",
+        "sound-of-rainfall"
+      ],
       "norm": "ho-mia"
     },
     {
       "word": "in",
       "count": 4,
+      "songCount": 2,
+      "songs": [
+        "song-of-life",
+        "you-chou"
+      ],
       "norm": "in"
+    },
+    {
+      "word": "in-ūi",
+      "count": 4,
+      "songCount": 3,
+      "songs": [
+        "chia-moe-nan-a",
+        "ke-au",
+        "tearful-cha-cha"
+      ],
+      "norm": "in-ui"
     },
     {
       "word": "iá",
       "count": 4,
+      "songCount": 2,
+      "songs": [
+        "dream-love-words",
+        "rift"
+      ],
       "norm": "ia"
     },
     {
       "word": "iú-hàu",
       "count": 4,
+      "songCount": 2,
+      "songs": [
+        "ke-au",
+        "sound-of-rainfall"
+      ],
       "norm": "iu-hau"
     },
     {
       "word": "khah",
       "count": 4,
+      "songCount": 3,
+      "songs": [
+        "express-love-letter",
+        "ke-au",
+        "ruthless"
+      ],
       "norm": "khah"
     },
     {
       "word": "khùn",
       "count": 4,
+      "songCount": 3,
+      "songs": [
+        "please-take-care",
+        "wu-mian",
+        "you-chou"
+      ],
       "norm": "khun"
     },
     {
       "word": "khǹg",
       "count": 4,
-      "norm": "khǹg"
+      "songCount": 4,
+      "songs": [
+        "come-back-to-me",
+        "grandmas-words",
+        "ruthless",
+        "wu-mian"
+      ],
+      "norm": "khng"
     },
     {
       "word": "kàu",
       "count": 4,
+      "songCount": 4,
+      "songs": [
+        "chia-moe-nan-a",
+        "ke-au",
+        "love-hurts",
+        "ruthless"
+      ],
       "norm": "kau"
     },
     {
       "word": "kám-chêng",
       "count": 4,
+      "songCount": 4,
+      "songs": [
+        "come-back-to-me",
+        "dream-love-words",
+        "love-hurts",
+        "nothing-can-stop"
+      ],
       "norm": "kam-cheng"
     },
     {
       "word": "kám-kóng",
       "count": 4,
+      "songCount": 3,
+      "songs": [
+        "no-reason-to-love",
+        "rift",
+        "sound-of-rainfall"
+      ],
       "norm": "kam-kong"
-    },
-    {
-      "word": "kò͘-hiong",
-      "count": 4,
-      "norm": "ko͘-hiong"
     },
     {
       "word": "leh",
       "count": 4,
+      "songCount": 2,
+      "songs": [
+        "grandmas-words",
+        "rift"
+      ],
       "norm": "leh"
     },
     {
       "word": "m̄-koán",
       "count": 4,
-      "norm": "m̄-koan"
+      "songCount": 3,
+      "songs": [
+        "dream-love-words",
+        "no-reason-to-love",
+        "wu-mian"
+      ],
+      "norm": "m-koan"
     },
     {
       "word": "m̄-thang",
       "count": 4,
-      "norm": "m̄-thang"
+      "songCount": 3,
+      "songs": [
+        "please-take-care",
+        "sound-of-rainfall",
+        "tearful-cha-cha"
+      ],
+      "norm": "m-thang"
+    },
+    {
+      "word": "nn̄g",
+      "count": 4,
+      "songCount": 4,
+      "songs": [
+        "chia-moe-nan-a",
+        "little-umbrella",
+        "wu-mian",
+        "you-chou"
+      ],
+      "norm": "nng"
     },
     {
       "word": "pat",
       "count": 4,
+      "songCount": 1,
+      "songs": [
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "pat"
     },
     {
       "word": "phō",
       "count": 4,
+      "songCount": 1,
+      "songs": [
+        "tearful-cha-cha"
+      ],
       "norm": "pho"
-    },
-    {
-      "word": "poe",
-      "count": 4,
-      "norm": "poe"
     },
     {
       "word": "sim-chiâⁿ",
       "count": 4,
+      "songCount": 2,
+      "songs": [
+        "song-of-life",
+        "sound-of-rainfall"
+      ],
       "norm": "sim-chian"
+    },
+    {
+      "word": "sin-piⁿ",
+      "count": 4,
+      "songCount": 4,
+      "songs": [
+        "please-take-care",
+        "ruthless",
+        "tearful-cha-cha",
+        "you-chou"
+      ],
+      "norm": "sin-pin"
     },
     {
       "word": "siong-sìn",
       "count": 4,
+      "songCount": 4,
+      "songs": [
+        "chia-moe-nan-a",
+        "love-hurts",
+        "no-reason-to-love",
+        "please-take-care"
+      ],
       "norm": "siong-sin"
+    },
+    {
+      "word": "siàu-liân",
+      "count": 4,
+      "songCount": 3,
+      "songs": [
+        "chia-moe-nan-a",
+        "ke-au",
+        "waves-wandering"
+      ],
+      "norm": "siau-lian"
     },
     {
       "word": "siáⁿ",
       "count": 4,
+      "songCount": 2,
+      "songs": [
+        "song-of-life",
+        "sound-of-rainfall"
+      ],
       "norm": "sian"
+    },
+    {
+      "word": "siūⁿ--lí",
+      "count": 4,
+      "songCount": 1,
+      "songs": [
+        "waves-wandering"
+      ],
+      "norm": "siun--li"
     },
     {
       "word": "soaⁿ",
       "count": 4,
+      "songCount": 1,
+      "songs": [
+        "sound-of-rainfall"
+      ],
       "norm": "soan"
     },
     {
       "word": "sè-kan",
       "count": 4,
+      "songCount": 2,
+      "songs": [
+        "come-back-to-me",
+        "sound-of-rainfall"
+      ],
       "norm": "se-kan"
     },
     {
       "word": "sêng-kong",
       "count": 4,
+      "songCount": 2,
+      "songs": [
+        "grandmas-words",
+        "sound-of-rainfall"
+      ],
       "norm": "seng-kong"
     },
     {
       "word": "sî-kan",
       "count": 4,
+      "songCount": 3,
+      "songs": [
+        "grandmas-words",
+        "rootless-sunflower",
+        "wu-mian"
+      ],
       "norm": "si-kan"
+    },
+    {
+      "word": "sûi",
+      "count": 4,
+      "songCount": 3,
+      "songs": [
+        "dream-love-words",
+        "rootless-sunflower",
+        "you-chou"
+      ],
+      "norm": "sui"
     },
     {
       "word": "thâu-chang",
       "count": 4,
+      "songCount": 1,
+      "songs": [
+        "chia-moe-nan-a"
+      ],
       "norm": "thau-chang"
     },
     {
       "word": "tong-chho͘",
       "count": 4,
-      "norm": "tong-chho͘"
+      "songCount": 2,
+      "songs": [
+        "ruthless",
+        "sound-of-rainfall"
+      ],
+      "norm": "tong-chho"
     },
     {
-      "word": "tshin-tshiūnn",
+      "word": "tòe",
       "count": 4,
-      "norm": "tshin-tshiunn"
+      "songCount": 2,
+      "songs": [
+        "ke-au",
+        "rootless-sunflower"
+      ],
+      "norm": "toe"
+    },
+    {
+      "word": "tó-ūi",
+      "count": 4,
+      "songCount": 3,
+      "songs": [
+        "come-back-to-me",
+        "grandmas-words",
+        "rootless-sunflower"
+      ],
+      "norm": "to-ui"
     },
     {
       "word": "tān-sī",
       "count": 4,
+      "songCount": 3,
+      "songs": [
+        "love-hurts",
+        "please-take-care",
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "tan-si"
     },
     {
       "word": "tōa",
       "count": 4,
+      "songCount": 2,
+      "songs": [
+        "little-umbrella",
+        "no-reason-to-love"
+      ],
       "norm": "toa"
     },
     {
       "word": "àm",
       "count": 4,
+      "songCount": 1,
+      "songs": [
+        "waves-wandering"
+      ],
       "norm": "am"
+    },
+    {
+      "word": "āu-sì-lâng",
+      "count": 4,
+      "songCount": 2,
+      "songs": [
+        "grandmas-words",
+        "waves-wandering"
+      ],
+      "norm": "au-si-lang"
+    },
+    {
+      "word": "ūi-tio̍h",
+      "count": 4,
+      "songCount": 4,
+      "songs": [
+        "love-hurts",
+        "please-take-care",
+        "sound-of-rainfall",
+        "wu-mian"
+      ],
+      "norm": "ui-tioh"
+    },
+    {
+      "word": "chheng-chhun",
+      "count": 3,
+      "songCount": 3,
+      "songs": [
+        "ke-au",
+        "rootless-sunflower",
+        "song-of-life"
+      ],
+      "norm": "chheng-chhun"
     },
     {
       "word": "chhiú",
       "count": 3,
+      "songCount": 3,
+      "songs": [
+        "ke-au",
+        "ruthless",
+        "you-chou"
+      ],
       "norm": "chhiu"
     },
     {
       "word": "chhut",
       "count": 3,
+      "songCount": 2,
+      "songs": [
+        "express-love-letter",
+        "ruthless"
+      ],
       "norm": "chhut"
+    },
+    {
+      "word": "chia̍h",
+      "count": 3,
+      "songCount": 2,
+      "songs": [
+        "ke-au",
+        "waves-wandering"
+      ],
+      "norm": "chiah"
     },
     {
       "word": "chòe-tīn",
       "count": 3,
+      "songCount": 2,
+      "songs": [
+        "little-umbrella",
+        "wu-mian"
+      ],
       "norm": "choe-tin"
     },
     {
       "word": "chù-tiāⁿ",
       "count": 3,
+      "songCount": 3,
+      "songs": [
+        "chia-moe-nan-a",
+        "nothing-can-stop",
+        "rift"
+      ],
       "norm": "chu-tian"
     },
     {
-      "word": "chāi",
+      "word": "goán",
       "count": 3,
-      "norm": "chai"
+      "songCount": 1,
+      "songs": [
+        "ke-au"
+      ],
+      "norm": "goan"
     },
     {
       "word": "gōa-chōe",
       "count": 3,
+      "songCount": 1,
+      "songs": [
+        "wu-mian"
+      ],
       "norm": "goa-choe"
     },
     {
       "word": "hiông",
       "count": 3,
+      "songCount": 2,
+      "songs": [
+        "ruthless",
+        "song-of-life"
+      ],
       "norm": "hiong"
     },
     {
       "word": "hong-hō͘",
       "count": 3,
-      "norm": "hong-ho͘"
+      "songCount": 3,
+      "songs": [
+        "dream-love-words",
+        "little-umbrella",
+        "ruthless"
+      ],
+      "norm": "hong-ho"
     },
     {
       "word": "hó-gia̍h",
       "count": 3,
-      "norm": "ho-gia̍h"
+      "songCount": 1,
+      "songs": [
+        "sound-of-rainfall"
+      ],
+      "norm": "ho-giah"
     },
     {
       "word": "kang",
       "count": 3,
+      "songCount": 3,
+      "songs": [
+        "chia-moe-nan-a",
+        "tearful-cha-cha",
+        "wu-mian"
+      ],
       "norm": "kang"
     },
     {
       "word": "khí",
       "count": 3,
+      "songCount": 3,
+      "songs": [
+        "rootless-sunflower",
+        "sound-of-rainfall",
+        "you-chou"
+      ],
       "norm": "khi"
-    },
-    {
-      "word": "kuè",
-      "count": 3,
-      "norm": "kue"
     },
     {
       "word": "kòe-liáu",
       "count": 3,
+      "songCount": 1,
+      "songs": [
+        "grandmas-words"
+      ],
       "norm": "koe-liau"
     },
     {
       "word": "liáu-kái",
       "count": 3,
+      "songCount": 3,
+      "songs": [
+        "come-back-to-me",
+        "waves-wandering",
+        "wu-mian"
+      ],
       "norm": "liau-kai"
     },
     {
       "word": "lê-lê",
       "count": 3,
+      "songCount": 2,
+      "songs": [
+        "express-love-letter",
+        "rootless-sunflower"
+      ],
       "norm": "le-le"
     },
     {
       "word": "lóng-chóng",
       "count": 3,
+      "songCount": 2,
+      "songs": [
+        "sound-of-rainfall",
+        "wu-mian"
+      ],
       "norm": "long-chong"
     },
     {
       "word": "lû-kim",
       "count": 3,
+      "songCount": 1,
+      "songs": [
+        "ruthless"
+      ],
       "norm": "lu-kim"
     },
     {
       "word": "mài",
       "count": 3,
+      "songCount": 3,
+      "songs": [
+        "come-back-to-me",
+        "tearful-cha-cha",
+        "waves-wandering"
+      ],
       "norm": "mai"
     },
     {
       "word": "mî",
       "count": 3,
+      "songCount": 3,
+      "songs": [
+        "please-take-care",
+        "wu-mian",
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "mi"
     },
     {
       "word": "m̄-bián",
       "count": 3,
-      "norm": "m̄-bian"
-    },
-    {
-      "word": "nn̄g",
-      "count": 3,
-      "norm": "nn̄g"
+      "songCount": 1,
+      "songs": [
+        "sound-of-rainfall"
+      ],
+      "norm": "m-bian"
     },
     {
       "word": "phoe",
       "count": 3,
+      "songCount": 1,
+      "songs": [
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "phoe"
     },
     {
       "word": "piàn-hòa",
       "count": 3,
+      "songCount": 2,
+      "songs": [
+        "nothing-can-stop",
+        "sound-of-rainfall"
+      ],
       "norm": "pian-hoa"
     },
     {
       "word": "pòaⁿ",
       "count": 3,
+      "songCount": 3,
+      "songs": [
+        "chia-moe-nan-a",
+        "song-of-life",
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "poan"
     },
     {
       "word": "pôe",
       "count": 3,
+      "songCount": 2,
+      "songs": [
+        "ke-au",
+        "ruthless"
+      ],
       "norm": "poe"
     },
     {
       "word": "san-bêng-hái-sè",
       "count": 3,
+      "songCount": 3,
+      "songs": [
+        "dream-love-words",
+        "no-reason-to-love",
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "san-beng-hai-se"
-    },
-    {
-      "word": "sin-piⁿ",
-      "count": 3,
-      "norm": "sin-pin"
     },
     {
       "word": "sioh",
       "count": 3,
+      "songCount": 1,
+      "songs": [
+        "sound-of-rainfall"
+      ],
       "norm": "sioh"
-    },
-    {
-      "word": "siàu-liân",
-      "count": 3,
-      "norm": "siau-lian"
     },
     {
       "word": "siáⁿ-lâng",
       "count": 3,
+      "songCount": 3,
+      "songs": [
+        "come-back-to-me",
+        "ke-au",
+        "ruthless"
+      ],
       "norm": "sian-lang"
     },
     {
       "word": "soah",
       "count": 3,
+      "songCount": 2,
+      "songs": [
+        "love-hurts",
+        "song-of-life"
+      ],
       "norm": "soah"
     },
     {
       "word": "su-liām",
       "count": 3,
+      "songCount": 2,
+      "songs": [
+        "please-take-care",
+        "wu-mian"
+      ],
       "norm": "su-liam"
     },
     {
       "word": "sui-liân",
       "count": 3,
+      "songCount": 2,
+      "songs": [
+        "little-umbrella",
+        "tearful-cha-cha"
+      ],
       "norm": "sui-lian"
     },
     {
       "word": "sun-á",
       "count": 3,
+      "songCount": 1,
+      "songs": [
+        "grandmas-words"
+      ],
       "norm": "sun-a"
     },
     {
       "word": "sí",
       "count": 3,
+      "songCount": 3,
+      "songs": [
+        "no-reason-to-love",
+        "waves-wandering",
+        "wu-mian"
+      ],
       "norm": "si"
     },
     {
       "word": "sī-tōa",
       "count": 3,
+      "songCount": 1,
+      "songs": [
+        "sound-of-rainfall"
+      ],
       "norm": "si-toa"
     },
     {
       "word": "ta",
       "count": 3,
+      "songCount": 2,
+      "songs": [
+        "ruthless",
+        "waves-wandering"
+      ],
       "norm": "ta"
+    },
+    {
+      "word": "thiⁿ",
+      "count": 3,
+      "songCount": 3,
+      "songs": [
+        "dream-love-words",
+        "please-take-care",
+        "wu-zi-de-qing-pi"
+      ],
+      "norm": "thin"
+    },
+    {
+      "word": "thâu-mn̂g",
+      "count": 3,
+      "songCount": 3,
+      "songs": [
+        "chia-moe-nan-a",
+        "rootless-sunflower",
+        "wu-mian"
+      ],
+      "norm": "thau-mng"
     },
     {
       "word": "tiàm",
       "count": 3,
+      "songCount": 3,
+      "songs": [
+        "ke-au",
+        "nothing-can-stop",
+        "tearful-cha-cha"
+      ],
       "norm": "tiam"
     },
     {
       "word": "tiâu-kiāⁿ",
       "count": 3,
+      "songCount": 2,
+      "songs": [
+        "love-hurts",
+        "no-reason-to-love"
+      ],
       "norm": "tiau-kian"
     },
     {
       "word": "tn̄g",
       "count": 3,
-      "norm": "tn̄g"
+      "songCount": 2,
+      "songs": [
+        "sound-of-rainfall",
+        "wu-zi-de-qing-pi"
+      ],
+      "norm": "tng"
     },
     {
-      "word": "tsiò",
+      "word": "toeh",
       "count": 3,
-      "norm": "tsio"
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "toeh"
     },
     {
-      "word": "tueh",
+      "word": "tán-thāi",
       "count": 3,
-      "norm": "tueh"
+      "songCount": 3,
+      "songs": [
+        "come-back-to-me",
+        "ke-au",
+        "wu-mian"
+      ],
+      "norm": "tan-thai"
     },
     {
       "word": "té",
       "count": 3,
+      "songCount": 2,
+      "songs": [
+        "chia-moe-nan-a",
+        "dream-love-words"
+      ],
       "norm": "te"
-    },
-    {
-      "word": "tó-ūi",
-      "count": 3,
-      "norm": "to-ui"
     },
     {
       "word": "tńg--lâi",
       "count": 3,
-      "norm": "tńg--lai"
+      "songCount": 2,
+      "songs": [
+        "ruthless",
+        "wu-mian"
+      ],
+      "norm": "tng--lai"
     },
     {
       "word": "tō͘",
       "count": 3,
-      "norm": "to͘"
+      "songCount": 3,
+      "songs": [
+        "love-hurts",
+        "ruthless",
+        "song-of-life"
+      ],
+      "norm": "to"
     },
     {
       "word": "ân",
       "count": 3,
+      "songCount": 1,
+      "songs": [
+        "tearful-cha-cha"
+      ],
       "norm": "an"
     },
     {
       "word": "í-āu",
       "count": 3,
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
       "norm": "i-au"
-    },
-    {
-      "word": "āu-sì-lâng",
-      "count": 3,
-      "norm": "au-si-lang"
     },
     {
       "word": "ē-tng",
       "count": 3,
+      "songCount": 1,
+      "songs": [
+        "grandmas-words"
+      ],
       "norm": "e-tng"
     },
     {
       "word": "ōaⁿ",
       "count": 3,
+      "songCount": 3,
+      "songs": [
+        "ruthless",
+        "song-of-life",
+        "tearful-cha-cha"
+      ],
       "norm": "oan"
     },
     {
       "word": "ū-lâng",
       "count": 3,
+      "songCount": 1,
+      "songs": [
+        "grandmas-words"
+      ],
       "norm": "u-lang"
-    },
-    {
-      "word": "ūi-tio̍h",
-      "count": 3,
-      "norm": "ui-tio̍h"
-    },
-    {
-      "word": "Chiong",
-      "count": 2,
-      "norm": "chiong"
-    },
-    {
-      "word": "Goán",
-      "count": 2,
-      "norm": "goan"
-    },
-    {
-      "word": "In-ūi",
-      "count": 2,
-      "norm": "in-ui"
-    },
-    {
-      "word": "Kám-siā",
-      "count": 2,
-      "norm": "kam-sia"
     },
     {
       "word": "a--sī",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
       "norm": "a--si"
     },
     {
       "word": "a-bú--ah",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "sound-of-rainfall"
+      ],
       "norm": "a-bu--ah"
     },
     {
       "word": "ak",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "chia-moe-nan-a",
+        "little-umbrella"
+      ],
       "norm": "ak"
     },
     {
       "word": "bat",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "chia-moe-nan-a",
+        "you-chou"
+      ],
       "norm": "bat"
     },
     {
       "word": "bâng-bâng",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "tearful-cha-cha"
+      ],
       "norm": "bang-bang"
     },
     {
       "word": "bóe",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "chia-moe-nan-a",
+        "song-of-life"
+      ],
       "norm": "boe"
     },
     {
       "word": "bô-lūn",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "please-take-care",
+        "ruthless"
+      ],
       "norm": "bo-lun"
     },
     {
       "word": "bī",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
       "norm": "bi"
     },
     {
       "word": "bōe-tàng",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "rift",
+        "wu-mian"
+      ],
       "norm": "boe-tang"
     },
     {
       "word": "bō͘",
       "count": 2,
-      "norm": "bo͘"
-    },
-    {
-      "word": "chheng-chhun",
-      "count": 2,
-      "norm": "chheng-chhun"
+      "songCount": 1,
+      "songs": [
+        "song-of-life"
+      ],
+      "norm": "bo"
     },
     {
       "word": "chhiah",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "tearful-cha-cha"
+      ],
       "norm": "chhiah"
     },
     {
       "word": "chhoe",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "dream-love-words",
+        "express-love-letter"
+      ],
       "norm": "chhoe"
     },
     {
       "word": "chhun",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "rift",
+        "song-of-life"
+      ],
       "norm": "chhun"
+    },
+    {
+      "word": "chhēng",
+      "count": 2,
+      "songCount": 1,
+      "songs": [
+        "chia-moe-nan-a"
+      ],
+      "norm": "chheng"
     },
     {
       "word": "chhōe",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "ke-au",
+        "rift"
+      ],
       "norm": "chhoe"
+    },
+    {
+      "word": "chhōe-bô",
+      "count": 2,
+      "songCount": 2,
+      "songs": [
+        "come-back-to-me",
+        "rootless-sunflower"
+      ],
+      "norm": "chhoe-bo"
     },
     {
       "word": "chiap",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "sound-of-rainfall"
+      ],
       "norm": "chiap"
-    },
-    {
-      "word": "chia̍h",
-      "count": 2,
-      "norm": "chia̍h"
     },
     {
       "word": "chin-sim",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "dream-love-words",
+        "rift"
+      ],
       "norm": "chin-sim"
     },
     {
       "word": "chián",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "chia-moe-nan-a"
+      ],
       "norm": "chian"
     },
     {
       "word": "chiáu-chiah",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "sound-of-rainfall"
+      ],
       "norm": "chiau-chiah"
     },
     {
       "word": "chiù-chōa",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "chia-moe-nan-a",
+        "ruthless"
+      ],
       "norm": "chiu-choa"
     },
     {
       "word": "chiām",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "you-chou"
+      ],
       "norm": "chiam"
     },
     {
       "word": "chi̍t-bió",
       "count": 2,
-      "norm": "chi̍t-bio"
+      "songCount": 1,
+      "songs": [
+        "grandmas-words"
+      ],
+      "norm": "chit-bio"
+    },
+    {
+      "word": "chi̍t-chām",
+      "count": 2,
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "chit-cham"
     },
     {
       "word": "chi̍t-hun",
       "count": 2,
-      "norm": "chi̍t-hun"
+      "songCount": 1,
+      "songs": [
+        "grandmas-words"
+      ],
+      "norm": "chit-hun"
     },
     {
       "word": "chi̍t-siaⁿ",
       "count": 2,
-      "norm": "chi̍t-sian"
+      "songCount": 1,
+      "songs": [
+        "grandmas-words"
+      ],
+      "norm": "chit-sian"
     },
     {
       "word": "chi̍t-ê",
       "count": 2,
-      "norm": "chi̍t-e"
+      "songCount": 2,
+      "songs": [
+        "express-love-letter",
+        "sound-of-rainfall"
+      ],
+      "norm": "chit-e"
+    },
+    {
+      "word": "chài",
+      "count": 2,
+      "songCount": 2,
+      "songs": [
+        "please-take-care",
+        "rift"
+      ],
+      "norm": "chai"
     },
     {
       "word": "chá",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "waves-wandering",
+        "you-chou"
+      ],
       "norm": "cha"
+    },
+    {
+      "word": "cháu-chhōe",
+      "count": 2,
+      "songCount": 2,
+      "songs": [
+        "nothing-can-stop",
+        "rootless-sunflower"
+      ],
+      "norm": "chau-chhoe"
     },
     {
       "word": "chêng-lîn",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "cheng-lin"
     },
     {
       "word": "chêng-ài",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "come-back-to-me",
+        "wu-mian"
+      ],
       "norm": "cheng-ai"
     },
     {
       "word": "chêng-ōe",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
       "norm": "cheng-oe"
     },
     {
       "word": "chí-hó",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "express-love-letter"
+      ],
       "norm": "chi-ho"
     },
     {
       "word": "chòe-hé",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "wu-mian"
+      ],
       "norm": "choe-he"
     },
     {
       "word": "chòe-āu",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "nothing-can-stop",
+        "ruthless"
+      ],
       "norm": "choe-au"
+    },
+    {
+      "word": "chē",
+      "count": 2,
+      "songCount": 2,
+      "songs": [
+        "ke-au",
+        "rootless-sunflower"
+      ],
+      "norm": "che"
     },
     {
       "word": "gia̍h",
       "count": 2,
-      "norm": "gia̍h"
+      "songCount": 1,
+      "songs": [
+        "little-umbrella"
+      ],
+      "norm": "giah"
     },
     {
       "word": "goân-lâi",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "no-reason-to-love",
+        "nothing-can-stop"
+      ],
       "norm": "goan-lai"
+    },
+    {
+      "word": "hi-seng",
+      "count": 2,
+      "songCount": 2,
+      "songs": [
+        "no-reason-to-love",
+        "please-take-care"
+      ],
+      "norm": "hi-seng"
     },
     {
       "word": "hiàn",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "ke-au",
+        "ruthless"
+      ],
       "norm": "hian"
     },
     {
-      "word": "hue-bān",
+      "word": "hoe",
       "count": 2,
-      "norm": "hue-ban"
+      "songCount": 2,
+      "songs": [
+        "rootless-sunflower",
+        "waves-wandering"
+      ],
+      "norm": "hoe"
+    },
+    {
+      "word": "hoe-bān",
+      "count": 2,
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "hoe-ban"
+    },
+    {
+      "word": "hoán-hóe",
+      "count": 2,
+      "songCount": 2,
+      "songs": [
+        "dream-love-words",
+        "rootless-sunflower"
+      ],
+      "norm": "hoan-hoe"
     },
     {
       "word": "hái-hōaⁿ",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "sound-of-rainfall"
+      ],
       "norm": "hai-hoan"
     },
     {
       "word": "hù-chhut",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "ruthless",
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "hu-chhut"
     },
     {
       "word": "hēng-hok",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "ke-au",
+        "ruthless"
+      ],
       "norm": "heng-hok"
     },
     {
       "word": "hō͘-lâng",
       "count": 2,
-      "norm": "ho͘-lang"
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
+      "norm": "ho-lang"
     },
     {
       "word": "hō͘-sòaⁿ",
       "count": 2,
-      "norm": "ho͘-soan"
-    },
-    {
-      "word": "in-ūi",
-      "count": 2,
-      "norm": "in-ui"
+      "songCount": 1,
+      "songs": [
+        "little-umbrella"
+      ],
+      "norm": "ho-soan"
     },
     {
       "word": "it-chhè",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "wu-mian",
+        "you-chou"
+      ],
       "norm": "it-chhe"
     },
     {
       "word": "ióng-khì",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "iong-khi"
     },
     {
       "word": "iā-sī",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "come-back-to-me"
+      ],
       "norm": "ia-si"
     },
     {
       "word": "iū-koh",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "please-take-care",
+        "you-chou"
+      ],
       "norm": "iu-koh"
     },
     {
       "word": "ji̍t-thâu",
       "count": 2,
-      "norm": "ji̍t-thau"
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "jit-thau"
     },
     {
       "word": "jîn-seng",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "song-of-life"
+      ],
       "norm": "jin-seng"
     },
     {
       "word": "jīn-chin",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "grandmas-words"
+      ],
       "norm": "jin-chin"
     },
     {
       "word": "ka-kī",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "sound-of-rainfall",
+        "waves-wandering"
+      ],
       "norm": "ka-ki"
     },
     {
       "word": "kau-pôe",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
       "norm": "kau-poe"
     },
     {
       "word": "kha-pō͘",
       "count": 2,
-      "norm": "kha-po͘"
+      "songCount": 2,
+      "songs": [
+        "ruthless",
+        "tearful-cha-cha"
+      ],
+      "norm": "kha-po"
     },
     {
       "word": "kham",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "chia-moe-nan-a",
+        "love-hurts"
+      ],
       "norm": "kham"
     },
     {
       "word": "khan",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "tearful-cha-cha",
+        "you-chou"
+      ],
       "norm": "khan"
     },
     {
       "word": "khiā",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "sound-of-rainfall"
+      ],
       "norm": "khia"
     },
     {
       "word": "khoài-lo̍k",
       "count": 2,
-      "norm": "khoai-lo̍k"
+      "songCount": 2,
+      "songs": [
+        "ruthless",
+        "song-of-life"
+      ],
+      "norm": "khoai-lok"
     },
     {
       "word": "khòaⁿ-tio̍h",
       "count": 2,
-      "norm": "khoan-tio̍h"
+      "songCount": 1,
+      "songs": [
+        "grandmas-words"
+      ],
+      "norm": "khoan-tioh"
     },
     {
       "word": "khùiⁿ-oa̍h",
       "count": 2,
-      "norm": "khuin-oa̍h"
+      "songCount": 2,
+      "songs": [
+        "come-back-to-me",
+        "little-umbrella"
+      ],
+      "norm": "khuin-oah"
     },
     {
       "word": "ki",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "little-umbrella"
+      ],
       "norm": "ki"
     },
     {
       "word": "ki-hōe",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
       "norm": "ki-hoe"
     },
     {
       "word": "kim-iā",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "come-back-to-me",
+        "please-take-care"
+      ],
       "norm": "kim-ia"
     },
     {
       "word": "kim-seng",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "nothing-can-stop",
+        "rift"
+      ],
       "norm": "kim-seng"
     },
     {
       "word": "kin-á-li̍t",
       "count": 2,
-      "norm": "kin-a-li̍t"
+      "songCount": 2,
+      "songs": [
+        "love-hurts",
+        "wu-mian"
+      ],
+      "norm": "kin-a-lit"
     },
     {
       "word": "kià",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
       "norm": "kia"
     },
     {
       "word": "kui",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "wu-mian",
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "kui"
+    },
+    {
+      "word": "kám-siā",
+      "count": 2,
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
+      "norm": "kam-sia"
     },
     {
       "word": "kè",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "ke-au",
+        "love-hurts"
+      ],
       "norm": "ke"
     },
     {
       "word": "kè-kàu",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "ke-au",
+        "ruthless"
+      ],
       "norm": "ke-kau"
     },
     {
       "word": "ké",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
       "norm": "ke"
     },
     {
       "word": "kéng-sek",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "sound-of-rainfall"
+      ],
       "norm": "keng-sek"
     },
     {
-      "word": "kòo-hiong",
+      "word": "kî-si̍t",
       "count": 2,
-      "norm": "koo-hiong"
+      "songCount": 2,
+      "songs": [
+        "waves-wandering",
+        "wu-mian"
+      ],
+      "norm": "ki-sit"
     },
     {
       "word": "kóng-ōe",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "express-love-letter",
+        "rift"
+      ],
       "norm": "kong-oe"
     },
     {
       "word": "kù",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "dream-love-words",
+        "song-of-life"
+      ],
       "norm": "ku"
     },
     {
       "word": "kúi",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "dream-love-words",
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "kui"
     },
     {
       "word": "liáu",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "express-love-letter",
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "liau"
     },
     {
       "word": "liáu-āu",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "grandmas-words",
+        "nothing-can-stop"
+      ],
       "norm": "liau-au"
     },
     {
-      "word": "lo̍h-hōo",
+      "word": "lo̍h-hō͘",
       "count": 2,
-      "norm": "lo̍h-hoo"
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "loh-ho"
     },
     {
-      "word": "lo̍h-suann",
+      "word": "lo̍h-soaⁿ",
       "count": 2,
-      "norm": "lo̍h-suann"
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "loh-soan"
     },
     {
       "word": "lâi-kàu",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "sound-of-rainfall"
+      ],
       "norm": "lai-kau"
     },
     {
       "word": "lân-bông",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "grandmas-words"
+      ],
       "norm": "lan-bong"
     },
     {
       "word": "léng-tām",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "come-back-to-me",
+        "nothing-can-stop"
+      ],
       "norm": "leng-tam"
     },
     {
       "word": "lú",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "little-umbrella"
+      ],
       "norm": "lu"
     },
     {
       "word": "lōng-liú-lian",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "waves-wandering"
+      ],
       "norm": "long-liu-lian"
     },
     {
       "word": "móa",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "nothing-can-stop",
+        "rift"
+      ],
       "norm": "moa"
     },
     {
       "word": "m̄-goān",
       "count": 2,
-      "norm": "m̄-goan"
+      "songCount": 2,
+      "songs": [
+        "come-back-to-me",
+        "no-reason-to-love"
+      ],
+      "norm": "m-goan"
     },
     {
       "word": "m̄-kiaⁿ",
       "count": 2,
-      "norm": "m̄-kian"
+      "songCount": 1,
+      "songs": [
+        "tearful-cha-cha"
+      ],
+      "norm": "m-kian"
     },
     {
       "word": "nî",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "rootless-sunflower",
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "ni"
     },
     {
       "word": "nā-sī",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "ruthless"
+      ],
       "norm": "na-si"
     },
     {
       "word": "oa̍t",
       "count": 2,
-      "norm": "oa̍t"
+      "songCount": 1,
+      "songs": [
+        "song-of-life"
+      ],
+      "norm": "oat"
     },
     {
       "word": "oàn-hūn",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "no-reason-to-love",
+        "rift"
+      ],
       "norm": "oan-hun"
     },
     {
       "word": "oàn-thàn",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "no-reason-to-love",
+        "tearful-cha-cha"
+      ],
       "norm": "oan-than"
     },
     {
       "word": "oân-choân",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "express-love-letter"
+      ],
       "norm": "oan-choan"
     },
     {
       "word": "o͘-àm",
       "count": 2,
-      "norm": "o͘-am"
+      "songCount": 2,
+      "songs": [
+        "no-reason-to-love",
+        "nothing-can-stop"
+      ],
+      "norm": "o-am"
     },
     {
       "word": "o͘h",
       "count": 2,
-      "norm": "o͘h"
+      "songCount": 1,
+      "songs": [
+        "waves-wandering"
+      ],
+      "norm": "oh"
     },
     {
       "word": "pa̍t",
       "count": 2,
-      "norm": "pa̍t"
+      "songCount": 1,
+      "songs": [
+        "song-of-life"
+      ],
+      "norm": "pat"
     },
     {
       "word": "phah-lo̍h",
       "count": 2,
-      "norm": "phah-lo̍h"
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "phah-loh"
     },
     {
       "word": "phiàn",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "phian"
     },
     {
       "word": "pháiⁿ",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "little-umbrella",
+        "waves-wandering"
+      ],
       "norm": "phain"
     },
     {
       "word": "pháiⁿ-sè",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "express-love-letter",
+        "rift"
+      ],
       "norm": "phain-se"
     },
     {
       "word": "phòa",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "song-of-life",
+        "waves-wandering"
+      ],
       "norm": "phoa"
     },
     {
       "word": "phōaⁿ",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "come-back-to-me",
+        "love-hurts"
+      ],
       "norm": "phoan"
     },
     {
       "word": "pi-siong",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "come-back-to-me",
+        "song-of-life"
+      ],
       "norm": "pi-siong"
     },
     {
       "word": "piàn-kòa",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "no-reason-to-love",
+        "ruthless"
+      ],
       "norm": "pian-koa"
     },
     {
       "word": "piàⁿ",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "chia-moe-nan-a",
+        "waves-wandering"
+      ],
       "norm": "pian"
-    },
-    {
-      "word": "pue",
-      "count": 2,
-      "norm": "pue"
     },
     {
       "word": "sek-ha̍p",
       "count": 2,
-      "norm": "sek-ha̍p"
+      "songCount": 1,
+      "songs": [
+        "wu-zi-de-qing-pi"
+      ],
+      "norm": "sek-hap"
     },
     {
       "word": "sim-chêng",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "express-love-letter",
+        "little-umbrella"
+      ],
       "norm": "sim-cheng"
     },
     {
       "word": "sim-té",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
       "norm": "sim-te"
     },
     {
       "word": "siong-hûn",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "chia-moe-nan-a",
+        "nothing-can-stop"
+      ],
       "norm": "siong-hun"
     },
     {
       "word": "sit-khì",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "nothing-can-stop",
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "sit-khi"
     },
     {
       "word": "siáng",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "rift",
+        "sound-of-rainfall"
+      ],
       "norm": "siang"
     },
     {
       "word": "siáⁿ-hòe",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "grandmas-words",
+        "rift"
+      ],
       "norm": "sian-hoe"
     },
     {
       "word": "sió",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "little-umbrella"
+      ],
       "norm": "sio"
     },
     {
       "word": "siōng-hó",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "grandmas-words"
+      ],
       "norm": "siong-ho"
     },
     {
       "word": "si̍t",
       "count": 2,
-      "norm": "si̍t"
+      "songCount": 1,
+      "songs": [
+        "sound-of-rainfall"
+      ],
+      "norm": "sit"
     },
     {
-      "word": "suî",
+      "word": "sui-jiân",
       "count": 2,
-      "norm": "sui"
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
+      "norm": "sui-jian"
     },
     {
       "word": "sè-kài",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "come-back-to-me",
+        "waves-wandering"
+      ],
       "norm": "se-kai"
     },
     {
-      "word": "sòo",
+      "word": "sò͘",
       "count": 2,
-      "norm": "soo"
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
+      "norm": "so"
     },
     {
       "word": "só-sî",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "so-si"
     },
     {
-      "word": "sûi",
+      "word": "só͘-chāi",
       "count": 2,
-      "norm": "sui"
+      "songCount": 2,
+      "songs": [
+        "please-take-care",
+        "wu-mian"
+      ],
+      "norm": "so-chai"
     },
     {
       "word": "teng-lêng",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
       "norm": "teng-leng"
     },
     {
-      "word": "thang-guā",
+      "word": "thang-gōa",
       "count": 2,
-      "norm": "thang-gua"
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
+      "norm": "thang-goa"
     },
     {
       "word": "thang-á",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "waves-wandering"
+      ],
       "norm": "thang-a"
     },
     {
       "word": "thiaⁿ-tio̍h",
       "count": 2,
-      "norm": "thian-tio̍h"
+      "songCount": 1,
+      "songs": [
+        "grandmas-words"
+      ],
+      "norm": "thian-tioh"
     },
     {
-      "word": "thinn-kng",
+      "word": "thiⁿ-kng",
       "count": 2,
-      "norm": "thinn-kng"
-    },
-    {
-      "word": "thiⁿ",
-      "count": 2,
-      "norm": "thin"
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "thin-kng"
     },
     {
       "word": "thoa-bôa",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "ruthless",
+        "song-of-life"
+      ],
       "norm": "thoa-boa"
     },
     {
       "word": "thàu-hong",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
       "norm": "thau-hong"
-    },
-    {
-      "word": "thâu-mn̂g",
-      "count": 2,
-      "norm": "thau-mn̂g"
     },
     {
       "word": "tiong",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "chia-moe-nan-a",
+        "nothing-can-stop"
+      ],
       "norm": "tiong"
     },
     {
       "word": "tit",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "chia-moe-nan-a",
+        "no-reason-to-love"
+      ],
       "norm": "tit"
     },
     {
       "word": "tiám",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "please-take-care",
+        "ruthless"
+      ],
       "norm": "tiam"
     },
     {
       "word": "tn̂g",
       "count": 2,
-      "norm": "tn̂g"
-    },
-    {
-      "word": "tsi̍t-tsām",
-      "count": 2,
-      "norm": "tsi̍t-tsam"
-    },
-    {
-      "word": "tuè",
-      "count": 2,
-      "norm": "tue"
+      "songCount": 1,
+      "songs": [
+        "chia-moe-nan-a"
+      ],
+      "norm": "tng"
     },
     {
       "word": "tàu-té",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "grandmas-words",
+        "song-of-life"
+      ],
       "norm": "tau-te"
-    },
-    {
-      "word": "tán-thāi",
-      "count": 2,
-      "norm": "tan-thai"
     },
     {
       "word": "têng-á-kha",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "waves-wandering"
+      ],
       "norm": "teng-a-kha"
     },
     {
       "word": "tòa",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "sound-of-rainfall"
+      ],
       "norm": "toa"
     },
     {
-      "word": "tòe",
+      "word": "tòng-chòe",
       "count": 2,
-      "norm": "toe"
+      "songCount": 1,
+      "songs": [
+        "waves-wandering"
+      ],
+      "norm": "tong-choe"
     },
     {
       "word": "tùi-thāi",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "come-back-to-me",
+        "love-hurts"
+      ],
       "norm": "tui-thai"
     },
     {
       "word": "tûi",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "rift",
+        "sound-of-rainfall"
+      ],
       "norm": "tui"
     },
     {
       "word": "tāi-chì",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "wu-zi-de-qing-pi",
+        "you-chou"
+      ],
       "norm": "tai-chi"
     },
     {
       "word": "tńg-se̍h",
       "count": 2,
-      "norm": "tńg-se̍h"
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "tng-seh"
     },
     {
       "word": "tōa-hàn",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "grandmas-words"
+      ],
       "norm": "toa-han"
+    },
+    {
+      "word": "un-loán",
+      "count": 2,
+      "songCount": 2,
+      "songs": [
+        "dream-love-words",
+        "please-take-care"
+      ],
+      "norm": "un-loan"
     },
     {
       "word": "ài-chêng",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "express-love-letter",
+        "waves-wandering"
+      ],
       "norm": "ai-cheng"
     },
     {
       "word": "àm-mî",
       "count": 2,
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
       "norm": "am-mi"
-    },
-    {
-      "word": "í-king",
-      "count": 2,
-      "norm": "i-king"
     },
     {
       "word": "ē-tàng",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "chia-moe-nan-a",
+        "wu-mian"
+      ],
       "norm": "e-tang"
     },
     {
       "word": "ī-hiong",
       "count": 2,
+      "songCount": 2,
+      "songs": [
+        "please-take-care",
+        "sound-of-rainfall"
+      ],
       "norm": "i-hiong"
-    },
-    {
-      "word": "Ū",
-      "count": 2,
-      "norm": "u"
-    },
-    {
-      "word": "Beh",
-      "count": 1,
-      "norm": "beh"
-    },
-    {
-      "word": "Bāng",
-      "count": 1,
-      "norm": "bang"
-    },
-    {
-      "word": "Bōe",
-      "count": 1,
-      "norm": "boe"
-    },
-    {
-      "word": "Cha-bó͘-lâng",
-      "count": 1,
-      "norm": "cha-bo͘-lang"
-    },
-    {
-      "word": "Chho͘-loân",
-      "count": 1,
-      "norm": "chho͘-loan"
-    },
-    {
-      "word": "Chhēng",
-      "count": 1,
-      "norm": "chheng"
-    },
-    {
-      "word": "Chia̍h",
-      "count": 1,
-      "norm": "chia̍h"
-    },
-    {
-      "word": "Chit",
-      "count": 1,
-      "norm": "chit"
-    },
-    {
-      "word": "Chi̍t",
-      "count": 1,
-      "norm": "chi̍t"
-    },
-    {
-      "word": "Chêng-hūn",
-      "count": 1,
-      "norm": "cheng-hun"
-    },
-    {
-      "word": "Chí-iau",
-      "count": 1,
-      "norm": "chi-iau"
-    },
-    {
-      "word": "Gōng-lâng",
-      "count": 1,
-      "norm": "gong-lang"
-    },
-    {
-      "word": "Hit-tang-chūn",
-      "count": 1,
-      "norm": "hit-tang-chun"
-    },
-    {
-      "word": "Hun",
-      "count": 1,
-      "norm": "hun"
-    },
-    {
-      "word": "Hō͘",
-      "count": 1,
-      "norm": "ho͘"
-    },
-    {
-      "word": "Iu-goân",
-      "count": 1,
-      "norm": "iu-goan"
-    },
-    {
-      "word": "Kiâⁿ",
-      "count": 1,
-      "norm": "kian"
-    },
-    {
-      "word": "Kám",
-      "count": 1,
-      "norm": "kam"
-    },
-    {
-      "word": "Kî-si̍t",
-      "count": 1,
-      "norm": "ki-si̍t"
-    },
-    {
-      "word": "Lán",
-      "count": 1,
-      "norm": "lan"
-    },
-    {
-      "word": "Lí",
-      "count": 1,
-      "norm": "li"
-    },
-    {
-      "word": "Lín",
-      "count": 1,
-      "norm": "lin"
-    },
-    {
-      "word": "Lîn-chêng-sè-sū",
-      "count": 1,
-      "norm": "lin-cheng-se-su"
-    },
-    {
-      "word": "Lóng",
-      "count": 1,
-      "norm": "long"
-    },
-    {
-      "word": "Nn̄g",
-      "count": 1,
-      "norm": "nn̄g"
-    },
-    {
-      "word": "Pa̍t-lâng",
-      "count": 1,
-      "norm": "pa̍t-lang"
-    },
-    {
-      "word": "Pêng-hoân--ê",
-      "count": 1,
-      "norm": "peng-hoan--e"
-    },
-    {
-      "word": "Siong-ài",
-      "count": 1,
-      "norm": "siong-ai"
-    },
-    {
-      "word": "Siàu-liân",
-      "count": 1,
-      "norm": "siau-lian"
-    },
-    {
-      "word": "Siōng",
-      "count": 1,
-      "norm": "siong"
-    },
-    {
-      "word": "Sui-jiân",
-      "count": 1,
-      "norm": "sui-jian"
-    },
-    {
-      "word": "Thâu-mn̂g",
-      "count": 1,
-      "norm": "thau-mn̂g"
-    },
-    {
-      "word": "Tán-thāi",
-      "count": 1,
-      "norm": "tan-thai"
-    },
-    {
-      "word": "Tòng-chòe",
-      "count": 1,
-      "norm": "tong-choe"
-    },
-    {
-      "word": "Tō",
-      "count": 1,
-      "norm": "to"
     },
     {
       "word": "ai-oàn",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "come-back-to-me"
+      ],
       "norm": "ai-oan"
     },
     {
       "word": "am-khàm",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "waves-wandering"
+      ],
       "norm": "am-kham"
     },
     {
       "word": "an-pâi",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
       "norm": "an-pai"
     },
     {
       "word": "ba̍k-chiu",
       "count": 1,
-      "norm": "ba̍k-chiu"
+      "songCount": 1,
+      "songs": [
+        "no-reason-to-love"
+      ],
+      "norm": "bak-chiu"
     },
     {
       "word": "bih-sio-chhōe",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
       "norm": "bih-sio-chhoe"
     },
     {
       "word": "bián",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
       "norm": "bian"
     },
     {
       "word": "bi̍t-bi̍t",
       "count": 1,
-      "norm": "bi̍t-bi̍t"
+      "songCount": 1,
+      "songs": [
+        "ruthless"
+      ],
+      "norm": "bit-bit"
     },
     {
       "word": "boán",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "no-reason-to-love"
+      ],
       "norm": "boan"
-    },
-    {
-      "word": "buē",
-      "count": 1,
-      "norm": "bue"
     },
     {
       "word": "bái",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "ke-au"
+      ],
       "norm": "bai"
     },
     {
       "word": "bî-bî",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
       "norm": "bi-bi"
     },
     {
       "word": "bô-hoat-tō͘",
       "count": 1,
-      "norm": "bo-hoat-to͘"
+      "songCount": 1,
+      "songs": [
+        "love-hurts"
+      ],
+      "norm": "bo-hoat-to"
     },
     {
       "word": "bô-iáⁿ-bô-chiah",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "love-hurts"
+      ],
       "norm": "bo-ian-bo-chiah"
     },
     {
       "word": "bô-iân",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
       "norm": "bo-ian"
     },
     {
       "word": "bô-khah-choa̍h",
       "count": 1,
-      "norm": "bo-khah-choa̍h"
+      "songCount": 1,
+      "songs": [
+        "come-back-to-me"
+      ],
+      "norm": "bo-khah-choah"
     },
     {
       "word": "bô-liâu",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "nothing-can-stop"
+      ],
       "norm": "bo-liau"
     },
     {
       "word": "bô-lâng",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "sound-of-rainfall"
+      ],
       "norm": "bo-lang"
     },
     {
       "word": "bô-nāi",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "come-back-to-me"
+      ],
       "norm": "bo-nai"
     },
     {
       "word": "bô-sim-chiâⁿ",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "come-back-to-me"
+      ],
       "norm": "bo-sim-chian"
     },
     {
       "word": "bú-tâi",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "song-of-life"
+      ],
       "norm": "bu-tai"
     },
     {
       "word": "bān-bān-á",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
       "norm": "ban-ban-a"
     },
     {
       "word": "bāng-kéng",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
       "norm": "bang-keng"
     },
     {
       "word": "bāng-tio̍h",
       "count": 1,
-      "norm": "bang-tio̍h"
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "bang-tioh"
     },
     {
       "word": "bē",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "song-of-life"
+      ],
       "norm": "be"
     },
     {
       "word": "bē-hiáu",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "ke-au"
+      ],
       "norm": "be-hiau"
     },
     {
       "word": "bī-lâi",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
       "norm": "bi-lai"
     },
     {
       "word": "cha-bó͘",
       "count": 1,
-      "norm": "cha-bo͘"
+      "songCount": 1,
+      "songs": [
+        "chia-moe-nan-a"
+      ],
+      "norm": "cha-bo"
+    },
+    {
+      "word": "cha-bó͘-lâng",
+      "count": 1,
+      "songCount": 1,
+      "songs": [
+        "chia-moe-nan-a"
+      ],
+      "norm": "cha-bo-lang"
+    },
+    {
+      "word": "chat",
+      "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "chat"
     },
     {
       "word": "chau",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "love-hurts"
+      ],
       "norm": "chau"
     },
     {
       "word": "cha̍p",
       "count": 1,
-      "norm": "cha̍p"
+      "songCount": 1,
+      "songs": [
+        "wu-zi-de-qing-pi"
+      ],
+      "norm": "chap"
     },
     {
       "word": "cha̍p-poeh",
       "count": 1,
-      "norm": "cha̍p-poeh"
+      "songCount": 1,
+      "songs": [
+        "chia-moe-nan-a"
+      ],
+      "norm": "chap-poeh"
     },
     {
       "word": "chheh",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "grandmas-words"
+      ],
       "norm": "chheh"
+    },
+    {
+      "word": "chhek-á",
+      "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "chhek-a"
     },
     {
       "word": "chheng-chhéⁿ",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
       "norm": "chheng-chhen"
     },
     {
       "word": "chheng-chhíⁿ",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "song-of-life"
+      ],
       "norm": "chheng-chhin"
     },
     {
       "word": "chhi",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "chhi"
     },
     {
       "word": "chhi-chhám",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "tearful-cha-cha"
+      ],
       "norm": "chhi-chham"
+    },
+    {
+      "word": "chhia-siuⁿ",
+      "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "chhia-siun"
     },
     {
       "word": "chhian-bān-nî",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
       "norm": "chhian-ban-ni"
+    },
+    {
+      "word": "chhim",
+      "count": 1,
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
+      "norm": "chhim"
     },
     {
       "word": "chhim-iā",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "love-hurts"
+      ],
       "norm": "chhim-ia"
     },
     {
       "word": "chhit-thô",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "chia-moe-nan-a"
+      ],
       "norm": "chhit-tho"
     },
     {
       "word": "chhián-thoa",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "chia-moe-nan-a"
+      ],
       "norm": "chhian-thoa"
     },
     {
       "word": "chhiò-bīn",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "chia-moe-nan-a"
+      ],
       "norm": "chhio-bin"
     },
     {
       "word": "chhiò-iông",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "nothing-can-stop"
+      ],
       "norm": "chhio-iong"
     },
     {
       "word": "chhiò-khoe",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "waves-wandering"
+      ],
       "norm": "chhio-khoe"
     },
     {
       "word": "chhiⁿ-mî",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "chhin-mi"
     },
     {
       "word": "chhong-bêng",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "ruthless"
+      ],
       "norm": "chhong-beng"
     },
     {
       "word": "chho͘",
       "count": 1,
-      "norm": "chho͘"
+      "songCount": 1,
+      "songs": [
+        "nothing-can-stop"
+      ],
+      "norm": "chho"
+    },
+    {
+      "word": "chho͘-loân",
+      "count": 1,
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
+      "norm": "chho-loan"
     },
     {
       "word": "chhun-thiⁿ",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "express-love-letter"
+      ],
       "norm": "chhun-thin"
     },
     {
       "word": "chhut-chhut",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "ruthless"
+      ],
       "norm": "chhut-chhut"
     },
     {
       "word": "chhut-hoat",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
       "norm": "chhut-hoat"
     },
     {
       "word": "chhut-lâi",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "come-back-to-me"
+      ],
       "norm": "chhut-lai"
     },
     {
       "word": "chhut-siaⁿ",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "sound-of-rainfall"
+      ],
       "norm": "chhut-sian"
     },
     {
       "word": "chhut-siā-hōe",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "sound-of-rainfall"
+      ],
       "norm": "chhut-sia-hoe"
     },
     {
       "word": "chhá-chhá-nāu-nāu",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "ke-au"
+      ],
       "norm": "chha-chha-nau-nau"
     },
     {
       "word": "chháu-nāu",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "nothing-can-stop"
+      ],
       "norm": "chhau-nau"
     },
     {
       "word": "chhì-kòe",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
       "norm": "chhi-koe"
+    },
+    {
+      "word": "chhù",
+      "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "chhu"
+    },
+    {
+      "word": "chhù-lāi",
+      "count": 1,
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
+      "norm": "chhu-lai"
     },
     {
       "word": "chhē",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "love-hurts"
+      ],
       "norm": "chhe"
-    },
-    {
-      "word": "chhēng",
-      "count": 1,
-      "norm": "chheng"
-    },
-    {
-      "word": "chhōe-bô",
-      "count": 1,
-      "norm": "chhoe-bo"
     },
     {
       "word": "chi",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
       "norm": "chi"
+    },
+    {
+      "word": "chia",
+      "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "chia"
     },
     {
       "word": "chiah-ni̍h",
       "count": 1,
-      "norm": "chiah-ni̍h"
+      "songCount": 1,
+      "songs": [
+        "chia-moe-nan-a"
+      ],
+      "norm": "chiah-nih"
     },
     {
       "word": "chin-chêng",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "ruthless"
+      ],
       "norm": "chin-cheng"
     },
     {
       "word": "chin-siūⁿ",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
       "norm": "chin-siun"
     },
     {
       "word": "chit-má",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "tearful-cha-cha"
+      ],
       "norm": "chit-ma"
     },
     {
       "word": "chit-ê",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
       "norm": "chit-e"
     },
     {
       "word": "chiáu-á",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
       "norm": "chiau-a"
-    },
-    {
-      "word": "chiò",
-      "count": 1,
-      "norm": "chio"
     },
     {
       "word": "chiú",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "waves-wandering"
+      ],
       "norm": "chiu"
     },
     {
       "word": "chiú-tiàm-lāi",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "come-back-to-me"
+      ],
       "norm": "chiu-tiam-lai"
     },
     {
       "word": "chiām-chiām",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "nothing-can-stop"
+      ],
       "norm": "chiam-chiam"
+    },
+    {
+      "word": "chiām-sî",
+      "count": 1,
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
+      "norm": "chiam-si"
     },
     {
       "word": "chi̍t-chhè",
       "count": 1,
-      "norm": "chi̍t-chhe"
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
+      "norm": "chit-chhe"
     },
     {
       "word": "chi̍t-kù",
       "count": 1,
-      "norm": "chi̍t-ku"
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
+      "norm": "chit-ku"
     },
     {
       "word": "chi̍t-kù-ōe",
       "count": 1,
-      "norm": "chi̍t-ku-oe"
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
+      "norm": "chit-ku-oe"
     },
     {
       "word": "chi̍t-li̍t",
       "count": 1,
-      "norm": "chi̍t-li̍t"
+      "songCount": 1,
+      "songs": [
+        "ke-au"
+      ],
+      "norm": "chit-lit"
+    },
+    {
+      "word": "chi̍t-nî",
+      "count": 1,
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
+      "norm": "chit-ni"
     },
     {
       "word": "chi̍t-piⁿ",
       "count": 1,
-      "norm": "chi̍t-pin"
+      "songCount": 1,
+      "songs": [
+        "ruthless"
+      ],
+      "norm": "chit-pin"
     },
     {
       "word": "chi̍t-pái",
       "count": 1,
-      "norm": "chi̍t-pai"
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
+      "norm": "chit-pai"
     },
     {
       "word": "chi̍t-tiuⁿ",
       "count": 1,
-      "norm": "chi̍t-tiun"
+      "songCount": 1,
+      "songs": [
+        "express-love-letter"
+      ],
+      "norm": "chit-tiun"
     },
     {
       "word": "chi̍t-tiâu",
       "count": 1,
-      "norm": "chi̍t-tiau"
+      "songCount": 1,
+      "songs": [
+        "sound-of-rainfall"
+      ],
+      "norm": "chit-tiau"
     },
     {
       "word": "chi̍t-tiûⁿ",
       "count": 1,
-      "norm": "chi̍t-tiun"
+      "songCount": 1,
+      "songs": [
+        "no-reason-to-love"
+      ],
+      "norm": "chit-tiun"
     },
     {
       "word": "chi̍t-tōaⁿ",
       "count": 1,
-      "norm": "chi̍t-toan"
+      "songCount": 1,
+      "songs": [
+        "nothing-can-stop"
+      ],
+      "norm": "chit-toan"
     },
     {
       "word": "choân",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "no-reason-to-love"
+      ],
       "norm": "choan"
     },
     {
       "word": "choân-pō͘",
       "count": 1,
-      "norm": "choan-po͘"
+      "songCount": 1,
+      "songs": [
+        "ruthless"
+      ],
+      "norm": "choan-po"
     },
     {
       "word": "chu-bī",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
       "norm": "chu-bi"
     },
     {
       "word": "chu-keh",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "love-hurts"
+      ],
       "norm": "chu-keh"
     },
     {
       "word": "chu-lūi",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "tearful-cha-cha"
+      ],
       "norm": "chu-lui"
-    },
-    {
-      "word": "chài",
-      "count": 1,
-      "norm": "chai"
     },
     {
       "word": "chái-khí",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "love-hurts"
+      ],
       "norm": "chai-khi"
     },
     {
       "word": "cháu",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "ke-au"
+      ],
       "norm": "chau"
-    },
-    {
-      "word": "cháu-chhōe",
-      "count": 1,
-      "norm": "chau-chhoe"
     },
     {
       "word": "cháu-chông",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "sound-of-rainfall"
+      ],
       "norm": "chau-chong"
+    },
+    {
+      "word": "cháu-sio-lia̍h",
+      "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "chau-sio-liah"
     },
     {
       "word": "chêng-goān",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "you-chou"
+      ],
       "norm": "cheng-goan"
     },
     {
       "word": "chêng-hái",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "express-love-letter"
+      ],
       "norm": "cheng-hai"
+    },
+    {
+      "word": "chêng-hūn",
+      "count": 1,
+      "songCount": 1,
+      "songs": [
+        "chia-moe-nan-a"
+      ],
+      "norm": "cheng-hun"
     },
     {
       "word": "chêng-ì",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "cheng-i"
     },
     {
       "word": "chí",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "song-of-life"
+      ],
       "norm": "chi"
+    },
+    {
+      "word": "chí-iau",
+      "count": 1,
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
+      "norm": "chi-iau"
     },
     {
       "word": "chò-hóe",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
       "norm": "cho-hoe"
     },
     {
       "word": "chóng",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "tearful-cha-cha"
+      ],
       "norm": "chong"
     },
     {
       "word": "chóng-sī",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "love-hurts"
+      ],
       "norm": "chong-si"
     },
     {
       "word": "chùi",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "tearful-cha-cha"
+      ],
       "norm": "chui"
     },
     {
       "word": "chú-ki",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "you-chou"
+      ],
       "norm": "chu-ki"
     },
     {
       "word": "chún-pī",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "ruthless"
+      ],
       "norm": "chun-pi"
     },
     {
       "word": "chûn-chāi",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-mian"
+      ],
       "norm": "chun-chai"
-    },
-    {
-      "word": "chē",
-      "count": 1,
-      "norm": "che"
     },
     {
       "word": "chō-sè",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
       "norm": "cho-se"
+    },
+    {
+      "word": "chō-sêng",
+      "count": 1,
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
+      "norm": "cho-seng"
     },
     {
       "word": "chōe",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "choe"
     },
     {
       "word": "chū-jiân",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
       "norm": "chu-jian"
     },
     {
       "word": "ge̍h-niû",
       "count": 1,
-      "norm": "ge̍h-niu"
+      "songCount": 1,
+      "songs": [
+        "wu-mian"
+      ],
+      "norm": "geh-niu"
     },
     {
       "word": "gia̍h-thâu",
       "count": 1,
-      "norm": "gia̍h-thau"
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
+      "norm": "giah-thau"
     },
     {
-      "word": "goán",
+      "word": "goe̍h-kng--ah",
       "count": 1,
-      "norm": "goan"
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
+      "norm": "goeh-kng--ah"
     },
     {
       "word": "goān-bāng",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "waves-wandering"
+      ],
       "norm": "goan-bang"
-    },
-    {
-      "word": "gue̍h-kng--ah",
-      "count": 1,
-      "norm": "gue̍h-kng--ah"
     },
     {
       "word": "gâu",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "ke-au"
+      ],
       "norm": "gau"
     },
     {
       "word": "gōng",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "chia-moe-nan-a"
+      ],
       "norm": "gong"
     },
     {
       "word": "gōng-gōng",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-mian"
+      ],
       "norm": "gong-gong"
+    },
+    {
+      "word": "gōng-lâng",
+      "count": 1,
+      "songCount": 1,
+      "songs": [
+        "chia-moe-nan-a"
+      ],
+      "norm": "gong-lang"
     },
     {
       "word": "hang",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
       "norm": "hang"
     },
     {
       "word": "hi-bî",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
       "norm": "hi-bi"
     },
     {
       "word": "hi-chêng",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "come-back-to-me"
+      ],
       "norm": "hi-cheng"
-    },
-    {
-      "word": "hi-seng",
-      "count": 1,
-      "norm": "hi-seng"
-    },
-    {
-      "word": "hi-sing",
-      "count": 1,
-      "norm": "hi-sing"
     },
     {
       "word": "hiah",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
       "norm": "hiah"
     },
     {
       "word": "hiah-ni̍h",
       "count": 1,
-      "norm": "hiah-ni̍h"
+      "songCount": 1,
+      "songs": [
+        "chia-moe-nan-a"
+      ],
+      "norm": "hiah-nih"
     },
     {
       "word": "hiah-ni̍h-á",
       "count": 1,
-      "norm": "hiah-ni̍h-a"
+      "songCount": 1,
+      "songs": [
+        "grandmas-words"
+      ],
+      "norm": "hiah-nih-a"
     },
     {
       "word": "hiah-ní",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
       "norm": "hiah-ni"
     },
     {
       "word": "hiah-nī",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-mian"
+      ],
       "norm": "hiah-ni"
     },
     {
       "word": "hioh-khùn",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-mian"
+      ],
       "norm": "hioh-khun"
     },
     {
-      "word": "hiong-tshiû",
+      "word": "hiong-chhiû",
       "count": 1,
-      "norm": "hiong-tshiu"
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "hiong-chhiu"
+    },
+    {
+      "word": "hit-tang-chūn",
+      "count": 1,
+      "songCount": 1,
+      "songs": [
+        "waves-wandering"
+      ],
+      "norm": "hit-tang-chun"
     },
     {
       "word": "hit-ê",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "grandmas-words"
+      ],
       "norm": "hit-e"
     },
     {
       "word": "hiông-hiông",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
       "norm": "hiong-hiong"
     },
     {
       "word": "hiō-hóe",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
       "norm": "hio-hoe"
     },
     {
       "word": "hoah",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "chia-moe-nan-a"
+      ],
       "norm": "hoah"
-    },
-    {
-      "word": "hoe",
-      "count": 1,
-      "norm": "hoe"
     },
     {
       "word": "hoe-hn̂g",
       "count": 1,
-      "norm": "hoe-hn̂g"
+      "songCount": 1,
+      "songs": [
+        "wu-mian"
+      ],
+      "norm": "hoe-hng"
     },
     {
       "word": "hong-chhái",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "express-love-letter"
+      ],
       "norm": "hong-chhai"
     },
     {
       "word": "hong-hong-ú-ú",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "waves-wandering"
+      ],
       "norm": "hong-hong-u-u"
-    },
-    {
-      "word": "hoán-hóe",
-      "count": 1,
-      "norm": "hoan-hoe"
     },
     {
       "word": "hoâi-gî",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "song-of-life"
+      ],
       "norm": "hoai-gi"
+    },
+    {
+      "word": "hoâi-liām",
+      "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "hoai-liam"
     },
     {
       "word": "hoân-hôa",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "come-back-to-me"
+      ],
       "norm": "hoan-hoa"
     },
     {
-      "word": "hue",
+      "word": "hun",
       "count": 1,
-      "norm": "hue"
+      "songCount": 1,
+      "songs": [
+        "waves-wandering"
+      ],
+      "norm": "hun"
     },
     {
-      "word": "hun-bîng",
+      "word": "hun-bêng",
       "count": 1,
-      "norm": "hun-bing"
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
+      "norm": "hun-beng"
     },
     {
       "word": "hun-khui",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "hun-khui"
     },
     {
       "word": "hun-lī",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
       "norm": "hun-li"
-    },
-    {
-      "word": "huán-hué",
-      "count": 1,
-      "norm": "huan-hue"
-    },
-    {
-      "word": "huâi-liām",
-      "count": 1,
-      "norm": "huai-liam"
-    },
-    {
-      "word": "huê-hiong",
-      "count": 1,
-      "norm": "hue-hiong"
     },
     {
       "word": "hái-té",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
       "norm": "hai-te"
     },
     {
       "word": "háu",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "hau"
     },
     {
       "word": "hân",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "love-hurts"
+      ],
       "norm": "han"
     },
     {
       "word": "hêng-lí",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "ruthless"
+      ],
       "norm": "heng-li"
     },
     {
       "word": "hó-hó-á",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "grandmas-words"
+      ],
       "norm": "ho-ho-a"
+    },
+    {
+      "word": "hôe-hiong",
+      "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "hoe-hiong"
     },
     {
       "word": "hô͘-tô͘",
       "count": 1,
-      "norm": "ho͘-to͘"
+      "songCount": 1,
+      "songs": [
+        "ruthless"
+      ],
+      "norm": "ho-to"
     },
     {
       "word": "hû",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-mian"
+      ],
       "norm": "hu"
     },
     {
       "word": "hām",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
       "norm": "ham"
     },
     {
       "word": "hān-sî-phoe",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "express-love-letter"
+      ],
       "norm": "han-si-phoe"
     },
     {
       "word": "hāu",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "chia-moe-nan-a"
+      ],
       "norm": "hau"
-    },
-    {
-      "word": "hōo",
-      "count": 1,
-      "norm": "hoo"
     },
     {
       "word": "hō͘-chúi",
       "count": 1,
-      "norm": "ho͘-chui"
+      "songCount": 1,
+      "songs": [
+        "wu-zi-de-qing-pi"
+      ],
+      "norm": "ho-chui"
     },
     {
       "word": "hō͘-lán",
       "count": 1,
-      "norm": "ho͘-lan"
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
+      "norm": "ho-lan"
     },
     {
       "word": "hō͘-siaⁿ",
       "count": 1,
-      "norm": "ho͘-sian"
+      "songCount": 1,
+      "songs": [
+        "sound-of-rainfall"
+      ],
+      "norm": "ho-sian"
     },
     {
       "word": "hō͘-siong",
       "count": 1,
-      "norm": "ho͘-siong"
+      "songCount": 1,
+      "songs": [
+        "wu-mian"
+      ],
+      "norm": "ho-siong"
     },
     {
       "word": "hūn",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "tearful-cha-cha"
+      ],
       "norm": "hun"
     },
     {
       "word": "i-óa",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-mian"
+      ],
       "norm": "i-oa"
     },
     {
       "word": "iah",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
       "norm": "iah"
     },
     {
       "word": "it-seng",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "ke-au"
+      ],
       "norm": "it-seng"
     },
     {
       "word": "it-tēng",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-mian"
+      ],
       "norm": "it-teng"
     },
     {
       "word": "iu-būn",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
       "norm": "iu-bun"
     },
     {
       "word": "iu-chhiû",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "you-chou"
+      ],
       "norm": "iu-chhiu"
     },
     {
       "word": "iá-bô",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "ruthless"
+      ],
       "norm": "ia-bo"
     },
     {
       "word": "iáu",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "chia-moe-nan-a"
+      ],
       "norm": "iau"
     },
     {
       "word": "iáu-bē",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
       "norm": "iau-be"
     },
     {
       "word": "iáu-bōe",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "no-reason-to-love"
+      ],
       "norm": "iau-boe"
     },
     {
       "word": "iù",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "chia-moe-nan-a"
+      ],
       "norm": "iu"
     },
     {
       "word": "iû-goân",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
       "norm": "iu-goan"
     },
     {
       "word": "iā-kng",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
       "norm": "ia-kng"
     },
     {
       "word": "iōng-sim",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
       "norm": "iong-sim"
     },
     {
       "word": "iū",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "little-umbrella"
+      ],
       "norm": "iu"
     },
     {
       "word": "jia̍t-chêng",
       "count": 1,
-      "norm": "jia̍t-cheng"
+      "songCount": 1,
+      "songs": [
+        "nothing-can-stop"
+      ],
+      "norm": "jiat-cheng"
     },
     {
       "word": "ji̍p-ji̍p",
       "count": 1,
-      "norm": "ji̍p-ji̍p"
+      "songCount": 1,
+      "songs": [
+        "ruthless"
+      ],
+      "norm": "jip-jip"
     },
     {
       "word": "ji̍t",
       "count": 1,
-      "norm": "ji̍t"
+      "songCount": 1,
+      "songs": [
+        "you-chou"
+      ],
+      "norm": "jit"
     },
     {
       "word": "ji̍t-chhut",
       "count": 1,
-      "norm": "ji̍t-chhut"
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
+      "norm": "jit-chhut"
     },
     {
-      "word": "ji̍t-tsí",
+      "word": "ji̍t-chí",
       "count": 1,
-      "norm": "ji̍t-tsi"
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "jit-chi"
     },
     {
       "word": "jû-hô",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "song-of-life"
+      ],
       "norm": "ju-ho"
     },
     {
       "word": "jī",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "song-of-life"
+      ],
       "norm": "ji"
     },
     {
-      "word": "kak-ngōo",
+      "word": "kak-ngō͘",
       "count": 1,
-      "norm": "kak-ngoo"
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "kak-ngo"
     },
     {
       "word": "kam",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "no-reason-to-love"
+      ],
       "norm": "kam"
-    },
-    {
-      "word": "kam-guān",
-      "count": 1,
-      "norm": "kam-guan"
     },
     {
       "word": "kam-sim",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "kam-sim"
     },
     {
       "word": "kan-khó͘",
       "count": 1,
-      "norm": "kan-kho͘"
+      "songCount": 1,
+      "songs": [
+        "ruthless"
+      ],
+      "norm": "kan-kho"
     },
     {
       "word": "kau",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "tearful-cha-cha"
+      ],
       "norm": "kau"
     },
     {
       "word": "ke-āu",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "ke-au"
+      ],
       "norm": "ke-au"
     },
     {
       "word": "keng-kè",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "keng-ke"
     },
     {
       "word": "keng-kòe",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
       "norm": "keng-koe"
     },
     {
       "word": "khan-tiâu-tiâu",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "ke-au"
+      ],
       "norm": "khan-tiau-tiau"
     },
     {
       "word": "khang",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "tearful-cha-cha"
+      ],
       "norm": "khang"
     },
     {
       "word": "khang-hi",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "ruthless"
+      ],
       "norm": "khang-hi"
     },
     {
       "word": "khoah",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
       "norm": "khoah"
     },
     {
       "word": "khong-khì",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "nothing-can-stop"
+      ],
       "norm": "khong-khi"
+    },
+    {
+      "word": "khoân-kéng",
+      "count": 1,
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
+      "norm": "khoan-keng"
     },
     {
       "word": "khut-kiông",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "chia-moe-nan-a"
+      ],
       "norm": "khut-kiong"
-    },
-    {
-      "word": "khuân-kíng",
-      "count": 1,
-      "norm": "khuan-king"
     },
     {
       "word": "khàng",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "chia-moe-nan-a"
+      ],
       "norm": "khang"
     },
     {
       "word": "khàu",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "sound-of-rainfall"
+      ],
       "norm": "khau"
     },
     {
       "word": "khám-khia̍t",
       "count": 1,
-      "norm": "kham-khia̍t"
+      "songCount": 1,
+      "songs": [
+        "little-umbrella"
+      ],
+      "norm": "kham-khiat"
     },
     {
       "word": "khì-bī",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
       "norm": "khi-bi"
     },
     {
       "word": "khòaⁿ-phòa",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "no-reason-to-love"
+      ],
       "norm": "khoan-phoa"
     },
     {
       "word": "khòaⁿ-thàu-thàu",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "ke-au"
+      ],
       "norm": "khoan-thau-thau"
     },
     {
       "word": "khó-lêng",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "nothing-can-stop"
+      ],
       "norm": "kho-leng"
     },
     {
       "word": "khó-pí",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
       "norm": "kho-pi"
     },
     {
       "word": "khó-sioh",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
       "norm": "kho-sioh"
     },
     {
       "word": "khó-ài",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "express-love-letter"
+      ],
       "norm": "kho-ai"
     },
     {
       "word": "khó͘",
       "count": 1,
-      "norm": "kho͘"
+      "songCount": 1,
+      "songs": [
+        "chia-moe-nan-a"
+      ],
+      "norm": "kho"
     },
     {
       "word": "khó͘-khó͘",
       "count": 1,
-      "norm": "kho͘-kho͘"
+      "songCount": 1,
+      "songs": [
+        "come-back-to-me"
+      ],
+      "norm": "kho-kho"
     },
     {
       "word": "kim-kim",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "no-reason-to-love"
+      ],
       "norm": "kim-kim"
     },
     {
       "word": "kim-sè",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
       "norm": "kim-se"
     },
     {
       "word": "kin",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
       "norm": "kin"
     },
     {
       "word": "kio̍k-chêng",
       "count": 1,
-      "norm": "kio̍k-cheng"
+      "songCount": 1,
+      "songs": [
+        "nothing-can-stop"
+      ],
+      "norm": "kiok-cheng"
     },
     {
       "word": "kiáⁿ",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "waves-wandering"
+      ],
       "norm": "kian"
     },
     {
       "word": "kiù",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "ruthless"
+      ],
       "norm": "kiu"
     },
     {
       "word": "kng",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-mian"
+      ],
       "norm": "kng"
     },
     {
       "word": "kng-sòaⁿ",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "come-back-to-me"
+      ],
       "norm": "kng-soan"
     },
     {
       "word": "koa-siaⁿ",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "come-back-to-me"
+      ],
       "norm": "koa-sian"
     },
     {
       "word": "koat-tēng",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "waves-wandering"
+      ],
       "norm": "koat-teng"
     },
     {
       "word": "koh-chài",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "come-back-to-me"
+      ],
       "norm": "koh-chai"
     },
     {
-      "word": "koo-tuann",
+      "word": "koân",
       "count": 1,
-      "norm": "koo-tuann"
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
+      "norm": "koan"
     },
     {
       "word": "ko͘-chiáu",
       "count": 1,
-      "norm": "ko͘-chiau"
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
+      "norm": "ko-chiau"
     },
     {
       "word": "kui-mî",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "express-love-letter"
+      ],
       "norm": "kui-mi"
-    },
-    {
-      "word": "kuân",
-      "count": 1,
-      "norm": "kuan"
-    },
-    {
-      "word": "kuè--khì",
-      "count": 1,
-      "norm": "kue--khi"
     },
     {
       "word": "kái-soeh",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
       "norm": "kai-soeh"
     },
     {
       "word": "káⁿ",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "love-hurts"
+      ],
       "norm": "kan"
     },
     {
       "word": "kè-khì",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "ke-khi"
     },
     {
       "word": "kì",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "you-chou"
+      ],
       "norm": "ki"
     },
     {
       "word": "kì-lo̍k",
       "count": 1,
-      "norm": "ki-lo̍k"
+      "songCount": 1,
+      "songs": [
+        "song-of-life"
+      ],
+      "norm": "ki-lok"
     },
     {
       "word": "kì-tit",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "waves-wandering"
+      ],
       "norm": "ki-tit"
     },
     {
       "word": "kìⁿ-bīn",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "nothing-can-stop"
+      ],
       "norm": "kin-bin"
     },
     {
       "word": "kín-kì",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
       "norm": "kin-ki"
     },
     {
-      "word": "kî-si̍t",
+      "word": "kòe--khì",
       "count": 1,
-      "norm": "ki-si̍t"
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "koe--khi"
     },
     {
       "word": "kòe-têng",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
       "norm": "koe-teng"
     },
     {
       "word": "kôaⁿ",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "nothing-can-stop"
+      ],
       "norm": "koan"
     },
     {
       "word": "kāng-khoán",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-mian"
+      ],
       "norm": "kang-khoan"
     },
     {
       "word": "leng",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "love-hurts"
+      ],
       "norm": "leng"
     },
     {
       "word": "liah",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "nothing-can-stop"
+      ],
       "norm": "liah"
     },
     {
       "word": "lim",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "you-chou"
+      ],
       "norm": "lim"
     },
     {
       "word": "lim-chiú",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "come-back-to-me"
+      ],
       "norm": "lim-chiu"
     },
     {
       "word": "liân",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-mian"
+      ],
       "norm": "lian"
     },
     {
       "word": "liông-pōe--o͘h",
       "count": 1,
-      "norm": "liong-poe--o͘h"
+      "songCount": 1,
+      "songs": [
+        "grandmas-words"
+      ],
+      "norm": "liong-poe--oh"
     },
     {
       "word": "liû-loân",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
       "norm": "liu-loan"
     },
     {
       "word": "loa̍h",
       "count": 1,
-      "norm": "loa̍h"
+      "songCount": 1,
+      "songs": [
+        "ruthless"
+      ],
+      "norm": "loah"
     },
     {
       "word": "long",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "long"
     },
     {
       "word": "loán",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "tearful-cha-cha"
+      ],
       "norm": "loan"
     },
     {
       "word": "loān",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "tearful-cha-cha"
+      ],
       "norm": "loan"
     },
     {
       "word": "lo̍h",
       "count": 1,
-      "norm": "lo̍h"
+      "songCount": 1,
+      "songs": [
+        "waves-wandering"
+      ],
+      "norm": "loh"
     },
     {
       "word": "lo̍h-hō͘-siaⁿ",
       "count": 1,
-      "norm": "lo̍h-ho͘-sian"
+      "songCount": 1,
+      "songs": [
+        "sound-of-rainfall"
+      ],
+      "norm": "loh-ho-sian"
     },
     {
-      "word": "lo̍h-thôo",
+      "word": "lo̍h-thô͘",
       "count": 1,
-      "norm": "lo̍h-thoo"
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "loh-tho"
     },
     {
       "word": "lo̍h-tē",
       "count": 1,
-      "norm": "lo̍h-te"
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "loh-te"
     },
     {
       "word": "làng-káng",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
       "norm": "lang-kang"
     },
     {
       "word": "làu",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "ke-au"
+      ],
       "norm": "lau"
     },
     {
       "word": "lâm-hong",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
       "norm": "lam-hong"
     },
     {
       "word": "lâng-sim",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
       "norm": "lang-sim"
     },
     {
       "word": "léng",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "tearful-cha-cha"
+      ],
       "norm": "leng"
     },
     {
       "word": "léng-chēng",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
       "norm": "leng-cheng"
+    },
+    {
+      "word": "léng-léng",
+      "count": 1,
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
+      "norm": "leng-leng"
+    },
+    {
+      "word": "lêng-géng",
+      "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "leng-geng"
     },
     {
       "word": "lêng-hûn",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
       "norm": "leng-hun"
     },
     {
       "word": "lím-nāi",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-mian"
+      ],
       "norm": "lim-nai"
-    },
-    {
-      "word": "líng-líng",
-      "count": 1,
-      "norm": "ling-ling"
     },
     {
       "word": "lîn-chêng",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "tearful-cha-cha"
+      ],
       "norm": "lin-cheng"
     },
     {
-      "word": "lîng-gíng",
+      "word": "lîn-chêng-sè-sū",
       "count": 1,
-      "norm": "ling-ging"
+      "songCount": 1,
+      "songs": [
+        "ke-au"
+      ],
+      "norm": "lin-cheng-se-su"
     },
     {
       "word": "lûn-hôe",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
       "norm": "lun-hoe"
     },
     {
       "word": "lûn-thè",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
       "norm": "lun-the"
     },
     {
       "word": "lāi",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-mian"
+      ],
       "norm": "lai"
     },
     {
       "word": "lāu",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "ke-au"
+      ],
       "norm": "lau"
     },
     {
       "word": "lāu-bú",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "grandmas-words"
+      ],
       "norm": "lau-bu"
     },
     {
-      "word": "lōo",
+      "word": "lō͘",
       "count": 1,
-      "norm": "loo"
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "lo"
     },
     {
-      "word": "lōo-tsuí",
+      "word": "lō͘-chúi",
       "count": 1,
-      "norm": "loo-tsui"
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
+      "norm": "lo-chui"
     },
     {
       "word": "mi̍h-kiāⁿ",
       "count": 1,
-      "norm": "mi̍h-kian"
+      "songCount": 1,
+      "songs": [
+        "grandmas-words"
+      ],
+      "norm": "mih-kian"
     },
     {
       "word": "móa-móa",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "ruthless"
+      ],
       "norm": "moa-moa"
     },
     {
       "word": "múi",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "you-chou"
+      ],
       "norm": "mui"
     },
     {
       "word": "múi-ji̍t",
       "count": 1,
-      "norm": "mui-ji̍t"
+      "songCount": 1,
+      "songs": [
+        "express-love-letter"
+      ],
+      "norm": "mui-jit"
     },
     {
       "word": "m̄-káⁿ",
       "count": 1,
-      "norm": "m̄-kan"
+      "songCount": 1,
+      "songs": [
+        "sound-of-rainfall"
+      ],
+      "norm": "m-kan"
     },
     {
       "word": "m̄-sī",
       "count": 1,
-      "norm": "m̄-si"
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
+      "norm": "m-si"
     },
     {
       "word": "niá",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "chia-moe-nan-a"
+      ],
       "norm": "nia"
     },
     {
       "word": "niū",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "ke-au"
+      ],
       "norm": "niu"
     },
     {
       "word": "nn̄g-lâng",
       "count": 1,
-      "norm": "nn̄g-lang"
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
+      "norm": "nng-lang"
     },
     {
       "word": "nn̄g-ê",
       "count": 1,
-      "norm": "nn̄g-e"
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
+      "norm": "nng-e"
     },
     {
       "word": "ná-chhin-chhiūⁿ",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "sound-of-rainfall"
+      ],
       "norm": "na-chhin-chhiun"
     },
     {
-      "word": "nî-âng-ting",
+      "word": "nî-âng-teng",
       "count": 1,
-      "norm": "ni-ang-ting"
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "ni-ang-teng"
     },
     {
       "word": "nā-bô",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "love-hurts"
+      ],
       "norm": "na-bo"
     },
     {
       "word": "nńg-chiáⁿ",
       "count": 1,
-      "norm": "nńg-chian"
+      "songCount": 1,
+      "songs": [
+        "waves-wandering"
+      ],
+      "norm": "nng-chian"
     },
     {
       "word": "oa̍h",
       "count": 1,
-      "norm": "oa̍h"
+      "songCount": 1,
+      "songs": [
+        "song-of-life"
+      ],
+      "norm": "oah"
     },
     {
       "word": "oa̍t-thâu",
       "count": 1,
-      "norm": "oa̍t-thau"
+      "songCount": 1,
+      "songs": [
+        "sound-of-rainfall"
+      ],
+      "norm": "oat-thau"
     },
     {
       "word": "oàn-thiⁿ-oàn-tē",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "ke-au"
+      ],
       "norm": "oan-thin-oan-te"
     },
     {
       "word": "oân",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "no-reason-to-love"
+      ],
       "norm": "oan"
     },
     {
       "word": "o͘-pe̍h",
       "count": 1,
-      "norm": "o͘-pe̍h"
+      "songCount": 1,
+      "songs": [
+        "waves-wandering"
+      ],
+      "norm": "o-peh"
     },
     {
       "word": "pak-lāi",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "come-back-to-me"
+      ],
       "norm": "pak-lai"
     },
     {
       "word": "pak-siōng",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
       "norm": "pak-siong"
     },
     {
       "word": "pe",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-mian"
+      ],
       "norm": "pe"
     },
     {
       "word": "pe̍h",
       "count": 1,
-      "norm": "pe̍h"
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "peh"
     },
     {
       "word": "pe̍h-chha̍t-ōe",
       "count": 1,
-      "norm": "pe̍h-chha̍t-oe"
+      "songCount": 1,
+      "songs": [
+        "waves-wandering"
+      ],
+      "norm": "peh-chhat-oe"
     },
     {
       "word": "phah",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "phah"
     },
     {
       "word": "pha̍k",
       "count": 1,
-      "norm": "pha̍k"
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "phak"
     },
     {
       "word": "phian-phian",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "tearful-cha-cha"
+      ],
       "norm": "phian-phian"
     },
     {
       "word": "phoe-chóa",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "express-love-letter"
+      ],
       "norm": "phoe-choa"
     },
     {
       "word": "pháiⁿ-miā--ê",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "waves-wandering"
+      ],
       "norm": "phain-mia--e"
     },
     {
       "word": "phòe-ha̍p",
       "count": 1,
-      "norm": "phoe-ha̍p"
+      "songCount": 1,
+      "songs": [
+        "song-of-life"
+      ],
+      "norm": "phoe-hap"
     },
     {
-      "word": "phīnn",
+      "word": "phīⁿ",
       "count": 1,
-      "norm": "phinn"
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "phin"
     },
     {
-      "word": "phīnn-tio̍h",
+      "word": "phīⁿ-tio̍h",
       "count": 1,
-      "norm": "phinn-tio̍h"
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "phin-tioh"
     },
     {
       "word": "pi-ai",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "come-back-to-me"
+      ],
       "norm": "pi-ai"
     },
     {
-      "word": "pi-tsîng",
+      "word": "pi-chêng",
       "count": 1,
-      "norm": "pi-tsing"
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
+      "norm": "pi-cheng"
     },
     {
       "word": "pit-sûn",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
       "norm": "pit-sun"
     },
     {
       "word": "piàn",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "pian"
     },
     {
       "word": "piàn-sim",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "ruthless"
+      ],
       "norm": "pian-sim"
     },
     {
       "word": "piàⁿ-su-iâⁿ",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "sound-of-rainfall"
+      ],
       "norm": "pian-su-ian"
     },
     {
       "word": "piáu-ta̍t",
       "count": 1,
-      "norm": "piau-ta̍t"
+      "songCount": 1,
+      "songs": [
+        "express-love-letter"
+      ],
+      "norm": "piau-tat"
     },
     {
       "word": "piⁿ",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "express-love-letter"
+      ],
       "norm": "pin"
     },
     {
       "word": "po̍h",
       "count": 1,
-      "norm": "po̍h"
+      "songCount": 1,
+      "songs": [
+        "chia-moe-nan-a"
+      ],
+      "norm": "poh"
     },
     {
       "word": "put-lû",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "put-lu"
-    },
-    {
-      "word": "puânn-suann-kuè-niá",
-      "count": 1,
-      "norm": "puann-suann-kue-nia"
     },
     {
       "word": "pàng-kòe",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
       "norm": "pang-koe"
+    },
+    {
+      "word": "pêng-hoân--ê",
+      "count": 1,
+      "songCount": 1,
+      "songs": [
+        "waves-wandering"
+      ],
+      "norm": "peng-hoan--e"
     },
     {
       "word": "pí",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "ke-au"
+      ],
       "norm": "pi"
     },
     {
       "word": "pó-tiōng",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
       "norm": "po-tiong"
+    },
+    {
+      "word": "pôaⁿ-soaⁿ-kòe-niá",
+      "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "poan-soan-koe-nia"
     },
     {
       "word": "pā",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "come-back-to-me"
+      ],
       "norm": "pa"
     },
     {
       "word": "pōe-phòaⁿ",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "nothing-can-stop"
+      ],
       "norm": "poe-phoan"
-    },
-    {
-      "word": "sann-kìnn",
-      "count": 1,
-      "norm": "sann-kinn"
     },
     {
       "word": "sap-bûn-pho",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "chia-moe-nan-a"
+      ],
       "norm": "sap-bun-pho"
     },
     {
       "word": "saⁿ",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "chia-moe-nan-a"
+      ],
       "norm": "san"
+    },
+    {
+      "word": "saⁿ-kìⁿ",
+      "count": 1,
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
+      "norm": "san-kin"
     },
     {
       "word": "seng",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "ke-au"
+      ],
       "norm": "seng"
     },
     {
-      "word": "senn-kin",
+      "word": "seⁿ-kin",
       "count": 1,
-      "norm": "senn-kin"
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "sen-kin"
     },
     {
       "word": "siang-chhiú",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "tearful-cha-cha"
+      ],
       "norm": "siang-chhiu"
     },
     {
       "word": "siang-lâng",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "little-umbrella"
+      ],
       "norm": "siang-lang"
     },
     {
       "word": "siang-siang",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "ruthless"
+      ],
       "norm": "siang-siang"
-    },
-    {
-      "word": "siann-siann",
-      "count": 1,
-      "norm": "siann-siann"
     },
     {
       "word": "siau-sit",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "nothing-can-stop"
+      ],
       "norm": "siau-sit"
     },
     {
       "word": "siaⁿ-im",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "nothing-can-stop"
+      ],
       "norm": "sian-im"
+    },
+    {
+      "word": "siaⁿ-siaⁿ",
+      "count": 1,
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
+      "norm": "sian-sian"
     },
     {
       "word": "sim-koaⁿ-té",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "grandmas-words"
+      ],
       "norm": "sim-koan-te"
     },
     {
       "word": "sim-thâu",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
       "norm": "sim-thau"
     },
     {
       "word": "sim-tiong",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-mian"
+      ],
       "norm": "sim-tiong"
     },
     {
       "word": "sim-ài--ê",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
       "norm": "sim-ai--e"
     },
     {
       "word": "sin-niû",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "chia-moe-nan-a"
+      ],
       "norm": "sin-niu"
-    },
-    {
-      "word": "sin-pinn",
-      "count": 1,
-      "norm": "sin-pinn"
     },
     {
       "word": "sio-chiú",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "you-chou"
+      ],
       "norm": "sio-chiu"
     },
     {
       "word": "sio-pôe",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
       "norm": "sio-poe"
     },
     {
       "word": "sio-óa",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "little-umbrella"
+      ],
       "norm": "sio-oa"
     },
     {
       "word": "sioh-miā-miā",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "sound-of-rainfall"
+      ],
       "norm": "sioh-mia-mia"
     },
     {
       "word": "siok-bo̍k",
       "count": 1,
-      "norm": "siok-bo̍k"
+      "songCount": 1,
+      "songs": [
+        "sound-of-rainfall"
+      ],
+      "norm": "siok-bok"
     },
     {
       "word": "siong-hāi",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "you-chou"
+      ],
       "norm": "siong-hai"
     },
     {
       "word": "siong-kìⁿ",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "you-chou"
+      ],
       "norm": "siong-kin"
     },
     {
       "word": "siong-pi",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
       "norm": "siong-pi"
+    },
+    {
+      "word": "siong-ài",
+      "count": 1,
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
+      "norm": "siong-ai"
     },
     {
       "word": "sit-bōng",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-mian"
+      ],
       "norm": "sit-bong"
     },
     {
       "word": "sit-loân",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "tearful-cha-cha"
+      ],
       "norm": "sit-loan"
     },
     {
       "word": "sit-lo̍h",
       "count": 1,
-      "norm": "sit-lo̍h"
+      "songCount": 1,
+      "songs": [
+        "come-back-to-me"
+      ],
+      "norm": "sit-loh"
     },
     {
       "word": "siu",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "love-hurts"
+      ],
       "norm": "siu"
     },
     {
       "word": "siuⁿ-chōe",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
       "norm": "siun-choe"
     },
     {
       "word": "siuⁿ-si",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "siun-si"
     },
     {
       "word": "siàu-liân-ke",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "waves-wandering"
+      ],
       "norm": "siau-lian-ke"
     },
     {
       "word": "siá-lī",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "sia-li"
     },
     {
       "word": "siám-tiān",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "siam-tian"
     },
     {
       "word": "siáⁿ-mih",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "sian-mih"
     },
     {
-      "word": "siânn-tshī",
+      "word": "siâⁿ-chhī",
       "count": 1,
-      "norm": "siann-tshi"
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
+      "norm": "sian-chhi"
     },
     {
       "word": "sió-lō͘",
       "count": 1,
-      "norm": "sio-lo͘"
+      "songCount": 1,
+      "songs": [
+        "little-umbrella"
+      ],
+      "norm": "sio-lo"
     },
     {
       "word": "sió-sim",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "little-umbrella"
+      ],
       "norm": "sio-sim"
     },
     {
       "word": "siā",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
       "norm": "sia"
     },
     {
       "word": "siā-hōe",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "waves-wandering"
+      ],
       "norm": "sia-hoe"
     },
     {
       "word": "siān-liông",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "waves-wandering"
+      ],
       "norm": "sian-liong"
     },
     {
       "word": "siōng-chōe",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
       "norm": "siong-choe"
     },
     {
       "word": "siōng-ài",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
       "norm": "siong-ai"
     },
     {
-      "word": "siūnn",
+      "word": "siūⁿ-beh",
       "count": 1,
-      "norm": "siunn"
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
+      "norm": "siun-beh"
     },
     {
-      "word": "siūnn-beh",
+      "word": "siūⁿ-khí",
       "count": 1,
-      "norm": "siunn-beh"
-    },
-    {
-      "word": "siūnn-khí",
-      "count": 1,
-      "norm": "siunn-khi"
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
+      "norm": "siun-khi"
     },
     {
       "word": "sng",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
       "norm": "sng"
     },
     {
-      "word": "sng-kam-tinn",
+      "word": "sng-kam-tiⁿ",
       "count": 1,
-      "norm": "sng-kam-tinn"
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "sng-kam-tin"
     },
     {
       "word": "sng-seh",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "nothing-can-stop"
+      ],
       "norm": "sng-seh"
     },
     {
       "word": "su-iâⁿ",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "nothing-can-stop"
+      ],
       "norm": "su-ian"
-    },
-    {
-      "word": "sui-jiân",
-      "count": 1,
-      "norm": "sui-jian"
     },
     {
       "word": "sàng",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "no-reason-to-love"
+      ],
       "norm": "sang"
     },
     {
       "word": "sè-hàn",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "grandmas-words"
+      ],
       "norm": "se-han"
     },
     {
       "word": "sêng-choân",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
       "norm": "seng-choan"
     },
     {
       "word": "sì-kè",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
       "norm": "si-ke"
     },
     {
       "word": "sìⁿ-miā",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "love-hurts"
+      ],
       "norm": "sin-mia"
     },
     {
       "word": "sòe-goa̍t",
       "count": 1,
-      "norm": "soe-goa̍t"
-    },
-    {
-      "word": "sóo-tsāi",
-      "count": 1,
-      "norm": "soo-tsai"
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
+      "norm": "soe-goat"
     },
     {
       "word": "só͘",
       "count": 1,
-      "norm": "so͘"
-    },
-    {
-      "word": "só͘-chāi",
-      "count": 1,
-      "norm": "so͘-chai"
+      "songCount": 1,
+      "songs": [
+        "waves-wandering"
+      ],
+      "norm": "so"
     },
     {
       "word": "só͘-ū",
       "count": 1,
-      "norm": "so͘-u"
+      "songCount": 1,
+      "songs": [
+        "wu-mian"
+      ],
+      "norm": "so-u"
     },
     {
       "word": "sù-kùi",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
       "norm": "su-kui"
     },
     {
       "word": "sū-kàu-lû-kim",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "nothing-can-stop"
+      ],
       "norm": "su-kau-lu-kim"
     },
     {
       "word": "sǹg",
       "count": 1,
-      "norm": "sǹg"
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
+      "norm": "sng"
     },
     {
       "word": "tang-sî",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-mian"
+      ],
       "norm": "tang-si"
     },
     {
       "word": "ta̍h",
       "count": 1,
-      "norm": "ta̍h"
+      "songCount": 1,
+      "songs": [
+        "tearful-cha-cha"
+      ],
+      "norm": "tah"
     },
     {
       "word": "ta̍p",
       "count": 1,
-      "norm": "ta̍p"
+      "songCount": 1,
+      "songs": [
+        "love-hurts"
+      ],
+      "norm": "tap"
     },
     {
       "word": "ta̍t",
       "count": 1,
-      "norm": "ta̍t"
+      "songCount": 1,
+      "songs": [
+        "you-chou"
+      ],
+      "norm": "tat"
     },
     {
       "word": "thang",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "grandmas-words"
+      ],
       "norm": "thang"
     },
     {
       "word": "thang-mn̂g",
       "count": 1,
-      "norm": "thang-mn̂g"
-    },
-    {
-      "word": "thann-hiong",
-      "count": 1,
-      "norm": "thann-hiong"
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
+      "norm": "thang-mng"
     },
     {
       "word": "thau-thau",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "waves-wandering"
+      ],
       "norm": "thau-thau"
     },
     {
       "word": "tha̍k",
       "count": 1,
-      "norm": "tha̍k"
+      "songCount": 1,
+      "songs": [
+        "grandmas-words"
+      ],
+      "norm": "thak"
+    },
+    {
+      "word": "thaⁿ-hiong",
+      "count": 1,
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
+      "norm": "than-hiong"
     },
     {
       "word": "thiah",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "thiah"
-    },
-    {
-      "word": "thiann",
-      "count": 1,
-      "norm": "thiann"
     },
     {
       "word": "thiat-té",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
       "norm": "thiat-te"
-    },
-    {
-      "word": "thinn",
-      "count": 1,
-      "norm": "thinn"
     },
     {
       "word": "thiàu",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "tearful-cha-cha"
+      ],
       "norm": "thiau"
     },
     {
       "word": "thián-si̍t",
       "count": 1,
-      "norm": "thian-si̍t"
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
+      "norm": "thian-sit"
     },
     {
       "word": "thiⁿ-tē",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
       "norm": "thin-te"
     },
     {
       "word": "thoaⁿ",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "come-back-to-me"
+      ],
       "norm": "thoan"
     },
     {
       "word": "thun",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "come-back-to-me"
+      ],
       "norm": "thun"
     },
     {
       "word": "thàn",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
       "norm": "than"
     },
     {
       "word": "thán-pe̍h",
       "count": 1,
-      "norm": "than-pe̍h"
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
+      "norm": "than-peh"
     },
     {
       "word": "thè",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
       "norm": "the"
     },
     {
       "word": "thè-lō͘",
       "count": 1,
-      "norm": "the-lo͘"
+      "songCount": 1,
+      "songs": [
+        "ruthless"
+      ],
+      "norm": "the-lo"
     },
     {
       "word": "thé-hōe",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
       "norm": "the-hoe"
     },
     {
       "word": "thê",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
       "norm": "the"
     },
     {
       "word": "thòng-khó͘",
       "count": 1,
-      "norm": "thong-kho͘"
+      "songCount": 1,
+      "songs": [
+        "come-back-to-me"
+      ],
+      "norm": "thong-kho"
     },
     {
       "word": "thò͘",
       "count": 1,
-      "norm": "tho͘"
+      "songCount": 1,
+      "songs": [
+        "tearful-cha-cha"
+      ],
+      "norm": "tho"
     },
     {
       "word": "tih",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "ruthless"
+      ],
       "norm": "tih"
     },
     {
       "word": "tio̍h-ài",
       "count": 1,
-      "norm": "tio̍h-ai"
+      "songCount": 1,
+      "songs": [
+        "grandmas-words"
+      ],
+      "norm": "tioh-ai"
     },
     {
       "word": "tio̍h-ū",
       "count": 1,
-      "norm": "tio̍h-u"
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
+      "norm": "tioh-u"
     },
     {
       "word": "tiuⁿ",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "tiun"
     },
     {
-      "word": "tiàm-tsāi",
+      "word": "tiàm-chāi",
       "count": 1,
-      "norm": "tiam-tsai"
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
+      "norm": "tiam-chai"
     },
     {
       "word": "tiâu",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "song-of-life"
+      ],
       "norm": "tiau"
     },
     {
       "word": "tiông-sin",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
       "norm": "tiong-sin"
     },
     {
       "word": "tiān-iáⁿ",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "song-of-life"
+      ],
       "norm": "tian-ian"
     },
     {
-      "word": "tiānn",
+      "word": "tiāⁿ",
       "count": 1,
-      "norm": "tiann"
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "tian"
     },
     {
       "word": "tiō-sǹg",
       "count": 1,
-      "norm": "tio-sǹg"
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "tio-sng"
     },
     {
       "word": "tiōng-iàu",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "ke-au"
+      ],
       "norm": "tiong-iau"
     },
     {
       "word": "tiⁿ-bi̍t",
       "count": 1,
-      "norm": "tin-bi̍t"
+      "songCount": 1,
+      "songs": [
+        "ruthless"
+      ],
+      "norm": "tin-bit"
     },
     {
       "word": "tiⁿ-tiⁿ",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "ruthless"
+      ],
       "norm": "tin-tin"
     },
     {
       "word": "to-chêng",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "come-back-to-me"
+      ],
       "norm": "to-cheng"
     },
     {
       "word": "tong-chho͘-sî",
       "count": 1,
-      "norm": "tong-chho͘-si"
-    },
-    {
-      "word": "too-tshī",
-      "count": 1,
-      "norm": "too-tshi"
+      "songCount": 1,
+      "songs": [
+        "you-chou"
+      ],
+      "norm": "tong-chho-si"
     },
     {
       "word": "to̍h",
       "count": 1,
-      "norm": "to̍h"
+      "songCount": 1,
+      "songs": [
+        "nothing-can-stop"
+      ],
+      "norm": "toh"
     },
     {
-      "word": "tsai",
+      "word": "to͘-chhī",
       "count": 1,
-      "norm": "tsai"
-    },
-    {
-      "word": "tsat",
-      "count": 1,
-      "norm": "tsat"
-    },
-    {
-      "word": "tshia-siunn",
-      "count": 1,
-      "norm": "tshia-siunn"
-    },
-    {
-      "word": "tshik-á",
-      "count": 1,
-      "norm": "tshik-a"
-    },
-    {
-      "word": "tshim",
-      "count": 1,
-      "norm": "tshim"
-    },
-    {
-      "word": "tshing-tshun",
-      "count": 1,
-      "norm": "tshing-tshun"
-    },
-    {
-      "word": "tshuē-bô",
-      "count": 1,
-      "norm": "tshue-bo"
-    },
-    {
-      "word": "tshù",
-      "count": 1,
-      "norm": "tshu"
-    },
-    {
-      "word": "tshù-lāi",
-      "count": 1,
-      "norm": "tshu-lai"
-    },
-    {
-      "word": "tsia",
-      "count": 1,
-      "norm": "tsia"
-    },
-    {
-      "word": "tsiah",
-      "count": 1,
-      "norm": "tsiah"
-    },
-    {
-      "word": "tsiām-sî",
-      "count": 1,
-      "norm": "tsiam-si"
-    },
-    {
-      "word": "tsi̍t-nî",
-      "count": 1,
-      "norm": "tsi̍t-ni"
-    },
-    {
-      "word": "tsuánn-iūnn",
-      "count": 1,
-      "norm": "tsuann-iunn"
-    },
-    {
-      "word": "tsài",
-      "count": 1,
-      "norm": "tsai"
-    },
-    {
-      "word": "tsáu-sio-lia̍h",
-      "count": 1,
-      "norm": "tsau-sio-lia̍h"
-    },
-    {
-      "word": "tsáu-tshuē",
-      "count": 1,
-      "norm": "tsau-tshue"
-    },
-    {
-      "word": "tsāi",
-      "count": 1,
-      "norm": "tsai"
-    },
-    {
-      "word": "tsē",
-      "count": 1,
-      "norm": "tse"
-    },
-    {
-      "word": "tsō-sîng",
-      "count": 1,
-      "norm": "tso-sing"
-    },
-    {
-      "word": "tuì",
-      "count": 1,
-      "norm": "tui"
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "to-chhi"
     },
     {
       "word": "tàng",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "nothing-can-stop"
+      ],
       "norm": "tang"
     },
     {
       "word": "tâm-kô͘-kô͘",
       "count": 1,
-      "norm": "tam-ko͘-ko͘"
+      "songCount": 1,
+      "songs": [
+        "little-umbrella"
+      ],
+      "norm": "tam-ko-ko"
     },
     {
       "word": "tìn-tè",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
       "norm": "tin-te"
-    },
-    {
-      "word": "tòng-chòe",
-      "count": 1,
-      "norm": "tong-choe"
-    },
-    {
-      "word": "tó-uī",
-      "count": 1,
-      "norm": "to-ui"
     },
     {
       "word": "tùi-tùi",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "ruthless"
+      ],
       "norm": "tui-tui"
     },
     {
       "word": "tú",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "chia-moe-nan-a"
+      ],
       "norm": "tu"
     },
     {
       "word": "tú-tio̍h",
       "count": 1,
-      "norm": "tu-tio̍h"
+      "songCount": 1,
+      "songs": [
+        "little-umbrella"
+      ],
+      "norm": "tu-tioh"
     },
     {
       "word": "tām-po̍h",
       "count": 1,
-      "norm": "tam-po̍h"
+      "songCount": 1,
+      "songs": [
+        "chia-moe-nan-a"
+      ],
+      "norm": "tam-poh"
     },
     {
       "word": "tē",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "waves-wandering"
+      ],
       "norm": "te"
     },
     {
       "word": "tńg-khì",
       "count": 1,
-      "norm": "tńg-khi"
+      "songCount": 1,
+      "songs": [
+        "ke-au"
+      ],
+      "norm": "tng-khi"
+    },
+    {
+      "word": "tō",
+      "count": 1,
+      "songCount": 1,
+      "songs": [
+        "dream-love-words"
+      ],
+      "norm": "to"
     },
     {
       "word": "tōe",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
       "norm": "toe"
     },
     {
       "word": "tūi-lo̍h",
       "count": 1,
-      "norm": "tui-lo̍h"
+      "songCount": 1,
+      "songs": [
+        "express-love-letter"
+      ],
+      "norm": "tui-loh"
     },
     {
       "word": "un-chhûn",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "nothing-can-stop"
+      ],
       "norm": "un-chhun"
     },
     {
       "word": "un-jiû",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "express-love-letter"
+      ],
       "norm": "un-jiu"
     },
     {
       "word": "un-liû",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "nothing-can-stop"
+      ],
       "norm": "un-liu"
-    },
-    {
-      "word": "un-loán",
-      "count": 1,
-      "norm": "un-loan"
-    },
-    {
-      "word": "un-luán",
-      "count": 1,
-      "norm": "un-luan"
     },
     {
       "word": "ut-chut",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "come-back-to-me"
+      ],
       "norm": "ut-chut"
-    },
-    {
-      "word": "uī-tio̍h",
-      "count": 1,
-      "norm": "ui-tio̍h"
     },
     {
       "word": "·khì",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "you-chou"
+      ],
       "norm": "·khi"
     },
     {
       "word": "·lòe",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "you-chou"
+      ],
       "norm": "·loe"
-    },
-    {
-      "word": "Ài",
-      "count": 1,
-      "norm": "ai"
     },
     {
       "word": "à",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "song-of-life"
+      ],
       "norm": "a"
     },
     {
       "word": "ài--góa",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "waves-wandering"
+      ],
       "norm": "ai--goa"
     },
     {
       "word": "àm-tām",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "come-back-to-me"
+      ],
       "norm": "am-tam"
     },
     {
-      "word": "âng-tsng",
+      "word": "âng-chng",
       "count": 1,
-      "norm": "ang-tsng"
+      "songCount": 1,
+      "songs": [
+        "please-take-care"
+      ],
+      "norm": "ang-chng"
     },
     {
       "word": "ì-gī",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-zi-de-qing-pi"
+      ],
       "norm": "i-gi"
     },
     {
       "word": "ì-ài",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "express-love-letter"
+      ],
       "norm": "i-ai"
     },
     {
       "word": "í-liâu",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "ke-au"
+      ],
       "norm": "i-liau"
     },
     {
       "word": "ín",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "come-back-to-me"
+      ],
       "norm": "in"
-    },
-    {
-      "word": "íng-uán",
-      "count": 1,
-      "norm": "ing-uan"
     },
     {
       "word": "óa-khò",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "chia-moe-nan-a"
+      ],
       "norm": "oa-kho"
     },
     {
       "word": "óng-sū",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "song-of-life"
+      ],
       "norm": "ong-su"
     },
     {
       "word": "ùi-kôaⁿ",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "sound-of-rainfall"
+      ],
       "norm": "ui-koan"
     },
     {
       "word": "ûi-it",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-mian"
+      ],
       "norm": "ui-it"
     },
     {
       "word": "ûi-lân",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "tearful-cha-cha"
+      ],
       "norm": "ui-lan"
-    },
-    {
-      "word": "Āu-sì-lâng",
-      "count": 1,
-      "norm": "au-si-lang"
     },
     {
       "word": "ē-káng",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
       "norm": "e-kang"
     },
     {
       "word": "ū-chi̍t-chiòng",
       "count": 1,
-      "norm": "u-chi̍t-chiong"
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
+      "norm": "u-chit-chiong"
+    },
+    {
+      "word": "ū-chi̍t-ji̍t",
+      "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rootless-sunflower"
+      ],
+      "norm": "u-chit-jit"
     },
     {
       "word": "ū-sî-chūn",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "wu-mian"
+      ],
       "norm": "u-si-chun"
-    },
-    {
-      "word": "ū-tsi̍t-ji̍t",
-      "count": 1,
-      "norm": "u-tsi̍t-ji̍t"
     },
     {
       "word": "ūi-hô",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "ruthless"
+      ],
       "norm": "ui-ho"
     },
     {
       "word": "ūn-hêng",
       "count": 1,
+      "songCount": 1,
+      "songs": [
+        "rift"
+      ],
       "norm": "un-heng"
     }
   ]
