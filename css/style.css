@@ -510,6 +510,27 @@ a:hover {
   padding-inline: 10px;
 }
 
+.lang-toggle-btn {
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.lang-toggle-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
 .nav-btn-label {
   display: none;
 }
@@ -2089,6 +2110,10 @@ dialog.site-dialog::backdrop {
   border-radius: var(--radius-md);
   background: var(--surface-subtle);
   border: 1px solid var(--border);
+}
+
+.segmented-2 {
+  grid-template-columns: repeat(2, 1fr);
 }
 
 .segmented button {

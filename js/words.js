@@ -20,6 +20,7 @@
   let currentQuery = '';
 
   const numFmt = new Intl.NumberFormat();
+  const tr = (key, params) => (window.PehoejiI18n ? window.PehoejiI18n.t(key, params) : key);
 
   function normalize(s) {
     if (!s) return '';
@@ -109,17 +110,20 @@
   function renderGrid() {
     const list = getFilteredWords();
     $grid.innerHTML = '';
-    $resultCount.textContent = `Showing ${numFmt.format(list.length)} of ${numFmt.format(allWords.length)} words`;
+    $resultCount.textContent = tr('wordResultCount', {
+      shown: numFmt.format(list.length),
+      total: numFmt.format(allWords.length),
+    });
 
     if (!list.length) {
       const li = document.createElement('li');
       li.className = 'song-empty';
       li.style.gridColumn = '1 / -1';
       const p = document.createElement('p');
-      p.textContent = 'No Pe̍h-ōe-jī words match your filter.';
+      p.textContent = tr('noWordsMatch');
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.textContent = 'Reset filters';
+      btn.textContent = tr('resetFilters');
       btn.addEventListener('click', () => {
         currentQuery = '';
         currentTier = 'all';
@@ -162,7 +166,7 @@
       const meta = document.createElement('span');
       meta.className = 'word-pill-meta';
       const sc = w.songCount || 1;
-      meta.textContent = `${sc} ${sc === 1 ? 'song' : 'songs'}`;
+      meta.textContent = tr('songCountUnit', { n: sc });
 
       a.append(top, meta);
       li.appendChild(a);
@@ -242,6 +246,12 @@
     })
     .catch((err) => {
       console.error('Failed to load words.json:', err);
-      $resultCount.textContent = 'Failed to load vocabulary data. Reload to try again.';
+      $resultCount.textContent = tr('failedVocab');
     });
+
+  if (window.PehoejiI18n) {
+    window.PehoejiI18n.onChange(() => {
+      if (allWords.length) renderGrid();
+    });
+  }
 })();

@@ -29,12 +29,14 @@
       metaScheme.content = (choice === 'light' || choice === 'dark') ? choice : 'light dark';
     }
     const themeBtns = document.querySelectorAll('[data-theme-choice]');
-    const sysLabel = darkMql.matches ? 'dark' : 'light';
+    const sysMode = darkMql.matches ? 'dark' : 'light';
     themeBtns.forEach((btn) => {
       const val = btn.dataset.themeChoice;
       btn.setAttribute('aria-pressed', String(val === choice));
       if (val === 'system') {
-        btn.textContent = `System (${sysLabel})`;
+        btn.textContent = window.PehoejiI18n
+          ? window.PehoejiI18n.t('themeSystem', { mode: sysMode })
+          : `System (${sysMode})`;
       }
     });
   }
@@ -135,6 +137,10 @@
 
     // Keep system indicator current without ever erasing a user's stored override
     darkMql.addEventListener('change', () => applyTheme(getStoredTheme()));
+
+    if (window.PehoejiI18n) {
+      window.PehoejiI18n.onChange(() => applyTheme(getStoredTheme()));
+    }
 
     // Cross-tab synchronization
     window.addEventListener('storage', (e) => {
