@@ -1323,14 +1323,8 @@ function loadVideo(videoId, autoplay) {
   playingVideoId = null;
   if (player && playerReady) {
     try {
-      if (autoplay) {
-        // Embedded players can inherit a muted state. Explicitly request sound
-        // before starting so autoplay works audibly when the browser permits it.
-        player.unMute();
-        player.loadVideoById(videoId);
-      } else {
-        player.cueVideoById(videoId);
-      }
+      if (autoplay) player.loadVideoById(videoId);
+      else player.cueVideoById(videoId);
     } catch (e) {
       console.error('YouTube loadVideo error:', e);
     }
@@ -1401,14 +1395,9 @@ function onPlayerReady(e) {
         if (next.autoplay) player.loadVideoById(video);
         else player.cueVideoById(video);
       } else if (currentVid !== next.id) {
-        if (next.autoplay) {
-          player.unMute();
-          player.loadVideoById(next.id);
-        } else {
-          player.cueVideoById(next.id);
-        }
+        if (next.autoplay) player.loadVideoById(next.id);
+        else player.cueVideoById(next.id);
       } else if (next.autoplay) {
-        player.unMute();
         player.playVideo();
       }
     } catch (_) {}
