@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 scripts/ocr-subs/
+
+.DS_Store
+.agents/
