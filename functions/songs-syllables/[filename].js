@@ -1,4 +1,4 @@
-const SYLLABLES_ORIGIN = 'https://kesi.poj.tw/PehoejiKoasu/songs-syllables/';
+const SYLLABLES_ORIGIN = 'https://raw.githubusercontent.com/PehoejiKesi/PehoejiKoasu/main/songs-syllables/';
 const FILENAME_PATTERN = /^yt-[A-Za-z0-9_-]+\.json$/;
 
 export async function onRequest({ request, params }) {
@@ -22,11 +22,16 @@ export async function onRequest({ request, params }) {
     if (upstream.status === 404) {
       return Response.json({ error: 'Not found' }, { status: 404 });
     }
-    if (!upstream.ok || !upstream.headers.get('content-type')?.includes('application/json')) {
+    if (!upstream.ok) {
       return Response.json({ error: 'Timing data unavailable' }, { status: 502 });
     }
 
-    return new Response(request.method === 'HEAD' ? null : upstream.body, {
+    const timingData = await upstream.json();
+    if (timingData?.mode !== 'syllable' || timingData.songId !== filename.slice(0, -5)) {
+      return Response.json({ error: 'Timing data unavailable' }, { status: 502 });
+    }
+
+    return new Response(request.method === 'HEAD' ? null : JSON.stringify(timingData), {
       status: 200,
       headers: {
         'Content-Type': 'application/json; charset=utf-8',
