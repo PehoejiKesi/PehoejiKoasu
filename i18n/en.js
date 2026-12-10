@@ -22,6 +22,8 @@ window.PEHOEJI_I18N.en = {
   navAddEdit: 'Add / Edit',
   navDisplay: 'Display',
   navDisplayAria: 'Display settings',
+  settings: 'Settings',
+  closeSettings: 'Close settings',
   langToggleTitle: 'Switch interface language (POJ / 中文 / English)',
 
   // Songbook rail
@@ -45,9 +47,9 @@ window.PEHOEJI_I18N.en = {
   loadingLyrics: 'Loading lyrics…',
   noLyricsYet: 'No lyrics available for this song yet.',
   loadError: 'Could not load this song file. Try reloading or choosing another song.',
-  bestFit: 'Best fit',
-  exitFit: 'Exit fit',
-  bestFitTitle: 'Full-screen best-fit learning mode (F)',
+  bestFit: 'Focus mode',
+  exitFit: 'Exit Focus mode',
+  bestFitTitle: 'Toggle Focus mode (F)',
   editSong: 'Edit',
   editSongTitle: 'Edit this song’s lyrics or timecodes and open a GitHub PR',
   seekLabel: 'Seek video position',
@@ -133,6 +135,7 @@ window.PEHOEJI_I18N.en = {
   noWordsMatch: 'No Pe̍h-ōe-jī words match your filter.',
   resetFilters: 'Reset filters',
   songCountUnit: '{n} songs',
+  chhoeTaigi: 'Look up "{word}" on ChhoeTaigi',
 
   // Display Preferences Dialog
   displayTitle: 'Display preferences',
@@ -205,8 +208,11 @@ window.PEHOEJI_I18N.en = {
   edWordStampBtn: 'Stamp active word (T)',
   edWordPrevBtn: 'Prev word',
   edWordNextBtn: 'Next word',
-  edWordSourceExact: 'Loaded exact word timecode data from songs-words/<id>.json',
-  edWordSourceSeeded: 'No word JSON exists yet — auto-seeded from sentence timestamps for you to refine',
+  edWordSourceFile: 'Loaded word timing from the song file',
+  edWordSourceEstimated: 'Loaded estimated word timing from the song file',
+  edWordSourceDraft: 'Showing word timing from your saved browser draft',
+  edWordRestore: 'Restore word timing from song',
+  edWordSourceSeeded: 'Estimated word timing from sentence timestamps',
   edWordPrimaryNewPr: 'Open Pre-filled Word Timecode PR on GitHub',
   edWordPrimaryEditPr: 'Copy JSON & Open Word Timecode PR on GitHub',
   edWordCopyJson: 'Copy .json',
@@ -277,8 +283,8 @@ window.PEHOEJI_I18N.en = {
   annLoopOn: 'Line loop enabled',
   annLoopOff: 'Line loop disabled',
   annSpeed: 'Playback speed {rate}x',
-  annFocusOn: 'Entered best-fit full screen mode',
-  annFocusOff: 'Exited best-fit mode',
+  annFocusOn: 'Focus mode on',
+  annFocusOff: 'Focus mode off',
   annCopied: 'Copied timed lyrics to clipboard',
 
   // Tag labels

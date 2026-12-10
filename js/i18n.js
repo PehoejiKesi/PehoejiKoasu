@@ -97,8 +97,10 @@
     const langSelect = document.getElementById('langSelect');
     if (langSelect) {
       langSelect.value = currentLang;
-      langSelect.title = t('langToggleTitle');
-      langSelect.setAttribute('aria-label', t('langToggleTitle'));
+      if (!langSelect.labels.length) {
+        langSelect.title = t('langToggleTitle');
+        langSelect.setAttribute('aria-label', t('langToggleTitle'));
+      }
     }
 
     document.querySelectorAll('[data-lang-choice]').forEach((btn) => {

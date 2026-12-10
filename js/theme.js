@@ -29,17 +29,23 @@
     if (metaScheme) {
       metaScheme.content = (choice === 'light' || choice === 'dark') ? choice : 'light dark';
     }
-    const themeBtns = document.querySelectorAll('[data-theme-choice]');
     const sysMode = darkMql.matches ? 'dark' : 'light';
-    themeBtns.forEach((btn) => {
+    const systemLabel = window.PehoejiI18n
+      ? window.PehoejiI18n.t('themeSystem', { mode: sysMode })
+      : `System (${sysMode})`;
+    document.querySelectorAll('[data-theme-choice]').forEach((btn) => {
       const val = btn.dataset.themeChoice;
       btn.setAttribute('aria-pressed', String(val === choice));
       if (val === 'system') {
-        btn.textContent = window.PehoejiI18n
-          ? window.PehoejiI18n.t('themeSystem', { mode: sysMode })
-          : `System (${sysMode})`;
+        btn.textContent = systemLabel;
       }
     });
+
+    const themeSelect = document.getElementById('prefTheme');
+    if (themeSelect) {
+      themeSelect.value = choice;
+      themeSelect.querySelector('option[value="system"]').textContent = systemLabel;
+    }
   }
 
   function setTheme(choice) {
@@ -150,6 +156,9 @@
       btn.addEventListener('click', () => setTheme(btn.dataset.themeChoice));
     });
 
+    const themeSelect = document.getElementById('prefTheme');
+    themeSelect?.addEventListener('change', () => setTheme(themeSelect.value));
+
     document.querySelectorAll('[data-lyric-size-choice]').forEach((btn) => {
       btn.addEventListener('click', () => setLyricSize(btn.dataset.lyricSizeChoice));
     });
@@ -180,6 +189,7 @@
 
     wireDialog('btnOpenDisplay', 'displayDialog');
     wireDialog('btnOpenGuide', 'guideDialog');
+    wireDialog(null, 'playbackDialog');
   }
 
   if (document.readyState === 'loading') {

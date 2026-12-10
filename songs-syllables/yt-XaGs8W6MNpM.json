@@ -402,7 +402,7 @@
     },
     {
       "text": "Ak kah tâm-kô͘-kô͘ sim-chêng iā khùiⁿ-oa̍h",
-      "source": "screen-color-sweep",
+      "source": "audio-mms-nan-vocals",
       "syllables": [
         {
           "text": "Ak",
@@ -854,7 +854,7 @@
     },
     {
       "text": "Ak kah tâm-kô͘-kô͘ sim-chêng iā khùiⁿ-oa̍h",
-      "source": "screen-color-sweep",
+      "source": "audio-mms-nan-vocals",
       "syllables": [
         {
           "text": "Ak",
@@ -910,57 +910,57 @@
     },
     {
       "text": "Ak kah tâm-kô͘-kô͘ sim-chêng iā khùiⁿ-oa̍h",
-      "source": "audio-onset-estimate",
+      "source": "audio-mms-nan-vocals",
       "syllables": [
         {
           "text": "Ak",
           "start": 116.75,
-          "end": 117.29
+          "end": 117.03
         },
         {
           "text": "kah",
-          "start": 117.29,
-          "end": 117.81
+          "start": 117.03,
+          "end": 117.29
         },
         {
           "text": "tâm",
-          "start": 117.81,
-          "end": 118.49
+          "start": 117.29,
+          "end": 117.67
         },
         {
           "text": "kô͘",
-          "start": 118.49,
-          "end": 119.13
+          "start": 117.67,
+          "end": 117.89
         },
         {
           "text": "kô͘",
-          "start": 119.13,
-          "end": 119.67
+          "start": 117.89,
+          "end": 118.09
         },
         {
           "text": "sim",
-          "start": 119.67,
-          "end": 120.23
+          "start": 118.09,
+          "end": 118.37
         },
         {
           "text": "chêng",
-          "start": 120.23,
-          "end": 121.25
+          "start": 118.37,
+          "end": 118.73
         },
         {
           "text": "iā",
-          "start": 121.25,
+          "start": 118.73,
           "end": 122.05
         },
         {
           "text": "khùiⁿ",
           "start": 122.05,
-          "end": 122.57
+          "end": 122.95
         },
         {
           "text": "oa̍h",
-          "start": 122.57,
-          "end": 123.49
+          "start": 122.95,
+          "end": 123.26
         }
       ]
     },

@@ -22,6 +22,8 @@ window.PEHOEJI_I18N.poj = {
   navAddEdit: 'Ke / Kái',
   navDisplay: 'Hián-sī',
   navDisplayAria: 'Hián-sī siat-tēng',
+  settings: 'Siat-tēng',
+  closeSettings: 'Koaiⁿ siat-tēng',
   langToggleTitle: 'Ōaⁿ kài-bīn gí-giân (POJ / 中文 / English)',
 
   // Songbook rail
@@ -133,6 +135,7 @@ window.PEHOEJI_I18N.poj = {
   noWordsMatch: 'Bô hû-ha̍p tiâu-kiāⁿ ê Pe̍h-ōe-jī jī-sû.',
   resetFilters: 'Têng siat thāi-soán',
   songCountUnit: '{n} siú koa',
+  chhoeTaigi: 'Tī ChhoeTaigi chhōe-cho̍k "{word}"',
 
   // Display Preferences Dialog
   displayTitle: 'Hián-sī siat-tēng',
@@ -205,8 +208,11 @@ window.PEHOEJI_I18N.poj = {
   edWordStampBtn: 'Piau-kì hiān-chāi sû (T)',
   edWordPrevBtn: 'Téng chi̍t sû',
   edWordNextBtn: 'Āu chi̍t sû',
-  edWordSourceExact: 'Í-keng chài-ji̍p songs-words/<id>.json cheng-chún sû tùi-sî chu-liāu',
-  edWordSourceSeeded: 'Chit siú koa iáu-bōe kiàn-li̍p sû sî-kan-bé tóng, í-keng seng chiàu kù sî-kan-bé chū-tōng chhiat-hun hō͘ lí bî-tiâu',
+  edWordSourceFile: 'Tùi koa ê tóng chài-ji̍p sû sî-kan-bé',
+  edWordSourceEstimated: 'Tùi koa ê tóng chài-ji̍p kó͘-kè ê sû sî-kan-bé',
+  edWordSourceDraft: 'Hián-sī liû-lám-khì chhó-kó ê sû sî-kan-bé',
+  edWordRestore: 'Ho̍k-goân koa ê sû sî-kan-bé',
+  edWordSourceSeeded: 'Chiàu kù ê sî-kan-bé kó͘-kè sû ê sî-kan-bé',
   edWordPrimaryNewPr: 'Chi̍t-kiān khui ī-thiân ê GitHub sû sî-kan-bé PR',
   edWordPrimaryEditPr: 'Hok-chè JSON pēng khui GitHub sû sî-kan-bé PR',
   edWordCopyJson: 'Hok-chè .json',

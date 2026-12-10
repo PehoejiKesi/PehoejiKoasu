@@ -2,20 +2,21 @@
   "songId": "yt-wQbA60qD7rA",
   "videoId": "wQbA60qD7rA",
   "mode": "word",
-  "method": "audio-vocal-onset-dp+ocr-window",
+  "status": "draft",
+  "method": "derived-from-syllables",
   "lines": [
     {
-      "start": 13.75,
+      "start": 14.21,
       "end": 16.89,
       "words": [
         {
           "text": "Kin-á-li̍t",
-          "start": 13.75,
-          "end": 14.69
+          "start": 14.21,
+          "end": 14.89
         },
         {
           "text": "ge̍h-niû",
-          "start": 14.69,
+          "start": 14.89,
           "end": 15.35
         },
         {
@@ -26,145 +27,145 @@
         {
           "text": "hiah-nī",
           "start": 15.73,
-          "end": 16.35
+          "end": 16.29
         },
         {
           "text": "kng",
-          "start": 16.35,
+          "start": 16.29,
           "end": 16.89
         }
       ]
     },
     {
-      "start": 16.89,
-      "end": 21.89,
+      "start": 17.411,
+      "end": 21.629,
       "words": [
         {
           "text": "Chiò",
-          "start": 16.89,
-          "end": 17.61
+          "start": 17.411,
+          "end": 17.63
         },
         {
           "text": "tio̍h",
-          "start": 17.61,
-          "end": 18.05
+          "start": 17.63,
+          "end": 17.91
         },
         {
           "text": "gún",
-          "start": 18.05,
-          "end": 18.65
+          "start": 17.91,
+          "end": 18.49
         },
         {
           "text": "kui",
-          "start": 18.65,
-          "end": 19.25
+          "start": 18.49,
+          "end": 18.67
         },
         {
           "text": "mî",
-          "start": 19.25,
+          "start": 18.67,
+          "end": 19.11
+        },
+        {
+          "text": "lóng",
+          "start": 19.11,
           "end": 19.51
         },
         {
-          "text": "lóng",
-          "start": 19.51,
-          "end": 19.93
-        },
-        {
           "text": "bōe-tàng",
-          "start": 19.93,
-          "end": 21.27
+          "start": 19.51,
+          "end": 20.41
         },
         {
           "text": "khùn",
-          "start": 21.27,
-          "end": 21.89
+          "start": 20.41,
+          "end": 21.629
         }
       ]
     },
     {
-      "start": 21.89,
-      "end": 26.89,
+      "start": 22.873,
+      "end": 27.325,
       "words": [
         {
           "text": "Liân",
-          "start": 21.89,
-          "end": 23.01
+          "start": 22.873,
+          "end": 23.17
         },
         {
           "text": "thâu-mn̂g",
-          "start": 23.01,
-          "end": 24.37
+          "start": 23.17,
+          "end": 23.77
         },
         {
           "text": "lóng",
-          "start": 24.37,
-          "end": 24.97
+          "start": 23.77,
+          "end": 24.71
         },
         {
           "text": "bô",
-          "start": 24.97,
-          "end": 25.57
+          "start": 24.71,
+          "end": 25.35
         },
         {
           "text": "hioh-khùn",
-          "start": 25.57,
-          "end": 26.89
+          "start": 25.35,
+          "end": 27.325
         }
       ]
     },
     {
-      "start": 26.89,
-      "end": 29.89,
+      "start": 27.54,
+      "end": 31.669,
       "words": [
         {
           "text": "Lí",
-          "start": 26.89,
-          "end": 27.23
+          "start": 27.54,
+          "end": 27.62
         },
         {
           "text": "kám",
-          "start": 27.23,
-          "end": 27.57
+          "start": 27.62,
+          "end": 27.88
         },
         {
           "text": "chai",
-          "start": 27.57,
-          "end": 27.83
+          "start": 27.88,
+          "end": 28.5
         },
         {
           "text": "gún",
-          "start": 27.83,
-          "end": 28.07
+          "start": 28.5,
+          "end": 28.7
         },
         {
           "text": "tùi",
-          "start": 28.07,
-          "end": 28.39
+          "start": 28.7,
+          "end": 29.18
         },
         {
           "text": "lí",
-          "start": 28.39,
-          "end": 28.83
+          "start": 29.18,
+          "end": 29.48
         },
         {
           "text": "ê",
-          "start": 28.83,
-          "end": 29.29
+          "start": 29.48,
+          "end": 29.82
         },
         {
           "text": "su-liām",
-          "start": 29.29,
-          "end": 29.89
+          "start": 29.82,
+          "end": 31.669
         }
       ]
     },
     {
-      "start": 31.85,
+      "start": 31.75,
       "end": 33.89,
       "words": [
         {
           "text": "Hi-bāng",
-          "start": 31.85,
+          "start": 31.75,
           "end": 32.31
         },
         {
@@ -195,42 +196,42 @@
       ]
     },
     {
-      "start": 33.89,
+      "start": 34.49,
       "end": 38.89,
       "words": [
         {
           "text": "Lán",
-          "start": 33.89,
-          "end": 34.51
-        },
-        {
-          "text": "nn̄g",
-          "start": 34.51,
+          "start": 34.49,
           "end": 34.75
         },
         {
-          "text": "lâng",
+          "text": "nn̄g",
           "start": 34.75,
           "end": 35.17
         },
         {
-          "text": "chòe-tīn",
+          "text": "lâng",
           "start": 35.17,
-          "end": 36.17
+          "end": 35.91
+        },
+        {
+          "text": "chòe-tīn",
+          "start": 35.91,
+          "end": 36.59
         },
         {
           "text": "tńg--lâi",
-          "start": 36.17,
-          "end": 37.35
+          "start": 36.59,
+          "end": 37.81
         },
         {
           "text": "hit",
-          "start": 37.35,
-          "end": 37.83
+          "start": 37.81,
+          "end": 38.07
         },
         {
           "text": "chi̍t",
-          "start": 37.83,
+          "start": 38.07,
           "end": 38.45
         },
         {
@@ -241,12 +242,12 @@
       ]
     },
     {
-      "start": 39.85,
-      "end": 44.89,
+      "start": 39.75,
+      "end": 45.195,
       "words": [
         {
           "text": "Hō͘-siong",
-          "start": 39.85,
+          "start": 39.75,
           "end": 41.35
         },
         {
@@ -262,7 +263,7 @@
         {
           "text": "chêng-ài",
           "start": 43.43,
-          "end": 44.89
+          "end": 45.195
         }
       ]
     },
@@ -298,58 +299,58 @@
       ]
     },
     {
-      "start": 48.85,
-      "end": 52.89,
+      "start": 49.432,
+      "end": 52.77,
       "words": [
         {
           "text": "Sī",
-          "start": 48.85,
-          "end": 49.55
+          "start": 49.432,
+          "end": 49.57
         },
         {
           "text": "m̄",
-          "start": 49.55,
-          "end": 49.97
+          "start": 49.57,
+          "end": 49.77
         },
         {
           "text": "sī",
-          "start": 49.97,
-          "end": 50.37
+          "start": 49.77,
+          "end": 49.97
         },
         {
           "text": "koh",
-          "start": 50.37,
-          "end": 50.61
+          "start": 49.97,
+          "end": 50.35
         },
         {
           "text": "ū",
-          "start": 50.61,
-          "end": 51.11
+          "start": 50.35,
+          "end": 50.59
         },
         {
           "text": "góa",
-          "start": 51.11,
-          "end": 51.61
+          "start": 50.59,
+          "end": 51.13
         },
         {
           "text": "ê",
-          "start": 51.61,
-          "end": 52.07
+          "start": 51.13,
+          "end": 51.41
         },
         {
           "text": "chûn-chāi",
-          "start": 52.07,
-          "end": 52.89
+          "start": 51.41,
+          "end": 52.77
         }
       ]
     },
     {
-      "start": 52.89,
+      "start": 52.77,
       "end": 54.89,
       "words": [
         {
           "text": "Éng-oán",
-          "start": 52.89,
+          "start": 52.77,
           "end": 53.49
         },
         {
@@ -432,74 +433,74 @@
       ]
     },
     {
-      "start": 62.9,
+      "start": 62.89,
       "end": 65.9,
       "words": [
         {
           "text": "Khì",
-          "start": 62.9,
-          "end": 63.16
+          "start": 62.89,
+          "end": 62.97
         },
         {
           "text": "chi̍t",
-          "start": 63.16,
-          "end": 63.34
+          "start": 62.97,
+          "end": 63.17
         },
         {
           "text": "ê",
-          "start": 63.34,
-          "end": 63.58
+          "start": 63.17,
+          "end": 63.33
         },
         {
           "text": "sim-tiong",
-          "start": 63.58,
-          "end": 64.0
+          "start": 63.33,
+          "end": 63.89
         },
         {
           "text": "bí-lē",
-          "start": 64.0,
-          "end": 64.64
+          "start": 63.89,
+          "end": 64.63
         },
         {
           "text": "ê",
-          "start": 64.64,
-          "end": 65.02
+          "start": 64.63,
+          "end": 64.89
         },
         {
           "text": "só͘-chāi",
-          "start": 65.02,
+          "start": 65.03,
           "end": 65.9
         }
       ]
     },
     {
-      "start": 66.85,
-      "end": 67.89,
+      "start": 66.75,
+      "end": 68.055,
       "words": [
         {
           "text": "Só͘-ū",
-          "start": 66.85,
-          "end": 67.33
+          "start": 66.75,
+          "end": 67.09
         },
         {
           "text": "ê",
-          "start": 67.33,
-          "end": 67.53
+          "start": 67.09,
+          "end": 67.35
         },
         {
           "text": "it-chhè",
-          "start": 67.53,
-          "end": 67.89
+          "start": 67.35,
+          "end": 68.055
         }
       ]
     },
     {
-      "start": 67.89,
-      "end": 72.89,
+      "start": 68.351,
+      "end": 72.46,
       "words": [
         {
           "text": "Lóng-chóng",
-          "start": 67.89,
+          "start": 68.351,
           "end": 69.55
         },
         {
@@ -510,171 +511,171 @@
         {
           "text": "lí",
           "start": 69.95,
-          "end": 70.61
+          "end": 70.59
         },
         {
           "text": "khǹg",
-          "start": 70.61,
-          "end": 71.19
+          "start": 70.59,
+          "end": 71.05
         },
         {
           "text": "chòe-hé",
-          "start": 71.19,
-          "end": 72.89
+          "start": 71.17,
+          "end": 72.46
         }
       ]
     },
     {
-      "start": 72.89,
-      "end": 78.89,
+      "start": 73.331,
+      "end": 79.065,
       "words": [
         {
           "text": "Hi-bāng",
-          "start": 72.89,
-          "end": 74.41
+          "start": 73.331,
+          "end": 73.85
         },
         {
           "text": "lí",
-          "start": 74.41,
-          "end": 75.55
+          "start": 73.85,
+          "end": 75.005
         },
         {
           "text": "ē-tàng",
           "start": 75.55,
-          "end": 77.23
+          "end": 76.71
         },
         {
           "text": "liáu-kái",
-          "start": 77.23,
-          "end": 78.89
+          "start": 76.71,
+          "end": 79.065
         }
       ]
     },
     {
-      "start": 80.85,
-      "end": 83.89,
+      "start": 80.92,
+      "end": 83.9,
       "words": [
         {
           "text": "Kin-á-li̍t",
-          "start": 80.85,
-          "end": 81.99
+          "start": 80.92,
+          "end": 82.0
         },
         {
           "text": "ge̍h-niû",
-          "start": 81.99,
-          "end": 82.63
+          "start": 82.0,
+          "end": 82.64
         },
         {
           "text": "ná",
-          "start": 82.63,
-          "end": 82.93
+          "start": 82.64,
+          "end": 82.94
         },
         {
           "text": "hiah-nī",
-          "start": 82.93,
-          "end": 83.39
+          "start": 82.94,
+          "end": 83.6
         },
         {
           "text": "kng",
-          "start": 83.39,
-          "end": 83.89
+          "start": 83.6,
+          "end": 83.9
         }
       ]
     },
     {
-      "start": 83.89,
-      "end": 88.89,
+      "start": 84.011,
+      "end": 88.28,
       "words": [
         {
           "text": "Chiò",
-          "start": 83.89,
+          "start": 84.011,
           "end": 84.23
         },
         {
           "text": "tio̍h",
           "start": 84.23,
-          "end": 84.67
+          "end": 84.51
         },
         {
           "text": "gún",
-          "start": 84.67,
-          "end": 85.51
+          "start": 84.51,
+          "end": 84.98
         },
         {
           "text": "kui",
-          "start": 85.51,
-          "end": 85.97
+          "start": 85.15,
+          "end": 85.41
         },
         {
           "text": "mî",
-          "start": 85.97,
-          "end": 86.61
+          "start": 85.41,
+          "end": 85.83
         },
         {
           "text": "lóng",
-          "start": 86.61,
-          "end": 87.17
+          "start": 85.83,
+          "end": 86.09
         },
         {
           "text": "bōe-tàng",
-          "start": 87.17,
-          "end": 88.11
+          "start": 86.09,
+          "end": 87.11
         },
         {
           "text": "khùn",
-          "start": 88.11,
-          "end": 88.89
+          "start": 87.11,
+          "end": 88.28
         }
       ]
     },
     {
-      "start": 89.85,
-      "end": 91.89,
+      "start": 89.47,
+      "end": 93.51,
       "words": [
         {
           "text": "Chhin-chhiūⁿ",
-          "start": 89.85,
-          "end": 90.31
+          "start": 89.47,
+          "end": 90.09
         },
         {
           "text": "hû",
-          "start": 90.31,
-          "end": 90.59
+          "start": 90.09,
+          "end": 90.57
         },
         {
           "text": "sí",
-          "start": 90.59,
-          "end": 90.95
-        },
-        {
-          "text": "tī",
-          "start": 90.95,
+          "start": 90.57,
           "end": 91.37
         },
         {
-          "text": "hoe-hn̂g",
+          "text": "tī",
           "start": 91.37,
-          "end": 91.89
+          "end": 92.15
+        },
+        {
+          "text": "hoe-hn̂g",
+          "start": 92.15,
+          "end": 93.51
         }
       ]
     },
     {
-      "start": 93.85,
+      "start": 94.23,
       "end": 96.89,
       "words": [
         {
           "text": "Lí",
-          "start": 93.85,
+          "start": 94.23,
           "end": 94.47
         },
         {
           "text": "kám",
           "start": 94.47,
-          "end": 94.75
+          "end": 94.71
         },
         {
           "text": "chai",
-          "start": 94.75,
+          "start": 94.71,
           "end": 95.11
         },
         {
@@ -685,21 +686,21 @@
         {
           "text": "tùi",
           "start": 95.33,
-          "end": 95.57
+          "end": 95.65
         },
         {
           "text": "lí",
-          "start": 95.57,
+          "start": 95.65,
           "end": 95.93
         },
         {
           "text": "ê",
           "start": 95.93,
-          "end": 96.33
+          "end": 96.21
         },
         {
           "text": "su-liām",
-          "start": 96.33,
+          "start": 96.21,
           "end": 96.89
         }
       ]
@@ -741,151 +742,151 @@
       ]
     },
     {
-      "start": 100.85,
-      "end": 105.89,
+      "start": 100.991,
+      "end": 105.935,
       "words": [
         {
           "text": "Lán",
-          "start": 100.85,
+          "start": 100.991,
           "end": 101.15
         },
         {
           "text": "nn̄g",
           "start": 101.15,
-          "end": 101.61
+          "end": 101.59
         },
         {
           "text": "lâng",
-          "start": 101.61,
-          "end": 102.23
+          "start": 101.59,
+          "end": 102.05
         },
         {
           "text": "chòe-tīn",
-          "start": 102.23,
-          "end": 103.29
+          "start": 102.05,
+          "end": 102.87
         },
         {
           "text": "tńg--lâi",
-          "start": 103.29,
-          "end": 104.51
+          "start": 102.87,
+          "end": 103.73
         },
         {
           "text": "hit",
-          "start": 104.51,
-          "end": 104.77
+          "start": 103.73,
+          "end": 104.33
         },
         {
           "text": "chi̍t",
-          "start": 104.77,
+          "start": 104.33,
           "end": 105.09
         },
         {
           "text": "kang",
           "start": 105.09,
-          "end": 105.89
+          "end": 105.935
         }
       ]
     },
     {
-      "start": 105.89,
-      "end": 108.89,
+      "start": 106.31,
+      "end": 111.72,
       "words": [
         {
           "text": "Hō͘-siong",
-          "start": 105.89,
-          "end": 106.79
+          "start": 106.31,
+          "end": 107.17
         },
         {
           "text": "i-óa",
-          "start": 106.79,
-          "end": 107.77
+          "start": 107.17,
+          "end": 108.41
         },
         {
           "text": "ê",
-          "start": 107.77,
-          "end": 107.99
+          "start": 108.41,
+          "end": 108.71
         },
         {
           "text": "chêng-ài",
-          "start": 107.99,
-          "end": 108.89
+          "start": 108.71,
+          "end": 111.72
         }
       ]
     },
     {
-      "start": 112.85,
-      "end": 113.89,
+      "start": 112.56,
+      "end": 115.858,
       "words": [
         {
           "text": "Tī",
-          "start": 112.85,
-          "end": 113.05
+          "start": 112.56,
+          "end": 112.998
         },
         {
           "text": "lí",
-          "start": 113.05,
-          "end": 113.27
+          "start": 112.998,
+          "end": 113.498
         },
         {
           "text": "ê",
-          "start": 113.27,
-          "end": 113.43
+          "start": 113.498,
+          "end": 113.738
         },
         {
           "text": "sim-koaⁿ",
-          "start": 113.43,
-          "end": 113.75
+          "start": 113.938,
+          "end": 115.398
         },
         {
           "text": "lāi",
-          "start": 113.75,
-          "end": 113.89
+          "start": 115.398,
+          "end": 115.858
         }
       ]
     },
     {
-      "start": 115.85,
-      "end": 118.89,
+      "start": 116.26,
+      "end": 118.88,
       "words": [
         {
           "text": "Sī",
-          "start": 115.85,
-          "end": 116.29
+          "start": 116.26,
+          "end": 116.66
         },
         {
           "text": "m̄",
-          "start": 116.29,
-          "end": 116.67
+          "start": 116.66,
+          "end": 116.88
         },
         {
           "text": "sī",
-          "start": 116.67,
-          "end": 117.01
+          "start": 116.88,
+          "end": 117.26
         },
         {
           "text": "koh",
-          "start": 117.01,
-          "end": 117.27
+          "start": 117.26,
+          "end": 117.42
         },
         {
           "text": "ū",
-          "start": 117.27,
-          "end": 117.41
+          "start": 117.42,
+          "end": 117.66
         },
         {
           "text": "góa",
-          "start": 117.41,
-          "end": 117.75
+          "start": 117.66,
+          "end": 118.02
         },
         {
           "text": "ê",
-          "start": 117.75,
-          "end": 118.07
+          "start": 118.02,
+          "end": 118.36
         },
         {
           "text": "chûn-chāi",
-          "start": 118.07,
-          "end": 118.89
+          "start": 118.36,
+          "end": 118.88
         }
       ]
     },
@@ -916,229 +917,229 @@
       ]
     },
     {
-      "start": 121.85,
-      "end": 125.89,
+      "start": 121.823,
+      "end": 125.9,
       "words": [
         {
           "text": "Ū-sî-chūn",
-          "start": 121.85,
-          "end": 123.33
+          "start": 121.823,
+          "end": 123.32
         },
         {
           "text": "mā",
-          "start": 123.33,
-          "end": 123.73
+          "start": 123.32,
+          "end": 123.7
         },
         {
           "text": "ē",
-          "start": 123.73,
-          "end": 124.23
+          "start": 123.7,
+          "end": 124.0
         },
         {
           "text": "m̄",
-          "start": 124.23,
-          "end": 125.01
+          "start": 124.0,
+          "end": 125.0
         },
         {
           "text": "kam-goān",
-          "start": 125.01,
-          "end": 125.89
+          "start": 125.0,
+          "end": 125.9
         }
       ]
     },
     {
-      "start": 125.89,
-      "end": 126.89,
+      "start": 126.051,
+      "end": 129.412,
       "words": [
         {
           "text": "Siūⁿ",
-          "start": 125.89,
-          "end": 126.07
-        },
-        {
-          "text": "kóng",
-          "start": 126.07,
-          "end": 126.25
-        },
-        {
-          "text": "beh",
-          "start": 126.25,
+          "start": 126.051,
           "end": 126.43
         },
         {
-          "text": "chòe-hé",
+          "text": "kóng",
           "start": 126.43,
-          "end": 126.73
+          "end": 126.85
+        },
+        {
+          "text": "beh",
+          "start": 126.85,
+          "end": 127.25
+        },
+        {
+          "text": "chòe-hé",
+          "start": 127.25,
+          "end": 128.67
         },
         {
           "text": "pe",
-          "start": 126.73,
-          "end": 126.89
+          "start": 128.67,
+          "end": 129.412
         }
       ]
     },
     {
-      "start": 128.85,
-      "end": 132.89,
+      "start": 129.412,
+      "end": 132.72,
       "words": [
         {
           "text": "Khì",
-          "start": 128.85,
-          "end": 129.15
-        },
-        {
-          "text": "chi̍t",
-          "start": 129.15,
+          "start": 129.412,
           "end": 129.57
         },
         {
-          "text": "ê",
+          "text": "chi̍t",
           "start": 129.57,
+          "end": 129.79
+        },
+        {
+          "text": "ê",
+          "start": 129.79,
           "end": 129.97
         },
         {
           "text": "sim-tiong",
           "start": 129.97,
-          "end": 130.95
+          "end": 130.45
         },
         {
           "text": "bí-lē",
-          "start": 130.95,
-          "end": 131.57
+          "start": 130.45,
+          "end": 131.17
         },
         {
           "text": "ê",
-          "start": 131.57,
-          "end": 132.01
+          "start": 131.17,
+          "end": 131.42
         },
         {
           "text": "só͘-chāi",
-          "start": 132.01,
-          "end": 132.89
+          "start": 131.55,
+          "end": 132.72
         }
       ]
     },
     {
-      "start": 132.89,
-      "end": 133.89,
+      "start": 132.72,
+      "end": 134.705,
       "words": [
         {
           "text": "Só͘-ū",
-          "start": 132.89,
-          "end": 133.27
+          "start": 132.72,
+          "end": 133.4
         },
         {
           "text": "ê",
-          "start": 133.27,
-          "end": 133.49
+          "start": 133.4,
+          "end": 133.5
         },
         {
           "text": "it-chhè",
-          "start": 133.49,
-          "end": 133.89
+          "start": 133.5,
+          "end": 134.705
         }
       ]
     },
     {
-      "start": 134.85,
-      "end": 135.89,
+      "start": 135.07,
+      "end": 139.078,
       "words": [
         {
           "text": "Lóng-chóng",
-          "start": 134.85,
-          "end": 135.11
+          "start": 135.07,
+          "end": 136.12
         },
         {
           "text": "kā",
-          "start": 135.11,
-          "end": 135.23
+          "start": 136.12,
+          "end": 136.56
         },
         {
           "text": "lí",
-          "start": 135.23,
-          "end": 135.39
+          "start": 136.56,
+          "end": 137.2
         },
         {
           "text": "khǹg",
-          "start": 135.39,
-          "end": 135.55
+          "start": 137.2,
+          "end": 137.68
         },
         {
           "text": "chòe-hé",
-          "start": 135.55,
-          "end": 135.89
+          "start": 137.68,
+          "end": 139.078
         }
       ]
     },
     {
-      "start": 139.85,
-      "end": 145.89,
+      "start": 139.971,
+      "end": 145.42,
       "words": [
         {
           "text": "Hi-bāng",
-          "start": 139.85,
-          "end": 141.17
+          "start": 139.971,
+          "end": 140.45
         },
         {
           "text": "lí",
-          "start": 141.17,
-          "end": 142.21
+          "start": 140.45,
+          "end": 142.51
         },
         {
           "text": "ē-tàng",
-          "start": 142.21,
-          "end": 143.85
+          "start": 142.51,
+          "end": 143.27
         },
         {
           "text": "liáu-kái",
-          "start": 143.85,
-          "end": 145.89
+          "start": 143.27,
+          "end": 145.42
         }
       ]
     },
     {
-      "start": 147.85,
-      "end": 149.89,
+      "start": 147.651,
+      "end": 150.171,
       "words": [
         {
           "text": "Góa",
-          "start": 147.85,
-          "end": 148.23
+          "start": 147.651,
+          "end": 147.83
         },
         {
           "text": "m̄-koán",
-          "start": 148.23,
+          "start": 147.83,
           "end": 148.73
         },
         {
           "text": "gōa-chōe",
           "start": 148.73,
-          "end": 149.29
+          "end": 149.39
         },
         {
           "text": "sî-kan",
-          "start": 149.29,
-          "end": 149.89
+          "start": 149.39,
+          "end": 150.171
         }
       ]
     },
     {
-      "start": 149.89,
-      "end": 153.89,
+      "start": 150.171,
+      "end": 154.095,
       "words": [
         {
           "text": "Gōa-chōe",
-          "start": 149.89,
+          "start": 150.171,
           "end": 150.75
         },
         {
           "text": "ba̍k-sái",
           "start": 150.75,
-          "end": 151.21
+          "end": 151.43
         },
         {
           "text": "gōa-chōe",
-          "start": 151.21,
+          "start": 151.43,
           "end": 152.01
         },
         {
@@ -1154,63 +1155,63 @@
         {
           "text": "lím-nāi",
           "start": 153.07,
-          "end": 153.89
+          "end": 154.095
         }
       ]
     },
     {
-      "start": 153.89,
-      "end": 154.89,
+      "start": 154.46,
+      "end": 159.42,
       "words": [
         {
           "text": "Góa",
-          "start": 153.89,
-          "end": 153.99
+          "start": 154.46,
+          "end": 154.92
         },
         {
           "text": "m̄-koán",
-          "start": 153.99,
-          "end": 154.19
+          "start": 154.92,
+          "end": 155.98
         },
         {
           "text": "lí",
-          "start": 154.19,
-          "end": 154.29
+          "start": 155.98,
+          "end": 156.62
         },
         {
           "text": "tang-sî",
-          "start": 154.29,
-          "end": 154.49
+          "start": 156.62,
+          "end": 157.62
         },
         {
           "text": "ē",
-          "start": 154.49,
-          "end": 154.59
+          "start": 157.62,
+          "end": 158.12
         },
         {
           "text": "tńg--lâi",
-          "start": 154.59,
-          "end": 154.89
+          "start": 158.12,
+          "end": 159.42
         }
       ]
     },
     {
-      "start": 160.85,
+      "start": 160.93,
       "end": 162.89,
       "words": [
         {
           "text": "Kî-si̍t",
-          "start": 160.85,
-          "end": 161.39
+          "start": 160.93,
+          "end": 161.41
         },
         {
           "text": "góa",
-          "start": 161.39,
-          "end": 161.69
+          "start": 161.41,
+          "end": 161.73
         },
         {
           "text": "mā",
-          "start": 161.69,
+          "start": 161.73,
           "end": 162.01
         },
         {
@@ -1262,12 +1263,12 @@
       ]
     },
     {
-      "start": 166.85,
+      "start": 166.75,
       "end": 173.89,
       "words": [
         {
           "text": "Lí",
-          "start": 166.85,
+          "start": 166.75,
           "end": 168.19
         },
         {
@@ -1298,105 +1299,105 @@
       ]
     },
     {
-      "start": 175.85,
-      "end": 178.89,
+      "start": 175.602,
+      "end": 178.9,
       "words": [
         {
           "text": "Tī",
-          "start": 175.85,
-          "end": 176.35
+          "start": 175.602,
+          "end": 176.04
         },
         {
           "text": "lí",
-          "start": 176.35,
-          "end": 176.97
+          "start": 176.04,
+          "end": 176.54
         },
         {
           "text": "ê",
-          "start": 176.97,
-          "end": 177.45
+          "start": 176.54,
+          "end": 176.78
         },
         {
           "text": "sim-koaⁿ",
-          "start": 177.45,
-          "end": 178.29
+          "start": 176.98,
+          "end": 178.44
         },
         {
           "text": "lāi",
-          "start": 178.29,
-          "end": 178.89
+          "start": 178.44,
+          "end": 178.9
         }
       ]
     },
     {
-      "start": 178.89,
+      "start": 179.35,
       "end": 181.89,
       "words": [
         {
           "text": "Sī",
-          "start": 178.89,
-          "end": 179.37
-        },
-        {
-          "text": "m̄",
-          "start": 179.37,
+          "start": 179.35,
           "end": 179.75
         },
         {
-          "text": "sī",
+          "text": "m̄",
           "start": 179.75,
-          "end": 179.95
+          "end": 179.93
         },
         {
-          "text": "koh",
-          "start": 179.95,
+          "text": "sī",
+          "start": 179.93,
           "end": 180.13
         },
         {
-          "text": "ū",
+          "text": "koh",
           "start": 180.13,
-          "end": 180.41
+          "end": 180.39
+        },
+        {
+          "text": "ū",
+          "start": 180.39,
+          "end": 180.73
         },
         {
           "text": "góa",
-          "start": 180.41,
-          "end": 180.77
-        },
-        {
-          "text": "ê",
-          "start": 180.77,
+          "start": 180.73,
           "end": 181.09
         },
         {
-          "text": "chûn-chāi",
+          "text": "ê",
           "start": 181.09,
+          "end": 181.43
+        },
+        {
+          "text": "chûn-chāi",
+          "start": 181.43,
           "end": 181.89
         }
       ]
     },
     {
-      "start": 182.85,
-      "end": 184.89,
+      "start": 182.677,
+      "end": 184.53,
       "words": [
         {
           "text": "Éng-oán",
-          "start": 182.85,
-          "end": 183.71
+          "start": 182.677,
+          "end": 183.14
         },
         {
           "text": "lóng",
-          "start": 183.71,
-          "end": 183.91
+          "start": 183.14,
+          "end": 183.36
         },
         {
           "text": "teh",
-          "start": 183.91,
-          "end": 184.19
+          "start": 183.36,
+          "end": 183.7
         },
         {
           "text": "tán",
-          "start": 184.19,
-          "end": 184.89
+          "start": 183.7,
+          "end": 184.53
         }
       ]
     },
@@ -1504,12 +1505,12 @@
       ]
     },
     {
-      "start": 195.85,
+      "start": 195.75,
       "end": 197.89,
       "words": [
         {
           "text": "Só͘-ū",
-          "start": 195.85,
+          "start": 195.75,
           "end": 196.61
         },
         {
@@ -1525,75 +1526,75 @@
       ]
     },
     {
-      "start": 197.89,
-      "end": 198.89,
+      "start": 198.17,
+      "end": 202.245,
       "words": [
         {
           "text": "Lóng-chóng",
-          "start": 197.89,
-          "end": 198.21
+          "start": 198.17,
+          "end": 199.27
         },
         {
           "text": "kā",
-          "start": 198.21,
-          "end": 198.33
+          "start": 199.27,
+          "end": 199.67
         },
         {
           "text": "lí",
-          "start": 198.33,
-          "end": 198.47
+          "start": 199.67,
+          "end": 200.29
         },
         {
           "text": "khǹg",
-          "start": 198.47,
-          "end": 198.59
+          "start": 200.29,
+          "end": 200.91
         },
         {
           "text": "chòe-hé",
-          "start": 198.59,
-          "end": 198.89
+          "start": 200.91,
+          "end": 202.245
         }
       ]
     },
     {
-      "start": 202.85,
-      "end": 208.89,
+      "start": 203.13,
+      "end": 208.33,
       "words": [
         {
           "text": "Hi-bāng",
-          "start": 202.85,
-          "end": 204.25
-        },
-        {
-          "text": "lí",
-          "start": 204.25,
+          "start": 203.13,
           "end": 205.23
         },
         {
-          "text": "ē-tàng",
+          "text": "lí",
           "start": 205.23,
-          "end": 206.95
+          "end": 205.95
+        },
+        {
+          "text": "ē-tàng",
+          "start": 205.95,
+          "end": 207.13
         },
         {
           "text": "liáu-kái",
-          "start": 206.95,
-          "end": 208.89
+          "start": 207.13,
+          "end": 208.33
         }
       ]
     },
     {
-      "start": 209.85,
-      "end": 217.01,
+      "start": 209.75,
+      "end": 216.91,
       "words": [
         {
           "text": "Ūi-tio̍h",
-          "start": 209.85,
+          "start": 209.75,
           "end": 211.05
         },
         {
           "text": "lí",
           "start": 211.05,
-          "end": 212.11
+          "end": 211.475
         },
         {
           "text": "góa",
@@ -1608,7 +1609,7 @@
         {
           "text": "tán",
           "start": 215.13,
-          "end": 217.01
+          "end": 216.91
         }
       ]
     }

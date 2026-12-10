@@ -7,6 +7,11 @@
 
 const SONGS = window.PEHOEJI_SONGS || [];
 const PLAYBACK_MODE_KEY = 'poj-playback-mode';
+const PLAYBACK_SPEED_KEY = 'poj-playback-speed';
+const YOUTUBE_CONTROLS_KEY = 'poj-youtube-controls';
+const LYRIC_PREVIEW_LEAD_SECONDS = 0.5;
+const LONG_LYRIC_WAIT_SECONDS = 10;
+const LONG_WAIT_PREVIEW_LEAD_SECONDS = 3;
 
 const tr = (key, params) => (window.PehoejiI18n ? window.PehoejiI18n.t(key, params) : key);
 const trTag = (tag) => (window.PehoejiI18n ? window.PehoejiI18n.formatTag(tag) : tag);
@@ -17,10 +22,9 @@ let lastPlayerError = null;
 
 // State
 let player = null;
-let localDraftVideo = null;
 let playerReady = false;
 let ytApiReady = false;
-let pendingVideo = null; // { id, autoplay }
+let pendingVideo = null; // { id, autoplay, resume? }
 let currentSong = null;
 let pendingSongLoad = null;
 let playingVideoId = null;
@@ -28,6 +32,9 @@ let playbackMode = getStoredPlaybackMode();
 let shuffleQueue = [];
 let pollTimer = null;
 let lastShownIndex = -1;
+let loopLine = false;
+let isScrubbing = false;
+let pendingPlaybackRate = null;
 let activeQuery = '';
 let activeTag = '';
 let searchIndex = {}; // song ID -> parsed song document
@@ -46,6 +53,10 @@ const $songTitle = document.getElementById('songTitle');
 const $songMeta = document.getElementById('songMeta');
 const $lyrics = document.getElementById('lyrics');
 const $lyricsScroll = document.getElementById('lyricsScroll');
+const $timeElapsed = document.getElementById('timeElapsed');
+const $timeDuration = document.getElementById('timeDuration');
+const $seekSlider = document.getElementById('seekSlider');
+const $scrubberTicks = document.getElementById('scrubberTicks');
 const $nowLyricTime = document.getElementById('nowLyricTime');
 const $timingSourceBadge = document.getElementById('timingSourceBadge');
 const $nowLyricKaraokeWrap = document.getElementById('nowLyricKaraokeWrap');
@@ -54,16 +65,23 @@ const $nowLyricCurrent = document.getElementById('nowLyricCurrent');
 const $nowLyricNextBox = document.getElementById('nowLyricNextBox');
 const $nowLyricNext = document.getElementById('nowLyricNext');
 
-const previewOptions = new URLSearchParams(location.search);
-const previewDraftTiming = previewOptions.get('timing') === 'draft';
-const previewLocalMedia = previewDraftTiming && previewOptions.get('media') === 'local'
-  && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 let karaokeState = null;
 let karaokeRaf = null;
+let longWaitPreviewStart = null;
 
+const $btnPlayPause = document.getElementById('btnPlayPause');
+const $iconPlay = document.getElementById('iconPlay');
+const $iconPause = document.getElementById('iconPause');
+const $playPauseLabel = document.getElementById('playPauseLabel');
+const $btnPrev = document.getElementById('btnPrevLine');
+const $btnReplay = document.getElementById('btnReplayLine');
+const $btnNext = document.getElementById('btnNextLine');
+const $btnLoop = document.getElementById('btnLoopLine');
 const $btnShuffleSongs = document.getElementById('btnShuffleSongs');
 const $btnRepeatSong = document.getElementById('btnRepeatSong');
 const $linkAddEditSong = document.getElementById('linkAddEditSong');
+const $playbackSpeed = document.getElementById('playbackSpeed');
+const $youtubeControls = document.getElementById('youtubeControls');
 const $mediaWrap = document.getElementById('mediaWrap');
 
 const $playerFallback = document.getElementById('playerFallback');
@@ -80,7 +98,6 @@ const $btnCloseInspector = document.getElementById('btnCloseInspector');
 const $catalogPanel = document.getElementById('catalogPanel');
 const $btnMobileCatalog = document.getElementById('btnMobileCatalog');
 const $btnCloseMobileCatalog = document.getElementById('btnCloseMobileCatalog');
-const $mobileCurrentSong = document.getElementById('mobileCurrentSong');
 const $btnFocusMode = document.getElementById('btnFocusMode');
 const $iconFocusEnter = document.getElementById('iconFocusEnter');
 const $iconFocusExit = document.getElementById('iconFocusExit');
@@ -354,6 +371,8 @@ function searchSongs(query, tagFilter) {
 // ============================================================
 function updateUrlState() {
   const url = new URL(window.location.href);
+  url.searchParams.delete('timing');
+  url.searchParams.delete('media');
   if (currentSong) url.searchParams.set('song', currentSong.id);
   else url.searchParams.delete('song');
 
@@ -505,18 +524,29 @@ function setMobileCatalogOpen(open) {
 
 function collapseMobileCatalog() {
   if (isMobileLayout()) {
-    setMobileCatalogOpen(false);
+    if ($catalogPanel.contains(document.activeElement)) dismissMobileCatalog();
+    else setMobileCatalogOpen(false);
   }
 }
 
 $btnMobileCatalog.addEventListener('click', () => {
   const collapsed = $catalogPanel.getAttribute('data-mobile-collapsed') === 'true';
   setMobileCatalogOpen(collapsed);
+  if (collapsed) $btnCloseMobileCatalog.focus();
 });
 
-if ($btnCloseMobileCatalog) {
-  $btnCloseMobileCatalog.addEventListener('click', () => setMobileCatalogOpen(false));
+function dismissMobileCatalog() {
+  setMobileCatalogOpen(false);
+  $btnMobileCatalog.focus();
 }
+
+$btnCloseMobileCatalog.addEventListener('click', dismissMobileCatalog);
+$catalogPanel.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || !isMobileLayout()) return;
+  event.preventDefault();
+  event.stopPropagation();
+  dismissMobileCatalog();
+});
 
 function setSvgVisible(el, visible) {
   if (!el) return;
@@ -676,10 +706,46 @@ $btnCloseInspector.addEventListener('click', () => {
   lastInspectedWord = null;
 });
 
+function setControlsEnabled(enabled) {
+  [$btnPlayPause, $btnPrev, $btnReplay, $btnNext, $btnLoop, $seekSlider, $playbackSpeed].forEach((b) => {
+    if (b) b.disabled = !enabled;
+  });
+}
+
+function syncSliderUI(now, duration) {
+  if (!$seekSlider) return;
+  const max = Math.max(1, Math.round(duration || 100));
+  const clamped = Math.max(0, Math.min(max, Number.isFinite(now) ? now : 0));
+  $seekSlider.min = '0';
+  $seekSlider.max = String(max);
+  if (!isScrubbing) {
+    $seekSlider.value = String(clamped);
+  }
+  $seekSlider.style.setProperty('--attr-min', '0');
+  $seekSlider.style.setProperty('--attr-max', String(max));
+  $seekSlider.style.setProperty('--control-value', String(isScrubbing ? Number($seekSlider.value) : clamped));
+  $seekSlider.setAttribute('aria-valuetext', tr('seekValueText', { cur: formatDuration(clamped), max: formatDuration(max) }));
+  if ($timeElapsed) $timeElapsed.textContent = formatDuration(isScrubbing ? Number($seekSlider.value) : clamped);
+  if ($timeDuration) $timeDuration.textContent = formatDuration(max);
+}
+
+function renderScrubberTicks(segs, duration) {
+  if (!$scrubberTicks) return;
+  $scrubberTicks.innerHTML = '';
+  if (!segs || !segs.length || !duration) return;
+  segs.forEach((seg) => {
+    if (seg.start <= 0 || seg.start >= duration) return;
+    const tick = document.createElement('span');
+    tick.className = 'scrubber-tick';
+    tick.style.left = `${(seg.start / duration) * 100}%`;
+    $scrubberTicks.appendChild(tick);
+  });
+}
+
 function validateSyllableTiming(data, segments, songId, videoId) {
   if (data?.mode !== 'syllable' || (data.songId ?? data.slug) !== songId || data.videoId !== videoId
     || !Array.isArray(data.lines) || data.lines.length !== segments.length
-    || (data.status !== 'reviewed' && !(previewDraftTiming && data.status === 'draft'))) return null;
+    || (data.status !== 'reviewed' && data.status !== 'draft')) return null;
 
   let previousEnd = 0;
   const timing = data.lines.map((line, index) => {
@@ -696,6 +762,15 @@ function validateSyllableTiming(data, segments, songId, videoId) {
       if (typeof unit?.text !== 'string' || unit.text.normalize('NFC') !== sourceTokens[i]?.[0].normalize('NFC')
         || !Number.isFinite(unit.start) || !Number.isFinite(unit.end)
         || unit.start < end || unit.end <= unit.start) return null;
+      if (unit.rests !== undefined) {
+        if (!Array.isArray(unit.rests)) return null;
+        let lastRest = unit.start;
+        for (const rest of unit.rests) {
+          if (!Number.isFinite(rest?.start) || !Number.isFinite(rest.end)
+            || !(lastRest < rest.start && rest.start < rest.end && rest.end < unit.end)) return null;
+          lastRest = rest.end;
+        }
+      }
       end = unit.end;
       return { ...unit, offset: tokens[i].index, text: token };
     });
@@ -740,12 +815,8 @@ function updateSourceBadge() {
   }
 
   if (!$timingSourceBadge) return;
-  if (!currentSong || !currentSong.segments.length) {
-    $timingSourceBadge.hidden = true;
-    return;
-  }
-  if (effective === 'syllable' && karaokeState) {
-    $timingSourceBadge.textContent = tr(currentSong.timingStatus === 'draft' ? 'tcSyllableDraft' : 'tcSourceSyllable');
+  if (effective === 'syllable' && karaokeState && currentSong?.timingStatus === 'reviewed') {
+    $timingSourceBadge.textContent = tr('tcSourceSyllable');
     $timingSourceBadge.hidden = false;
   } else {
     $timingSourceBadge.hidden = true;
@@ -760,7 +831,6 @@ function buildKaraokeSyllables(seg, index) {
   $nowLyricCurrent.replaceChildren();
   const line = isKaraokeEnabled() ? currentSong.syllableTiming[index] : null;
   const syllables = [];
-  const punctuation = [];
   let unitIndex = 0;
 
   function appendUntimedText(parent, text) {
@@ -773,13 +843,7 @@ function buildKaraokeSyllables(seg, index) {
     for (const part of text.split(/(\p{P}+)/u)) {
       if (!part) continue;
       if (/^\p{P}/u.test(part)) {
-        const el = document.createElement('span');
-        el.className = 'karaoke-punctuation';
-        el.textContent = part;
-        parent.appendChild(el);
-        // Use the preceding syllable, or the first syllable for leading punctuation.
-        const end = line.syllables[Math.max(0, unitIndex - 1)].end;
-        punctuation.push({ el, end });
+        parent.appendChild(document.createTextNode(part));
       } else {
         parent.appendChild(createHighlightedFragment(part, activeQuery));
       }
@@ -812,7 +876,7 @@ function buildKaraokeSyllables(seg, index) {
     }
   }
 
-  karaokeState = line ? { syllables, punctuation } : null;
+  karaokeState = line ? { syllables } : null;
   updateSourceBadge();
 }
 
@@ -822,26 +886,31 @@ function renderKaraokeAtTime(nowSec, isPlaying) {
     return;
   }
 
-  const { syllables, punctuation } = karaokeState;
-  const index = syllables.findIndex((unit) => unit.start <= nowSec && nowSec < unit.end);
-  syllables.forEach((unit, i) => {
-    unit.el.classList.toggle('is-singing', i === index);
-    unit.el.classList.toggle('is-sung', unit.end <= nowSec);
-  });
-  punctuation.forEach(({ el, end }) => el.classList.toggle('is-sung', end <= nowSec));
+  const { syllables } = karaokeState;
+  // Keep the last started syllable selected during gaps in the line.
+  const index = syllables.findLastIndex((unit) => unit.start <= nowSec);
   if (index < 0) {
     hideKaraokeDot();
     return;
   }
 
   if (!$karaokeDot || !$nowLyricKaraokeWrap) return;
+  const unit = syllables[index];
+  let motionStart = unit.start;
+  let motionEnd = unit.end;
+  for (const rest of unit.rests ?? []) {
+    if (nowSec < rest.end) {
+      motionEnd = rest.start;
+      break;
+    }
+    motionStart = rest.end;
+  }
   const wrapRect = $nowLyricKaraokeWrap.getBoundingClientRect();
   if (!wrapRect.width) {
-    hideKaraokeDot();
+    // A transient zero-width layout during resize must not interrupt the dot.
     return;
   }
 
-  const unit = syllables[index];
   const curRect = unit.el.getBoundingClientRect();
   const nextUnit = syllables[index + 1];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -851,11 +920,11 @@ function renderKaraokeAtTime(nowSec, isPlaying) {
   let x = curRect.left - wrapRect.left + curRect.width / 2;
   let y = curRect.top - wrapRect.top - dotOffset;
 
-  if (isPlaying && !reducedMotion) {
-    const progress = (nowSec - unit.start) / (unit.end - unit.start);
+  if (isPlaying && !reducedMotion && nowSec < motionEnd) {
+    const progress = (nowSec - motionStart) / (motionEnd - motionStart);
     const nextRect = nextUnit?.el.getBoundingClientRect();
     const sameRow = nextRect?.top === curRect.top;
-    if (sameRow && nextUnit.start === unit.end) {
+    if (sameRow && nextUnit.start === motionEnd) {
       const nextX = nextRect.left - wrapRect.left + nextRect.width / 2;
       x += (nextX - x) * progress;
     }
@@ -876,8 +945,33 @@ function stopKaraokeLoop() {
 
 function syncLyricAtTime(now, playing) {
   if (!currentSong) return;
-  setActive(findActive(now), { scroll: playing });
-  if (isKaraokeEnabled()) {
+  const karaoke = isKaraokeEnabled();
+  if (playing && loopLine && lastShownIndex >= 0 && currentSong.hasTimedLyrics) {
+    const seg = currentSong.segments[lastShownIndex];
+    const timed = karaoke ? currentSong.syllableTiming[lastShownIndex] : null;
+    const start = timed?.start ?? seg.start;
+    const end = timed?.end ?? (seg.end === null ? null : seg.end - 0.15);
+    if (end !== null && end > start && now >= end) {
+      player.seekTo(start, true);
+      return;
+    }
+  }
+  const canPreview = playing && !loopLine && currentSong.hasTimedLyrics;
+  const index = findActive(now);
+  const nextIndex = index + 1;
+  const nextSegmentStart = currentSong.segments[nextIndex]?.start;
+  const nextStart = karaoke ? currentSong.syllableTiming[nextIndex]?.start ?? nextSegmentStart : nextSegmentStart;
+  const secondsUntilNext = nextStart - now;
+  if (longWaitPreviewStart !== nextStart) longWaitPreviewStart = null;
+  // Remember long waits as the live countdown moves below the threshold.
+  if (canPreview && secondsUntilNext > LONG_LYRIC_WAIT_SECONDS) longWaitPreviewStart = nextStart;
+  const longWait = longWaitPreviewStart === nextStart;
+  const previewLead = longWait ? LONG_WAIT_PREVIEW_LEAD_SECONDS : LYRIC_PREVIEW_LEAD_SECONDS;
+
+  setActive(index, { scroll: playing });
+  $nowLyricNextBox.classList.toggle('is-near-start',
+    canPreview && secondsUntilNext > 0 && now >= nextStart - previewLead);
+  if (karaoke) {
     renderKaraokeAtTime(now, playing);
   }
 }
@@ -904,6 +998,7 @@ function updateNowLyricStage(index) {
   if ($nowLyricNextBox) {
     if (next && $nowLyricNext.textContent !== next.poj) $nowLyricNext.textContent = next.poj;
     $nowLyricNextBox.hidden = !next;
+    $nowLyricNextBox.classList.remove('is-near-start');
   }
 
   if (!currentSong || !currentSong.segments.length) {
@@ -935,7 +1030,6 @@ function updateNowLyricStage(index) {
   $nowLyricTime.textContent = formatDuration(start);
   $nowLyricCurrent.classList.remove('is-intro');
   buildKaraokeSyllables(seg, index);
-  if (!karaokeState) hideKaraokeDot();
 }
 
 function recomputeSegmentEnds(segs) {
@@ -999,6 +1093,9 @@ async function loadSong(songId, { autoplay = false } = {}) {
   pendingSongLoad = request;
 
   lastShownIndex = -1;
+  loopLine = false;
+  isScrubbing = false;
+  $btnLoop.setAttribute('aria-pressed', 'false');
   $wordInspector.hidden = true;
   lastInspectedWord = null;
   clearPlayerFallback();
@@ -1027,7 +1124,7 @@ async function loadSong(songId, { autoplay = false } = {}) {
 
     let syllableTiming = null;
     let timingStatus = null;
-    if (meta.syllableTiming || (previewDraftTiming && meta.syllableDraft)) {
+    if (meta.syllableTiming) {
       try {
         const timingResponse = await fetch(`songs-syllables/${songId}.json`, { cache: 'no-cache' });
         if (timingResponse.ok) {
@@ -1040,6 +1137,7 @@ async function loadSong(songId, { autoplay = false } = {}) {
 
     if (pendingSongLoad !== request) return;
     lastShownIndex = -1;
+    longWaitPreviewStart = null;
     currentSong = {
       id: songId,
       videoId,
@@ -1050,17 +1148,18 @@ async function loadSong(songId, { autoplay = false } = {}) {
       segments: liveSegs,
       syllableTiming,
       timingStatus,
-      localDraftMedia: previewLocalMedia && Boolean(meta.syllableDraft),
       hasTimedLyrics: parsed.hasTimedLyrics,
     };
 
     $songTitle.textContent = title;
-    $mobileCurrentSong.textContent = title;
     if ($linkAddEditSong) {
       $linkAddEditSong.href = `editor.html?song=${encodeURIComponent(songId)}`;
     }
     renderCurrentSongMeta();
 
+    syncSliderUI(0, duration);
+    renderScrubberTicks(liveSegs, duration);
+    setControlsEnabled(true);
     renderLyrics(currentSong.segments);
     updateNowLyricStage(liveSegs.length && liveSegs[0].start === 0 ? 0 : -1);
 
@@ -1174,6 +1273,7 @@ function seekToLine(index, playAfterSeek = false) {
       if (playAfterSeek && player.getPlayerState() !== 1) {
         player.playVideo();
       }
+      syncSliderUI(start, player.getDuration() || currentSong.duration);
     } catch (_) {}
   }
 }
@@ -1185,6 +1285,7 @@ function startPoll() {
     try {
       const now = player.getCurrentTime();
       if (Number.isFinite(now)) {
+        syncSliderUI(now, player.getDuration() || currentSong.duration);
         const isPlaying = player.getPlayerState && player.getPlayerState() === 1;
         if (!isPlaying || !isKaraokeEnabled()) syncLyricAtTime(now, isPlaying);
       }
@@ -1210,78 +1311,6 @@ function getEmbedOrigin() {
   return origin;
 }
 
-function clearMediaPlayer() {
-  stopPoll();
-  stopKaraokeLoop();
-  const previousPlayer = player;
-  player = null;
-  playerReady = false;
-  localDraftVideo = null;
-  previousPlayer?.destroy();
-  const mount = document.createElement('div');
-  mount.id = 'player';
-  $mediaWrap.replaceChildren(mount);
-}
-
-function loadLocalDraftVideo(videoId, autoplay) {
-  if (localDraftVideo && player.getVideoData().video_id === videoId) {
-    player.seekTo(0);
-    if (autoplay) player.playVideo();
-    else player.pauseVideo();
-    return;
-  }
-
-  clearMediaPlayer();
-  pendingVideo = null;
-  const video = document.createElement('video');
-  video.id = 'player';
-  video.width = 640;
-  video.height = 360;
-  video.preload = 'metadata';
-  video.playsInline = true;
-  video.controls = true;
-  video.setAttribute('aria-label', currentSong.title);
-  localDraftVideo = video;
-
-  let state = 5;
-  const adapter = {
-    getCurrentTime: () => video.currentTime,
-    getPlayerState: () => state,
-    getVideoData: () => ({ video_id: videoId }),
-    seekTo: (time) => { video.currentTime = time; },
-    playVideo: () => video.play().catch(() => announce(tr('annAutoplayBlocked'))),
-    pauseVideo: () => video.pause(),
-    destroy: () => {
-      video.pause();
-      video.removeAttribute('src');
-      video.load();
-    },
-  };
-
-  for (const [event, nextState] of [['playing', 1], ['pause', 2], ['waiting', 3], ['ended', 0]]) {
-    video.addEventListener(event, () => {
-      if (player !== adapter || (event === 'pause' && video.ended)) return;
-      state = nextState;
-      onPlayerStateChange({ target: adapter, data: state });
-    });
-  }
-  video.addEventListener('loadedmetadata', () => {
-    if (player !== adapter) return;
-    onPlayerReady({ target: adapter });
-    if (autoplay) adapter.playVideo();
-  }, { once: true });
-  video.addEventListener('seeked', () => {
-    if (player === adapter && video.paused) refreshKaraokeStatic();
-  });
-  video.addEventListener('error', () => {
-    if (player === adapter) showPlayerFallback(videoId, 5);
-  });
-
-  player = adapter;
-  $mediaWrap.replaceChildren(video);
-  video.src = `draft-media/${encodeURIComponent(videoId)}.mp4`;
-}
-
 function requestYouTubeApi() {
   if (document.getElementById('youtube-iframe-api')) return;
   const script = document.createElement('script');
@@ -1293,12 +1322,8 @@ function requestYouTubeApi() {
 
 function loadVideo(videoId, autoplay) {
   if (!videoId) return;
+  pendingPlaybackRate = Number($playbackSpeed.value);
   playingVideoId = null;
-  if (currentSong?.localDraftMedia) {
-    loadLocalDraftVideo(videoId, autoplay);
-    return;
-  }
-  if (localDraftVideo) clearMediaPlayer();
   if (player && playerReady) {
     try {
       if (autoplay) player.loadVideoById(videoId);
@@ -1324,7 +1349,8 @@ function initPlayer(videoId, autoplay = false) {
   }
   const playerVars = {
     autoplay: autoplay ? 1 : 0,
-    controls: 1,
+    controls: $youtubeControls.checked ? 1 : 0,
+    disablekb: $youtubeControls.checked ? 0 : 1,
     rel: 0,
     playsinline: 1,
   };
@@ -1341,6 +1367,7 @@ function initPlayer(videoId, autoplay = false) {
       onStateChange: onPlayerStateChange,
       onAutoplayBlocked: (e) => {
         if (e.target !== player) return;
+        updatePlayPauseText();
         announce(tr('annAutoplayBlocked'));
       },
       onError: (e) => {
@@ -1361,7 +1388,16 @@ function onPlayerReady(e) {
     pendingVideo = null;
     try {
       const currentVid = player.getVideoData && player.getVideoData().video_id;
-      if (currentVid !== next.id) {
+      if (next.resume) {
+        const { position, volume, muted, rate } = next.resume;
+        player.setVolume(volume);
+        if (muted) player.mute();
+        else player.unMute();
+        pendingPlaybackRate = rate;
+        const video = { videoId: next.id, startSeconds: position };
+        if (next.autoplay) player.loadVideoById(video);
+        else player.cueVideoById(video);
+      } else if (currentVid !== next.id) {
         if (next.autoplay) player.loadVideoById(next.id);
         else player.cueVideoById(next.id);
       } else if (next.autoplay) {
@@ -1369,11 +1405,18 @@ function onPlayerReady(e) {
       }
     } catch (_) {}
   }
+  applyPlaybackSpeed(pendingPlaybackRate ?? undefined);
+  updatePlayPauseText();
   startPoll();
 }
 
 function onPlayerStateChange(e) {
   if (e.target !== player) return;
+  updatePlayPauseText();
+  if (pendingPlaybackRate !== null && (e.data === 1 || e.data === 5)) {
+    applyPlaybackSpeed(pendingPlaybackRate);
+    pendingPlaybackRate = null;
+  }
   if (e.data === 1) {
     playingVideoId = e.target.getVideoData?.()?.video_id || currentSong?.videoId;
     clearPlayerFallback();
@@ -1398,8 +1441,14 @@ function finishSong(endedVideoId) {
   if (endedVideoId && endedVideoId !== currentSong.videoId) return;
   playingVideoId = null;
 
+  if (loopLine && currentSong.hasTimedLyrics && lastShownIndex >= 0) {
+    seekToLine(lastShownIndex, true);
+    return;
+  }
+
   if (playbackMode === 'repeat') {
     setActive(-1, { scroll: false });
+    syncSliderUI(0, currentSong.duration);
     loadVideo(currentSong.videoId, true);
   } else if (playbackMode === 'shuffle' && SONGS.length > 1) {
     const currentId = currentSong.id;
@@ -1413,6 +1462,19 @@ function finishSong(endedVideoId) {
   }
 }
 
+function updatePlayPauseText() {
+  let playing = false;
+  if (player && playerReady) {
+    try {
+      playing = player.getPlayerState() === 1;
+    } catch (_) {}
+  }
+  if ($playPauseLabel) $playPauseLabel.textContent = playing ? tr('pause') : tr('play');
+  setSvgVisible($iconPlay, !playing);
+  setSvgVisible($iconPause, playing);
+  $btnPlayPause.setAttribute('aria-label', playing ? tr('pauseAria') : tr('playAria'));
+}
+
 window.onYouTubeIframeAPIReady = function onYouTubeIframeAPIReady() {
   ytApiReady = true;
   const target = pendingVideo || (currentSong ? { id: currentSong.videoId, autoplay: false } : null);
@@ -1424,6 +1486,38 @@ window.onYouTubeIframeAPIReady = function onYouTubeIframeAPIReady() {
 // ============================================================
 // Playback Preferences, Keyboard Shortcuts & Word Lookup
 // ============================================================
+$btnPlayPause.addEventListener('click', () => {
+  if (!player || !playerReady) return;
+  try {
+    if (player.getPlayerState() === 1) player.pauseVideo();
+    else player.playVideo();
+  } catch (_) {}
+});
+
+$btnPrev.addEventListener('click', () => {
+  if (!currentSong) return;
+  const cur = lastShownIndex < 0 ? 0 : lastShownIndex;
+  seekToLine(Math.max(0, cur - 1), false);
+});
+
+$btnReplay.addEventListener('click', () => {
+  if (!currentSong) return;
+  const cur = lastShownIndex < 0 ? 0 : lastShownIndex;
+  seekToLine(cur, true);
+});
+
+$btnNext.addEventListener('click', () => {
+  if (!currentSong) return;
+  const cur = lastShownIndex < 0 ? -1 : lastShownIndex;
+  seekToLine(Math.min(currentSong.segments.length - 1, cur + 1), false);
+});
+
+$btnLoop.addEventListener('click', () => {
+  loopLine = !loopLine;
+  $btnLoop.setAttribute('aria-pressed', String(loopLine));
+  announce(loopLine ? tr('annLoopOn') : tr('annLoopOff'));
+});
+
 function getStoredPlaybackMode() {
   try {
     const mode = localStorage.getItem(PLAYBACK_MODE_KEY);
@@ -1446,6 +1540,79 @@ function togglePlaybackMode(mode) {
 updatePlaybackModeButtons();
 $btnShuffleSongs.addEventListener('click', () => togglePlaybackMode('shuffle'));
 $btnRepeatSong.addEventListener('click', () => togglePlaybackMode('repeat'));
+
+try {
+  $youtubeControls.checked = localStorage.getItem(YOUTUBE_CONTROLS_KEY) === 'true';
+} catch (_) {}
+
+$youtubeControls.addEventListener('change', () => {
+  try { localStorage.setItem(YOUTUBE_CONTROLS_KEY, String($youtubeControls.checked)); } catch (_) {}
+  if (!player || !currentSong) return;
+
+  const next = pendingVideo || { id: currentSong.videoId, autoplay: false };
+  if (playerReady && player.getVideoData()?.video_id === next.id) {
+    const state = player.getPlayerState();
+    next.autoplay = state === 1 || (state === 3 && playingVideoId === next.id);
+    next.resume = {
+      position: player.getCurrentTime() || 0,
+      volume: player.getVolume(),
+      muted: player.isMuted(),
+      rate: player.getPlaybackRate(),
+    };
+  }
+
+  stopPoll();
+  stopKaraokeLoop();
+  const previousPlayer = player;
+  player = null;
+  playerReady = false;
+  playingVideoId = null;
+  previousPlayer.destroy();
+  const mount = document.createElement('div');
+  mount.id = 'player';
+  $mediaWrap.replaceChildren(mount);
+  pendingVideo = next;
+  initPlayer(next.id);
+});
+
+// Scrubber range input events
+$seekSlider.addEventListener('input', () => {
+  isScrubbing = true;
+  const val = Number($seekSlider.value);
+  const max = Number($seekSlider.max) || (currentSong ? currentSong.duration : 100);
+  syncSliderUI(val, max);
+});
+
+$seekSlider.addEventListener('change', () => {
+  const val = Number($seekSlider.value);
+  isScrubbing = false;
+  if (player && playerReady) {
+    try {
+      player.seekTo(val, true);
+      syncLyricAtTime(val, false);
+    } catch (_) {}
+  }
+});
+
+function applyPlaybackSpeed(rate = Number($playbackSpeed.value)) {
+  if (!playerReady) return;
+  try { player.setPlaybackRate(rate); } catch (_) {}
+}
+
+try {
+  const storedSpeed = localStorage.getItem(PLAYBACK_SPEED_KEY);
+  if (Array.from($playbackSpeed.options).some((option) => option.value === storedSpeed)) {
+    $playbackSpeed.value = storedSpeed;
+  }
+} catch (_) {}
+
+$playbackSpeed.addEventListener('change', () => {
+  const rate = $playbackSpeed.value;
+  try { localStorage.setItem(PLAYBACK_SPEED_KEY, rate); } catch (_) {}
+  if (pendingPlaybackRate !== null) pendingPlaybackRate = Number(rate);
+  applyPlaybackSpeed();
+  announce(tr('annSpeed', { rate }));
+});
 
 // Keep bouncing karaoke dot aligned on resize, focus mode toggle, or pref change
 function refreshKaraokeStatic() {
@@ -1491,6 +1658,21 @@ document.addEventListener('keydown', (e) => {
     e.preventDefault();
     $songSearch.focus();
     $songSearch.select();
+  } else if (e.key === ' ' && tag !== 'BUTTON' && tag !== 'A') {
+    e.preventDefault();
+    $btnPlayPause.click();
+  } else if (e.key === 'ArrowLeft' || e.key === '[') {
+    e.preventDefault();
+    $btnPrev.click();
+  } else if (e.key === 'ArrowRight' || e.key === ']') {
+    e.preventDefault();
+    $btnNext.click();
+  } else if (e.key === 'r' || e.key === 'R') {
+    e.preventDefault();
+    $btnReplay.click();
+  } else if (e.key === 'l' || e.key === 'L') {
+    e.preventDefault();
+    $btnLoop.click();
   } else if (e.key === 'f' || e.key === 'F') {
     e.preventDefault();
     setFocusMode(!focusMode);
@@ -1628,7 +1810,7 @@ async function boot() {
     targetSongId = SONGS[0].id;
   }
 
-  await loadSong(targetSongId, { autoplay: false });
+  await loadSong(targetSongId, { autoplay: true });
 
   // If arriving from Word Wall with ?q=<word>, open the word inspector if it's a corpus word
   if (initialQ && corpusWords.has(initialQ.toLowerCase().normalize('NFC'))) {
@@ -1644,6 +1826,7 @@ async function boot() {
 if (window.PehoejiI18n) {
   window.PehoejiI18n.onChange(() => {
     renderCatalog(searchSongs(activeQuery, activeTag));
+    updatePlayPauseText();
     if ($focusModeLabel) $focusModeLabel.textContent = focusMode ? tr('exitFit') : tr('bestFit');
     if (currentSong) {
       renderCurrentSongMeta();

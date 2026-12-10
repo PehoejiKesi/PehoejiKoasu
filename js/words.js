@@ -170,6 +170,16 @@
 
       a.append(top, meta);
       li.appendChild(a);
+
+      // ChhoeTaigi dictionary lookup (opens in a new tab)
+      const chhoe = document.createElement('a');
+      chhoe.target = '_blank';
+      chhoe.rel = 'noopener noreferrer';
+      chhoe.className = 'word-chhoe';
+      chhoe.href = `https://chhoe.taigi.info/s?s=${encodeURIComponent(w.word)}&f=e&lmjf=pu&lmj=${encodeURIComponent(w.word)}`;
+      chhoe.setAttribute('aria-label', tr('chhoeTaigi', { word: w.word }));
+      chhoe.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h5v5M22 19l-7-7 7-7"/></svg>';
+      li.appendChild(chhoe);
       frag.appendChild(li);
     });
     $grid.appendChild(frag);

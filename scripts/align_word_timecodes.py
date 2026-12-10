@@ -22,12 +22,13 @@ import re
 import subprocess
 import sys
 import unicodedata
+from difflib import SequenceMatcher
 from pathlib import Path
 
 import numpy as np
 from scipy.io import wavfile
 from scipy.ndimage import maximum_filter1d, median_filter
-from scipy.signal import butter, sosfiltfilt, stft
+from scipy.signal import butter, correlate, sosfiltfilt, stft
 
 ROOT = Path(__file__).resolve().parent.parent
 SONGS_DIR = ROOT / "songs"
@@ -97,17 +98,47 @@ def match_ocr_end(seg_start: float, next_start: float | None, events: list[dict]
         return None
     best = None
     best_dist = 999.0
-    for ev in events:
+    for index, ev in enumerate(events):
         ev_start = float(ev.get("start", -999))
-        ev_end = float(ev.get("end", ev_start))
         dist = abs(ev_start - seg_start)
         if dist < best_dist and dist <= 2.5:
             best_dist = dist
-            best = ev_end
+            best = index
     if best is None:
         return None
+
+    def label(event, field):
+        return "".join(char for char in str(event.get(field, "")).casefold() if char.isalnum())
+
+    initial = events[best]
+    end = float(initial.get("end", initial["start"]))
+    for event in events[best + 1:]:
+        start = float(event.get("start", -999))
+        if start > end + 1.05 or (next_start is not None and start >= next_start):
+            break
+        pairs = [(label(initial, field), label(event, field)) for field in ("hanji", "raw")]
+        similar = any(min(len(a), len(b)) >= 4
+                      and SequenceMatcher(None, a, b, autojunk=False).ratio() >= .72 for a, b in pairs)
+        if not similar:
+            # A single noisy read at a subtitle change can lose several glyphs.
+            # Require an unchanged edge and a stable reading in the next frames.
+            first, stable = ("".join(char for char in text if "\u4e00" <= char <= "\u9fff")
+                             for text in pairs[0])
+            similar = (end == float(initial["start"]) and start == end + 1
+                       and float(event.get("end", start)) >= start + 1
+                       and min(len(first), len(stable)) >= 5
+                       and (first[:3] == stable[:3] or first[-4:] == stable[-4:])
+                       and SequenceMatcher(None, first, stable, autojunk=False).ratio() >= .60)
+        if not similar:
+            break
+        end = max(end, float(event.get("end", start)))
+
+    # A lone read that disappeared before this lyric is weak evidence for its end.
+    if end == float(initial["start"]) and end <= seg_start - .75:
+        return None
+
     # OCR samples at 1 Hz; actual subtitle disappears between ev_end and ev_end + 1.0
-    cand = best + 0.9
+    cand = end + 0.9
     if next_start is not None:
         cand = min(cand, next_start + 0.05)
     return max(seg_start + 0.6, cand)
@@ -258,6 +289,260 @@ def extract_vocal_features(wav_path: Path) -> tuple[np.ndarray, np.ndarray, floa
     return energy_norm, onset_norm, hop_sec, total_dur
 
 
+def isolated_phrase_onset(
+    energy: np.ndarray, hop: float, tag: float, *, search_after: float = .65
+) -> float | None:
+    """Find an unambiguous vocal attack after a quiet lead-in near a lyric cue."""
+    first = max(0, round((tag - .64) / hop))
+    last = min(len(energy) - 24, round((tag + search_after) / hop))
+    if last <= first:
+        return None
+    level = float(np.quantile(energy[first:last + 24], .85))
+    if level < .10:
+        return None
+    quiet = max(.023, level * .105)
+    active = max(.10, level * .38)
+    attacks = []
+    for i in range(max(first, 24), last + 1):
+        if not energy[i - 1] < quiet <= energy[i]:
+            continue
+        lead = float(np.quantile(energy[i - 18:i - 3], .80))
+        voice = float(np.quantile(energy[i + 3:i + 19], .55))
+        if lead < quiet and voice > active:
+            attacks.append((i, voice / (quiet + lead)))
+    if not attacks or (attacks[-1][0] - attacks[0][0]) * hop >= .16:
+        return None
+    frame, contrast = attacks[0]
+    # A breath or a faint spill from the accompaniment can cross the
+    # threshold. Require clear separation before moving a published cue.
+    return max(0, frame * hop - .02) if contrast >= 4 else None
+
+
+def vocal_release(start: float, end: float, energy: np.ndarray, hop: float) -> float:
+    """Trim a sustained quiet tail when the same span contains a clear vocal."""
+    if end - start < .36:
+        return end
+    first, last = math.ceil(start / hop), math.floor(end / hop)
+    if last > len(energy):
+        return end
+    section = energy[first:last]
+    peak = float(np.quantile(section, .90))
+    if peak < .18:
+        return end
+    quiet = min(.065, max(.025, peak * .10))
+    last_active = int(np.flatnonzero(section >= quiet)[-1]) + first
+    # Keep a short margin for the release or a final unvoiced consonant.
+    release = max(start + .11, last_active * hop + .055)
+    return release if end - release >= .21 else end
+
+
+def extended_vocal_release(start: float, end: float, limit: float, energy: np.ndarray, hop: float) -> float | None:
+    """Extend a clipped final vowel to its observed release across an MMS blank."""
+    import numpy as np
+
+    cap = min(limit, end + 1.25)
+    if cap - end < .30 or end - start < .12:
+        return None
+    first, boundary, last = round(start / hop), round(end / hop), round(cap / hop)
+    if first < 0 or last > len(energy) or boundary <= first or last <= boundary:
+        return None
+    section = energy[first:last]
+    peak = float(np.quantile(section, .90))
+    if peak < .18:
+        return None
+    quiet = min(.065, max(.025, peak * .10))
+    before = energy[max(first, boundary - 8):boundary]
+    after = energy[boundary:min(last, boundary + 8)]
+    if len(before) < 6 or len(after) < 6 or min(float(np.median(before)), float(np.median(after))) < quiet:
+        return None
+
+    release = vocal_release(start, cap, energy, hop)
+    if release <= end + .15 or release >= cap - .12:
+        return None
+    middle = energy[boundary:round(release / hop)]
+    low = middle < quiet
+    edges = np.flatnonzero(np.diff(np.r_[False, low, False]))
+    if any((b - a) * hop >= .12 for a, b in zip(edges[::2], edges[1::2])):
+        return None
+    return release
+
+
+def continuing_vocal_release(start, end, limit, energy, hop, samples, rate):
+    """Extend a clipped final vowel only when voicing continues through the cue."""
+    if limit - end < .30 or end - start < .16:
+        return None
+    first = round(end / hop)
+    last = min(len(energy), round(min(limit, end + .90) / hop))
+    lead = energy[max(round(start / hop), first - 15):first]
+    after = energy[first:last]
+    if len(lead) < 10 or len(after) < 28 or np.median(lead) < .18:
+        return None
+    if min(np.quantile(lead[-12:], .30), np.quantile(after[:12], .30)) < .10:
+        return None
+
+    def period_at(time):
+        center, radius = round(time * rate), round(.023 * rate)
+        lo, hi = round(rate / 600), round(rate / 85)
+        frame = samples[center - radius:center + radius].astype(np.float64)
+        if len(frame) != 2 * radius:
+            return None
+        frame -= frame.mean()
+        power = np.dot(frame, frame)
+        if power < 1e-5:
+            return None
+        correlations = correlate(frame, frame)[len(frame) - 1:] / power
+        peaks = np.flatnonzero((correlations[1:-1] > correlations[:-2]) &
+                               (correlations[1:-1] >= correlations[2:])) + 1
+        peaks = peaks[(peaks >= lo) & (peaks <= hi)]
+        if not len(peaks):
+            return None
+        threshold = max(.63, float(correlations[peaks].max()) * .88)
+        return next((lag for lag in peaks if correlations[lag] >= threshold), None)
+
+    before_period, after_period = period_at(end - .035), period_at(end + .035)
+    if before_period is None or after_period is None or not .85 <= after_period / before_period <= 1.18:
+        return None
+
+    quiet = after < min(.055, float(np.median(lead)) * .13)
+    edges = np.flatnonzero(np.diff(np.r_[False, quiet, False]))
+    for a, b in zip(edges[::2], edges[1::2]):
+        if (b - a) * hop < .18:
+            continue
+        if not .14 <= a * hop <= .64 or np.mean(after[:a] > .09) < .73:
+            return None
+        return round(float(min(limit, (first + a) * hop + .045)), 3)
+    return None
+
+
+def frication_energy(samples, rate, hop):
+    """Measure high-frequency consonant energy on the vocal stem's timing grid."""
+    band = butter(4, (3500, 7400), btype="bandpass", fs=rate, output="sos")
+    filtered = sosfiltfilt(band, samples)
+    squares = np.r_[0., np.cumsum(filtered**2, dtype=np.float64)]
+    width = round(rate * hop)
+    centers = np.arange(0, len(filtered) + 1, width)
+    before = np.maximum(0, centers - width)
+    after = np.minimum(len(filtered), centers + width)
+    return median_filter(np.sqrt((squares[after] - squares[before]) / np.maximum(1, after - before)), size=3)
+
+
+def internal_vocal_rests(start, end, energy, high, hop):
+    """Identify long quiet gaps with clear singing on both sides."""
+    if end - start < 1.25:
+        return []
+    first = math.ceil(start / hop)
+    last = min(len(energy), len(high), math.floor(end / hop))
+    segment = energy[first:last]
+    if len(segment) < round(1.25 / hop):
+        return []
+    peak = float(np.quantile(segment, .85))
+    if peak < .2:
+        return []
+    quiet = (segment < min(.055, peak * .1)) & (high[first:last] < .002)
+    edges = np.flatnonzero(np.diff(np.r_[False, quiet, False]))
+    lead = round(.45 / hop)
+    flank = round(.22 / hop)
+    voice = max(.13, peak * .25)
+    rests = []
+    for a, b in zip(edges[::2], edges[1::2]):
+        if b - a < round(.40 / hop) or a < lead or b + flank > len(segment):
+            continue
+        # A sung note can fade gradually, but its return should be clear.
+        if np.quantile(segment[a - lead:a], .65) < voice or np.median(segment[b:b + flank]) < voice:
+            continue
+        rests.append({
+            "start": round(float((first + a) * hop + .065), 3),
+            "end": round(float((first + b) * hop - .045), 3),
+        })
+    return rests
+
+
+def voiced_pause(energy, hop, previous_start, boundary, current_end):
+    """Find a quiet interval between two voiced regions near an existing boundary."""
+    first = max(0, round(max(previous_start, boundary - .75) / hop))
+    last = min(len(energy), round(min(current_end, boundary + .75) / hop))
+    if last - first < 38:
+        return None
+    segment = energy[first:last]
+    peak = float(np.quantile(segment, .90))
+    if peak < .20:
+        return None
+    quiet = min(.07, max(.023, peak * .11))
+    voiced = max(.16, peak * .30)
+    low = np.r_[False, segment < quiet, False]
+    edges = np.flatnonzero(low[1:] != low[:-1])
+    candidates = []
+    for a, b in zip(edges[::2], edges[1::2]):
+        if a < 11 or b + 13 > len(segment) or b - a < 13:
+            continue
+        release, vowel = (first + a) * hop + .035, (first + b) * hop - .025
+        if not .095 <= abs(vowel - boundary) <= .39 or abs(release - boundary) > .43:
+            continue
+        if release + .065 > vowel or release < previous_start + .09 or vowel + .105 > current_end:
+            continue
+        if np.quantile(segment[a - 11:a - 2], .65) >= voiced and np.quantile(segment[b + 2:b + 13], .65) >= voiced:
+            candidates.append((release, vowel))
+    return candidates[0] if len(candidates) == 1 else None
+
+
+def consonant_attack(high, hop, release, vowel, boundary):
+    """Use sustained frication or aspiration before the vowel as the sung onset."""
+    first = round(max(0, release - .065, vowel - .27) / hop)
+    last = min(len(high), round((vowel + .04) / hop))
+    if last - first < 5:
+        return None
+    peak = float(np.quantile(high[first:last], .90))
+    if peak < .003:
+        return None
+    loud = max(.0018, peak * .22)
+    active = np.r_[False, high[first:last] > loud, False]
+    edges = np.flatnonzero(active[1:] != active[:-1])
+    for a, b in zip(edges[::2], edges[1::2]):
+        if b - a < 3 or (last - first - b) * hop > .14:
+            continue
+        lead = high[max(0, first + a - 11):max(0, first + a - 2)]
+        if len(lead) < 6 or np.quantile(lead, .75) > loud * .70:
+            continue
+        attack = (first + a) * hop - .012
+        if .065 <= attack - boundary <= .30 and attack < vowel + .025:
+            return attack
+    return None
+
+
+def repeated_phrase_shift(samples, rate, begin, end, expected_shift):
+    """Check multiple parts of a repeated phrase for the same waveform shift."""
+    if end - begin < .65:
+        return None
+    width = round(.30 * rate)
+    radius = round(.78 * rate)
+    matches = []
+    for position in np.linspace(begin + .045, end - .36, 5):
+        first = round(position * rate)
+        center = round((position + expected_shift) * rate)
+        left = max(0, center - radius)
+        reference = samples[first:first + width].astype(np.float64)
+        search = samples[left:center + radius + width].astype(np.float64)
+        if len(reference) != width or len(search) < width + 16 or reference.std() < .005:
+            continue
+        reference -= reference.mean()
+        product = correlate(search, reference, mode="valid")
+        integral = np.r_[0., np.cumsum(search)]
+        squares = np.r_[0., np.cumsum(search**2)]
+        variance = squares[width:] - squares[:-width] - (integral[width:] - integral[:-width])**2 / width
+        normalized = product / np.sqrt(np.maximum(variance * np.sum(reference**2), 1e-9))
+        best = int(np.argmax(normalized))
+        if normalized[best] >= .55:
+            matches.append((position, (left + best - first) / rate, float(normalized[best])))
+    if len(matches) < 3:
+        return None
+    offset = float(np.median([shift for _, shift, _ in matches]))
+    agreeing = [(pos, strength) for pos, shift, strength in matches if abs(shift - offset) <= .025]
+    if len(agreeing) < 3 or agreeing[-1][0] - agreeing[0][0] < (end - begin - .40) * .5:
+        return None
+    confidence = float(np.median([strength for _, strength in agreeing]))
+    return (offset, confidence) if confidence >= .64 else None
+
+
 def align_line_syllables_dp(
     win_start: float,
     win_end: float,
@@ -265,6 +550,9 @@ def align_line_syllables_dp(
     energy: np.ndarray,
     onset: np.ndarray,
     hop_sec: float,
+    *,
+    anchor_starts: list[float] | None = None,
+    fixed_start: bool = False,
 ) -> list[tuple[float, float]]:
     """
     Monotonic Dynamic Programming aligning N syllables to vocal onsets & energy inside [win_start, win_end].
@@ -295,10 +583,9 @@ def align_line_syllables_dp(
     peak_e = float(np.max(seg_e)) if len(seg_e) else 0.0
     thresh = max(0.06, peak_e * 0.16)
     active = np.where(seg_e >= thresh)[0]
-    if len(active) >= 8:
+    if anchor_starts is None and len(active) >= 8:
         # Start slightly before vocal energy rises (captures initial consonant), cap trim so we stay near seg.start
-        trim_l = min(int(active[0]), int(round(1.0 / hop_sec)))
-        trim_l = max(0, trim_l - 3)
+        trim_l = 0 if fixed_start else max(0, min(int(active[0]), int(round(1.0 / hop_sec))) - 3)
         trim_r = min(len(seg_e) - 1, int(active[-1]) + 8)
         if trim_r - trim_l >= max(10, n_syl * 5):
             i0 = i0 + trim_l
@@ -318,7 +605,7 @@ def align_line_syllables_dp(
     weights = np.array([s["weight"] for s in syllables], dtype=np.float64)
     w_sum = float(weights.sum()) or 1.0
     max_sane_span = max(3.2, w_sum * 0.95)
-    if total_span > max_sane_span:
+    if anchor_starts is None and total_span > max_sane_span:
         T = min(T, max(n_syl + 2, int(round(max_sane_span / grid_sec)) + 1))
         g_e = g_e[:T]
         g_o = g_o[:T]
@@ -336,6 +623,9 @@ def align_line_syllables_dp(
 
     # Target duration (in 20ms frames) for each syllable
     expected_frames = (weights / w_sum) * (T - 1)
+    if anchor_starts is not None:
+        model_frames = np.diff([*anchor_starts, win_end]) / grid_sec
+        expected_frames = .35 * expected_frames + .65 * model_frames
 
     # Cumulative vocal activity to reward placing syllables over active singing (not silence gaps)
     cum_e = np.concatenate([[0.0], np.cumsum(np.clip(g_e, 0.0, 1.0))])
@@ -349,7 +639,7 @@ def align_line_syllables_dp(
 
     for k in range(1, n_syl + 1):
         exp_d = max(3.0, float(expected_frames[k - 1]))
-        min_d = max(2, int(math.floor(exp_d * 0.35)))
+        min_d = max(3 if anchor_starts is not None else 2, int(math.floor(exp_d * 0.35)))
         max_d = max(min_d + 2, int(math.ceil(exp_d * 2.45)))
 
         is_word_boundary = (k < n_syl) and syllables[k]["is_word_start"]
@@ -381,6 +671,9 @@ def align_line_syllables_dp(
 
             # Onset peak bonus right at the start of the NEXT syllable (boundary t)
             onset_score = onset_bonus_scale * float(g_o[t]) if k < n_syl else 0.0
+            if anchor_starts is not None and k < n_syl:
+                drift = abs(i0 * hop_sec + t * grid_sec - anchor_starts[k])
+                onset_score -= 2.5 * min(drift / .20, 2.5)
 
             scores = prev_vals + dur_pen + energy_score + onset_score
             best_rel = int(np.argmax(scores))

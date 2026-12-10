@@ -2,6 +2,8 @@
 
 > **Quickest way:** Use the built-in web **[Add / Edit PR Studio](https://koasu.poj.tw/editor)** to edit lyrics, stamp timestamps while watching the video, and open a pre-filled GitHub Pull Request or Issue in one click.
 
+For the complete local workflow, including timing files and the Word Wall index, use the [Taigi add-song skill](.agents/skills/taigi-add-song/SKILL.md).
+
 Pehoeji Koasu is a **static** site. Each song is one markdown file in `songs/`. The site parses the `[M:SS]` time tags and highlights the current POJ line as the YouTube video plays.
 
 ## 1. Add a new song file
@@ -52,12 +54,12 @@ Open `js/songs-catalog.js` and add an entry to the `PEHOEJI_SONGS` array:
 
 The `id` must match the markdown filename without `.md`.
 
-## 3. Timestamp by ear (the part that needs a human)
+## 3. Timestamp by ear
 
 1. Open `https://www.youtube.com/watch?v=<videoId>`.
 2. Play the video and note the start time (M:SS) of each POJ sentence.
 3. Replace every `[0:00]` placeholder with a real tag, in order.
-4. Commit, push, and the site highlights the line whose range contains "now".
+4. The local player highlights each line at its timestamp.
 
 ## 4. Deploy
 
@@ -79,4 +81,4 @@ No build step, no database — just static HTML/CSS/JS + markdown.
 
 ## Syllable karaoke
 
-Use the [karaoke timing workflow](songs-words/README.md) to generate reviewed syllable timings and export the corresponding word timings.
+Use the [karaoke timing workflow](songs-words/README.md) to generate syllable timings and export the corresponding word timings. Run `python3 scripts/build_words.py` after updating the lyrics to rebuild the Word Wall index.

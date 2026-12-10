@@ -22,6 +22,8 @@ window.PEHOEJI_I18N['zh-TW'] = {
   navAddEdit: '新增／編輯',
   navDisplay: '顯示',
   navDisplayAria: '顯示設定',
+  settings: '設定',
+  closeSettings: '關閉設定',
   langToggleTitle: '切換介面語言（POJ / 中文 / English）',
 
   // Songbook rail
@@ -133,6 +135,7 @@ window.PEHOEJI_I18N['zh-TW'] = {
   noWordsMatch: '沒有符合篩選條件的白話字詞。',
   resetFilters: '重設篩選',
   songCountUnit: '{n} 首歌',
+  chhoeTaigi: '在 ChhoeTaigi 查詢「{word}」',
 
   // Display Preferences Dialog
   displayTitle: '顯示設定',
@@ -205,8 +208,11 @@ window.PEHOEJI_I18N['zh-TW'] = {
   edWordStampBtn: '標記目前詞 (T)',
   edWordPrevBtn: '上一詞',
   edWordNextBtn: '下一詞',
-  edWordSourceExact: '已載入 songs-words/<id>.json 精準詞對時資料',
-  edWordSourceSeeded: '此曲尚未建立詞時間碼檔，已先依句時間碼自動切分供你微調',
+  edWordSourceFile: '已從歌曲檔載入詞時間碼',
+  edWordSourceEstimated: '已從歌曲檔載入估算的詞時間碼',
+  edWordSourceDraft: '目前顯示瀏覽器草稿中的詞時間碼',
+  edWordRestore: '還原歌曲詞時間碼',
+  edWordSourceSeeded: '依句時間碼估算的詞時間碼',
   edWordPrimaryNewPr: '一鍵開啟預填的 GitHub 詞時間碼 PR',
   edWordPrimaryEditPr: '複製 JSON 並開啟 GitHub 詞時間碼 PR',
   edWordCopyJson: '複製 .json',

@@ -15,7 +15,9 @@
   let activeRowIndex = 0;
   let lines = [{ start: 0, poj: '' }];
   let wordLines = []; // [{ start, end, words: [{ text, start, end }] }]
-  let wordHasExactFile = false;
+  let wordHasFile = false;
+  let wordSource = 'edWordSourceSeeded';
+  let songLoadVersion = 0;
   let activeWordLoc = { lineIdx: 0, wordIdx: 0 };
   let originalSnapshot = null;
 
@@ -56,6 +58,7 @@
   const $btnWordNext = document.getElementById('btnWordNext');
   const $btnWordSeedAuto = document.getElementById('btnWordSeedAuto');
   const $wordSourceNote = document.getElementById('edWordSourceNote');
+  const $btnWordRestore = document.getElementById('btnWordRestore');
   const $wordLinesList = document.getElementById('edWordLinesList');
 
   const $btnTabLines = document.getElementById('btnTabLines');
@@ -239,6 +242,7 @@
   }
 
   function seedWordLinesFromSentences() {
+    wordSource = 'edWordSourceSeeded';
     const clean = lines.filter((l) => l.poj.trim());
     const songDur = Math.max(0, Number($durationInput.value) || 0);
     wordLines = clean.map((l, idx) => {
@@ -337,7 +341,7 @@
         coverArtists: $coverArtistsInput.value,
         duration: $durationInput.value,
         lines,
-        wordLines,
+        wordLines: wordSource === 'edWordSourceDraft' ? wordLines : [],
       };
       localStorage.setItem(draftKey(), JSON.stringify(payload));
       $draftBadge.textContent = tr('edDraftSaved');
@@ -356,7 +360,8 @@
       $songIdInput.value = mode === 'edit' ? originalSnapshot.songId : '';
       $durationInput.value = d.duration || '';
       lines = Array.isArray(d.lines) && d.lines.length ? d.lines : [{ start: 0, poj: '' }];
-      wordLines = Array.isArray(d.wordLines) ? d.wordLines : [];
+      wordLines = hasWordLines(d.wordLines) ? d.wordLines : [];
+      wordSource = wordLines.length ? 'edWordSourceDraft' : 'edWordSourceSeeded';
       $draftBadge.textContent = tr('edDraftRestored');
       return true;
     } catch (_) {
@@ -451,8 +456,8 @@
       $mdPreview.textContent = generateWordJson();
       $previewSummary.textContent = tr('edWordPreviewSummary');
       $catalogBox.hidden = true;
-      $wordCatalogBox.hidden = wordHasExactFile;
-      $btnPrimaryPr.textContent = wordHasExactFile ? tr('edWordPrimaryEditPr') : tr('edWordPrimaryNewPr');
+      $wordCatalogBox.hidden = wordHasFile;
+      $btnPrimaryPr.textContent = wordHasFile ? tr('edWordPrimaryEditPr') : tr('edWordPrimaryNewPr');
       $btnCopyMd.textContent = tr('edWordCopyJson');
       $btnDownloadMd.textContent = tr('edWordDownloadJson');
       $btnStampActive.textContent = tr('edWordStampBtn');
@@ -613,6 +618,9 @@
   function renderWordLinesEditor(scrollToActive = false) {
     $wordLinesList.innerHTML = '';
     if (!wordLines.length) seedWordLinesFromSentences();
+    const note = tr(wordSource);
+    if ($wordSourceNote.textContent !== note) $wordSourceNote.textContent = note;
+    $btnWordRestore.hidden = !wordHasFile;
 
     wordLines.forEach((line, liIdx) => {
       const li = document.createElement('li');
@@ -712,6 +720,7 @@
     if (curWord.end <= now) curWord.end = round2(now + 0.45);
     if (wordIdx === 0) line.start = now;
     if (prevWord && now > prevWord.start) prevWord.end = now;
+    wordSource = 'edWordSourceDraft';
 
     showStatus(tr('edWordStatusStamped', { word: curWord.text, ts: now.toFixed(2) }));
     stepActiveWord(1);
@@ -728,13 +737,22 @@
     w.start = round2(Math.max(0, w.start + deltaSec));
     if (w.end <= w.start) w.end = round2(w.start + 0.35);
     if (wordIdx === 0) line.start = w.start;
+    wordSource = 'edWordSourceDraft';
     renderWordLinesEditor(false);
     seekPlayer(w.start, false);
     saveDraft();
     refreshOutputs();
   }
 
-  async function setTimecodeLayer(layer) {
+  function hasWordLines(value) {
+    return Array.isArray(value) && value.length > 0 && value.every((line) =>
+      Number.isFinite(line?.start) && Number.isFinite(line.end) && Array.isArray(line.words)
+      && line.words.every((word) =>
+        typeof word?.text === 'string' && Number.isFinite(word.start) && Number.isFinite(word.end)),
+    );
+  }
+
+  async function setTimecodeLayer(layer, { restoreWordFile = false } = {}) {
     if (layer === 'word' && viewTab === 'bulk') {
       setViewTab('lines');
     }
@@ -747,24 +765,30 @@
 
     if (timecodeLayer === 'word') {
       const songId = $songIdInput.value;
+      if (mode === 'edit' && $songSelect.value !== songId) return;
       const meta = SONGS.find((s) => s.id === songId);
-      wordHasExactFile = Boolean(meta && meta.wordTiming);
+      wordHasFile = Boolean(meta?.wordTiming);
 
-      if (!wordLines.length) {
-        if (wordHasExactFile) {
-          try {
-            const res = await fetch(`songs-words/${songId}.json`, { cache: 'no-cache' });
-            if (res.ok) {
-              const data = await res.json();
-              if (Array.isArray(data.lines) && data.lines.length) {
-                wordLines = data.lines;
-              }
-            }
-          } catch (_) {}
+      if (wordHasFile && (!wordLines.length || restoreWordFile)) {
+        const version = songLoadVersion;
+        let data;
+        try {
+          const res = await fetch(`songs-words/${songId}.json`, { cache: 'no-cache' });
+          if (res.ok) data = await res.json();
+        } catch (_) {}
+        if (version !== songLoadVersion || songId !== $songIdInput.value || timecodeLayer !== 'word') return;
+        if ((restoreWordFile || !wordLines.length) && data?.songId === songId && data.videoId === meta.videoId
+            && data.lines?.length === originalSnapshot?.lines.length && hasWordLines(data.lines)) {
+          wordLines = data.lines;
+          wordSource = data.status === 'draft' ? 'edWordSourceEstimated' : 'edWordSourceFile';
+          if (restoreWordFile) {
+            activeWordLoc = { lineIdx: 0, wordIdx: 0 };
+            saveDraft();
+          }
+        } else if (restoreWordFile) {
+          showStatus(tr('loadError'), true);
         }
-        if (!wordLines.length) seedWordLinesFromSentences();
       }
-      $wordSourceNote.textContent = wordHasExactFile ? tr('edWordSourceExact') : tr('edWordSourceSeeded');
       renderWordLinesEditor(false);
     }
     refreshOutputs();
@@ -979,6 +1003,7 @@
   async function loadExistingSong(songId, { ignoreDraft = false } = {}) {
     const meta = SONGS.find((s) => s.id === songId) || SONGS[0];
     if (!meta) return;
+    const version = ++songLoadVersion;
     $songSelect.value = meta.id;
     clearStatus();
 
@@ -986,7 +1011,7 @@
       const res = await fetch(`songs/${meta.id}.md`, { cache: 'no-cache' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const text = await res.text();
-      if (mode !== 'edit' || $songSelect.value !== meta.id) return;
+      if (version !== songLoadVersion) return;
       const parsed = parseSongMd(text);
       const url = new URL(window.location.href);
       url.searchParams.delete('mode');
@@ -1025,10 +1050,11 @@
       } else {
         refreshOutputs();
       }
+      if (version !== songLoadVersion) return;
       loadPreviewVideo(extractYouTubeId($youtubeInput.value));
     } catch (err) {
       console.error(err);
-      showStatus(tr('loadError'), true);
+      if (version === songLoadVersion) showStatus(tr('loadError'), true);
     }
   }
 
@@ -1047,6 +1073,7 @@
       const songId = targetSongId || $songSelect.value || (SONGS[0] && SONGS[0].id);
       loadExistingSong(songId);
     } else {
+      songLoadVersion += 1;
       const url = new URL(window.location.href);
       url.searchParams.delete('song');
       url.searchParams.set('mode', 'new');
@@ -1100,7 +1127,7 @@
     if (timecodeLayer === 'word') {
       const jsonStr = generateWordJson();
       await copyText(jsonStr);
-      if (wordHasExactFile) {
+      if (wordHasFile) {
         const editUrl = `https://github.com/${REPO}/edit/main/songs-words/${encodeURIComponent(v.songId)}.json`;
         window.open(editUrl, '_blank', 'noopener,noreferrer');
         showStatus(tr('edWordStatusCopiedEdit'));
@@ -1263,8 +1290,10 @@
   $btnLayerWord.addEventListener('click', () => setTimecodeLayer('word'));
   $btnWordPrev.addEventListener('click', () => stepActiveWord(-1));
   $btnWordNext.addEventListener('click', () => stepActiveWord(1));
+  $btnWordRestore.addEventListener('click', () => setTimecodeLayer('word', { restoreWordFile: true }));
   $btnWordSeedAuto.addEventListener('click', () => {
     seedWordLinesFromSentences();
+    wordSource = 'edWordSourceDraft';
     renderWordLinesEditor(false);
     saveDraft();
     refreshOutputs();
@@ -1327,7 +1356,9 @@
       $songIdInput.value = '';
       $durationInput.value = '';
       lines = [{ start: 0, poj: '' }];
+      wordLines = [];
       renderLinesEditor();
+      if (timecodeLayer === 'word') renderWordLinesEditor(false);
       if (viewTab === 'bulk') $bulkTextarea.value = '';
       refreshOutputs();
     }
@@ -1354,7 +1385,6 @@
     window.PehoejiI18n.onChange(() => {
       renderLinesEditor();
       if (timecodeLayer === 'word') {
-        $wordSourceNote.textContent = wordHasExactFile ? tr('edWordSourceExact') : tr('edWordSourceSeeded');
         renderWordLinesEditor(false);
       }
       updatePlayLabel();
