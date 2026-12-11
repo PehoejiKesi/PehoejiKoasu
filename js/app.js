@@ -87,6 +87,8 @@ const $mediaWrap = document.getElementById('mediaWrap');
 const $playerFallback = document.getElementById('playerFallback');
 const $playerFallbackMsg = document.getElementById('playerFallbackMsg');
 const $playerFallbackLink = document.getElementById('playerFallbackLink');
+const $autoplayNotice = document.getElementById('autoplayNotice');
+const $btnAutoplayNow = document.getElementById('btnAutoplayNow');
 
 const $wordInspector = document.getElementById('wordInspector');
 const $inspectorWord = document.getElementById('inspectorWord');
@@ -1047,6 +1049,7 @@ function recomputeSegmentEnds(segs) {
 
 function clearPlayerFallback() {
   $playerFallback.hidden = true;
+  $autoplayNotice.hidden = true;
   lastPlayerError = null;
 }
 
@@ -1317,6 +1320,15 @@ function requestYouTubeApi() {
   document.head.appendChild(script);
 }
 
+function disableYouTubeCaptions() {
+  if (!player || !playerReady) return;
+  try {
+    // Check YouTube's active track, then clear it even when the browser remembers a prior choice.
+    player.getOption('captions', 'track');
+    player.setOption('captions', 'track', {});
+  } catch (_) {}
+}
+
 function loadVideo(videoId, autoplay) {
   if (!videoId) return;
   pendingPlaybackRate = Number($playbackSpeed.value);
@@ -1325,6 +1337,7 @@ function loadVideo(videoId, autoplay) {
     try {
       if (autoplay) player.loadVideoById(videoId);
       else player.cueVideoById(videoId);
+      disableYouTubeCaptions();
     } catch (e) {
       console.error('YouTube loadVideo error:', e);
     }
@@ -1346,6 +1359,7 @@ function initPlayer(videoId, autoplay = false) {
   }
   const playerVars = {
     autoplay: autoplay ? 1 : 0,
+    cc_load_policy: 0,
     controls: $youtubeControls.checked ? 1 : 0,
     disablekb: $youtubeControls.checked ? 0 : 1,
     rel: 0,
@@ -1362,10 +1376,13 @@ function initPlayer(videoId, autoplay = false) {
     events: {
       onReady: onPlayerReady,
       onStateChange: onPlayerStateChange,
+      onApiChange: (e) => {
+        if (e.target === player) disableYouTubeCaptions();
+      },
       onAutoplayBlocked: (e) => {
         if (e.target !== player) return;
         updatePlayPauseText();
-        announce(tr('annAutoplayBlocked'));
+        $autoplayNotice.hidden = false;
       },
       onError: (e) => {
         if (e.target !== player) return;
@@ -1380,6 +1397,7 @@ function initPlayer(videoId, autoplay = false) {
 function onPlayerReady(e) {
   if (e.target !== player) return;
   playerReady = true;
+  disableYouTubeCaptions();
   if (pendingVideo) {
     const next = pendingVideo;
     pendingVideo = null;
@@ -1394,9 +1412,11 @@ function onPlayerReady(e) {
         const video = { videoId: next.id, startSeconds: position };
         if (next.autoplay) player.loadVideoById(video);
         else player.cueVideoById(video);
+        disableYouTubeCaptions();
       } else if (currentVid !== next.id) {
         if (next.autoplay) player.loadVideoById(next.id);
         else player.cueVideoById(next.id);
+        disableYouTubeCaptions();
       } else if (next.autoplay) {
         player.playVideo();
       }
@@ -1409,6 +1429,7 @@ function onPlayerReady(e) {
 
 function onPlayerStateChange(e) {
   if (e.target !== player) return;
+  disableYouTubeCaptions();
   updatePlayPauseText();
   if (pendingPlaybackRate !== null && (e.data === 1 || e.data === 5)) {
     applyPlaybackSpeed(pendingPlaybackRate);
@@ -1488,6 +1509,15 @@ $btnPlayPause.addEventListener('click', () => {
   try {
     if (player.getPlayerState() === 1) player.pauseVideo();
     else player.playVideo();
+  } catch (_) {}
+});
+
+$btnAutoplayNow.addEventListener('click', () => {
+  if (!player || !playerReady) return;
+  try {
+    // Run both calls directly in the click gesture so browsers can grant audio playback.
+    player.unMute();
+    player.playVideo();
   } catch (_) {}
 });
 

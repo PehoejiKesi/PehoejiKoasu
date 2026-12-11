@@ -262,6 +262,11 @@
           <a id="playerFallbackLink" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" data-i18n="openOnYoutube">前往 YouTube 觀看</a>
         </div>
 
+        <div class="autoplay-notice" id="autoplayNotice" role="status" aria-live="polite" hidden>
+          <span data-i18n="autoplayBlockedMsg">Your browser blocked autoplay. Select Play now to start with sound.</span>
+          <button type="button" id="btnAutoplayNow" data-i18n="autoplayPlayNow">Play now</button>
+        </div>
+
         <!-- Current and upcoming lyrics -->
         <div class="now-lyric-stage" id="nowLyricStage" aria-live="off">
           <div class="now-lyric-active-box">
@@ -400,10 +405,10 @@
       <div class="pref-group">
         <span class="pref-label" data-i18n="prefTimecodeMode">歌詞時間碼模式</span>
         <div class="segmented segmented-2" role="group" aria-label="歌詞時間碼模式" data-i18n-aria="prefTimecodeMode">
-          <button type="button" data-timecode-mode-choice="syllable" aria-pressed="true" data-i18n="tcModeSyllable">逐音節卡拉OK</button>
+          <button type="button" data-timecode-mode-choice="syllable" aria-pressed="true" data-i18n="tcModeSyllable">逐音節</button>
           <button type="button" data-timecode-mode-choice="sentence" aria-pressed="false" data-i18n="tcModeSentence">逐句模式</button>
         </div>
-        <p class="pref-hint" data-i18n="prefTimecodeModeHint">「逐句」依 songs/*.md 整句同步；「逐音節」以卡拉 OK 變色與跳動圓點標示演唱中的音節。</p>
+        <p class="pref-hint" data-i18n="prefTimecodeModeHint">「逐句」依 songs/*.md 整句同步；「逐音節」以變色與跳動圓點標示唱到的音節。</p>
       </div>
     </div>
   </dialog>

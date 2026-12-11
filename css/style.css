@@ -1145,6 +1145,37 @@ select.lang-toggle-btn {
   white-space: nowrap;
 }
 
+.autoplay-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  color: var(--ink);
+  font-size: 0.86rem;
+}
+.autoplay-notice[hidden] {
+  display: none;
+}
+.autoplay-notice button {
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 7px 12px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.autoplay-notice button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
 /* Live Current Lyric Stage */
 .now-lyric-stage {
   --lyric-label-size: 4.75rem;
