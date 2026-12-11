@@ -161,7 +161,6 @@ window.PEHOEJI_I18N.en = {
   tcModeSyllable: 'Syllable',
   tcModeSentenceShort: 'Sentence',
   tcModeSyllableShort: 'Syllable',
-  tcSourceSyllable: 'Syllable',
   tcSyllableDraft: 'Draft syllable timing',
   tcSyllableUnavailableTitle: 'No reviewed syllable timings for this song',
 

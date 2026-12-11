@@ -161,7 +161,6 @@ window.PEHOEJI_I18N['zh-TW'] = {
   tcModeSyllable: '逐音節',
   tcModeSentenceShort: '逐句',
   tcModeSyllableShort: '逐音節',
-  tcSourceSyllable: '逐音節',
   tcSyllableDraft: '音節時間碼草稿',
   tcSyllableUnavailableTitle: '此曲尚無校對過的音節時間碼',
 

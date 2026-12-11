@@ -161,7 +161,6 @@ window.PEHOEJI_I18N.poj = {
   tcModeSyllable: 'Ta̍k im-chiat',
   tcModeSentenceShort: 'Ta̍k-kù',
   tcModeSyllableShort: 'Im-chiat',
-  tcSourceSyllable: 'Ta̍k im-chiat',
   tcSyllableDraft: 'Im-chiat sî-kan-bé chháu-kó',
   tcSyllableUnavailableTitle: 'Chit siú koa iáu-bōe ū tùi-kàu ê im-chiat sî-kan-bé',
 

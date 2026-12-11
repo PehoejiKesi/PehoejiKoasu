@@ -58,7 +58,6 @@ const $timeDuration = document.getElementById('timeDuration');
 const $seekSlider = document.getElementById('seekSlider');
 const $scrubberTicks = document.getElementById('scrubberTicks');
 const $nowLyricTime = document.getElementById('nowLyricTime');
-const $timingSourceBadge = document.getElementById('timingSourceBadge');
 const $nowLyricKaraokeWrap = document.getElementById('nowLyricKaraokeWrap');
 const $karaokeDot = document.getElementById('karaokeDot');
 const $nowLyricCurrent = document.getElementById('nowLyricCurrent');
@@ -816,13 +815,6 @@ function updateSourceBadge() {
     hideKaraokeDot();
   }
 
-  if (!$timingSourceBadge) return;
-  if (effective === 'syllable' && hasTiming) {
-    $timingSourceBadge.textContent = tr('tcSourceSyllable');
-    $timingSourceBadge.hidden = false;
-  } else {
-    $timingSourceBadge.hidden = true;
-  }
 }
 
 function hideKaraokeDot() {
