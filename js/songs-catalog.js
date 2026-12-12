@@ -34,9 +34,19 @@ window.PEHOEJI_SONGS = [
   { id: 'yt-0vEbSYjqYmw', videoId: '0vEbSYjqYmw', title: '《無根的日頭花》',   artist: '蘇明淵',            duration: 288, wordTiming: true, syllableTiming: true, published: '2022-08-13' },
   { id: 'yt-bguNfb1Owq4', videoId: 'bguNfb1Owq4', title: '《含淚跳恰恰》',     artist: 'Jeannie Hsieh',          duration: 179, wordTiming: true, syllableTiming: true, published: '2022-08-03' },
   { id: 'yt-gn270DyRon4', videoId: 'gn270DyRon4', title: '《傷心酒店》',       artist: '江蕙 & 施文彬',          duration: 246, wordTiming: true, syllableTiming: true, published: '2022-06-22' },
+  { id: 'yt-PJJhHihvDpo', videoId: 'PJJhHihvDpo', title: '《閣愛妳一擺》',     artist: '茄子蛋',                 duration: 308, wordTiming: true, syllableTiming: true, published: '2021-12-10' },
   { id: 'yt-N0_1iFy91bc', videoId: 'N0_1iFy91bc', title: '《憂愁》',           artist: '小安', duration: 242, wordTiming: true, syllableTiming: true, published: '2021-09-26' },
   { id: 'yt-DeDYZk992Lg', videoId: 'DeDYZk992Lg', title: '《人生的歌》',       artist: '黃乙玲',       duration: 275, wordTiming: true, syllableTiming: true, published: '2021-09-15' },
   { id: 'yt-XaGs8W6MNpM', videoId: 'XaGs8W6MNpM', title: '《一支小雨傘》',     artist: '洪榮宏',               duration: 163, wordTiming: true, syllableTiming: true, published: '2021-07-08' },
+  { id: 'yt-0rp3pP2Xwhs', videoId: '0rp3pP2Xwhs', title: '《愛情你比我想的閣較偉大》', artist: '茄子蛋',          duration: 270, wordTiming: true, syllableTiming: true, published: '2021-03-14' },
+  { id: 'yt-kfotI6bu_L0', videoId: 'kfotI6bu_L0', title: '《若是有一天》',     artist: '楊哲',                   duration: 271, wordTiming: true, syllableTiming: true, published: '2018-09-03' },
+  { id: 'yt-G7wajiv02HA', videoId: 'G7wajiv02HA', title: '《愛你若性命》',     artist: '陳隨意',                 duration: 273, wordTiming: true, syllableTiming: true, published: '2018-05-25' },
+  { id: 'yt-x3bDhtuC5yk', videoId: 'x3bDhtuC5yk', title: '《浪子回頭》',       artist: '茄子蛋',                 duration: 291, wordTiming: true, syllableTiming: true, published: '2017-12-03' },
+  { id: 'yt-IR3iF4gVdhY', videoId: 'IR3iF4gVdhY', title: '《芒果花》',         artist: '喬幼',                   duration: 212, wordTiming: true, syllableTiming: true, published: '2016-12-15' },
+  { id: 'yt-BBOX8nClhfs', videoId: 'BBOX8nClhfs', title: '《女人的一生》',     artist: '喬幼',                   duration: 243, wordTiming: true, syllableTiming: true, published: '2016-12-01' },
+  { id: 'yt-Qd33i-OoOk4', videoId: 'Qd33i-OoOk4', title: '《心花開》',         artist: '李千娜',                 duration: 201, wordTiming: true, syllableTiming: true, published: '2014-05-09' },
+  { id: 'yt-W4dOifzE6R4', videoId: 'W4dOifzE6R4', title: '《上水的花》',       artist: '蕭煌奇',                 duration: 334, wordTiming: true, syllableTiming: true, published: '2014-05-02' },
+  { id: 'yt-ns_ju2JWyhw', videoId: 'ns_ju2JWyhw', title: '《雲中月圓》',       artist: '王識賢、孫淑媚',         duration: 267, wordTiming: true, syllableTiming: true, published: '2013-12-02' },
 ];
 
 // Display songs newest YouTube publish date first.
