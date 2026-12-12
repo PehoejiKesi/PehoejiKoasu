@@ -1,6 +1,6 @@
 {
   "songs": 31,
-  "totalTokens": 7184,
+  "totalTokens": 7190,
   "uniqueWords": 1066,
   "words": [
     {
@@ -2716,6 +2716,15 @@
       "norm": "thoan"
     },
     {
+      "word": "tàu-tīn",
+      "count": 7,
+      "songCount": 1,
+      "songs": [
+        "yt-x3bDhtuC5yk"
+      ],
+      "norm": "tau-tin"
+    },
+    {
       "word": "té",
       "count": 7,
       "songCount": 3,
@@ -3130,6 +3139,15 @@
       "norm": "ak"
     },
     {
+      "word": "bó͘-kiáⁿ",
+      "count": 5,
+      "songCount": 1,
+      "songs": [
+        "yt-x3bDhtuC5yk"
+      ],
+      "norm": "bo-kian"
+    },
+    {
       "word": "bī-lâi",
       "count": 5,
       "songCount": 3,
@@ -3169,6 +3187,15 @@
         "yt-ns_ju2JWyhw"
       ],
       "norm": "chhun-hong"
+    },
+    {
+      "word": "chhōa",
+      "count": 5,
+      "songCount": 1,
+      "songs": [
+        "yt-x3bDhtuC5yk"
+      ],
+      "norm": "chhoa"
     },
     {
       "word": "chit-má",
@@ -3642,15 +3669,6 @@
         "yt-FgsSsyIETTk"
       ],
       "norm": "tian-tian"
-    },
-    {
-      "word": "tàu-tīn",
-      "count": 5,
-      "songCount": 1,
-      "songs": [
-        "yt-x3bDhtuC5yk"
-      ],
-      "norm": "tau-tin"
     },
     {
       "word": "tûi",
@@ -4594,15 +4612,6 @@
       "norm": "boe"
     },
     {
-      "word": "bó͘-kiáⁿ",
-      "count": 3,
-      "songCount": 1,
-      "songs": [
-        "yt-x3bDhtuC5yk"
-      ],
-      "norm": "bo-kian"
-    },
-    {
       "word": "bô-iân",
       "count": 3,
       "songCount": 1,
@@ -4730,15 +4739,6 @@
         "yt-x3bDhtuC5yk"
       ],
       "norm": "chhong-khang"
-    },
-    {
-      "word": "chhōa",
-      "count": 3,
-      "songCount": 1,
-      "songs": [
-        "yt-x3bDhtuC5yk"
-      ],
-      "norm": "chhoa"
     },
     {
       "word": "chhōe-bô",
@@ -7688,13 +7688,13 @@
       "norm": "ki-choat"
     },
     {
-      "word": "la-jí-ioh",
+      "word": "la-jí-o͘h",
       "count": 2,
       "songCount": 1,
       "songs": [
         "yt-G7wajiv02HA"
       ],
-      "norm": "la-ji-ioh"
+      "norm": "la-ji-oh"
     },
     {
       "word": "leng",
@@ -7759,15 +7759,6 @@
         "yt-x3bDhtuC5yk"
       ],
       "norm": "liong-kong"
-    },
-    {
-      "word": "liông-pōe",
-      "count": 2,
-      "songCount": 1,
-      "songs": [
-        "yt-W4dOifzE6R4"
-      ],
-      "norm": "liong-poe"
     },
     {
       "word": "loán",
@@ -7894,6 +7885,15 @@
         "yt-fSjAyvVu4A4"
       ],
       "norm": "lin-cheng-se-su"
+    },
+    {
+      "word": "lông-pōe",
+      "count": 2,
+      "songCount": 1,
+      "songs": [
+        "yt-W4dOifzE6R4"
+      ],
+      "norm": "long-poe"
     },
     {
       "word": "lú-jîn",
@@ -8890,7 +8890,7 @@
       "norm": "ai--goa"
     },
     {
-      "word": "ài--io͘h",
+      "word": "ài--ioh",
       "count": 2,
       "songCount": 1,
       "songs": [

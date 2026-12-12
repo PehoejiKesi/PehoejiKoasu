@@ -12,7 +12,7 @@ Video ID: PJJhHihvDpo
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
 
-[0:45] Kòe liáu êng-àm beh hām pa̍t-lâng kiat-hun
+[0:43] Kòe liáu êng-àm beh hām pa̍t-lâng kiat-hun
 [0:46] Thiaⁿ-kóng lí í-keng ū pa̍t-lâng ê kiáⁿ-sun
 [0:50] Kiat-kó mā sī kiâⁿ kàu chòe-āu chi̍t pō͘
 [0:53] Tiō sī lí ū ang góa iáu-bōe ū bó͘
@@ -24,7 +24,7 @@ Video ID: PJJhHihvDpo
 [1:14] Góa siūⁿ-beh thiaⁿ lí un-jiû ê siaⁿ-im
 [1:19] Í-āu góa ē tòng-chòe m̄-bat lí
 [1:25] Bô lán ê kòe-khì
-[1:31] Nā-sī hit kang sī góa lâi khan khí lí ê chhiú
+[1:28] Nā-sī hit kang sī góa lâi khan khí lí ê chhiú
 [1:32] Tiō m̄-sī chit-má sī i lâi oân-sêng lí ê iau-kiû
 [1:37] Nā-sī hit kang sī góa tùi ài-chêng bô sio-niū
 [1:39] Lí kám ē tńg-lâi

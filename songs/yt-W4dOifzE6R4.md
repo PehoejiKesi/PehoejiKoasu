@@ -34,7 +34,7 @@ Video ID: W4dOifzE6R4
 [2:12] Beh poe khòaⁿ sim-chêng bô kái-soeh
 [2:16] Góa ê che̍k-bo̍k
 [2:19] Sī hō͘ lí ê chêng-phoe
-[2:23] Pêng-iú mē góa thài liông-pōe
+[2:23] Pêng-iú mē góa thài lông-pōe
 [2:27] Tòe tio̍h lí lin-long-se̍h
 [2:31] M̄-chai lí sī
 [2:33] Góa tō͘-kòe o͘-àm ê bêng-goe̍h
@@ -63,7 +63,7 @@ Video ID: W4dOifzE6R4
 [4:34] Beh poe khòaⁿ sim-chêng bô kái-soeh
 [4:38] Góa ê che̍k-bo̍k
 [4:41] Sī hō͘ lí ê chêng-phoe
-[4:45] Pêng-iú mē góa thài liông-pōe
+[4:45] Pêng-iú mē góa thài lông-pōe
 [4:49] Tòe tio̍h lí lin-long-se̍h
 [4:53] M̄-chai lí sī
 [4:54] Góa tō͘-kòe o͘-àm ê bêng-goe̍h

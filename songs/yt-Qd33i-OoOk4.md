@@ -21,7 +21,7 @@ Video ID: Qd33i-OoOk4
 [0:55] Lí lâi khan góa ê chhiú hó--bô
 [0:58] Kah lí liâm--ah liâm-thi-thi
 [1:01] Góa poe--ah poe chiūⁿ-thiⁿ
-[1:03] Lán hô-sî chiah ē-tàng ài--io͘h
+[1:03] Lán hô-sî chiah ē-tàng ài--ioh
 [1:07] Khòaⁿ tio̍h lí sim-hoe khui góa ê sim-hoe khui
 [1:11] Ná-chhiūⁿ chhun-hong tùi bīn chhiâng
 [1:15] Khòaⁿ tio̍h lí sim-hoe khui góa ê sim-hoe khui
@@ -36,7 +36,7 @@ Video ID: Qd33i-OoOk4
 [1:59] Lí lâi khan góa ê chhiú hó--bô
 [2:02] Kah lí liâm--ah liâm-thi-thi
 [2:05] Góa poe--ah poe chiūⁿ-thiⁿ
-[2:07] Lán hô-sî chiah ē-tàng ài--io͘h
+[2:07] Lán hô-sî chiah ē-tàng ài--ioh
 [2:11] Khòaⁿ tio̍h lí sim-hoe khui góa ê sim-hoe khui
 [2:15] Ná-chhiūⁿ chhun-hong tùi bīn chhiâng
 [2:19] Khòaⁿ tio̍h lí sim-hoe khui góa ê sim-hoe khui

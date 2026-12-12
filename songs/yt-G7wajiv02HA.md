@@ -13,7 +13,7 @@ Video ID: G7wajiv02HA
 ## Lyrics (POJ / Pe̍h-ōe-jī)
 
 [0:25] Hôe-sióng óng-sū bāng chi̍t thoaⁿ
-[0:34] La-jí-ioh chhiùⁿ tio̍h siong-chêng ê koa
+[0:34] La-jí-o͘h chhiùⁿ tio̍h siong-chêng ê koa
 [0:42] Chi̍t mî ê chhiu-hō͘
 [0:48] Tih-tih-tah-tah
 [0:50] Bô lí ê ji̍t-chí
@@ -27,7 +27,7 @@ Video ID: G7wajiv02HA
 [1:27] San-bêng piàn thô͘-soa
 [1:30] Ah óng-hùi góa ài lí ná sìⁿ-miā
 [2:13] Hôe-sióng óng-sū bāng chi̍t thoaⁿ
-[2:21] La-jí-ioh chhiùⁿ tio̍h siong-chêng ê koa
+[2:21] La-jí-o͘h chhiùⁿ tio̍h siong-chêng ê koa
 [2:30] Chi̍t mî ê chhiu-hō͘
 [2:35] Tih-tih-tah-tah
 [2:38] Bô lí ê ji̍t-chí

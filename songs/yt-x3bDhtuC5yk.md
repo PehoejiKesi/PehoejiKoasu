@@ -50,3 +50,5 @@ Video ID: x3bDhtuC5yk
 [3:39] Kōaⁿ chi̍t tih chi̍t tih chi̍t tih leh lâu
 [3:43] Ū chi̍t kang lán lóng lāu
 [3:46] Chhōa bó͘-kiáⁿ tàu-tīn
+[3:50] Chhōa bó͘-kiáⁿ tàu-tīn
+[3:53] Chhōa bó͘-kiáⁿ tàu-tīn
