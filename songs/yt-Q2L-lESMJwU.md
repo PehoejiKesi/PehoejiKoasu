@@ -20,6 +20,7 @@ Video ID: Q2L-lESMJwU
 [1:13] Ah gún tio̍h tiām-tiām lâi kòe seng-oa̍h ke kóng-ōe sī ka-tī thó phôe-thiàⁿ
 [1:21] Ah sóng tio̍h lí kan-khó͘ tio̍h góa siⁿ-sêng sī chit khoán miā
 [1:29] Ah chiáu-á háu-chhut-tio̍h gún ê sim-chiâⁿ sio-chiú chi̍t chhùi lim hō͘ bâng-bâng khah khoài-oa̍h
+[1:55] Ah sóng tio̍h lí kan-khó͘ tio̍h góa
 [2:04] Khòaⁿ lí teh kòe seng-oa̍h lóng sī chē teh thàn tó teh chia̍h
 [2:12] Gún ná-ē chhiūⁿ phòa-pò͘ hō͘ lí tàn tī-leh toh-á-kha
 [2:20] Pa̍t-lâng ê chi̍t kù ōe put-koán tio̍h m̄-tio̍h lóng ài thiaⁿ
@@ -32,3 +33,4 @@ Video ID: Q2L-lESMJwU
 [3:20] Ah gún tio̍h tiām-tiām lâi kòe seng-oa̍h ke kóng-ōe sī ka-tī thó phôe-thiàⁿ
 [3:30] Ah sóng tio̍h lí kan-khó͘ tio̍h góa siⁿ-sêng sī chit khoán miā
 [3:38] Ah chiáu-á háu-chhut-tio̍h gún ê sim-chiâⁿ sio-chiú chi̍t chhùi lim hō͘ bâng-bâng khah khoài-oa̍h
+[3:59] Ah sóng tio̍h lí kan-khó͘ tio̍h góa

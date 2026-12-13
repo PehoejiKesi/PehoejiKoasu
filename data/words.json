@@ -1,6 +1,6 @@
 {
   "songs": 380,
-  "totalTokens": 77277,
+  "totalTokens": 77291,
   "uniqueWords": 4999,
   "words": [
     {
@@ -377,7 +377,7 @@
     },
     {
       "word": "lí",
-      "count": 3815,
+      "count": 3817,
       "songCount": 314,
       "songs": [
         "yt--KJO6Ht1IKc",
@@ -699,7 +699,7 @@
     },
     {
       "word": "góa",
-      "count": 2952,
+      "count": 2954,
       "songCount": 296,
       "songs": [
         "yt--KJO6Ht1IKc",
@@ -2995,7 +2995,7 @@
     },
     {
       "word": "tio̍h",
-      "count": 554,
+      "count": 558,
       "songCount": 153,
       "songs": [
         "yt--KJO6Ht1IKc",
@@ -3436,7 +3436,7 @@
     },
     {
       "word": "ah",
-      "count": 411,
+      "count": 413,
       "songCount": 80,
       "songs": [
         "yt--ku1lXbCJ6o",
@@ -17170,6 +17170,27 @@
       "norm": "hong-chhoe"
     },
     {
+      "word": "kan-khó͘",
+      "count": 32,
+      "songCount": 13,
+      "songs": [
+        "yt-M7FyyGcZ2pU",
+        "yt-P96cju35j54",
+        "yt-Q2L-lESMJwU",
+        "yt-W8Qa5YQ9UzA",
+        "yt-_cc1UP1zJCg",
+        "yt-aBMDWTB7kMo",
+        "yt-dwJkTfBQOC8",
+        "yt-f10_2zSpaYY",
+        "yt-foZMSVTMKh4",
+        "yt-g4mQmLZ-lEw",
+        "yt-hsqdQa_fUzY",
+        "yt-k9dr9muVE7s",
+        "yt-swJ1LHSs-Go"
+      ],
+      "norm": "kan-kho"
+    },
+    {
       "word": "kúi",
       "count": 32,
       "songCount": 16,
@@ -17698,27 +17719,6 @@
         "yt-ppR23NUrQQY"
       ],
       "norm": "ji"
-    },
-    {
-      "word": "kan-khó͘",
-      "count": 30,
-      "songCount": 13,
-      "songs": [
-        "yt-M7FyyGcZ2pU",
-        "yt-P96cju35j54",
-        "yt-Q2L-lESMJwU",
-        "yt-W8Qa5YQ9UzA",
-        "yt-_cc1UP1zJCg",
-        "yt-aBMDWTB7kMo",
-        "yt-dwJkTfBQOC8",
-        "yt-f10_2zSpaYY",
-        "yt-foZMSVTMKh4",
-        "yt-g4mQmLZ-lEw",
-        "yt-hsqdQa_fUzY",
-        "yt-k9dr9muVE7s",
-        "yt-swJ1LHSs-Go"
-      ],
-      "norm": "kan-kho"
     },
     {
       "word": "khó-pí",
@@ -27207,6 +27207,16 @@
       "norm": "so"
     },
     {
+      "word": "sóng",
+      "count": 11,
+      "songCount": 2,
+      "songs": [
+        "yt-Q2L-lESMJwU",
+        "yt-fHePk3mBqOs"
+      ],
+      "norm": "song"
+    },
+    {
       "word": "tang-sî",
       "count": 11,
       "songCount": 7,
@@ -29116,16 +29126,6 @@
         "yt-a9BZ5GuIwhk"
       ],
       "norm": "sin-sian"
-    },
-    {
-      "word": "sóng",
-      "count": 9,
-      "songCount": 2,
-      "songs": [
-        "yt-Q2L-lESMJwU",
-        "yt-fHePk3mBqOs"
-      ],
-      "norm": "song"
     },
     {
       "word": "súi-súi",
