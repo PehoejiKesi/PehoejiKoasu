@@ -34,6 +34,30 @@ Video ID: fh_gSLX9QI4
 [1:26] Góa lóng ū teh thiaⁿ
 [1:35] Lí nā mn̄g góa
 [1:37] Gîn-kak-á chhin-chhiūⁿ siáⁿ
+[1:39] I kóng chi̍t kho͘ gîn
+[1:41] Ná-chhin-chhiūⁿ chi̍t lia̍p soa
+[1:43] M̄-thang hō͘ hong chhoe sòaⁿ
+[1:45] Nā tha̍h kú tiō piàn-sêng soaⁿ
+[1:50] Lí nā mn̄g góa
+[1:53] Gîn-kak-á iōng siáⁿ lâi ōaⁿ
+[1:55] I kóng chi̍t kho͘ gîn
+[1:57] Iōng chi̍t lia̍p kōaⁿ lâi ōaⁿ
+[1:59] Lí-sióng án-chóaⁿ phah-piàⁿ
+[2:01] Jîn-seng lō͘ án-chóaⁿ kiâⁿ
+[2:03] Lóng tī i lâu hō͘ góa chit tē
+[2:08] Chit tē gîn-kak-á
+[2:25] Chū-chiông chhut-siā-hōe hit-kang
+[2:29] I ê ōe chá tiō khǹg sim-koaⁿ chhàng
+[2:33] Cháu-chông í-keng kúi-lō tang
+[2:36] Goân-liōng góa bô hó-hó pò-tap
+[2:41] Thiⁿ-piⁿ ê i
+[2:43] Iáu teh se̍h-se̍h-liām
+[2:45] Pòaⁿ-mî ê góa
+[2:47] Thiaⁿ kah ba̍k-kho͘ âng
+[2:49] Chin kám-siā i kóng--kòe ê ōe
+[2:52] Góa lóng ū teh thiaⁿ
+[2:56] Lí nā mn̄g góa
+[2:58] Gîn-kak-á chhin-chhiūⁿ siáⁿ
 [3:00] I kóng chi̍t kho͘ gîn
 [3:02] Ná-chhin-chhiūⁿ chi̍t lia̍p soa
 [3:04] M̄-thang hō͘ hong chhoe sòaⁿ

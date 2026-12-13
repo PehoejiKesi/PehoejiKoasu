@@ -12,8 +12,8 @@ Video ID: RPNiJ9OEbnU
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
 
-[0:29] Hong iā chin siūⁿ-khì
-[0:33] Hō͘ iā chin siūⁿ-khì
+[0:29] Hong iā chin siū-khì
+[0:33] Hō͘ iā chin siū-khì
 [0:36] Khì góa ná ē bô chì-khì
 [0:41] Ài iā siau-sit--khì
 [0:46] Chêng koh lâi tak-tîⁿ
@@ -23,7 +23,7 @@ Video ID: RPNiJ9OEbnU
 [1:04] Góa ê kám-chêng hō͘ lí pa̍k kah sí-sí
 [1:10] Góa mn̄g thiⁿ góa mn̄g thiⁿ
 [1:14] Kám ē-tàng mài chhòng-tī
-[1:16] Koh-chài ài lí chek-bôa sī góa ka-kī
+[1:16] Koh-chài ài lí chiat-bôa sī góa ka-kī
 [1:26] Góa mn̄g thiⁿ góa mn̄g thiⁿ
 [1:28] Kám ē-tàng mài chhòng-tī
 [1:32] Siūⁿ-beh pàng bōe-kì
@@ -31,8 +31,8 @@ Video ID: RPNiJ9OEbnU
 [1:36] Thang-gōa ê hō͘ kám-kóng sī lâm-jîn ê lūi
 [1:46] M̄-goān bīn-tùi hiān-si̍t
 [1:48] Bāng-tiong chùi cha̍p nî
-[2:07] Hong iā chin siūⁿ-khì
-[2:10] Hō͘ iā chin siūⁿ-khì
+[2:07] Hong iā chin siū-khì
+[2:10] Hō͘ iā chin siū-khì
 [2:14] Khì góa ná ē bô chì-khì
 [2:21] Ài iā siau-sit--khì
 [2:24] Chêng koh lâi tak-tîⁿ
@@ -42,7 +42,7 @@ Video ID: RPNiJ9OEbnU
 [2:39] Góa ê kám-chêng hō͘ lí pa̍k kah sí-sí
 [2:48] Góa mn̄g thiⁿ góa mn̄g thiⁿ
 [2:51] Kám ē-tàng mài chhòng-tī
-[2:53] Koh-chài ài lí chek-bôa sī góa ka-kī
+[2:53] Koh-chài ài lí chiat-bôa sī góa ka-kī
 [3:01] Góa mn̄g thiⁿ góa mn̄g thiⁿ
 [3:05] Kám ē-tàng mài chhòng-tī
 [3:07] Siūⁿ-beh pàng bōe-kì
@@ -52,7 +52,7 @@ Video ID: RPNiJ9OEbnU
 [3:25] Bāng-tiong chùi cha̍p nî
 [3:33] Góa mn̄g thiⁿ góa mn̄g thiⁿ
 [3:36] Kám ē-tàng mài chhòng-tī
-[3:38] Koh-chài ài lí chek-bôa sī góa ka-kī
+[3:38] Koh-chài ài lí chiat-bôa sī góa ka-kī
 [3:46] Góa mn̄g thiⁿ góa mn̄g thiⁿ
 [3:49] Kám ē-tàng mài chhòng-tī
 [3:55] Siūⁿ-beh pàng bōe-kì

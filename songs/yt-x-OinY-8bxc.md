@@ -19,7 +19,7 @@ Video ID: x-OinY-8bxc
 [0:29] Siàu-liân ê lí nā ū lí-sióng
 [0:33] Lâi-khì tio̍h mài thoa-soa
 [0:36] Iû-mn̂g ta̍h--lo̍h
-[0:38] En-gín siaⁿ siaⁿ-siaⁿ
+[0:38] Iân-jín siaⁿ siaⁿ-siaⁿ
 [0:41] Chài-hōe--lah
 [0:44] Tiàm-chāi chit ê sè-kan hái-hái
 [0:49] Bô-lâng ē chai
