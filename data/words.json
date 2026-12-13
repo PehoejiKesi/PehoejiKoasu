@@ -1,7 +1,7 @@
 {
   "songs": 360,
-  "totalTokens": 72951,
-  "uniqueWords": 4786,
+  "totalTokens": 72948,
+  "uniqueWords": 4785,
   "words": [
     {
       "word": "ê",
@@ -1429,7 +1429,7 @@
     },
     {
       "word": "bô",
-      "count": 871,
+      "count": 868,
       "songCount": 215,
       "songs": [
         "yt--zh-1wdo6vY",
@@ -6713,70 +6713,6 @@
       "norm": "choe"
     },
     {
-      "word": "chai",
-      "count": 163,
-      "songCount": 56,
-      "songs": [
-        "yt--ku1lXbCJ6o",
-        "yt-0rp3pP2Xwhs",
-        "yt-1Yiv9uL-n88",
-        "yt-1oOJtfuCbMY",
-        "yt-1r7eLP4703k",
-        "yt-2QcpIElXlko",
-        "yt-2ZOgIJZK9qo",
-        "yt-5ISEXoCweNo",
-        "yt-5h_mxY1At7E",
-        "yt-A9YPOPznCiU",
-        "yt-ACCP0ZsIZgc",
-        "yt-B8HmlIeRb5s",
-        "yt-DeDYZk992Lg",
-        "yt-EAOlhoZkZvE",
-        "yt-EjdvI22Bmuo",
-        "yt-EkFUEDmcnOg",
-        "yt-FP8TTlbDHDA",
-        "yt-G6f-OwRYee0",
-        "yt-G7wajiv02HA",
-        "yt-HvuZXnI0ouI",
-        "yt-I9ubijMNO3U",
-        "yt-JsIWL5tGYsw",
-        "yt-KBoDSZccPPI",
-        "yt-VAFn-BeXctg",
-        "yt-W4dOifzE6R4",
-        "yt-WQKhV-IYYpA",
-        "yt-YRMg3smsZTo",
-        "yt-ZvJ056GPOS4",
-        "yt-_77GkdK-vhI",
-        "yt-a9BZ5GuIwhk",
-        "yt-aiH-qnATCR8",
-        "yt-cRXK00jeSk4",
-        "yt-f0juGDl_v9c",
-        "yt-fSjAyvVu4A4",
-        "yt-fdfOygUpdeg",
-        "yt-g79dBQyMtFQ",
-        "yt-gn270DyRon4",
-        "yt-j7mNwY6IJmQ",
-        "yt-kELXLkU08aY",
-        "yt-lWpzoG_r9Xc",
-        "yt-mylVhiEboUw",
-        "yt-nnMMfq-T8Gg",
-        "yt-ofEmXJsl1hc",
-        "yt-rWNTS5Salyw",
-        "yt-rjWWYZ0ufNM",
-        "yt-rwK5CmunLIg",
-        "yt-swJ1LHSs-Go",
-        "yt-um1DB_xbnMo",
-        "yt-uwBpXyWGDh4",
-        "yt-vSqwlp_xMAw",
-        "yt-wQbA60qD7rA",
-        "yt-wv3010ZfMxI",
-        "yt-x-OinY-8bxc",
-        "yt-yn-Sd6iv0-c",
-        "yt-z4HoPNWrmRY",
-        "yt-zZ2Dwo8BLvE"
-      ],
-      "norm": "chai"
-    },
-    {
       "word": "siōng",
       "count": 163,
       "songCount": 51,
@@ -6834,6 +6770,69 @@
         "yt-ze3i2hqHunY"
       ],
       "norm": "siong"
+    },
+    {
+      "word": "chai",
+      "count": 160,
+      "songCount": 55,
+      "songs": [
+        "yt--ku1lXbCJ6o",
+        "yt-0rp3pP2Xwhs",
+        "yt-1Yiv9uL-n88",
+        "yt-1oOJtfuCbMY",
+        "yt-1r7eLP4703k",
+        "yt-2QcpIElXlko",
+        "yt-2ZOgIJZK9qo",
+        "yt-5ISEXoCweNo",
+        "yt-5h_mxY1At7E",
+        "yt-A9YPOPznCiU",
+        "yt-B8HmlIeRb5s",
+        "yt-DeDYZk992Lg",
+        "yt-EAOlhoZkZvE",
+        "yt-EjdvI22Bmuo",
+        "yt-EkFUEDmcnOg",
+        "yt-FP8TTlbDHDA",
+        "yt-G6f-OwRYee0",
+        "yt-G7wajiv02HA",
+        "yt-HvuZXnI0ouI",
+        "yt-I9ubijMNO3U",
+        "yt-JsIWL5tGYsw",
+        "yt-KBoDSZccPPI",
+        "yt-VAFn-BeXctg",
+        "yt-W4dOifzE6R4",
+        "yt-WQKhV-IYYpA",
+        "yt-YRMg3smsZTo",
+        "yt-ZvJ056GPOS4",
+        "yt-_77GkdK-vhI",
+        "yt-a9BZ5GuIwhk",
+        "yt-aiH-qnATCR8",
+        "yt-cRXK00jeSk4",
+        "yt-f0juGDl_v9c",
+        "yt-fSjAyvVu4A4",
+        "yt-fdfOygUpdeg",
+        "yt-g79dBQyMtFQ",
+        "yt-gn270DyRon4",
+        "yt-j7mNwY6IJmQ",
+        "yt-kELXLkU08aY",
+        "yt-lWpzoG_r9Xc",
+        "yt-mylVhiEboUw",
+        "yt-nnMMfq-T8Gg",
+        "yt-ofEmXJsl1hc",
+        "yt-rWNTS5Salyw",
+        "yt-rjWWYZ0ufNM",
+        "yt-rwK5CmunLIg",
+        "yt-swJ1LHSs-Go",
+        "yt-um1DB_xbnMo",
+        "yt-uwBpXyWGDh4",
+        "yt-vSqwlp_xMAw",
+        "yt-wQbA60qD7rA",
+        "yt-wv3010ZfMxI",
+        "yt-x-OinY-8bxc",
+        "yt-yn-Sd6iv0-c",
+        "yt-z4HoPNWrmRY",
+        "yt-zZ2Dwo8BLvE"
+      ],
+      "norm": "chai"
     },
     {
       "word": "hit",
@@ -8788,6 +8787,60 @@
       "norm": "bak-sai"
     },
     {
+      "word": "m̄-chai",
+      "count": 111,
+      "songCount": 46,
+      "songs": [
+        "yt--KJO6Ht1IKc",
+        "yt-0B1e83rdUB0",
+        "yt-0rp3pP2Xwhs",
+        "yt-163PBsy-r-o",
+        "yt-1HNSDUwWmF4",
+        "yt-5VUUGZ1-nlY",
+        "yt-ACCP0ZsIZgc",
+        "yt-DCs5SzQzppk",
+        "yt-JQ1v8caY7-A",
+        "yt-KBoDSZccPPI",
+        "yt-Leonmui319Y",
+        "yt-MH74E4YFHWI",
+        "yt-MbmPcI4PZoM",
+        "yt-O8RFO3AHLZQ",
+        "yt-PJJhHihvDpo",
+        "yt-PfC2LyJaEUM",
+        "yt-Q5yKI4XaaFQ",
+        "yt-RPNiJ9OEbnU",
+        "yt-RpD2rcawKKM",
+        "yt-Tk4dIY2GqKk",
+        "yt-W4dOifzE6R4",
+        "yt-W8Sc4Uc4DSk",
+        "yt-WHANnuPJ_1M",
+        "yt-WKnPHmb3J38",
+        "yt-WQKhV-IYYpA",
+        "yt-YRMg3smsZTo",
+        "yt-YspEQ7pIV0E",
+        "yt-aIYMoeg495o",
+        "yt-aXOqPZdDeRE",
+        "yt-aiGsmINtfgg",
+        "yt-c9PEYJdwdwI",
+        "yt-cRXK00jeSk4",
+        "yt-eRoBapbwqZ0",
+        "yt-f0juGDl_v9c",
+        "yt-fewFe0ZuBPc",
+        "yt-foZMSVTMKh4",
+        "yt-ggCKF3zb-M8",
+        "yt-iuKHWJWoQE8",
+        "yt-jTIldq-m2cY",
+        "yt-k1YQE3YeMyw",
+        "yt-kELXLkU08aY",
+        "yt-mkctBLs3BR4",
+        "yt-omeqAgFK3mo",
+        "yt-sKwIcvv__sY",
+        "yt-wvO7gyO3tQ0",
+        "yt-ze3i2hqHunY"
+      ],
+      "norm": "m-chai"
+    },
+    {
       "word": "pa̍t-lâng",
       "count": 111,
       "songCount": 36,
@@ -8978,59 +9031,6 @@
         "yt-yn-Sd6iv0-c"
       ],
       "norm": "ian-hun"
-    },
-    {
-      "word": "m̄-chai",
-      "count": 108,
-      "songCount": 45,
-      "songs": [
-        "yt--KJO6Ht1IKc",
-        "yt-0B1e83rdUB0",
-        "yt-0rp3pP2Xwhs",
-        "yt-163PBsy-r-o",
-        "yt-1HNSDUwWmF4",
-        "yt-5VUUGZ1-nlY",
-        "yt-DCs5SzQzppk",
-        "yt-JQ1v8caY7-A",
-        "yt-KBoDSZccPPI",
-        "yt-Leonmui319Y",
-        "yt-MH74E4YFHWI",
-        "yt-MbmPcI4PZoM",
-        "yt-O8RFO3AHLZQ",
-        "yt-PJJhHihvDpo",
-        "yt-PfC2LyJaEUM",
-        "yt-Q5yKI4XaaFQ",
-        "yt-RPNiJ9OEbnU",
-        "yt-RpD2rcawKKM",
-        "yt-Tk4dIY2GqKk",
-        "yt-W4dOifzE6R4",
-        "yt-W8Sc4Uc4DSk",
-        "yt-WHANnuPJ_1M",
-        "yt-WKnPHmb3J38",
-        "yt-WQKhV-IYYpA",
-        "yt-YRMg3smsZTo",
-        "yt-YspEQ7pIV0E",
-        "yt-aIYMoeg495o",
-        "yt-aXOqPZdDeRE",
-        "yt-aiGsmINtfgg",
-        "yt-c9PEYJdwdwI",
-        "yt-cRXK00jeSk4",
-        "yt-eRoBapbwqZ0",
-        "yt-f0juGDl_v9c",
-        "yt-fewFe0ZuBPc",
-        "yt-foZMSVTMKh4",
-        "yt-ggCKF3zb-M8",
-        "yt-iuKHWJWoQE8",
-        "yt-jTIldq-m2cY",
-        "yt-k1YQE3YeMyw",
-        "yt-kELXLkU08aY",
-        "yt-mkctBLs3BR4",
-        "yt-omeqAgFK3mo",
-        "yt-sKwIcvv__sY",
-        "yt-wvO7gyO3tQ0",
-        "yt-ze3i2hqHunY"
-      ],
-      "norm": "m-chai"
     },
     {
       "word": "m̄-goān",
@@ -15860,28 +15860,6 @@
       "norm": "pang-boe-ki"
     },
     {
-      "word": "siuⁿ",
-      "count": 33,
-      "songCount": 14,
-      "songs": [
-        "yt-0l10EVdPLMU",
-        "yt-1r7eLP4703k",
-        "yt-JsIWL5tGYsw",
-        "yt-ObSPLQ-1fJI",
-        "yt-SkzFxMlLNOs",
-        "yt-W8Sc4Uc4DSk",
-        "yt-XsOh9rcv7Eo",
-        "yt-ahVGWxLe-Hw",
-        "yt-b3-Zp97zsWI",
-        "yt-jTIldq-m2cY",
-        "yt-o5cKgDjA0W8",
-        "yt-ouK4gL8xUyU",
-        "yt-ppR23NUrQQY",
-        "yt-rJQRS18-aI4"
-      ],
-      "norm": "siun"
-    },
-    {
       "word": "siàu-liân",
       "count": 33,
       "songCount": 15,
@@ -15921,6 +15899,27 @@
         "yt-wv3010ZfMxI"
       ],
       "norm": "thiah"
+    },
+    {
+      "word": "thài",
+      "count": 33,
+      "songCount": 13,
+      "songs": [
+        "yt-4JFW3FWSIOc",
+        "yt-DP3TSMhKZnk",
+        "yt-OkiYenbUzbw",
+        "yt-SByGn2_OTD8",
+        "yt-SetYiHxGb0o",
+        "yt-TTXMuWxprgY",
+        "yt-W4dOifzE6R4",
+        "yt-W8Sc4Uc4DSk",
+        "yt-ZvJ056GPOS4",
+        "yt-foZMSVTMKh4",
+        "yt-kELXLkU08aY",
+        "yt-mB9I4bgcEjs",
+        "yt-o5cKgDjA0W8"
+      ],
+      "norm": "thai"
     },
     {
       "word": "âng",
@@ -16098,24 +16097,25 @@
       "norm": "sim-tiong"
     },
     {
-      "word": "thài",
+      "word": "siuⁿ",
       "count": 32,
-      "songCount": 12,
+      "songCount": 13,
       "songs": [
-        "yt-4JFW3FWSIOc",
-        "yt-DP3TSMhKZnk",
-        "yt-OkiYenbUzbw",
-        "yt-SByGn2_OTD8",
-        "yt-SetYiHxGb0o",
-        "yt-TTXMuWxprgY",
-        "yt-W4dOifzE6R4",
+        "yt-0l10EVdPLMU",
+        "yt-1r7eLP4703k",
+        "yt-JsIWL5tGYsw",
+        "yt-ObSPLQ-1fJI",
+        "yt-SkzFxMlLNOs",
         "yt-W8Sc4Uc4DSk",
-        "yt-ZvJ056GPOS4",
-        "yt-foZMSVTMKh4",
-        "yt-kELXLkU08aY",
-        "yt-mB9I4bgcEjs"
+        "yt-XsOh9rcv7Eo",
+        "yt-ahVGWxLe-Hw",
+        "yt-b3-Zp97zsWI",
+        "yt-jTIldq-m2cY",
+        "yt-ouK4gL8xUyU",
+        "yt-ppR23NUrQQY",
+        "yt-rJQRS18-aI4"
       ],
-      "norm": "thai"
+      "norm": "siun"
     },
     {
       "word": "tō͘",
@@ -21665,21 +21665,6 @@
       "norm": "thian-gai"
     },
     {
-      "word": "thiàⁿ-thàng",
-      "count": 17,
-      "songCount": 7,
-      "songs": [
-        "yt-6GRdebCGobc",
-        "yt-7HxmljnwTOA",
-        "yt-ACCP0ZsIZgc",
-        "yt-WNxbzeI0i0s",
-        "yt-YspEQ7pIV0E",
-        "yt-gFhjRuh5FuM",
-        "yt-pks18TGlPTY"
-      ],
-      "norm": "thian-thang"
-    },
-    {
       "word": "thàu",
       "count": 17,
       "songCount": 7,
@@ -23326,6 +23311,20 @@
       "norm": "thian-ha"
     },
     {
+      "word": "thiàⁿ-thàng",
+      "count": 14,
+      "songCount": 6,
+      "songs": [
+        "yt-6GRdebCGobc",
+        "yt-7HxmljnwTOA",
+        "yt-WNxbzeI0i0s",
+        "yt-YspEQ7pIV0E",
+        "yt-gFhjRuh5FuM",
+        "yt-pks18TGlPTY"
+      ],
+      "norm": "thian-thang"
+    },
+    {
       "word": "tiuⁿ",
       "count": 14,
       "songCount": 6,
@@ -24056,6 +24055,19 @@
         "yt-dwJkTfBQOC8"
       ],
       "norm": "se-han"
+    },
+    {
+      "word": "thàng-thiàⁿ",
+      "count": 13,
+      "songCount": 5,
+      "songs": [
+        "yt-2XtvNpAKn_g",
+        "yt-ACCP0ZsIZgc",
+        "yt-DP3TSMhKZnk",
+        "yt-K1PdRg2AYU0",
+        "yt-qoQPa6iCok0"
+      ],
+      "norm": "thang-thian"
     },
     {
       "word": "thòng-khó͘",
@@ -26550,18 +26562,6 @@
         "yt-tyjFYbElIP4"
       ],
       "norm": "thoa"
-    },
-    {
-      "word": "thàng-thiàⁿ",
-      "count": 10,
-      "songCount": 4,
-      "songs": [
-        "yt-2XtvNpAKn_g",
-        "yt-DP3TSMhKZnk",
-        "yt-K1PdRg2AYU0",
-        "yt-qoQPa6iCok0"
-      ],
-      "norm": "thang-thian"
     },
     {
       "word": "thé-hōe",
@@ -35142,6 +35142,15 @@
       "norm": "bi-bang"
     },
     {
+      "word": "bóng",
+      "count": 4,
+      "songCount": 1,
+      "songs": [
+        "yt-ouK4gL8xUyU"
+      ],
+      "norm": "bong"
+    },
+    {
       "word": "bô-hoat",
       "count": 4,
       "songCount": 3,
@@ -37962,15 +37971,6 @@
         "yt-rLmoMMEWeXM"
       ],
       "norm": "boe-pang"
-    },
-    {
-      "word": "bóng",
-      "count": 3,
-      "songCount": 1,
-      "songs": [
-        "yt-ouK4gL8xUyU"
-      ],
-      "norm": "bong"
     },
     {
       "word": "bô-chai-bô-eh",
@@ -54419,13 +54419,13 @@
       "norm": "tan"
     },
     {
-      "word": "tân-sam",
+      "word": "tân-saⁿ",
       "count": 2,
       "songCount": 1,
       "songs": [
         "yt-_URika29uXU"
       ],
-      "norm": "tan-sam"
+      "norm": "tan-san"
     },
     {
       "word": "té-chiām",
@@ -55071,15 +55071,6 @@
         "yt-TTXMuWxprgY"
       ],
       "norm": "bok-tong"
-    },
-    {
-      "word": "báng",
-      "count": 1,
-      "songCount": 1,
-      "songs": [
-        "yt-ouK4gL8xUyU"
-      ],
-      "norm": "bang"
     },
     {
       "word": "béng",

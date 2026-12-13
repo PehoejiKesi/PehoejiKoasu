@@ -714,13 +714,8 @@
           "end": 102.94
         },
         {
-          "text": "bô",
+          "text": "m̄-chai",
           "start": 102.94,
-          "end": 103.34
-        },
-        {
-          "text": "chai",
-          "start": 103.34,
           "end": 104.14
         },
         {
@@ -729,7 +724,7 @@
           "end": 104.8
         },
         {
-          "text": "thiàⁿ-thàng",
+          "text": "thàng-thiàⁿ",
           "start": 104.8,
           "end": 106.54
         }
@@ -1444,13 +1439,8 @@
           "end": 190.9
         },
         {
-          "text": "bô",
+          "text": "m̄-chai",
           "start": 190.9,
-          "end": 191.28
-        },
-        {
-          "text": "chai",
-          "start": 191.28,
           "end": 192.08
         },
         {
@@ -1459,7 +1449,7 @@
           "end": 192.52
         },
         {
-          "text": "thiàⁿ-thàng",
+          "text": "thàng-thiàⁿ",
           "start": 192.52,
           "end": 194.54
         }
@@ -1916,23 +1906,18 @@
           "end": 255.26
         },
         {
-          "text": "bô",
+          "text": "m̄-chai",
           "start": 255.26,
-          "end": 256.06
-        },
-        {
-          "text": "chai",
-          "start": 256.06,
-          "end": 256.74
+          "end": 256.08
         },
         {
           "text": "sim",
-          "start": 256.74,
-          "end": 257.38
+          "start": 256.08,
+          "end": 256.74
         },
         {
-          "text": "thiàⁿ-thàng",
-          "start": 257.38,
+          "text": "thàng-thiàⁿ",
+          "start": 256.74,
           "end": 258.54
         }
       ]

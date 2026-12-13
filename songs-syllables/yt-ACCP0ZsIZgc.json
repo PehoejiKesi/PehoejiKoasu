@@ -924,7 +924,7 @@
       ]
     },
     {
-      "text": "Chùi hō͘ bô chai sim thiàⁿ-thàng",
+      "text": "Chùi hō͘ m̄-chai sim thàng-thiàⁿ",
       "source": "audio-onset-estimate",
       "syllables": [
         {
@@ -938,7 +938,7 @@
           "end": 102.94
         },
         {
-          "text": "bô",
+          "text": "m̄",
           "start": 102.94,
           "end": 103.34
         },
@@ -953,12 +953,12 @@
           "end": 104.8
         },
         {
-          "text": "thiàⁿ",
+          "text": "thàng",
           "start": 104.8,
           "end": 105.56
         },
         {
-          "text": "thàng",
+          "text": "thiàⁿ",
           "start": 105.56,
           "end": 106.54
         }
@@ -1884,7 +1884,7 @@
       ]
     },
     {
-      "text": "Chùi hō͘ bô chai sim thiàⁿ-thàng",
+      "text": "Chùi hō͘ m̄-chai sim thàng-thiàⁿ",
       "source": "audio-onset-estimate",
       "syllables": [
         {
@@ -1898,7 +1898,7 @@
           "end": 190.9
         },
         {
-          "text": "bô",
+          "text": "m̄",
           "start": 190.9,
           "end": 191.28
         },
@@ -1913,12 +1913,12 @@
           "end": 192.52
         },
         {
-          "text": "thiàⁿ",
+          "text": "thàng",
           "start": 192.52,
           "end": 193.4
         },
         {
-          "text": "thàng",
+          "text": "thiàⁿ",
           "start": 193.4,
           "end": 194.54
         }
@@ -2471,7 +2471,7 @@
       ]
     },
     {
-      "text": "Chùi hō͘ bô chai sim thiàⁿ-thàng",
+      "text": "Chùi hō͘ m̄-chai sim thàng-thiàⁿ",
       "source": "audio-onset-estimate",
       "syllables": [
         {
@@ -2485,28 +2485,28 @@
           "end": 255.26
         },
         {
-          "text": "bô",
+          "text": "m̄",
           "start": 255.26,
-          "end": 256.06
+          "end": 255.76
         },
         {
           "text": "chai",
-          "start": 256.06,
-          "end": 256.74
+          "start": 255.76,
+          "end": 256.08
         },
         {
           "text": "sim",
+          "start": 256.08,
+          "end": 256.74
+        },
+        {
+          "text": "thàng",
           "start": 256.74,
           "end": 257.38
         },
         {
           "text": "thiàⁿ",
           "start": 257.38,
-          "end": 257.8
-        },
-        {
-          "text": "thàng",
-          "start": 257.8,
           "end": 258.54
         }
       ]

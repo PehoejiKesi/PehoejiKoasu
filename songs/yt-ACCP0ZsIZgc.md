@@ -31,7 +31,7 @@ Video ID: ACCP0ZsIZgc
 [1:30] Ah chiú sī chiām-sî ê bú-phōaⁿ
 [1:34] Ah lí sī gún sìⁿ-miā
 [1:38] Chhân-chhân chiong sûi-ì lim hō͘ ta
-[1:42] Chùi hō͘ bô chai sim thiàⁿ-thàng
+[1:42] Chùi hō͘ m̄-chai sim thàng-thiàⁿ
 [1:54] Siōng kiaⁿ khin-sang ê im-ga̍k-siaⁿ
 [1:58] Ah pin-pin-pong-pong lòng sim-koaⁿ
 [2:02] Khòaⁿ lâng siang-siang tùi-tùi ê bú-iáⁿ
@@ -51,7 +51,7 @@ Video ID: ACCP0ZsIZgc
 [2:58] Ah chiú sī chiām-sî ê bú-phōaⁿ
 [3:02] Ah lí sī gún sìⁿ-miā
 [3:06] Chhân-chhân chiong sûi-ì lim hō͘ ta
-[3:10] Chùi hō͘ bô chai sim thiàⁿ-thàng
+[3:10] Chùi hō͘ m̄-chai sim thàng-thiàⁿ
 [3:30] Ū ōe beh kóng bô lâng thiaⁿ
 [3:32] Chí-ū tùi kiàⁿ thó͘ sim-chiâⁿ
 [3:35] Bāng lí hôe-thâu chiong gún thiàⁿ
@@ -63,4 +63,4 @@ Video ID: ACCP0ZsIZgc
 [4:02] Ah chiú sī chiām-sî ê bú-phōaⁿ
 [4:06] Ah lí sī gún sìⁿ-miā
 [4:10] Chhân-chhân chiong sûi-ì lim hō͘ ta
-[4:14] Chùi hō͘ bô chai sim thiàⁿ-thàng
+[4:14] Chùi hō͘ m̄-chai sim thàng-thiàⁿ

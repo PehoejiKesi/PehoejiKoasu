@@ -13,7 +13,7 @@ Video ID: o5cKgDjA0W8
 ## Lyrics (POJ / Pe̍h-ōe-jī)
 
 [0:47] Lâng kóng che sim-chêng hán-hán hán-hán khah khùiⁿ-oa̍h
-[0:53] M̄-thang siuⁿ im-tîm siūⁿ-tio̍h ē kiaⁿ
+[0:53] M̄-thang thài im-tîm siūⁿ-tio̍h ē kiaⁿ
 [0:59] Ū lâng chin kó͘-ì tiāⁿ-tiāⁿ mā sī ū lâng piàn-kòa
 [1:04] Che jîn-chêng chóaⁿ-iūⁿ chiah khòaⁿ ē phòa
 [1:10] Lâng kóng che jîn-seng hái-hái hái-hái lō͘ hó kiâⁿ

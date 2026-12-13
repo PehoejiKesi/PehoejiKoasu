@@ -24,7 +24,7 @@ Video ID: ouK4gL8xUyU
 [1:13] Tùi lí í put-chāi lin-long-se̍h lí ná m̄ kóng-ōe
 [2:04] Lí nā bē khin-sang koh lim kóa chiú lâi bâng
 [2:09] Sim-lāi ê iu-būn lán chiām-sî chhiáⁿ kā pàng
-[2:13] Móa-bīn ê chhun-hong ū chhit-thô sî ê báng
+[2:13] Móa-bīn ê chhun-hong ū chhit-thô sî ê bóng
 [2:17] Lim-chiú ê sî-chūn góa ná tio̍h ài hô-sóng
 [2:22] Pòaⁿ-mî ê bāng-tiong ū tah-sim-á ê bīn-iông
 [2:30] Tùi lí í put-chāi lin-long-se̍h lí ná m̄ kóng-ōe

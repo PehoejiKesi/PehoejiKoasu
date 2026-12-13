@@ -20,7 +20,7 @@ Video ID: _URika29uXU
 [0:53] Hō͘ ná ē piàn-chò chiah-nī chho͘
 [1:00] Hō͘-chúi phah tī pò͘-phâng-téng
 [1:03] Khòaⁿ-hì ê a-peh iā soah lóng cháu bô
-[1:13] Ē-po͘ ê Tân-sam Gō͘-niû
+[1:13] Ē-po͘ ê Tân-saⁿ Gō͘-niû
 [1:20] Khòaⁿ-hì ê lâng lóng bô
 [1:27] Khòaⁿ-hì ê lâng lóng bô
 [1:32] Lô-kó͘-siaⁿ siaⁿ-siaⁿ teh khèng thoân-îⁿ
@@ -34,7 +34,7 @@ Video ID: _URika29uXU
 [2:55] Hō͘ ná ē piàn-chò chiah-nī chho͘
 [3:02] Hō͘-chúi phah tī pò͘-phâng-téng
 [3:06] Khòaⁿ-hì ê a-peh iā soah lóng cháu bô
-[3:15] Ē-po͘ ê Tân-sam Gō͘-niû
+[3:15] Ē-po͘ ê Tân-saⁿ Gō͘-niû
 [3:23] Khòaⁿ-hì ê lâng lóng bô
 [3:30] Khòaⁿ-hì ê lâng lóng bô
 [3:36] Lô-kó͘-siaⁿ siaⁿ-siaⁿ teh khèng thoân-îⁿ
