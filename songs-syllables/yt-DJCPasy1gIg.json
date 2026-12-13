@@ -160,43 +160,43 @@
       ]
     },
     {
-      "text": "Lí soah pìⁿ-chòe bô-sim chio̍h",
-      "source": "audio-onset-estimate",
+      "text": "Lí soah tòng-chòe bô-sim chio̍h",
+      "source": "audio-mms-nan-ctc",
       "syllables": [
         {
           "text": "Lí",
-          "start": 43.0,
-          "end": 43.82
+          "start": 42.951,
+          "end": 43.39
         },
         {
           "text": "soah",
-          "start": 43.82,
-          "end": 44.52
+          "start": 43.39,
+          "end": 43.65
         },
         {
-          "text": "pìⁿ",
-          "start": 44.52,
-          "end": 45.28
+          "text": "tòng",
+          "start": 43.65,
+          "end": 43.99
         },
         {
           "text": "chòe",
-          "start": 45.28,
-          "end": 46.02
+          "start": 43.99,
+          "end": 44.53
         },
         {
           "text": "bô",
-          "start": 46.02,
-          "end": 46.42
+          "start": 44.53,
+          "end": 44.91
         },
         {
           "text": "sim",
-          "start": 46.42,
-          "end": 47.16
+          "start": 44.91,
+          "end": 45.27
         },
         {
           "text": "chio̍h",
-          "start": 47.16,
-          "end": 47.54
+          "start": 45.27,
+          "end": 46.775
         }
       ]
     },
@@ -748,43 +748,43 @@
       ]
     },
     {
-      "text": "Lí soah pìⁿ-chòe bô-sim chio̍h",
-      "source": "audio-onset-estimate",
+      "text": "Lí soah tòng-chòe bô-sim chio̍h",
+      "source": "audio-mms-nan-ctc",
       "syllables": [
         {
           "text": "Lí",
-          "start": 119.1,
-          "end": 119.58
+          "start": 119.453,
+          "end": 119.89
         },
         {
           "text": "soah",
-          "start": 119.58,
-          "end": 120.3
+          "start": 119.89,
+          "end": 120.15
         },
         {
-          "text": "pìⁿ",
-          "start": 120.3,
-          "end": 121.04
+          "text": "tòng",
+          "start": 120.15,
+          "end": 120.51
         },
         {
           "text": "chòe",
-          "start": 121.04,
-          "end": 121.78
+          "start": 120.51,
+          "end": 121.03
         },
         {
           "text": "bô",
-          "start": 121.78,
-          "end": 122.54
+          "start": 121.03,
+          "end": 121.41
         },
         {
           "text": "sim",
-          "start": 122.54,
-          "end": 122.92
+          "start": 121.41,
+          "end": 121.77
         },
         {
           "text": "chio̍h",
-          "start": 122.92,
-          "end": 123.54
+          "start": 121.77,
+          "end": 122.916
         }
       ]
     },

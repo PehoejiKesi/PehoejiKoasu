@@ -17,7 +17,7 @@ Video ID: DJCPasy1gIg
 [0:34] Sè-giân kám iáu ū-thang chioh
 [0:37] Chhim-chhim ài lí
 [0:41] Ba̍k-sái hiah pó-sioh
-[0:43] Lí soah pìⁿ-chòe bô-sim chio̍h
+[0:43] Lí soah tòng-chòe bô-sim chio̍h
 [0:48] Siong-sim ê hō͘
 [0:50] Lâm tī hôe-thâu-lō͘
 [0:52] Siūⁿ lí ê sim
@@ -35,7 +35,7 @@ Video ID: DJCPasy1gIg
 [1:50] Sè-giân kám iáu ū-thang chioh
 [1:53] Chhim-chhim ài lí
 [1:57] Ba̍k-sái hiah pó-sioh
-[1:59] Lí soah pìⁿ-chòe bô-sim chio̍h
+[1:59] Lí soah tòng-chòe bô-sim chio̍h
 [2:04] Siong-sim ê hō͘
 [2:06] Lâm tī hôe-thâu-lō͘
 [2:09] Siūⁿ lí ê sim

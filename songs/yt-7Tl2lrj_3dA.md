@@ -27,7 +27,7 @@ Video ID: 7Tl2lrj_3dA
 [1:15] Bāng lí siūⁿ lí
 [1:19] Sim-koaⁿ loān cho-cho
 [1:24] Ài-chêng hiah-nī khó͘
-[1:27] Beh jû-kó siáⁿ-lâng ē-tàng kā gún sioh
+[1:27] Beh jû-hô siáⁿ-lâng ē-tàng kā gún sioh
 [1:36] Sim sûi hong tán-thāi bêng-ji̍t ê thài-iông
 [2:02] Mn̂g-mn̂g ê sió-hō͘
 [2:10] Lâm tio̍h sim
@@ -44,7 +44,7 @@ Video ID: 7Tl2lrj_3dA
 [2:53] Bāng lí siūⁿ lí
 [2:55] Sim-koaⁿ loān cho-cho
 [3:00] Ài-chêng hiah-nī khó͘
-[3:03] Beh jû-kó siáⁿ-lâng ē-tàng kā gún sioh
+[3:03] Beh jû-hô siáⁿ-lâng ē-tàng kā gún sioh
 [3:09] Sim sûi hong tán-thāi bêng-ji̍t ê thài-iông
 [3:21] Thiⁿ-kong-peh--á
 [3:26] Chhiò gún khòaⁿ lóng bô
@@ -53,5 +53,5 @@ Video ID: 7Tl2lrj_3dA
 [3:36] Bāng lí siūⁿ lí
 [3:40] Sim-koaⁿ loān cho-cho
 [3:42] Ài-chêng hiah-nī khó͘
-[3:48] Beh jû-kó siáⁿ-lâng ē-tàng kā gún sioh
+[3:48] Beh jû-hô siáⁿ-lâng ē-tàng kā gún sioh
 [3:56] Sim sûi hong tán-thāi bêng-ji̍t ê thài-iông

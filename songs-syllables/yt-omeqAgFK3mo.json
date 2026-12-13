@@ -36,7 +36,7 @@
       ]
     },
     {
-      "text": "Lo̍h chāi che̍k-bo̍k ê toka",
+      "text": "Lo̍h chāi che̍k-bo̍k ê Tokyo",
       "source": "audio-onset-estimate",
       "syllables": [
         {
@@ -65,14 +65,14 @@
           "end": 32.95
         },
         {
-          "text": "toka",
+          "text": "Tokyo",
           "start": 32.95,
           "end": 33.99
         }
       ]
     },
     {
-      "text": "Gún chi̍t-lâng m̄-chai beh kiâⁿ khì tó",
+      "text": "Gún chi̍t-lâng m̄-chai beh kiâⁿ khì toh",
       "source": "audio-onset-estimate",
       "syllables": [
         {
@@ -93,31 +93,31 @@
         {
           "text": "m̄",
           "start": 35.43,
-          "end": 35.99
+          "end": 36.01
         },
         {
           "text": "chai",
-          "start": 35.99,
-          "end": 36.51
-        },
-        {
-          "text": "beh",
-          "start": 36.51,
+          "start": 36.01,
           "end": 37.11
         },
         {
-          "text": "kiâⁿ",
+          "text": "beh",
           "start": 37.11,
-          "end": 37.95
+          "end": 37.93
         },
         {
-          "text": "khì",
-          "start": 37.95,
+          "text": "kiâⁿ",
+          "start": 37.93,
           "end": 38.77
         },
         {
-          "text": "tó",
+          "text": "khì",
           "start": 38.77,
+          "end": 39.33
+        },
+        {
+          "text": "toh",
+          "start": 39.33,
           "end": 39.85
         }
       ]
@@ -622,7 +622,7 @@
       ]
     },
     {
-      "text": "Lo̍h chāi che̍k-bo̍k ê toka",
+      "text": "Lo̍h chāi che̍k-bo̍k ê Tokyo",
       "source": "audio-onset-estimate",
       "syllables": [
         {
@@ -651,14 +651,14 @@
           "end": 125.23
         },
         {
-          "text": "toka",
+          "text": "Tokyo",
           "start": 125.23,
           "end": 125.99
         }
       ]
     },
     {
-      "text": "Gún chi̍t-lâng m̄-chai beh kiâⁿ khì tó",
+      "text": "Gún chi̍t-lâng m̄-chai beh kiâⁿ khì toh",
       "source": "audio-onset-estimate",
       "syllables": [
         {
@@ -694,16 +694,16 @@
         {
           "text": "kiâⁿ",
           "start": 129.61,
-          "end": 130.43
+          "end": 130.45
         },
         {
           "text": "khì",
-          "start": 130.43,
-          "end": 131.01
+          "start": 130.45,
+          "end": 131.27
         },
         {
-          "text": "tó",
-          "start": 131.01,
+          "text": "toh",
+          "start": 131.27,
           "end": 131.85
         }
       ]

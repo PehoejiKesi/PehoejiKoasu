@@ -35,8 +35,15 @@ Video ID: 34FmywuGzAI
 [2:29] Khan tio̍h lí
 [2:31] Góa ê sim mî-mî
 [2:35] In-ūi lí sī góa it-seng ê phōaⁿ-lī
-[2:47] Chi̍t-kù góa ài lí
-[3:16] Chí-ū ūi lí kóng chhut-chhùi
+[2:43] Chi̍t-kù góa ài lí
+[2:45] Chí-ū ūi lí kóng chhut-chhùi
+[2:50] Chi̍t-kù góa siūⁿ lí
+[2:52] Chhian-bān jī ū lí pôe-phōaⁿ sio-i
+[3:00] Ū lí tiàm gún sin-piⁿ
+[3:04] Khan-chhiú kiâⁿ kòe siong-ài ê ji̍t-chí
+[3:10] Éng bô hun-lî
+[3:15] Chi̍t-kù góa ài lí
+[3:18] Chí-ū ūi lí kóng chhut-chhùi
 [3:22] Chi̍t-kù góa siūⁿ lí
 [3:25] Chhian-bān jī ū lí pôe-phōaⁿ sio-i
 [3:32] Ū lí tiàm gún sin-piⁿ

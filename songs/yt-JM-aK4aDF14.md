@@ -28,7 +28,7 @@ Video ID: JM-aK4aDF14
 [1:35] Kim-seng bô-iân chài saⁿ-kìⁿ
 [1:40] Sim iā éng-oán tòe i khì
 [1:43] Lí ê súi sī lú-jîn ê chêng-ì
-[1:48] Mûi-kùi ū-chêng chiông m̄-bat khui móa káu-goe̍h sî
+[2:13] Mûi-kùi ū-chêng chiông m̄-bat khui móa káu-goe̍h sî
 [2:20] Chit tōaⁿ kò͘-sū lí chhàng tī sim lāi-bīn
 [2:24] Pôe lí kiâⁿ kòe kùi-hoe khui boán ê hāng-á-piⁿ
 [2:32] Thiaⁿ lí kóng bêng-sim khek-kut siàu-liân-sî
@@ -36,8 +36,18 @@ Video ID: JM-aK4aDF14
 [2:47] M̄-goān hòng-khì seng-seng sè-sè tán-thāi i
 [2:51] Chhiú-tiong pe̍h-gio̍k ê mûi-kùi
 [2:56] Khek tio̍h nn̄g-lâng ê miâ-jī
-[3:01] Lí ūi ài siú-hō͘
-[3:21] Khó͘-khó͘ tán chhian-nî
+[3:00] Lí ūi ài siú-hō͘
+[3:02] Khó͘-khó͘ tán chhian-nî
+[3:07] Bāng goe̍h kiû thiⁿ móa-sin lūi
+[3:10] It-pō͘ chi oán sin-iáⁿ lî
+[3:14] Bêng-bêng siong-ài piàn-sêng hoe lî-ki
+[3:20] Kim-seng bô-iân chài saⁿ-kìⁿ
+[3:23] Sim iā éng-oán tòe i khì
+[3:27] Lí ê súi sī lú-jîn ê chêng-ì
+[3:33] Chhiú-tiong pe̍h-gio̍k ê mûi-kùi
+[3:36] Khek tio̍h nn̄g-lâng ê miâ-jī
+[3:40] Lí ūi ài siú-hō͘
+[3:42] Khó͘-khó͘ tán chhian-nî
 [3:47] Bāng goe̍h kiû thiⁿ móa-sin lūi
 [3:50] It-pō͘ chi oán sin-iáⁿ lî
 [3:54] Bêng-bêng siong-ài piàn-sêng hoe lî-ki

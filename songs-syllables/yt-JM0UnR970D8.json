@@ -563,68 +563,68 @@
     },
     {
       "text": "Góa ê lūi í lâu bōe-chí",
-      "source": "audio-onset-estimate",
+      "source": "audio-mms-nan-ctc",
       "syllables": [
         {
           "text": "Góa",
           "start": 99.0,
-          "end": 99.3
+          "end": 99.76
         },
         {
           "text": "ê",
-          "start": 99.3,
-          "end": 99.58
+          "start": 99.76,
+          "end": 100.0
         },
         {
           "text": "lūi",
-          "start": 99.58,
-          "end": 100.08
-        },
-        {
-          "text": "í",
-          "start": 100.08,
+          "start": 100.0,
           "end": 100.74
         },
         {
-          "text": "lâu",
+          "text": "í",
           "start": 100.74,
-          "end": 101.1
+          "end": 101.0
+        },
+        {
+          "text": "lâu",
+          "start": 101.0,
+          "end": 101.46
         },
         {
           "text": "bōe",
-          "start": 101.1,
-          "end": 101.6
+          "start": 101.46,
+          "end": 102.0
         },
         {
           "text": "chí",
-          "start": 101.6,
-          "end": 102.0
+          "start": 102.0,
+          "end": 102.657
         }
       ]
     },
     {
       "text": "Chhit-bí hái-piⁿ",
-      "source": "audio-onset-estimate",
+      "source": "audio-mms-nan-ctc",
       "syllables": [
         {
           "text": "Chhit",
-          "start": 102.0,
-          "end": 102.52
+          "start": 122.493,
+          "end": 122.99
         },
         {
           "text": "bí",
-          "start": 102.52,
-          "end": 103.28
+          "start": 122.99,
+          "end": 123.51
         },
         {
           "text": "hái",
-          "start": 103.28,
-          "end": 104.5
+          "start": 123.51,
+          "end": 124.51
         },
         {
           "text": "piⁿ",
-          "start": 104.5,
-          "end": 105.5
+          "start": 124.51,
+          "end": 125.309
         }
       ]
     },

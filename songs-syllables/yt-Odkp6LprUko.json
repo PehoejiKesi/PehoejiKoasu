@@ -10,79 +10,79 @@
       "syllables": [
         {
           "text": "Lí",
-          "start": 11.75,
-          "end": 12.37
+          "start": 37.15,
+          "end": 37.59
         },
         {
           "text": "kóng",
-          "start": 12.37,
-          "end": 13.11
+          "start": 37.59,
+          "end": 37.91
         },
         {
           "text": "bô",
-          "start": 13.11,
-          "end": 13.85
+          "start": 37.91,
+          "end": 38.15
         },
         {
           "text": "chêng",
-          "start": 13.85,
-          "end": 14.61
+          "start": 38.15,
+          "end": 38.41
         },
         {
           "text": "ê",
-          "start": 14.61,
-          "end": 15.35
+          "start": 38.41,
+          "end": 38.63
         },
         {
           "text": "ōe",
-          "start": 15.35,
-          "end": 15.89
+          "start": 38.63,
+          "end": 38.99
         }
       ]
     },
     {
       "text": "Siong-hāi góa góa sim ū-kàu thiàⁿ",
-      "source": "audio-mms-nan-ctc",
+      "source": "audio-onset-estimate",
       "syllables": [
         {
           "text": "Siong",
-          "start": 39.264,
-          "end": 39.66
+          "start": 38.99,
+          "end": 39.37
         },
         {
           "text": "hāi",
-          "start": 39.66,
-          "end": 40.1
+          "start": 39.37,
+          "end": 40.11
         },
         {
           "text": "góa",
-          "start": 40.1,
-          "end": 40.84
+          "start": 40.11,
+          "end": 40.85
         },
         {
           "text": "góa",
-          "start": 40.84,
-          "end": 41.2
+          "start": 40.85,
+          "end": 41.61
         },
         {
           "text": "sim",
-          "start": 41.2,
-          "end": 41.6
+          "start": 41.61,
+          "end": 41.99
         },
         {
           "text": "ū",
-          "start": 41.6,
-          "end": 41.8
+          "start": 41.99,
+          "end": 42.37
         },
         {
           "text": "kàu",
-          "start": 41.98,
-          "end": 43.12
+          "start": 42.37,
+          "end": 43.11
         },
         {
           "text": "thiàⁿ",
-          "start": 43.12,
-          "end": 43.868
+          "start": 43.11,
+          "end": 44.19
         }
       ]
     },
@@ -750,37 +750,37 @@
     },
     {
       "text": "Lí kóng bô-chêng ê ōe",
-      "source": "audio-onset-estimate",
+      "source": "audio-mms-nan-ctc",
       "syllables": [
         {
           "text": "Lí",
-          "start": 113.75,
-          "end": 114.37
+          "start": 133.794,
+          "end": 134.19
         },
         {
           "text": "kóng",
-          "start": 114.37,
-          "end": 115.11
+          "start": 134.19,
+          "end": 134.61
         },
         {
           "text": "bô",
-          "start": 115.11,
-          "end": 115.49
+          "start": 134.61,
+          "end": 134.87
         },
         {
           "text": "chêng",
-          "start": 115.49,
-          "end": 116.23
+          "start": 134.87,
+          "end": 135.37
         },
         {
           "text": "ê",
-          "start": 116.23,
-          "end": 116.61
+          "start": 135.37,
+          "end": 135.65
         },
         {
           "text": "ōe",
-          "start": 116.61,
-          "end": 117.89
+          "start": 135.65,
+          "end": 136
         }
       ]
     },
@@ -790,43 +790,43 @@
       "syllables": [
         {
           "text": "Siong",
-          "start": 135.75,
-          "end": 136.13
+          "start": 136.08,
+          "end": 136.48
         },
         {
           "text": "hāi",
-          "start": 136.13,
-          "end": 136.85
+          "start": 136.48,
+          "end": 136.86
         },
         {
           "text": "góa",
-          "start": 136.85,
-          "end": 137.59
+          "start": 136.86,
+          "end": 137.58
         },
         {
           "text": "góa",
-          "start": 137.59,
-          "end": 137.97
+          "start": 137.58,
+          "end": 137.96
         },
         {
           "text": "sim",
-          "start": 137.97,
-          "end": 138.35
+          "start": 137.96,
+          "end": 138.36
         },
         {
           "text": "ū",
-          "start": 138.35,
-          "end": 138.73
+          "start": 138.36,
+          "end": 138.74
         },
         {
           "text": "kàu",
-          "start": 138.73,
-          "end": 139.11
+          "start": 138.74,
+          "end": 139.12
         },
         {
           "text": "thiàⁿ",
-          "start": 139.11,
-          "end": 139.99
+          "start": 139.12,
+          "end": 140.0
         }
       ]
     },
@@ -836,33 +836,33 @@
       "syllables": [
         {
           "text": "Góa",
-          "start": 139.99,
-          "end": 140.63
+          "start": 140.0,
+          "end": 140.62
         },
         {
           "text": "kóng",
-          "start": 140.63,
-          "end": 141.35
+          "start": 140.62,
+          "end": 141.36
         },
         {
           "text": "siong",
-          "start": 141.35,
-          "end": 142.11
+          "start": 141.36,
+          "end": 142.1
         },
         {
           "text": "sim",
-          "start": 142.11,
-          "end": 142.49
+          "start": 142.1,
+          "end": 142.5
         },
         {
           "text": "ê",
-          "start": 142.49,
-          "end": 143.23
+          "start": 142.5,
+          "end": 143.24
         },
         {
           "text": "lūi",
-          "start": 143.23,
-          "end": 143.89
+          "start": 143.24,
+          "end": 143.9
         }
       ]
     },

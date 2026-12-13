@@ -12,7 +12,7 @@ Video ID: Odkp6LprUko
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
 
-[0:12] Lí kóng bô-chêng ê ōe
+[0:37] Lí kóng bô-chêng ê ōe
 [0:39] Siong-hāi góa góa sim ū-kàu thiàⁿ
 [0:46] Góa kóng siong-sim ê lūi
 [0:48] Nā lâu ta góa iā m̄ khòaⁿ-phòa
@@ -31,7 +31,7 @@ Video ID: Odkp6LprUko
 [1:43] Góa beh tòe lí kāng-ji̍t kiâⁿ
 [1:48] Góa tû-liáu lí ài góa
 [1:50] Góa chhun siáⁿ
-[1:54] Lí kóng bô-chêng ê ōe
+[2:13] Lí kóng bô-chêng ê ōe
 [2:16] Siong-hāi góa góa sim ū-kàu thiàⁿ
 [2:20] Góa kóng siong-sim ê lūi
 [2:25] Nā lâu ta góa iā m̄ khòaⁿ-phòa

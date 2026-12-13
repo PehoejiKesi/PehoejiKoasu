@@ -30,7 +30,7 @@ Video ID: JM0UnR970D8
 [1:32] Hn̄g-hn̄g khòaⁿ tio̍h lí
 [1:37] Bāng-hu-chio̍h téng
 [1:39] Góa ê lūi í lâu bōe-chí
-[1:42] Chhit-bí hái-piⁿ
+[2:02] Chhit-bí hái-piⁿ
 [2:07] Hun-lî ê kha-ìn
 [2:09] Hái-hong thàu-chhut
 [2:11] Su-liām ê sng-léng bī

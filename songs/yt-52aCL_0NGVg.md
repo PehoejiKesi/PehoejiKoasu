@@ -24,7 +24,7 @@ Video ID: 52aCL_0NGVg
 [1:12] Nn̄g-lâng sim chóaⁿ kham góa kóng tùi-put-khí
 [1:20] Góa nā pàng-bōe-kì
 [1:24] Góa nā pàng-bōe-kì
-[1:28] Lí mài kiaⁿ-hiâⁿ iā mài siūⁿ-khì
+[1:28] Lí mài kiaⁿ-hiâⁿ iā mài siū-khì
 [1:32] Sim-lō͘ phàng-kìⁿ góa seng chhì
 [1:35] Lí it-tēng ài ē-kì
 [1:37] Góa siōng ài ê lâng sī lí
@@ -44,7 +44,7 @@ Video ID: 52aCL_0NGVg
 [3:14] Nn̄g-lâng sim chóaⁿ kham góa kóng tùi-put-khí
 [3:22] Góa nā pàng-bōe-kì
 [3:26] Góa nā pàng-bōe-kì
-[3:30] Lí mài kiaⁿ-hiâⁿ iā mài siūⁿ-khì
+[3:30] Lí mài kiaⁿ-hiâⁿ iā mài siū-khì
 [3:34] Sim-lō͘ phàng-kìⁿ góa seng chhì
 [3:37] Lí it-tēng ài ē-kì
 [3:41] Góa siōng ài ê lâng sī lí
@@ -54,7 +54,7 @@ Video ID: 52aCL_0NGVg
 [4:02] Chá-chi̍t-ji̍t chhōe-tio̍h lí
 [4:12] Góa nā pàng-bōe-kì
 [4:16] Góa nā pàng-bōe-kì
-[4:19] Lí mài kiaⁿ-hiâⁿ iā mài siūⁿ-khì
+[4:19] Lí mài kiaⁿ-hiâⁿ iā mài siū-khì
 [4:23] Sim-lō͘ phàng-kìⁿ góa seng chhì
 [4:27] Lí it-tēng ài ē-kì
 [4:31] Góa siōng ài ê lâng sī lí

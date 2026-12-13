@@ -529,22 +529,37 @@
     },
     {
       "start": 92.75,
-      "end": 96.49,
+      "end": 99.49,
       "words": [
         {
           "text": "Mn̄g",
           "start": 92.75,
-          "end": 93.47
+          "end": 93.11
         },
         {
           "text": "ài-chêng",
-          "start": 93.47,
-          "end": 94.87
+          "start": 93.11,
+          "end": 94.19
         },
         {
           "text": "bông-bông",
-          "start": 94.87,
-          "end": 96.49
+          "start": 94.19,
+          "end": 95.63
+        },
+        {
+          "text": "chêng-hái",
+          "start": 95.63,
+          "end": 97.09
+        },
+        {
+          "text": "chông",
+          "start": 97.09,
+          "end": 97.39
+        },
+        {
+          "text": "lūi-hûn",
+          "start": 97.39,
+          "end": 99.49
         }
       ]
     },
@@ -1072,7 +1087,7 @@
     },
     {
       "start": 195.75,
-      "end": 199.49,
+      "end": 202.49,
       "words": [
         {
           "text": "Mn̄g",
@@ -1087,7 +1102,22 @@
         {
           "text": "bông-bông",
           "start": 197.57,
-          "end": 199.49
+          "end": 199.13
+        },
+        {
+          "text": "chêng-hái",
+          "start": 199.13,
+          "end": 200.45
+        },
+        {
+          "text": "chông",
+          "start": 200.45,
+          "end": 201.17
+        },
+        {
+          "text": "lūi-hûn",
+          "start": 201.17,
+          "end": 202.49
         }
       ]
     },
@@ -1341,22 +1371,37 @@
     },
     {
       "start": 245.75,
-      "end": 249.49,
+      "end": 252.49,
       "words": [
         {
           "text": "Mn̄g",
           "start": 245.75,
-          "end": 246.71
+          "end": 246.05
         },
         {
           "text": "ài-chêng",
-          "start": 246.71,
-          "end": 247.79
+          "start": 246.05,
+          "end": 247.43
         },
         {
           "text": "bông-bông",
-          "start": 247.79,
-          "end": 249.49
+          "start": 247.43,
+          "end": 248.61
+        },
+        {
+          "text": "chêng-hái",
+          "start": 248.61,
+          "end": 249.63
+        },
+        {
+          "text": "chông",
+          "start": 249.63,
+          "end": 250.35
+        },
+        {
+          "text": "lūi-hûn",
+          "start": 250.35,
+          "end": 252.49
         }
       ]
     }

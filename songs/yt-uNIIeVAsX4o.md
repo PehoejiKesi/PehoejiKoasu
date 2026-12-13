@@ -29,7 +29,7 @@ Video ID: uNIIeVAsX4o
 [1:20] Chí-ū lám tio̍h sim thiàⁿ
 [1:22] Oa̍t-thâu khòaⁿ bô-sim ê bāng
 [1:27] Chūn-chūn léng mn̄g thiⁿ mn̄g tē
-[1:33] Mn̄g ài-chêng bông-bông
+[1:33] Mn̄g ài-chêng bông-bông chêng-hái chông lūi-hûn
 [1:59] Phû-tîm ê hái-éng
 [2:06] Ek tio̍h léng-tām to-piàn ê jîn-seng
 [2:13] Siūⁿ-beh lâi ún-tēng
@@ -47,7 +47,7 @@ Video ID: uNIIeVAsX4o
 [3:05] Chí-ū lám tio̍h sim thiàⁿ
 [3:07] Oa̍t-thâu khòaⁿ bô-sim ê bāng
 [3:11] Chūn-chūn léng mn̄g thiⁿ mn̄g tē
-[3:16] Mn̄g ài-chêng bông-bông
+[3:16] Mn̄g ài-chêng bông-bông chêng-hái chông lūi-hûn
 [3:35] Chi̍t-tiám chi̍t-tih lūi
 [3:40] Siá chhut chi̍t-kù
 [3:42] Lí góa ê ài í-keng hn̄g
@@ -56,4 +56,4 @@ Video ID: uNIIeVAsX4o
 [3:54] Chí-ū lám tio̍h sim thiàⁿ
 [3:57] Oa̍t-thâu khòaⁿ bô-sim ê bāng
 [4:00] Chūn-chūn léng mn̄g thiⁿ mn̄g tē
-[4:06] Mn̄g ài-chêng bông-bông
+[4:06] Mn̄g ài-chêng bông-bông chêng-hái chông lūi-hûn

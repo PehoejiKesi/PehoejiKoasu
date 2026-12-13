@@ -697,21 +697,26 @@
       ]
     },
     {
-      "text": "Mn̄g ài-chêng bông-bông",
+      "text": "Mn̄g ài-chêng bông-bông chêng-hái chông lūi-hûn",
       "source": "audio-onset-estimate",
       "syllables": [
         {
           "text": "Mn̄g",
           "start": 92.75,
-          "end": 93.47
+          "end": 93.11
         },
         {
           "text": "ài",
+          "start": 93.11,
+          "end": 93.47
+        },
+        {
+          "text": "chêng",
           "start": 93.47,
           "end": 94.19
         },
         {
-          "text": "chêng",
+          "text": "bông",
           "start": 94.19,
           "end": 94.87
         },
@@ -721,9 +726,29 @@
           "end": 95.63
         },
         {
-          "text": "bông",
+          "text": "chêng",
           "start": 95.63,
-          "end": 96.49
+          "end": 96.35
+        },
+        {
+          "text": "hái",
+          "start": 96.35,
+          "end": 97.09
+        },
+        {
+          "text": "chông",
+          "start": 97.09,
+          "end": 97.39
+        },
+        {
+          "text": "lūi",
+          "start": 97.39,
+          "end": 98.53
+        },
+        {
+          "text": "hûn",
+          "start": 98.53,
+          "end": 99.49
         }
       ]
     },
@@ -1420,7 +1445,7 @@
       ]
     },
     {
-      "text": "Mn̄g ài-chêng bông-bông",
+      "text": "Mn̄g ài-chêng bông-bông chêng-hái chông lūi-hûn",
       "source": "audio-onset-estimate",
       "syllables": [
         {
@@ -1446,7 +1471,32 @@
         {
           "text": "bông",
           "start": 198.35,
-          "end": 199.49
+          "end": 199.13
+        },
+        {
+          "text": "chêng",
+          "start": 199.13,
+          "end": 199.75
+        },
+        {
+          "text": "hái",
+          "start": 199.75,
+          "end": 200.45
+        },
+        {
+          "text": "chông",
+          "start": 200.45,
+          "end": 201.17
+        },
+        {
+          "text": "lūi",
+          "start": 201.17,
+          "end": 201.69
+        },
+        {
+          "text": "hûn",
+          "start": 201.69,
+          "end": 202.49
         }
       ]
     },
@@ -1759,21 +1809,26 @@
       ]
     },
     {
-      "text": "Mn̄g ài-chêng bông-bông",
+      "text": "Mn̄g ài-chêng bông-bông chêng-hái chông lūi-hûn",
       "source": "audio-onset-estimate",
       "syllables": [
         {
           "text": "Mn̄g",
           "start": 245.75,
-          "end": 246.71
+          "end": 246.05
         },
         {
           "text": "ài",
-          "start": 246.71,
-          "end": 247.43
+          "start": 246.05,
+          "end": 246.73
         },
         {
           "text": "chêng",
+          "start": 246.73,
+          "end": 247.43
+        },
+        {
+          "text": "bông",
           "start": 247.43,
           "end": 247.79
         },
@@ -1783,9 +1838,29 @@
           "end": 248.61
         },
         {
-          "text": "bông",
+          "text": "chêng",
           "start": 248.61,
-          "end": 249.49
+          "end": 249.15
+        },
+        {
+          "text": "hái",
+          "start": 249.15,
+          "end": 249.63
+        },
+        {
+          "text": "chông",
+          "start": 249.63,
+          "end": 250.35
+        },
+        {
+          "text": "lūi",
+          "start": 250.35,
+          "end": 251.15
+        },
+        {
+          "text": "hûn",
+          "start": 251.15,
+          "end": 252.49
         }
       ]
     }

@@ -32,8 +32,8 @@ Video ID: UFF6WvChDEM
 [1:51] Lâu bōe tiâu ê sim
 [1:53] Lâm-jîn ûi chêng chhi
 [1:55] Àm siong-pi
-[1:58] Chi̍t-tōaⁿ bí-lē ê koan-hē
-[2:23] Sū-kàu jû-kim chiah bêng-pe̍h
+[2:20] Chi̍t-tōaⁿ bí-lē ê koan-hē
+[2:24] Sū-kàu jû-kim chiah bêng-pe̍h
 [2:29] Nn̄g-lâng ûi-it ê chêng-hūn
 [2:32] Nn̄g-saⁿ nî iáu khòaⁿ-bô té
 [2:36] Kāng-khoán ê chhi-sim
@@ -41,7 +41,18 @@ Video ID: UFF6WvChDEM
 [2:42] Siáng tùi siáⁿ-lâng léng peng-peng
 [2:48] Mài mn̄g ko͘-hū nn̄g-jī ê chân-jím
 [2:52] Siong siáng ê sim
-[3:15] Lâm-jîn siong ūi chêng chi̍t-jī
+[2:58] Lâm-jîn siong ūi chêng chi̍t-jī
+[3:02] Ūi ài phòa-sim iā goān-ì
+[3:08] Káⁿ ài káⁿ tam-tng
+[3:10] M̄-bián lâng tông-chêng
+[3:12] Jú thiàⁿ jú kian-sim
+[3:16] Lâm-jîn siong thun chi̍t-tih lūi
+[3:20] Bô oàn tong-chho͘ ê kian-chhî
+[3:26] Nā-sī iân í chīn
+[3:28] Lâu bōe tiâu ê sim
+[3:30] Lâm-jîn ûi chêng chhi
+[3:35] Àm siong-pi
+[3:39] Lâm-jîn siong ūi chêng chi̍t-jī
 [3:44] Ūi ài phòa-sim iā goān-ì
 [3:46] Káⁿ ài káⁿ tam-tng
 [3:50] M̄-bián lâng tông-chêng

@@ -656,93 +656,93 @@
     },
     {
       "text": "Góa éng-oán chhàng tī sim-tiong",
-      "source": "audio-onset-estimate",
+      "source": "audio-mms-nan-ctc",
       "syllables": [
         {
           "text": "Góa",
-          "start": 102.75,
-          "end": 103.07
-        },
-        {
-          "text": "éng",
-          "start": 103.07,
+          "start": 102.811,
           "end": 103.51
         },
         {
-          "text": "oán",
+          "text": "éng",
           "start": 103.51,
-          "end": 103.95
+          "end": 103.93
+        },
+        {
+          "text": "oán",
+          "start": 103.93,
+          "end": 104.39
         },
         {
           "text": "chhàng",
-          "start": 103.95,
-          "end": 104.69
+          "start": 104.39,
+          "end": 104.81
         },
         {
           "text": "tī",
-          "start": 104.69,
-          "end": 104.93
+          "start": 104.81,
+          "end": 105.43
         },
         {
           "text": "sim",
-          "start": 104.93,
-          "end": 105.37
+          "start": 105.43,
+          "end": 106.03
         },
         {
           "text": "tiong",
-          "start": 105.37,
-          "end": 105.99
+          "start": 106.03,
+          "end": 107.55
         }
       ]
     },
     {
       "text": "M̄-chai hēng-hok chhiūⁿ peng hiah-nī po̍h",
-      "source": "audio-onset-estimate",
+      "source": "audio-mms-nan-ctc",
       "syllables": [
         {
           "text": "M̄",
-          "start": 105.99,
-          "end": 106.55
+          "start": 137.751,
+          "end": 138.15
         },
         {
           "text": "chai",
-          "start": 106.55,
-          "end": 107.41
+          "start": 138.15,
+          "end": 138.95
         },
         {
           "text": "hēng",
-          "start": 107.41,
-          "end": 108.29
+          "start": 138.95,
+          "end": 139.43
         },
         {
           "text": "hok",
-          "start": 108.29,
-          "end": 108.73
+          "start": 139.43,
+          "end": 139.89
         },
         {
           "text": "chhiūⁿ",
-          "start": 108.73,
-          "end": 109.17
+          "start": 140.23,
+          "end": 140.73
         },
         {
           "text": "peng",
-          "start": 109.17,
-          "end": 110.03
+          "start": 140.73,
+          "end": 141.16
         },
         {
           "text": "hiah",
-          "start": 110.03,
-          "end": 110.45
+          "start": 141.33,
+          "end": 141.67
         },
         {
           "text": "nī",
-          "start": 110.45,
-          "end": 110.91
+          "start": 141.67,
+          "end": 142.19
         },
         {
           "text": "po̍h",
-          "start": 110.91,
-          "end": 111.85
+          "start": 142.19,
+          "end": 143.217
         }
       ]
     },

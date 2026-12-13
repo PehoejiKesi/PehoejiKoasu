@@ -25,7 +25,7 @@ Video ID: GLWTJX90AKI
 [0:52] Gōng-gōng kian-chhî ūi siáⁿ
 [0:56] An-ùi ê ōe bōe-tàng chí-thiàⁿ
 [0:58] Siong--kòe sim ê lâng lóng chai-iáⁿ
-[1:27] Liōng-chá khòaⁿ-phòa mài koh gōng--lah
+[1:02] Liōng-chá khòaⁿ-phòa mài koh gōng--lah
 [1:29] Lí lâi piàn-sim kám ū khah khoài-lo̍k
 [1:31] Nā ū góa chiok-hok lí
 [1:33] Î-chêng-pia̍t-loân ê lâng bán put-hôe
@@ -33,6 +33,9 @@ Video ID: GLWTJX90AKI
 [1:40] Góa bô khàu khàu koh-khah tōa-siaⁿ iā bô ì-gī
 [1:46] Í-keng piàn-sim ê lâng beh sàng góa
 [1:49] Góa iā bô ài-ti̍h
+[1:51] Sī lí sī lí sī lí tùi-put-khí góa
+[1:55] Siong-tio̍h góa ê sim-koaⁿ
+[1:58] Ài lí úi-khut khah chōe kòe hoaⁿ-hí
 [2:01] Gōng-gōng kian-chhî ūi siáⁿ
 [2:04] An-ùi ê ōe bōe-tàng chí-thiàⁿ
 [2:07] Siong--kòe sim ê lâng lóng chai-iáⁿ

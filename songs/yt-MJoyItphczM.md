@@ -30,7 +30,7 @@ Video ID: MJoyItphczM
 [1:10] Siong góa sim-koaⁿ
 [1:12] Pàng góa chi̍t ê lâng ko͘-toaⁿ bô-phōaⁿ
 [1:16] Jīn-tēng ê ài
-[1:18] Jû-kim sī chek-bôa
+[1:18] Jû-kim sī chiat-bôa
 [1:21] Lí nā bô ài góa
 [1:23] Bián koh-chài sio-môa
 [2:01] Lí ê un-jiû
@@ -51,7 +51,7 @@ Video ID: MJoyItphczM
 [2:52] Siong góa sim-koaⁿ
 [2:54] Pàng góa chi̍t ê lâng ko͘-toaⁿ bô-phōaⁿ
 [2:57] Jīn-tēng ê ài
-[2:59] Jû-kim sī chek-bôa
+[2:59] Jû-kim sī chiat-bôa
 [3:03] Lí nā bô ài góa
 [3:05] Bián koh-chài sio-môa
 [3:12] Bián-kóng m̄-kam
@@ -62,6 +62,6 @@ Video ID: MJoyItphczM
 [3:28] Siong góa sim-koaⁿ
 [3:30] Pàng góa chi̍t ê lâng ko͘-toaⁿ bô-phōaⁿ
 [3:33] Jīn-tēng ê ài
-[3:35] Jû-kim sī chek-bôa
+[3:35] Jû-kim sī chiat-bôa
 [3:39] Lí nā bô ài góa
 [3:41] Bián koh-chài sio-môa

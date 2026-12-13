@@ -13,8 +13,8 @@ Video ID: omeqAgFK3mo
 ## Lyrics (POJ / Pe̍h-ōe-jī)
 
 [0:21] Kin-nî ê tang-seh
-[0:31] Lo̍h chāi che̍k-bo̍k ê toka
-[0:34] Gún chi̍t-lâng m̄-chai beh kiâⁿ khì tó
+[0:31] Lo̍h chāi che̍k-bo̍k ê Tokyo
+[0:34] Gún chi̍t-lâng m̄-chai beh kiâⁿ khì toh
 [0:41] Góa hiòng thiⁿ mn̄g-lō͘
 [0:43] Iân-hūn ná ē chiah-nī po̍h
 [0:47] Chêng tn̄g chāi siōng chhim siong-ài ê lō͘
@@ -29,8 +29,8 @@ Video ID: omeqAgFK3mo
 [1:28] Kin-iā siūⁿ lí
 [1:30] Ba̍k-chiu lāi lo̍h tio̍h sió-hō͘
 [2:00] Kin-nî ê tang-seh
-[2:03] Lo̍h chāi che̍k-bo̍k ê toka
-[2:06] Gún chi̍t-lâng m̄-chai beh kiâⁿ khì tó
+[2:03] Lo̍h chāi che̍k-bo̍k ê Tokyo
+[2:06] Gún chi̍t-lâng m̄-chai beh kiâⁿ khì toh
 [2:12] Góa hiòng thiⁿ mn̄g-lō͘
 [2:16] Iân-hūn ná ē chiah-nī po̍h
 [2:20] Chêng tn̄g chāi siōng chhim siong-ài ê lō͘

@@ -28,7 +28,7 @@ Video ID: eRoBapbwqZ0
 [1:31] Lú-jîn ê lūi chi̍t-tih ku̍t-kiông
 [1:37] Ōaⁿ-hôe kak-ngō͘ lân-siá ê chêng
 [1:43] Góa éng-oán chhàng tī sim-tiong
-[1:46] M̄-chai hēng-hok chhiūⁿ peng hiah-nī po̍h
+[2:18] M̄-chai hēng-hok chhiūⁿ peng hiah-nī po̍h
 [2:24] Ài lí ê sim bô khoài-lo̍k
 [2:28] Siong-sim iū hô-khó͘
 [2:31] Siūⁿ-beh bán-hôe kòe-khì ê chióng-chióng
