@@ -82,3 +82,26 @@ python3 scripts/syllable_timecodes.py score "$song_id" "songs-syllables/${song_i
 ```
 
 The reference file contains `songId`, `videoId`, and an `onsets` array. Each mark uses 1-based `line` and `syllable` numbers, POJ syllable `text`, and `time` in video seconds. The scorer reports whether at least 90% of marked onsets are within 150 ms and counts missing predictions against the score. Set `status` to `reviewed` only after listening to and correcting the whole song.
+
+## Audit and batch alignment
+
+Use `scripts/audit_song.py` to check POJ orthography hygiene, `corpus-diff` minimal pairs against `origin/main:data/words.json`, timing canaries (including vocal-stem gap verification), and batch diff scope:
+
+```sh
+# Audit one or more songs (optionally checking >25s mid-song / >45s outro gaps against vocal stems)
+python3 scripts/audit_song.py audit "$song_id" --vocals-dir "$work_dir"
+
+# Audit the entire catalog (add --json for machine-readable output or --strict to fail on warnings)
+python3 scripts/audit_song.py audit --all
+
+# Verify a batch branch against origin/main (3*N+2 scope, catalog duplicates/sort, words.json SHA-256)
+python3 scripts/audit_song.py audit --batch-diff origin/main --vocals-dir "$work_dir"
+```
+
+To run sequential Demucs vocal separation, MMS-nan syllable alignment, word export, and a post-alignment audit across a batch under one `~/.local/bin/gpu-run` lock:
+
+```sh
+python3 scripts/audit_song.py align-batch "$song_id_1" "$song_id_2" --work-dir "$work_dir"
+```
+
+Each song reads `$work_dir/<song_id>/video.mkv` (or `$work_dir/<song_id>.mkv`), uses `$work_dir/<song_id>/screen.json` automatically when present, and falls back from Demucs `-d mps` to `-d cpu` inside the same GPU lock if needed.
