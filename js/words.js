@@ -216,8 +216,7 @@
       chhoe.target = '_blank';
       chhoe.rel = 'noopener noreferrer';
       chhoe.className = 'word-chhoe';
-      const chhoeQuery = encodeURIComponent(w.norm || normalize(w.word));
-      chhoe.href = `https://chhoe.taigi.info/s?s=${chhoeQuery}&f=e&lmjf=pu&lmj=${chhoeQuery}`;
+      chhoe.href = `https://chhoe.taigi.info/s?s=su&lmj=${encodeURIComponent(w.word)}`;
       chhoe.setAttribute('aria-label', tr('chhoeTaigi', { word: w.word }));
       chhoe.title = tr('chhoeTaigi', { word: w.word });
       chhoe.innerHTML =
