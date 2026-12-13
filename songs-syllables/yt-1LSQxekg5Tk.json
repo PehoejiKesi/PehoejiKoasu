@@ -1,0 +1,1275 @@
+{
+  "songId": "yt-1LSQxekg5Tk",
+  "videoId": "1LSQxekg5Tk",
+  "mode": "syllable",
+  "status": "draft",
+  "lines": [
+    {
+      "text": "Goe̍h lo̍h--ah o͘ thî song boán-thian",
+      "source": "audio-onset-estimate",
+      "syllables": [
+        {
+          "text": "Goe̍h",
+          "start": 14.51,
+          "end": 14.97
+        },
+        {
+          "text": "lo̍h",
+          "start": 14.97,
+          "end": 15.57
+        },
+        {
+          "text": "ah",
+          "start": 15.57,
+          "end": 16.07
+        },
+        {
+          "text": "o͘",
+          "start": 16.07,
+          "end": 16.71
+        },
+        {
+          "text": "thî",
+          "start": 16.71,
+          "end": 17.35
+        },
+        {
+          "text": "song",
+          "start": 17.35,
+          "end": 17.97
+        },
+        {
+          "text": "boán",
+          "start": 17.97,
+          "end": 18.43
+        },
+        {
+          "text": "thian",
+          "start": 18.43,
+          "end": 19.19
+        }
+      ]
+    },
+    {
+      "text": "Kang-hong--ah hî-hóe tùi chhiû-biân",
+      "source": "audio-onset-estimate",
+      "syllables": [
+        {
+          "text": "Kang",
+          "start": 27.91,
+          "end": 28.59
+        },
+        {
+          "text": "hong",
+          "start": 28.59,
+          "end": 29.27
+        },
+        {
+          "text": "ah",
+          "start": 29.27,
+          "end": 29.71
+        },
+        {
+          "text": "hî",
+          "start": 29.71,
+          "end": 30.19
+        },
+        {
+          "text": "hóe",
+          "start": 30.19,
+          "end": 30.71
+        },
+        {
+          "text": "tùi",
+          "start": 30.71,
+          "end": 31.23
+        },
+        {
+          "text": "chhiû",
+          "start": 31.23,
+          "end": 31.75
+        },
+        {
+          "text": "biân",
+          "start": 31.75,
+          "end": 32.69
+        }
+      ]
+    },
+    {
+      "text": "Hûn tîm lông-ian chhe-liâng bī",
+      "source": "audio-vocal-onset",
+      "syllables": [
+        {
+          "text": "Hûn",
+          "start": 60.49,
+          "end": 60.93
+        },
+        {
+          "text": "tîm",
+          "start": 60.93,
+          "end": 61.85
+        },
+        {
+          "text": "lông",
+          "start": 61.85,
+          "end": 62.23
+        },
+        {
+          "text": "ian",
+          "start": 62.23,
+          "end": 62.77
+        },
+        {
+          "text": "chhe",
+          "start": 62.77,
+          "end": 63.25
+        },
+        {
+          "text": "liâng",
+          "start": 63.25,
+          "end": 63.73
+        },
+        {
+          "text": "bī",
+          "start": 63.73,
+          "end": 64.55
+        }
+      ]
+    },
+    {
+      "text": "Iā-pòaⁿ thâng-siaⁿ tà sì-piⁿ",
+      "source": "audio-mms-nan-context",
+      "syllables": [
+        {
+          "text": "Iā",
+          "start": 66.452,
+          "end": 66.93
+        },
+        {
+          "text": "pòaⁿ",
+          "start": 66.93,
+          "end": 67.33
+        },
+        {
+          "text": "thâng",
+          "start": 67.33,
+          "end": 67.83
+        },
+        {
+          "text": "siaⁿ",
+          "start": 67.83,
+          "end": 69.59
+        },
+        {
+          "text": "tà",
+          "start": 69.59,
+          "end": 70.47
+        },
+        {
+          "text": "sì",
+          "start": 70.47,
+          "end": 70.91
+        },
+        {
+          "text": "piⁿ",
+          "start": 70.91,
+          "end": 71.92500000000001
+        }
+      ]
+    },
+    {
+      "text": "Chhiu-liâng siau-sek hong bî-bî",
+      "source": "audio-vocal-onset",
+      "syllables": [
+        {
+          "text": "Chhiu",
+          "start": 72.55,
+          "end": 73.01
+        },
+        {
+          "text": "liâng",
+          "start": 73.01,
+          "end": 73.39
+        },
+        {
+          "text": "siau",
+          "start": 73.39,
+          "end": 73.95
+        },
+        {
+          "text": "sek",
+          "start": 73.95,
+          "end": 74.45
+        },
+        {
+          "text": "hong",
+          "start": 74.45,
+          "end": 74.97
+        },
+        {
+          "text": "bî",
+          "start": 74.97,
+          "end": 75.59
+        },
+        {
+          "text": "bî",
+          "start": 75.59,
+          "end": 76.55
+        }
+      ]
+    },
+    {
+      "text": "Poe chiú lông-che̍k chùi kui-mî",
+      "source": "audio-mms-nan-context",
+      "syllables": [
+        {
+          "text": "Poe",
+          "start": 78.49,
+          "end": 78.93
+        },
+        {
+          "text": "chiú",
+          "start": 78.93,
+          "end": 79.27
+        },
+        {
+          "text": "lông",
+          "start": 79.27,
+          "end": 79.87
+        },
+        {
+          "text": "che̍k",
+          "start": 79.87,
+          "end": 80.86
+        },
+        {
+          "text": "chùi",
+          "start": 81.43,
+          "end": 82.16
+        },
+        {
+          "text": "kui",
+          "start": 82.43,
+          "end": 82.83
+        },
+        {
+          "text": "mî",
+          "start": 82.83,
+          "end": 84.165
+        }
+      ]
+    },
+    {
+      "text": "O͘-iā liû-chhiⁿ tùi bêng-goe̍h",
+      "source": "audio-vocal-onset",
+      "syllables": [
+        {
+          "text": "O͘",
+          "start": 84.58,
+          "end": 85.2
+        },
+        {
+          "text": "iā",
+          "start": 85.2,
+          "end": 86.0
+        },
+        {
+          "text": "liû",
+          "start": 86.0,
+          "end": 86.54
+        },
+        {
+          "text": "chhiⁿ",
+          "start": 86.54,
+          "end": 87.18
+        },
+        {
+          "text": "tùi",
+          "start": 87.18,
+          "end": 87.62
+        },
+        {
+          "text": "bêng",
+          "start": 87.62,
+          "end": 88.1
+        },
+        {
+          "text": "goe̍h",
+          "start": 88.1,
+          "end": 88.54
+        }
+      ]
+    },
+    {
+      "text": "Phóng-poe kèng goe̍h mài sio-the",
+      "source": "audio-vocal-onset",
+      "syllables": [
+        {
+          "text": "Phóng",
+          "start": 90.54,
+          "end": 91.0
+        },
+        {
+          "text": "poe",
+          "start": 91.0,
+          "end": 91.38
+        },
+        {
+          "text": "kèng",
+          "start": 91.38,
+          "end": 91.84
+        },
+        {
+          "text": "goe̍h",
+          "start": 91.84,
+          "end": 92.24
+        },
+        {
+          "text": "mài",
+          "start": 92.24,
+          "end": 93.16
+        },
+        {
+          "text": "sio",
+          "start": 93.16,
+          "end": 93.64
+        },
+        {
+          "text": "the",
+          "start": 93.64,
+          "end": 94.54
+        }
+      ]
+    },
+    {
+      "text": "Tin-sioh kim-iā sò͘ chêng-ōe",
+      "source": "audio-mms-nan-context",
+      "syllables": [
+        {
+          "text": "Tin",
+          "start": 96.53,
+          "end": 97.37
+        },
+        {
+          "text": "sioh",
+          "start": 97.37,
+          "end": 97.73
+        },
+        {
+          "text": "kim",
+          "start": 97.73,
+          "end": 98.25
+        },
+        {
+          "text": "iā",
+          "start": 98.25,
+          "end": 99.59
+        },
+        {
+          "text": "sò͘",
+          "start": 99.59,
+          "end": 100.39
+        },
+        {
+          "text": "chêng",
+          "start": 100.39,
+          "end": 100.95
+        },
+        {
+          "text": "ōe",
+          "start": 100.95,
+          "end": 101.75
+        }
+      ]
+    },
+    {
+      "text": "Pá chiú siau-sá kan chi̍t poe",
+      "source": "audio-onset-estimate",
+      "syllables": [
+        {
+          "text": "Pá",
+          "start": 101.75,
+          "end": 102.53
+        },
+        {
+          "text": "chiú",
+          "start": 102.53,
+          "end": 103.29
+        },
+        {
+          "text": "siau",
+          "start": 103.29,
+          "end": 104.05
+        },
+        {
+          "text": "sá",
+          "start": 104.05,
+          "end": 104.77
+        },
+        {
+          "text": "kan",
+          "start": 104.77,
+          "end": 105.25
+        },
+        {
+          "text": "chi̍t",
+          "start": 105.25,
+          "end": 105.53
+        },
+        {
+          "text": "poe",
+          "start": 105.53,
+          "end": 106.55
+        }
+      ]
+    },
+    {
+      "text": "Bāng--ah bāng--ah bāng siong-hōe mài kóng siong-sim ōe",
+      "source": "audio-mms-nan-vocals",
+      "syllables": [
+        {
+          "text": "Bāng",
+          "start": 109.163,
+          "end": 109.74
+        },
+        {
+          "text": "ah",
+          "start": 109.74,
+          "end": 110.06
+        },
+        {
+          "text": "bāng",
+          "start": 110.06,
+          "end": 110.4
+        },
+        {
+          "text": "ah",
+          "start": 110.4,
+          "end": 110.64
+        },
+        {
+          "text": "bāng",
+          "start": 110.64,
+          "end": 111.06
+        },
+        {
+          "text": "siong",
+          "start": 111.06,
+          "end": 111.26
+        },
+        {
+          "text": "hōe",
+          "start": 111.26,
+          "end": 111.82
+        },
+        {
+          "text": "mài",
+          "start": 112.28,
+          "end": 112.68
+        },
+        {
+          "text": "kóng",
+          "start": 112.68,
+          "end": 113.04
+        },
+        {
+          "text": "siong",
+          "start": 113.04,
+          "end": 113.28
+        },
+        {
+          "text": "sim",
+          "start": 113.28,
+          "end": 113.82
+        },
+        {
+          "text": "ōe",
+          "start": 113.82,
+          "end": 114.685
+        }
+      ]
+    },
+    {
+      "text": "Tán--ah tán--ah tán lí pôe tán kàu ko͘-gān poe",
+      "source": "audio-vocal-onset",
+      "syllables": [
+        {
+          "text": "Tán",
+          "start": 115.27,
+          "end": 115.87
+        },
+        {
+          "text": "ah",
+          "start": 115.87,
+          "end": 116.09
+        },
+        {
+          "text": "tán",
+          "start": 116.09,
+          "end": 116.47
+        },
+        {
+          "text": "ah",
+          "start": 116.47,
+          "end": 116.83
+        },
+        {
+          "text": "tán",
+          "start": 116.83,
+          "end": 117.37
+        },
+        {
+          "text": "lí",
+          "start": 117.37,
+          "end": 118.005
+        },
+        {
+          "text": "pôe",
+          "start": 118.25,
+          "end": 118.67
+        },
+        {
+          "text": "tán",
+          "start": 118.67,
+          "end": 119.03
+        },
+        {
+          "text": "kàu",
+          "start": 119.03,
+          "end": 119.81
+        },
+        {
+          "text": "ko͘",
+          "start": 119.81,
+          "end": 120.21
+        },
+        {
+          "text": "gān",
+          "start": 120.21,
+          "end": 120.73
+        },
+        {
+          "text": "poe",
+          "start": 120.73,
+          "end": 121.83
+        }
+      ]
+    },
+    {
+      "text": "Goe̍h lo̍h o͘ thî song boán-thian",
+      "source": "audio-vocal-onset",
+      "syllables": [
+        {
+          "text": "Goe̍h",
+          "start": 121.98,
+          "end": 122.34
+        },
+        {
+          "text": "lo̍h",
+          "start": 122.34,
+          "end": 122.74
+        },
+        {
+          "text": "o͘",
+          "start": 122.74,
+          "end": 123.2
+        },
+        {
+          "text": "thî",
+          "start": 123.2,
+          "end": 123.9
+        },
+        {
+          "text": "song",
+          "start": 123.9,
+          "end": 124.38
+        },
+        {
+          "text": "boán",
+          "start": 124.38,
+          "end": 125.2
+        },
+        {
+          "text": "thian",
+          "start": 125.2,
+          "end": 126.54
+        }
+      ]
+    },
+    {
+      "text": "Hûn tîm lông-ian chhe-liâng bī",
+      "source": "audio-vocal-onset",
+      "syllables": [
+        {
+          "text": "Hûn",
+          "start": 147.53,
+          "end": 147.93
+        },
+        {
+          "text": "tîm",
+          "start": 147.93,
+          "end": 148.35
+        },
+        {
+          "text": "lông",
+          "start": 148.35,
+          "end": 148.89
+        },
+        {
+          "text": "ian",
+          "start": 148.89,
+          "end": 149.57
+        },
+        {
+          "text": "chhe",
+          "start": 149.57,
+          "end": 150.25
+        },
+        {
+          "text": "liâng",
+          "start": 150.25,
+          "end": 150.91
+        },
+        {
+          "text": "bī",
+          "start": 150.91,
+          "end": 151.55
+        }
+      ]
+    },
+    {
+      "text": "Iā-pòaⁿ thâng-siaⁿ tà sì-piⁿ",
+      "source": "audio-mms-nan-context",
+      "syllables": [
+        {
+          "text": "Iā",
+          "start": 153.512,
+          "end": 153.97
+        },
+        {
+          "text": "pòaⁿ",
+          "start": 153.97,
+          "end": 154.23
+        },
+        {
+          "text": "thâng",
+          "start": 154.23,
+          "end": 154.91
+        },
+        {
+          "text": "siaⁿ",
+          "start": 154.91,
+          "end": 156.83
+        },
+        {
+          "text": "tà",
+          "start": 156.83,
+          "end": 157.63
+        },
+        {
+          "text": "sì",
+          "start": 157.63,
+          "end": 158.03
+        },
+        {
+          "text": "piⁿ",
+          "start": 158.03,
+          "end": 158.81
+        }
+      ]
+    },
+    {
+      "text": "Chhiu-liâng siau-sek hong bî-bî",
+      "source": "audio-onset-estimate",
+      "syllables": [
+        {
+          "text": "Chhiu",
+          "start": 159.58,
+          "end": 160.31
+        },
+        {
+          "text": "liâng",
+          "start": 160.31,
+          "end": 161.03
+        },
+        {
+          "text": "siau",
+          "start": 161.03,
+          "end": 161.79
+        },
+        {
+          "text": "sek",
+          "start": 161.79,
+          "end": 162.53
+        },
+        {
+          "text": "hong",
+          "start": 162.53,
+          "end": 163.29
+        },
+        {
+          "text": "bî",
+          "start": 163.29,
+          "end": 164.03
+        },
+        {
+          "text": "bî",
+          "start": 164.03,
+          "end": 164.985
+        }
+      ]
+    },
+    {
+      "text": "Poe chiú lông-che̍k chùi kui-mî",
+      "source": "audio-vocal-onset",
+      "syllables": [
+        {
+          "text": "Poe",
+          "start": 165.5,
+          "end": 166.14
+        },
+        {
+          "text": "chiú",
+          "start": 166.14,
+          "end": 167.08
+        },
+        {
+          "text": "lông",
+          "start": 167.08,
+          "end": 167.5
+        },
+        {
+          "text": "che̍k",
+          "start": 167.5,
+          "end": 167.84
+        },
+        {
+          "text": "chùi",
+          "start": 167.84,
+          "end": 168.34
+        },
+        {
+          "text": "kui",
+          "start": 168.34,
+          "end": 168.92
+        },
+        {
+          "text": "mî",
+          "start": 168.92,
+          "end": 169.46
+        }
+      ]
+    },
+    {
+      "text": "O͘-iā liû-chhiⁿ tùi bêng-goe̍h",
+      "source": "audio-vocal-onset",
+      "syllables": [
+        {
+          "text": "O͘",
+          "start": 171.57,
+          "end": 172.27
+        },
+        {
+          "text": "iā",
+          "start": 172.27,
+          "end": 173.07
+        },
+        {
+          "text": "liû",
+          "start": 173.07,
+          "end": 173.59
+        },
+        {
+          "text": "chhiⁿ",
+          "start": 173.59,
+          "end": 174.19
+        },
+        {
+          "text": "tùi",
+          "start": 174.19,
+          "end": 174.61
+        },
+        {
+          "text": "bêng",
+          "start": 174.61,
+          "end": 175.13
+        },
+        {
+          "text": "goe̍h",
+          "start": 175.13,
+          "end": 175.55
+        }
+      ]
+    },
+    {
+      "text": "Phóng-poe kèng goe̍h mài sio-the",
+      "source": "audio-mms-nan-context",
+      "syllables": [
+        {
+          "text": "Phóng",
+          "start": 176.4,
+          "end": 178.02
+        },
+        {
+          "text": "poe",
+          "start": 178.02,
+          "end": 178.5
+        },
+        {
+          "text": "kèng",
+          "start": 178.5,
+          "end": 178.96
+        },
+        {
+          "text": "goe̍h",
+          "start": 178.96,
+          "end": 180.56
+        },
+        {
+          "text": "mài",
+          "start": 180.56,
+          "end": 181.52
+        },
+        {
+          "text": "sio",
+          "start": 181.52,
+          "end": 181.88
+        },
+        {
+          "text": "the",
+          "start": 181.88,
+          "end": 182.57
+        }
+      ]
+    },
+    {
+      "text": "Tin-sioh kim-iā sò͘ chêng-ōe",
+      "source": "audio-repeated-vocals",
+      "syllables": [
+        {
+          "text": "Tin",
+          "start": 183.575,
+          "end": 184.415
+        },
+        {
+          "text": "sioh",
+          "start": 184.415,
+          "end": 184.775
+        },
+        {
+          "text": "kim",
+          "start": 184.775,
+          "end": 185.295
+        },
+        {
+          "text": "iā",
+          "start": 185.295,
+          "end": 186.635
+        },
+        {
+          "text": "sò͘",
+          "start": 186.635,
+          "end": 187.435
+        },
+        {
+          "text": "chêng",
+          "start": 187.435,
+          "end": 187.995
+        },
+        {
+          "text": "ōe",
+          "start": 187.995,
+          "end": 188.795
+        }
+      ]
+    },
+    {
+      "text": "Pá chiú siau-sá kan chi̍t poe",
+      "source": "audio-mms-nan-context",
+      "syllables": [
+        {
+          "text": "Pá",
+          "start": 189.53,
+          "end": 189.95
+        },
+        {
+          "text": "chiú",
+          "start": 189.95,
+          "end": 190.35
+        },
+        {
+          "text": "siau",
+          "start": 190.35,
+          "end": 190.75
+        },
+        {
+          "text": "sá",
+          "start": 190.75,
+          "end": 192.71
+        },
+        {
+          "text": "kan",
+          "start": 192.71,
+          "end": 193.41
+        },
+        {
+          "text": "chi̍t",
+          "start": 193.41,
+          "end": 193.81
+        },
+        {
+          "text": "poe",
+          "start": 193.81,
+          "end": 195.225
+        }
+      ]
+    },
+    {
+      "text": "Bāng--ah bāng--ah bāng siong-hōe mài kóng siong-sim ōe",
+      "source": "audio-mms-nan-vocals",
+      "syllables": [
+        {
+          "text": "Bāng",
+          "start": 196.191,
+          "end": 196.83
+        },
+        {
+          "text": "ah",
+          "start": 196.83,
+          "end": 197.03
+        },
+        {
+          "text": "bāng",
+          "start": 197.03,
+          "end": 197.41
+        },
+        {
+          "text": "ah",
+          "start": 197.41,
+          "end": 197.77
+        },
+        {
+          "text": "bāng",
+          "start": 197.77,
+          "end": 198.07
+        },
+        {
+          "text": "siong",
+          "start": 198.07,
+          "end": 198.41
+        },
+        {
+          "text": "hōe",
+          "start": 198.41,
+          "end": 198.92
+        },
+        {
+          "text": "mài",
+          "start": 199.29,
+          "end": 199.69
+        },
+        {
+          "text": "kóng",
+          "start": 199.69,
+          "end": 199.93
+        },
+        {
+          "text": "siong",
+          "start": 199.93,
+          "end": 200.29
+        },
+        {
+          "text": "sim",
+          "start": 200.29,
+          "end": 200.85
+        },
+        {
+          "text": "ōe",
+          "start": 200.85,
+          "end": 201.44
+        }
+      ]
+    },
+    {
+      "text": "Tán--ah tán--ah tán lí pôe tán kàu ko͘-gān poe",
+      "source": "audio-mms-nan-vocals",
+      "syllables": [
+        {
+          "text": "Tán",
+          "start": 202.203,
+          "end": 202.84
+        },
+        {
+          "text": "ah",
+          "start": 202.84,
+          "end": 203.06
+        },
+        {
+          "text": "tán",
+          "start": 203.06,
+          "end": 203.44
+        },
+        {
+          "text": "ah",
+          "start": 203.44,
+          "end": 203.78
+        },
+        {
+          "text": "tán",
+          "start": 203.78,
+          "end": 204.02
+        },
+        {
+          "text": "lí",
+          "start": 204.02,
+          "end": 204.34
+        },
+        {
+          "text": "pôe",
+          "start": 204.34,
+          "end": 204.95
+        },
+        {
+          "text": "tán",
+          "start": 205.24,
+          "end": 205.66
+        },
+        {
+          "text": "kàu",
+          "start": 205.66,
+          "end": 206.0
+        },
+        {
+          "text": "ko͘",
+          "start": 206.0,
+          "end": 206.36
+        },
+        {
+          "text": "gān",
+          "start": 206.36,
+          "end": 206.66
+        },
+        {
+          "text": "poe",
+          "start": 206.66,
+          "end": 207.565
+        }
+      ]
+    },
+    {
+      "text": "Goe̍h lo̍h o͘ thî song boán-thian",
+      "source": "audio-onset-estimate",
+      "syllables": [
+        {
+          "text": "Goe̍h",
+          "start": 208.75,
+          "end": 209.33
+        },
+        {
+          "text": "lo̍h",
+          "start": 209.33,
+          "end": 209.77
+        },
+        {
+          "text": "o͘",
+          "start": 209.77,
+          "end": 210.33
+        },
+        {
+          "text": "thî",
+          "start": 210.33,
+          "end": 210.89
+        },
+        {
+          "text": "song",
+          "start": 210.89,
+          "end": 211.33
+        },
+        {
+          "text": "boán",
+          "start": 211.33,
+          "end": 212.09
+        },
+        {
+          "text": "thian",
+          "start": 212.09,
+          "end": 213.55
+        }
+      ]
+    },
+    {
+      "text": "Bāng--ah bāng--ah bāng siong-hōe mài kóng siong-sim ōe",
+      "source": "audio-vocal-onset",
+      "syllables": [
+        {
+          "text": "Bāng",
+          "start": 214.24,
+          "end": 214.84
+        },
+        {
+          "text": "ah",
+          "start": 214.84,
+          "end": 215.08
+        },
+        {
+          "text": "bāng",
+          "start": 215.08,
+          "end": 215.42
+        },
+        {
+          "text": "ah",
+          "start": 215.42,
+          "end": 215.78
+        },
+        {
+          "text": "bāng",
+          "start": 215.78,
+          "end": 216.1
+        },
+        {
+          "text": "siong",
+          "start": 216.1,
+          "end": 216.58
+        },
+        {
+          "text": "hōe",
+          "start": 216.58,
+          "end": 217.28
+        },
+        {
+          "text": "mài",
+          "start": 217.28,
+          "end": 217.66
+        },
+        {
+          "text": "kóng",
+          "start": 217.66,
+          "end": 218.04
+        },
+        {
+          "text": "siong",
+          "start": 218.04,
+          "end": 218.46
+        },
+        {
+          "text": "sim",
+          "start": 218.46,
+          "end": 218.84
+        },
+        {
+          "text": "ōe",
+          "start": 218.84,
+          "end": 219.495
+        }
+      ]
+    },
+    {
+      "text": "Tán--ah tán--ah tán lí pôe tán kàu ko͘-gān poe",
+      "source": "audio-vocal-onset",
+      "syllables": [
+        {
+          "text": "Tán",
+          "start": 220.26,
+          "end": 220.84
+        },
+        {
+          "text": "ah",
+          "start": 220.84,
+          "end": 221.08
+        },
+        {
+          "text": "tán",
+          "start": 221.08,
+          "end": 221.44
+        },
+        {
+          "text": "ah",
+          "start": 221.44,
+          "end": 221.8
+        },
+        {
+          "text": "tán",
+          "start": 221.8,
+          "end": 222.36
+        },
+        {
+          "text": "lí",
+          "start": 222.36,
+          "end": 223.26
+        },
+        {
+          "text": "pôe",
+          "start": 223.26,
+          "end": 223.66
+        },
+        {
+          "text": "tán",
+          "start": 223.66,
+          "end": 224.04
+        },
+        {
+          "text": "kàu",
+          "start": 224.04,
+          "end": 225.02
+        },
+        {
+          "text": "ko͘",
+          "start": 225.02,
+          "end": 225.78
+        },
+        {
+          "text": "gān",
+          "start": 225.78,
+          "end": 226.18
+        },
+        {
+          "text": "poe",
+          "start": 226.18,
+          "end": 227.0
+        }
+      ]
+    },
+    {
+      "text": "Goe̍h lo̍h o͘ thî song boán-thian",
+      "source": "audio-onset-estimate",
+      "syllables": [
+        {
+          "text": "Goe̍h",
+          "start": 227.0,
+          "end": 227.62
+        },
+        {
+          "text": "lo̍h",
+          "start": 227.62,
+          "end": 228.1
+        },
+        {
+          "text": "o͘",
+          "start": 228.1,
+          "end": 228.58
+        },
+        {
+          "text": "thî",
+          "start": 228.58,
+          "end": 229.16
+        },
+        {
+          "text": "song",
+          "start": 229.16,
+          "end": 230.02
+        },
+        {
+          "text": "boán",
+          "start": 230.02,
+          "end": 230.82
+        },
+        {
+          "text": "thian",
+          "start": 230.82,
+          "end": 231.54
+        }
+      ]
+    }
+  ]
+}
