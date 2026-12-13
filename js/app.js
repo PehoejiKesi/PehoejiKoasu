@@ -80,8 +80,7 @@ const $btnPrev = document.getElementById('btnPrevLine');
 const $btnReplay = document.getElementById('btnReplayLine');
 const $btnNext = document.getElementById('btnNextLine');
 const $btnLoop = document.getElementById('btnLoopLine');
-const $btnShuffleSongs = document.getElementById('btnShuffleSongs');
-const $btnRepeatSong = document.getElementById('btnRepeatSong');
+const $btnPlaybackMode = document.getElementById('btnPlaybackMode');
 const $linkAddEditSong = document.getElementById('linkAddEditSong');
 const $speedButtons = Array.from(document.querySelectorAll('[data-speed-choice]'));
 const $playbackSpeedValue = document.getElementById('playbackSpeedValue');
@@ -1656,15 +1655,9 @@ function finishSong(endedVideoId) {
     setActive(-1, { scroll: false });
     syncSliderUI(0, currentSong.duration);
     loadVideo(currentSong.videoId, true);
-  } else if (playbackMode === 'shuffle' && SONGS.length > 1) {
-    const currentId = currentSong.id;
-    shuffleQueue = shuffleQueue.filter((file) => file !== currentId);
-    if (!shuffleQueue.length) {
-      shuffleQueue = SONGS.map((song) => song.id).filter((file) => file !== currentId);
-    }
-    const index = Math.floor(Math.random() * shuffleQueue.length);
-    const [nextFile] = shuffleQueue.splice(index, 1);
-    loadSong(nextFile, { autoplay: true });
+  } else {
+    const nextId = pickNextSongId({ preferShuffle: playbackMode === 'shuffle' });
+    if (nextId) loadSong(nextId, { autoplay: true });
   }
 }
 
@@ -1882,25 +1875,40 @@ initToolbarHints();
 function getStoredPlaybackMode() {
   try {
     const mode = localStorage.getItem(PLAYBACK_MODE_KEY);
-    if (mode === 'repeat' || mode === 'off') return mode;
+    if (mode === 'repeat' || mode === 'next') return mode;
   } catch (_) {}
   return 'shuffle';
 }
 
+const PLAYBACK_MODES = ['shuffle', 'next', 'repeat'];
+const PLAYBACK_MODE_LABEL_KEYS = { shuffle: 'endModeShuffle', next: 'endModeNext', repeat: 'endModeRepeat' };
+
 function updatePlaybackModeButtons() {
-  $btnShuffleSongs.setAttribute('aria-pressed', String(playbackMode === 'shuffle'));
-  $btnRepeatSong.setAttribute('aria-pressed', String(playbackMode === 'repeat'));
+  if (!$btnPlaybackMode) return;
+  $btnPlaybackMode.dataset.mode = playbackMode;
+  $btnPlaybackMode.querySelectorAll('[data-mode-icon]').forEach((icon) => {
+    setSvgVisible(icon, icon.dataset.modeIcon === playbackMode);
+  });
+  const key = PLAYBACK_MODE_LABEL_KEYS[playbackMode];
+  if (window.PehoejiI18n) {
+    window.PehoejiI18n.bindAttr($btnPlaybackMode, 'aria', key);
+    window.PehoejiI18n.bindAttr($btnPlaybackMode, 'title', key);
+  } else {
+    $btnPlaybackMode.setAttribute('aria-label', tr(key));
+    $btnPlaybackMode.title = tr(key);
+  }
 }
 
-function togglePlaybackMode(mode) {
-  playbackMode = playbackMode === mode ? 'off' : mode;
+function cyclePlaybackMode() {
+  const idx = PLAYBACK_MODES.indexOf(playbackMode);
+  playbackMode = PLAYBACK_MODES[(idx + 1) % PLAYBACK_MODES.length];
   updatePlaybackModeButtons();
   try { localStorage.setItem(PLAYBACK_MODE_KEY, playbackMode); } catch (_) {}
+  announce(tr(PLAYBACK_MODE_LABEL_KEYS[playbackMode]));
 }
 
 updatePlaybackModeButtons();
-$btnShuffleSongs.addEventListener('click', () => togglePlaybackMode('shuffle'));
-$btnRepeatSong.addEventListener('click', () => togglePlaybackMode('repeat'));
+$btnPlaybackMode?.addEventListener('click', cyclePlaybackMode);
 
 try {
   $youtubeControls.checked = localStorage.getItem(YOUTUBE_CONTROLS_KEY) === 'true';

@@ -1531,8 +1531,8 @@ input[type="range"].seek-slider {
   --slider-track-radius: 999px;
   --slider-thumb-radius: 50%;
   --slider-track-color: var(--border-strong);
-  --slider-fill-color: var(--accent);
-  --slider-thumb-color: var(--accent);
+  --slider-fill-color: color-mix(in srgb, var(--accent) 60%, var(--surface));
+  --slider-thumb-color: color-mix(in srgb, var(--accent) 75%, var(--surface));
   --slider-direction: to right;
   --attr-min: 0;
   --attr-max: 100;
@@ -1783,10 +1783,21 @@ input[type="range"].seek-slider::-moz-range-thumb {
   min-inline-size: 40px;
   min-block-size: 38px;
   padding: 6px 15px;
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--accent) 28%, transparent);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  color: var(--accent);
 }
 
-.deck-next-song {
+@media (hover: hover) {
+  .deck-play-btn:hover:not(:disabled):not([aria-disabled="true"]) {
+    background: color-mix(in srgb, var(--accent) 22%, var(--surface));
+    border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+    color: var(--accent);
+  }
+}
+
+.deck-next-song,
+.deck-mode-btn {
   width: auto;
   height: auto;
   min-inline-size: 38px;
@@ -1830,7 +1841,8 @@ input[type="range"].seek-slider::-moz-range-thumb {
 }
 
 @media (hover: hover) {
-  .deck-next-song:hover:not(:disabled):not([aria-disabled="true"]) {
+  .deck-next-song:hover:not(:disabled):not([aria-disabled="true"]),
+  .deck-mode-btn:hover {
     border-color: var(--accent);
     background: var(--accent-soft);
     color: var(--accent);
@@ -2027,6 +2039,7 @@ input[type="range"].seek-slider::-moz-range-thumb {
   }
   .deck-play-btn,
   .deck-next-song,
+  .deck-mode-btn,
   .deck-settings-btn {
     min-inline-size: 44px;
     min-block-size: 44px;
