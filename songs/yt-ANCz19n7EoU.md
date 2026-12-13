@@ -29,7 +29,7 @@ Video ID: ANCz19n7EoU
 [1:51] Sim ê só-sî kau hō͘ siáⁿ-lâng
 [1:54] Góa iā bô siūⁿ-beh thàm-thiaⁿ
 [1:58] Chi̍t kù iân-hūn--lah
-[2:04] Bô tē-lī kù ōe an-ùi góa
+[2:04] Bô tē-jī kù ōe an-ùi góa
 [2:08] Chit kháu khùi thiàⁿ-sim thó͘ hō͘ tōa-tōa-siaⁿ
 [2:17] Chū-iû--lah tian-tò khùiⁿ-oa̍h
 [2:21] Góa sī tī-leh m̄-kam siáⁿ
@@ -41,7 +41,7 @@ Video ID: ANCz19n7EoU
 [2:45] Sim ê só-sî kau hō͘ siáⁿ-lâng
 [2:47] Góa iā bô siūⁿ-beh thàm-thiaⁿ
 [2:49] Chi̍t kù iân-hūn--lah
-[2:54] Bô tē-lī kù ōe an-ùi góa
+[2:54] Bô tē-jī kù ōe an-ùi góa
 [2:56] Chit kháu khùi thiàⁿ-sim thó͘ hō͘ tōa-tōa-siaⁿ
 [2:58] Chū-iû--lah tian-tò khùiⁿ-oa̍h
 [3:03] Góa sī tī-leh m̄-kam siáⁿ

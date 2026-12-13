@@ -15,7 +15,7 @@
           "end": 33.61
         },
         {
-          "text": "sa-ió͘-ná-lah",
+          "text": "sa-ió-ná-lah",
           "start": 33.61,
           "end": 35.89
         }
@@ -266,44 +266,49 @@
       ]
     },
     {
-      "start": 83.482,
-      "end": 86,
+      "start": 83.75,
+      "end": 85.99,
       "words": [
         {
-          "text": "Lí--ah",
-          "start": 83.482,
-          "end": 84.02
+          "text": "Mn̄g",
+          "start": 83.75,
+          "end": 84.11
         },
         {
           "text": "lí--ah",
-          "start": 84.02,
-          "end": 86
+          "start": 84.11,
+          "end": 85.03
+        },
+        {
+          "text": "lí--ah",
+          "start": 85.03,
+          "end": 85.99
         }
       ]
     },
     {
-      "start": 86.0,
-      "end": 88.622,
+      "start": 85.99,
+      "end": 88.987,
       "words": [
         {
           "text": "Sim-lāi",
-          "start": 86.0,
-          "end": 86.54
+          "start": 85.99,
+          "end": 86.55
         },
         {
           "text": "kám",
-          "start": 86.54,
-          "end": 86.74
+          "start": 86.55,
+          "end": 86.75
         },
         {
           "text": "iáu-ū",
-          "start": 86.74,
-          "end": 87.9
+          "start": 86.75,
+          "end": 87.89
         },
         {
           "text": "góa",
-          "start": 87.9,
-          "end": 88.622
+          "start": 87.89,
+          "end": 88.987
         }
       ]
     },
@@ -364,7 +369,7 @@
           "end": 128.85
         },
         {
-          "text": "sa-ió͘-ná-lah",
+          "text": "sa-ió-ná-lah",
           "start": 128.85,
           "end": 130.629
         }
@@ -619,13 +624,18 @@
       "end": 176.99,
       "words": [
         {
-          "text": "Lí--ah",
+          "text": "Mn̄g",
           "start": 174.75,
-          "end": 175.53
+          "end": 175.07
         },
         {
           "text": "lí--ah",
-          "start": 175.53,
+          "start": 175.07,
+          "end": 176.01
+        },
+        {
+          "text": "lí--ah",
+          "start": 176.01,
           "end": 176.99
         }
       ]
@@ -791,13 +801,18 @@
       "end": 201.5,
       "words": [
         {
-          "text": "Lí--ah",
+          "text": "Mn̄g",
           "start": 198.0,
-          "end": 199.8
+          "end": 198.4
         },
         {
           "text": "lí--ah",
-          "start": 199.8,
+          "start": 198.4,
+          "end": 199.82
+        },
+        {
+          "text": "lí--ah",
+          "start": 199.82,
           "end": 201.5
         }
       ]

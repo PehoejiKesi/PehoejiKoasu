@@ -23,7 +23,7 @@ Video ID: TTXMuWxprgY
 [1:04] Liân-siàu cha̍p-la̍k tit-tō seng-hôa
 [1:09] Thi-bī bóng-lióng sòaⁿ hun-hui
 [1:12] Tāi-kà Sèng-ông chû-pi sim
-[1:14] Chông-tek Hián-iū Chun-hiô hō͘-kà chiân-hong
+[1:14] Chông-tek Hián-iū Chun-hô͘ hō͘-kà chiân-hong
 [1:17] Lâu-hā ê sîn-chek le̍k-le̍k chāi-bo̍k
 [1:22] Hoân-ú thiⁿ-tē Sèng-ông-kong
 [1:24] Khiau-kha khoah-bo̍k gán sù-hong
@@ -58,7 +58,7 @@ Video ID: TTXMuWxprgY
 [3:09] Liân-siàu cha̍p-la̍k tit-tō seng-hôa
 [3:11] Thi-bī bóng-lióng sòaⁿ hun-hui
 [3:15] Tāi-kà Sèng-ông chû-pi sim
-[3:18] Chông-tek Hián-iū Chun-hiô hō͘-kà chiân-hong
+[3:18] Chông-tek Hián-iū Chun-hô͘ hō͘-kà chiân-hong
 [3:32] Lâu-hā ê sîn-chek le̍k-le̍k chāi-bo̍k
 [3:34] Hoân-ú thiⁿ-tē Sèng-ông-kong
 [3:42] Khiau-kha khoah-bo̍k gán sù-hong

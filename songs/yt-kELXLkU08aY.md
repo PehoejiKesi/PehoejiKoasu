@@ -42,7 +42,7 @@ Video ID: kELXLkU08aY
 [2:23] Hoâi-liām lí ê khó-ài lóng bô phah chi̍t-siaⁿ chio-ho͘
 [2:27] Siau-sit ê kha-pō͘ lí ê liông-sim khǹg teh toh
 [2:29] Thài chē m̄-kam hùn-nō͘ góa ê ba̍k-sái ti̍t-ti̍t lo̍h
-[2:32] Lí lī-khui ê hit-chi̍t-lo̍h
+[2:32] Lí lī-khui ê hit-chi̍t-lō͘
 [2:34] Lo̍h tio̍h hō͘ lâu tio̍h lí ê hun-ki koh teh to̍h
 [2:36] Góa iu-goân bāng tio̍h thang-gōa
 [2:38] Hām niau chòe-phōaⁿ thiaⁿ-tio̍h koa

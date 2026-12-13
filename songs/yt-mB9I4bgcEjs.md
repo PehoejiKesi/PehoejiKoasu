@@ -21,7 +21,7 @@ Video ID: mB9I4bgcEjs
 [0:40] Chiok lí hēng-hok pêng-an
 [0:46] Chiok lí it-seng bí-boán
 [0:48] Che ōe ē siong-thiàⁿ gún kui-sì-lâng
-[0:53] Tùi lí ê chêng kàu chia chām
+[0:53] Tùi lí ê chêng kàu chia chám
 [0:57] Hō͘ gún ê ōe iā thài kiâm
 [1:02] Che ài beh choán hūn
 [1:04] Tùi góa thài lân chiok lí hēng-hok pêng-an
@@ -40,7 +40,7 @@ Video ID: mB9I4bgcEjs
 [2:26] Chiok lí hēng-hok pêng-an
 [2:30] Chiok lí it-seng bí-boán
 [2:35] Che ōe ē siong-thiàⁿ gún kui-sì-lâng
-[2:41] Tùi lí ê chêng kàu chia chām
+[2:41] Tùi lí ê chêng kàu chia chám
 [2:44] Hō͘ gún ê ōe iā thài kiâm
 [2:48] Che ài beh choán hūn
 [2:50] Tùi góa thài lân chiok lí hēng-hok pêng-an
@@ -50,7 +50,7 @@ Video ID: mB9I4bgcEjs
 [2:59] Mā ài sioh-sioh lán chi̍t-lâng
 [3:01] Tán chin-sim siong-ài ê lâng
 [3:07] Āu chi̍t-chām
-[3:10] Tùi lí ê chêng kàu chia chām
+[3:10] Tùi lí ê chêng kàu chia chám
 [3:13] Hō͘ gún ê ōe iā thài kiâm
 [3:16] Che ài beh choán hūn
 [3:22] Tùi góa thài lân chiok lí hēng-hok pêng-an
