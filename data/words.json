@@ -1,7 +1,7 @@
 {
   "songs": 201,
   "totalTokens": 43080,
-  "uniqueWords": 3523,
+  "uniqueWords": 3522,
   "words": [
     {
       "word": "ê",
@@ -10912,6 +10912,20 @@
       "norm": "jit"
     },
     {
+      "word": "jû-kim",
+      "count": 18,
+      "songCount": 6,
+      "songs": [
+        "yt-2QcpIElXlko",
+        "yt-PAREZioJE-M",
+        "yt-ce_MeFj_BWE",
+        "yt-hV_VjUi-kTc",
+        "yt-j7mNwY6IJmQ",
+        "yt-l0CTFomqfmE"
+      ],
+      "norm": "ju-kim"
+    },
+    {
       "word": "khoài-lo̍k",
       "count": 18,
       "songCount": 10,
@@ -11746,20 +11760,6 @@
         "yt-c9PEYJdwdwI"
       ],
       "norm": "jip"
-    },
-    {
-      "word": "jû-kim",
-      "count": 16,
-      "songCount": 6,
-      "songs": [
-        "yt-2QcpIElXlko",
-        "yt-PAREZioJE-M",
-        "yt-ce_MeFj_BWE",
-        "yt-hV_VjUi-kTc",
-        "yt-j7mNwY6IJmQ",
-        "yt-l0CTFomqfmE"
-      ],
-      "norm": "ju-kim"
     },
     {
       "word": "khan-tio̍h",
@@ -21300,13 +21300,13 @@
       "norm": "su-ki"
     },
     {
-      "word": "sèng--chiá",
+      "word": "sèng-chiá",
       "count": 5,
       "songCount": 1,
       "songs": [
         "yt-GIq2Y-fvqeA"
       ],
-      "norm": "seng--chia"
+      "norm": "seng-chia"
     },
     {
       "word": "sêng-sim",
@@ -27764,7 +27764,7 @@
       "norm": "pai-chhian"
     },
     {
-      "word": "pài-tho̍k",
+      "word": "pài-thok",
       "count": 3,
       "songCount": 1,
       "songs": [
@@ -32430,15 +32430,6 @@
         "yt-UocMW7BG0ls"
       ],
       "norm": "jin-soan"
-    },
-    {
-      "word": "jú-kim",
-      "count": 2,
-      "songCount": 1,
-      "songs": [
-        "yt-l0CTFomqfmE"
-      ],
-      "norm": "ju-kim"
     },
     {
       "word": "jī-pat",

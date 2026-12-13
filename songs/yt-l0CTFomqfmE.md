@@ -19,7 +19,7 @@ Video ID: l0CTFomqfmE
 [0:40] Thiⁿ-tē hiah-nī khoah
 [0:44] Jîn-seng lō͘-tô͘ bāng lí pôe-phōaⁿ
 [0:48] Kóng-hó chòe-tīn kiâⁿ
-[0:50] Ūi-hô jú-kim bô-iáⁿ-bô-chiah
+[0:50] Ūi-hô jû-kim bô-iáⁿ-bô-chiah
 [0:55] Ê tòa nā-sī pa̍k bô ân
 [0:58] Sī beh án-chóaⁿ kiâⁿ kòe chi̍t-sì-lâng
 [1:01] Chhián-thoa nā-sī khiàm chi̍t-kha
@@ -38,7 +38,7 @@ Video ID: l0CTFomqfmE
 [2:17] Thiⁿ-tē hiah-nī khoah
 [2:20] Jîn-seng lō͘-tô͘ bāng lí pôe-phōaⁿ
 [2:24] Kóng-hó chòe-tīn kiâⁿ
-[2:27] Ūi-hô jú-kim bô-iáⁿ-bô-chiah
+[2:27] Ūi-hô jû-kim bô-iáⁿ-bô-chiah
 [2:31] Ê tòa nā-sī pa̍k bô ân
 [2:34] Sī beh án-chóaⁿ kiâⁿ kòe chi̍t-sì-lâng
 [2:37] Chhián-thoa nā-sī khiàm chi̍t-kha

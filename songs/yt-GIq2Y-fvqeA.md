@@ -12,7 +12,7 @@ Video ID: GIq2Y-fvqeA
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
 
-[0:15] Sèng--chiá ûi ông
+[0:15] Sèng-chiá ûi ông
 [0:38] Mài-kóng sit-pāi sī eng-hiông
 [0:42] Hó͘ lo̍h pêng-iông
 [0:45] Iā ū ki-hōe ē sêng-kong
@@ -33,8 +33,8 @@ Video ID: GIq2Y-fvqeA
 [1:39] Ûi-pōe liáu gún ê lí sióng
 [1:41] Chai-iáⁿ niū-pō͘--ê
 [1:43] Chiah-sī eng-hiông
-[1:45] Sèng--chiá ûi ông
-[2:07] Sèng--chiá ûi ông
+[1:45] Sèng-chiá ûi ông
+[2:07] Sèng-chiá ûi ông
 [2:11] Mài-kóng sit-pāi sī eng-hiông
 [2:15] Hó͘ lo̍h pêng-iông
 [2:17] Iā ū ki-hōe ē sêng-kong
@@ -53,10 +53,10 @@ Video ID: GIq2Y-fvqeA
 [3:10] Siàu-liân ê chhóng-pōng
 [3:13] Ûi-pōe liáu gún ê lí sióng chai-iáⁿ niū-pō͘--ê
 [3:15] Chiah-sī eng-hiông
-[3:18] Sèng--chiá ûi ông
+[3:18] Sèng-chiá ûi ông
 [3:36] O͘-àm ê siā-hōe
 [3:38] Bô-chêng ê chhia-piàⁿ sit-khì liáu chèng-gī ê miâ
 [3:43] Chhò-loān ê sī-hui siàu-liân ê chhóng-pōng
 [3:46] Ûi-pōe liáu gún ê lí sióng
 [3:48] Chai-iáⁿ niū-pō͘--ê chiah-sī eng-hiông
-[3:52] Sèng--chiá ûi ông
+[3:52] Sèng-chiá ûi ông

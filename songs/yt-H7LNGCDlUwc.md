@@ -21,7 +21,7 @@ Video ID: H7LNGCDlUwc
 [0:52] Sim sng-nńg thiàⁿ
 [0:56] Ba̍k-kho͘ tâm-tâm
 [1:01] Bô chi̍t-mî ta
-[1:05] Pài-tho̍k kò͘-hiong ê goe̍h-niû
+[1:05] Pài-thok kò͘-hiong ê goe̍h-niû
 [1:09] Chiò-kng hôe-hiong ê lō͘-sòaⁿ
 [1:13] Thê-chhíⁿ bê-sit ê
 [1:16] Ī-hiong ê lōng-chú--ah
@@ -34,7 +34,7 @@ Video ID: H7LNGCDlUwc
 [2:12] Sim sng-nńg thiàⁿ
 [2:17] Ba̍k-kho͘ tâm-tâm
 [2:19] Bô chi̍t-mî ta
-[2:26] Pài-tho̍k kò͘-hiong ê goe̍h-niû
+[2:26] Pài-thok kò͘-hiong ê goe̍h-niû
 [2:30] Chiò-kng hôe-hiong ê lō͘-sòaⁿ
 [2:33] Thê-chhíⁿ bê-sit ê
 [2:35] Ī-hiong ê lōng-chú--ah
@@ -42,7 +42,7 @@ Video ID: H7LNGCDlUwc
 [2:48] Sim sng-nńg thiàⁿ
 [2:52] Ba̍k-kho͘ tâm-tâm
 [2:54] Bô chi̍t-mî ta
-[3:00] Pài-tho̍k kò͘-hiong ê goe̍h-niû
+[3:00] Pài-thok kò͘-hiong ê goe̍h-niû
 [3:04] Chiò-kng hôe-hiong ê lō͘-sòaⁿ
 [3:07] Thê-chhíⁿ bê-sit ê
 [3:10] Ī-hiong ê lōng-chú--ah
