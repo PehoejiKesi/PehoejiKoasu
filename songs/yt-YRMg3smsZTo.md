@@ -35,7 +35,7 @@ Video ID: YRMg3smsZTo
 [1:55] Góa su-loân hit ê i
 [1:59] Chhiáⁿ lí pang góa sò͘ chêng-ì
 [2:04] Kóng góa tī hn̄g-hn̄g ê só͘-chāi
-[2:10] Iu-goân ài lí
+[2:10] Iu-goân ài i
 [2:39] Sè-giân chí-sī tâm-ài ê ōe
 [2:44] M̄-koán lí siong-sìn ia̍h bô
 [2:49] Che tāi-piáu góa ài lí
@@ -47,4 +47,4 @@ Video ID: YRMg3smsZTo
 [3:16] Góa su-loân hit ê i
 [3:19] Chhiáⁿ lí pang góa sò͘ chêng-ì
 [3:24] Kóng góa tī hn̄g-hn̄g ê só͘-chāi
-[3:31] Iu-goân ài lí
+[3:31] Iu-goân ài i

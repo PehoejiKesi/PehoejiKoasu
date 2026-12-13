@@ -15,7 +15,7 @@ Video ID: cGu1pvP54m0
 [0:32] Bāng-chhoan sòe-goa̍t lí góa lóng lûn ē-tio̍h
 [0:39] Sim-lāi ê khó-sioh ū iā-hó bô iā-hó
 [0:47] Góa khòaⁿ lí ê chhiò
-[0:50] Bīn-siōng jiâu-hûn tn̂g-têng só
+[0:50] Bīn-siōng jiâu-hûn têng-têng só
 [0:54] Lí tùi góa ê phō pe̍h-hoat oan-iuⁿ thàn goe̍h lo̍h
 [1:06] Sim-goān nā-sī ē-tàng thó
 [1:11] Oa̍t-thâu khòaⁿ múi chi̍t-pō͘ sî-kan kám ū-tè chioh
@@ -30,7 +30,7 @@ Video ID: cGu1pvP54m0
 [2:16] Bāng-chhoan sòe-goa̍t lí góa lóng lûn ē-tio̍h
 [2:23] Sim-lāi ê khó-sioh ū iā-hó bô iā-hó
 [2:31] Góa khòaⁿ lí ê chhiò
-[2:34] Bīn-siōng jiâu-hûn tn̂g-têng só
+[2:34] Bīn-siōng jiâu-hûn têng-têng só
 [2:38] Lí tùi góa ê phō pe̍h-hoat oan-iuⁿ thàn goe̍h lo̍h
 [2:53] Sim-goān nā-sī ē-tàng thó
 [2:55] Oa̍t-thâu khòaⁿ múi chi̍t-pō͘ sî-kan kám ū-tè chioh

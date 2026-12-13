@@ -31,7 +31,7 @@ Video ID: 2QcpIElXlko
 [2:18] Kah lí hun-khui
 [2:26] Góa sī án-ne chek-bôa chū-kí
 [2:30] Beh hō͘ lí siong-sim
-[2:32] Kám-sī bòe-kì lán ê iok-tēng
+[2:32] Kám-sī bōe-kì lán ê iok-tēng
 [2:41] Chi̍t-tiûⁿ gō͘-hōe lâi hun-khui
 [2:45] Chhi-loân bī-liáu chêng
 [2:47] Kám chai kám-chêng

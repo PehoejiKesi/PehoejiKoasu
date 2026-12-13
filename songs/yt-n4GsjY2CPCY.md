@@ -14,7 +14,7 @@ Video ID: n4GsjY2CPCY
 
 [0:22] Sim léng-léng-peng-peng
 [0:28] Lūi chhiūⁿ hō͘ phoah heng-chêng
-[0:34] Góa hūn chū-lí ê chiân-têng
+[0:34] Góa hūn chū-kí ê chiân-têng
 [0:41] Chhin-chhiūⁿ àm-tām ê lō͘-teng
 [0:50] Góa bô su-iàu chhàn-lān ê iā-kéng
 [0:58] Chūn-chūn léng-hong léng-hō͘ léng sim-chêng
@@ -25,7 +25,7 @@ Video ID: n4GsjY2CPCY
 [1:26] Piàn-sêng
 [1:31] Chi̍t-tùi ô͘-tia̍p ko͘-toaⁿ poe thiⁿ-téng
 [1:53] Sim léng-léng-peng-peng lūi chhiūⁿ hō͘ phoah heng-chêng
-[2:04] Góa hūn chū-lí ê chiân-têng
+[2:04] Góa hūn chū-kí ê chiân-têng
 [2:12] Chhin-chhiūⁿ àm-tām ê lō͘-teng
 [2:21] Góa bô su-iàu chhàn-lān ê iā-kéng
 [2:28] Chūn-chūn léng-hong léng-hō͘ léng sim-chêng
