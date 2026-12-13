@@ -39,6 +39,17 @@ Video ID: HoMV_1qZ9h8
 [3:09] Jû-kim chí ài i chi̍t-ê
 [3:13] Sim-ài--ê hō͘ góa koh chi̍t-piàn
 [3:18] Ài lí ê ki-hōe
+[3:20] Jîn-chêng--ah to piàn-hòa
+[3:25] Kái-piàn se̍k-sāi ê it-chhè
+[3:29] Siūⁿ bán-hôe ài put-hôe
+[3:37] Siong-hāi múi chi̍t-lâng
+[3:40] Sim-koaⁿ to̍h-hóe
+[3:45] Sim-ài--ê hō͘ góa koh chi̍t-piàn
+[3:49] Têng-lâi ê ki-hōe
+[3:54] Chí-ū tùi lí pháiⁿ-sè
+[3:59] Jû-kim chí ài i chi̍t-ê
+[4:03] Sim-ài--ê hō͘ góa koh chi̍t-piàn
+[4:05] Ài lí ê ki-hōe
 [4:11] Jîn-chêng--ah to piàn-hòa
 [4:16] Kái-piàn se̍k-sāi ê it-chhè
 [4:20] Siūⁿ bán-hôe ài put-hôe

@@ -18,7 +18,7 @@ Video ID: fgnjmqr8lcY
 [0:38] Chá tiō siá tī phoe lāi-té
 [0:43] Chi̍t-thong tiān-ōe
 [0:46] Ōaⁿ lâi chi̍t-kù chài-hōe
-[0:48] Lán nn̄g-lâng iu-goân bô bán-hōe ê î-tē
+[0:48] Lán nn̄g-lâng iu-goân bô bán-hôe ê î-tē
 [0:56] Chi̍t-kha phôe-siuⁿ
 [1:04] Chng móa ài lí ê un-jiû
 [1:08] Thian-seng ê oan-iuⁿ
@@ -38,7 +38,7 @@ Video ID: fgnjmqr8lcY
 [1:51] Chá tiō siá tī phoe lāi-té
 [1:54] Chi̍t-thong tiān-ōe
 [2:11] Ōaⁿ lâi chi̍t-kù chài-hōe
-[2:18] Lán nn̄g-lâng iu-goân bô bán-hōe ê î-tē
+[2:18] Lán nn̄g-lâng iu-goân bô bán-hôe ê î-tē
 [2:26] Chi̍t-kha phôe-siuⁿ
 [2:29] Chng móa ài lí ê un-jiû
 [2:33] Thian-seng ê oan-iuⁿ
@@ -49,6 +49,12 @@ Video ID: fgnjmqr8lcY
 [2:53] Hi-bāng i ē-tàng ài lí thiàⁿ lí
 [2:55] Chhin-chhiūⁿ góa hi-bāng i
 [3:01] Ē-tàng hō͘ lí óa-khò
+[3:03] Chhin-chhiūⁿ soaⁿ hi-bāng i
+[3:07] Ē-tàng chhiūⁿ lí sìⁿ-miā ê un-chôaⁿ
+[3:14] Ah lí sī góa kim-seng bô-iân ê khian-kòa
+[3:24] Hi-bāng i ē-tàng ài lí thiàⁿ lí
+[3:27] Chhin-chhiūⁿ góa hi-bāng i
+[3:31] Ē-tàng hō͘ lí óa-khò
 [3:34] Chhin-chhiūⁿ soaⁿ hi-bāng i
 [3:39] Ē-tàng chhiūⁿ lí sìⁿ-miā ê un-chôaⁿ
 [3:47] Ah lí sī góa kim-seng bô-iân ê khian-kòa

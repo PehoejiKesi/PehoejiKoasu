@@ -41,4 +41,11 @@ Video ID: SkzFxMlLNOs
 [3:01] Sim siong-hāi chí-ū tùi thiⁿ hoah--chhut-lâi
 [3:06] Chhiú-tiong lūi èng chhut saⁿ-jī
 [3:10] Sim bô-nāi chhiò góa lú-jîn ê ba̍k-sái
+[3:17] Siuⁿ chhìn-chhái
+[3:53] Bô-lâng sioh gún ê chêng
+[3:57] Bô-lâng sioh gún ê ài
+[4:02] Goân-lâi i chiah-sī lí ê tán-thāi
+[4:11] Sim siong-hāi chí-ū tùi thiⁿ hoah--chhut-lâi
+[4:18] Chhiú-tiong lūi èng chhut saⁿ-jī
+[4:23] Sim bô-nāi chhiò góa lú-jîn ê ba̍k-sái
 [4:26] Siuⁿ chhìn-chhái

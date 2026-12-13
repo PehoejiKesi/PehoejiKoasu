@@ -36,6 +36,15 @@ Video ID: MH74E4YFHWI
 [2:44] Che̍k-bo̍k tiō-sī ī-hiong ê miâ
 [2:48] Góa ê phōaⁿ jîn-seng ê kong-lō͘ ti̍t-ti̍t kiâⁿ
 [2:57] Sêng-kong ê lō͘ tī tó chi̍t-tōaⁿ
+[3:02] Chhut-gōa-lâng pún-chîⁿ sī phah-piàⁿ
+[3:06] Chì-khì sī ûi-it ê khò-soaⁿ
+[3:11] Jîn-seng ê kong-lō͘ ti̍t-ti̍t kiâⁿ
+[3:16] Chèng-khak ê lō͘ tī tó chi̍t-tōaⁿ
+[3:21] Bô-lūn sêng-pāi bô-lūn su-iâⁿ
+[3:25] Hō͘ ka-tī chi̍t-ê
+[3:28] Kó͘-lē ê chiáng-siaⁿ
+[3:35] Jîn-seng ê kong-lō͘ ti̍t-ti̍t kiâⁿ
+[3:39] Sêng-kong ê lō͘ tī tó chi̍t-tōaⁿ
 [3:42] Chhut-gōa-lâng pún-chîⁿ sī phah-piàⁿ
 [3:49] Chì-khì sī ûi-it ê khò-soaⁿ
 [3:53] Jîn-seng ê kong-lō͘ ti̍t-ti̍t kiâⁿ

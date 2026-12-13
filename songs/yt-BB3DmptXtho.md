@@ -40,6 +40,14 @@ Video ID: BB3DmptXtho
 [2:59] Choân-pō͘ sàng hêng góa
 [3:01] Kiò góa iōng it-seng lâi taⁿ
 [3:11] Óng-hùi góa chiong lí khòaⁿ-chòe góa ê sìⁿ-miā
+[3:18] Goân-lâi lán ê chêng
+[3:22] Chhin-chhiūⁿ chóa-hō͘-sòaⁿ
+[3:26] Kham bōe tiâu saⁿ-tih lūi
+[3:28] Tiō phòa tùi-pòaⁿ
+[3:34] Lí chiong ài-chêng tòng-chòe kū-saⁿ
+[3:38] Choân-pō͘ sàng hêng góa
+[3:42] Kiò góa iōng it-seng lâi taⁿ
+[3:49] Óng-hùi góa chiong lí khòaⁿ-chòe góa ê sìⁿ-miā
 [3:57] Goân-lâi lán ê chêng
 [4:00] Chhin-chhiūⁿ chóa-hō͘-sòaⁿ
 [4:03] Kham bōe tiâu saⁿ-tih lūi

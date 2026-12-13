@@ -40,6 +40,16 @@ Video ID: ENHah9ll3y4
 [2:24] Tē-sì kang ài-hūn kau-chhò kám-sī chhò-loān
 [2:29] Tē-gō͘ kang góa sì-kè cháu-chhōe lí ê lâng
 [2:38] Tē-la̍k kang góa oàn-thiⁿ oàn sè-kan
+[2:45] Ah phō tio̍h lâm-sèng ê khì-khài
+[2:51] Góa chhiò-chhiò-á sàng koan-hoâi
+[2:54] It-ti̍t kiông jím
+[2:56] Chiong-beh poa̍h-lo̍h ê ba̍k-sái
+[3:00] Bīn-siōng khek tùi lí ê ài
+[3:04] Góa thiàⁿ chāi sim-lāi
+[3:07] Ài-chêng góa hō͘ lí phah-pāi
+[3:13] Góa iā chiok lí hēng-hok
+[3:16] Kòe tio̍h bí-boán ê chiong-lâi
+[3:19] Bîn-á-chài góa ē tiông-sin chín-chok--khí-lâi
 [3:23] Ah phō tio̍h lâm-sèng ê khì-khài
 [3:31] Góa chhiò-chhiò-á sàng koan-hoâi
 [3:34] It-ti̍t kiông jím
