@@ -63,6 +63,8 @@ window.PEHOEJI_I18N.en = {
   playPauseTitle: 'Play / Pause (Space)',
   nextSong: 'Next song',
   nextSongTitle: 'Next song (N)',
+  restartSong: 'Restart song',
+  restartSongTitle: 'Restart song (N)',
   prevLine: 'Previous line',
   prevLineTitle: 'Previous line (←)',
   nextLine: 'Next line',
@@ -85,6 +87,7 @@ window.PEHOEJI_I18N.en = {
   autoplayBlockedMsg: 'Your browser blocked autoplay. Select Play now to start with sound. To allow automatic sound in future, allow Sound for this site in your browser settings.',
   autoplayPlayNow: 'Play now',
   speedAria: 'Playback speed',
+  speedButton: 'Playback speed {rate}×. Select to change.',
   fallbackDefault: 'The embedded YouTube player could not load this video here.',
   openOnYoutube: 'Open video on YouTube',
 

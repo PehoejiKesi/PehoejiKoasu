@@ -63,6 +63,8 @@ window.PEHOEJI_I18N.poj = {
   playPauseTitle: 'Pò͘-hòng / Chiām-thêng (Space)',
   nextSong: 'Āu chi̍t siú koa',
   nextSongTitle: 'Āu chi̍t siú koa (N)',
+  restartSong: 'Tùi thâu koh pò͘ chit siú koa',
+  restartSongTitle: 'Tùi thâu koh pò͘ chit siú koa (N)',
   prevLine: 'Téng chi̍t kù',
   prevLineTitle: 'Téng chi̍t kù (←)',
   nextLine: 'Āu chi̍t kù',
@@ -85,6 +87,7 @@ window.PEHOEJI_I18N.poj = {
   autoplayBlockedMsg: 'Liû-lám-khì kī-choa̍t chū-tōng pò͘-hòng. Chhiáⁿ chi̍h “Pò͘-hòng” lâi khui siaⁿ-im. Ài hō͘ āu-pái chū-tōng ū siaⁿ, chhiáⁿ tī liû-lám-khì siat-tēng ún-chún chit ê hō͘-só͘ khui siaⁿ.',
   autoplayPlayNow: 'Tōa-sî pò͘-hòng',
   speedAria: 'Pò͘-hòng sok-tō͘',
+  speedButton: 'Pò͘-hòng sok-tō͘ {rate}× (chi̍h chi̍t-ē ōaⁿ)',
   fallbackDefault: 'Lāi-khàm YouTube pò͘-hòng-khì bô-hoat-tō͘ tī chia chài-ji̍p iáⁿ-phìⁿ.',
   openOnYoutube: 'Khì YouTube khòaⁿ',
 

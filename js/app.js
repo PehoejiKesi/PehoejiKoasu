@@ -82,8 +82,8 @@ const $btnNext = document.getElementById('btnNextLine');
 const $btnLoop = document.getElementById('btnLoopLine');
 const $btnPlaybackMode = document.getElementById('btnPlaybackMode');
 const $linkAddEditSong = document.getElementById('linkAddEditSong');
-const $speedButtons = Array.from(document.querySelectorAll('[data-speed-choice]'));
-const $playbackSpeedValue = document.getElementById('playbackSpeedValue');
+const $btnSpeed = document.getElementById('btnSpeed');
+const $speedLabel = document.getElementById('speedLabel');
 const $youtubeControls = document.getElementById('youtubeControls');
 const $mediaWrap = document.getElementById('mediaWrap');
 
@@ -753,9 +753,8 @@ function setControlsEnabled(enabled) {
     setToolbarButtonDisabled(b, !enabled);
   });
   setToolbarButtonDisabled($btnNextSong, !enabled || SONGS.length <= 1);
-  [$seekSlider, ...$speedButtons].forEach((b) => {
-    if (b) b.disabled = !enabled;
-  });
+  setToolbarButtonDisabled($btnSpeed, !enabled);
+  if ($seekSlider) $seekSlider.disabled = !enabled;
 }
 
 function syncSliderUI(now, duration) {
@@ -1652,9 +1651,7 @@ function finishSong(endedVideoId) {
   }
 
   if (playbackMode === 'repeat') {
-    setActive(-1, { scroll: false });
-    syncSliderUI(0, currentSong.duration);
-    loadVideo(currentSong.videoId, true);
+    restartCurrentSong();
   } else {
     const nextId = pickNextSongId({ preferShuffle: playbackMode === 'shuffle' });
     if (nextId) loadSong(nextId, { autoplay: true });
@@ -1716,8 +1713,28 @@ function pickNextSongId({ preferShuffle = true } = {}) {
   return pool[nextIdx]?.id || null;
 }
 
+function restartCurrentSong() {
+  if (!currentSong) return;
+  setActive(-1, { scroll: false });
+  if (player && playerReady && playingVideoId === currentSong.videoId) {
+    try {
+      player.seekTo(0, true);
+      player.playVideo();
+      syncSliderUI(0, player.getDuration() || currentSong.duration);
+      syncLyricAtTime(0, false);
+      return;
+    } catch (_) {}
+  }
+  syncSliderUI(0, currentSong.duration);
+  loadVideo(currentSong.videoId, true);
+}
+
 function playNextSong() {
   if (isControlDisabled($btnNextSong)) return;
+  if (playbackMode === 'repeat') {
+    restartCurrentSong();
+    return;
+  }
   const nextId = pickNextSongId({ preferShuffle: true });
   if (nextId) loadSong(nextId, { autoplay: true });
 }
@@ -1862,7 +1879,9 @@ function initToolbarHints() {
 function syncToolbarHints() {
   toolbarHints.forEach(({ btn, tip }) => {
     const titleKey = btn.dataset.i18nTitle;
-    const text = titleKey ? tr(titleKey) : (btn.getAttribute('title') || tip.textContent);
+    let params;
+    try { params = btn.dataset.i18nParams ? JSON.parse(btn.dataset.i18nParams) : undefined; } catch (_) {}
+    const text = titleKey ? tr(titleKey, params) : (btn.getAttribute('title') || tip.textContent);
     tip.textContent = text;
     btn.removeAttribute('title');
     syncToolbarHintAria(btn, tip);
@@ -1897,6 +1916,19 @@ function updatePlaybackModeButtons() {
     $btnPlaybackMode.setAttribute('aria-label', tr(key));
     $btnPlaybackMode.title = tr(key);
   }
+  if ($btnNextSong) {
+    const repeat = playbackMode === 'repeat';
+    const ariaKey = repeat ? 'restartSong' : 'nextSong';
+    const titleKey = repeat ? 'restartSongTitle' : 'nextSongTitle';
+    if (window.PehoejiI18n) {
+      window.PehoejiI18n.bindAttr($btnNextSong, 'aria', ariaKey);
+      window.PehoejiI18n.bindAttr($btnNextSong, 'title', titleKey);
+    } else {
+      $btnNextSong.setAttribute('aria-label', tr(ariaKey));
+      $btnNextSong.title = tr(titleKey);
+    }
+  }
+  syncToolbarHints();
 }
 
 function cyclePlaybackMode() {
@@ -1977,12 +2009,18 @@ let currentPlaybackSpeed = (() => {
 })();
 
 function updateSpeedUI() {
-  $speedButtons.forEach((btn) => {
-    btn.setAttribute('aria-pressed', String(btn.dataset.speedChoice === currentPlaybackSpeed));
-  });
-  if ($playbackSpeedValue) {
-    $playbackSpeedValue.textContent = `${currentPlaybackSpeed}×`;
+  if ($speedLabel) $speedLabel.textContent = `${currentPlaybackSpeed}×`;
+  if ($btnSpeed) {
+    const params = { rate: currentPlaybackSpeed };
+    if (window.PehoejiI18n) {
+      window.PehoejiI18n.bindAttr($btnSpeed, 'aria', 'speedButton', params);
+      window.PehoejiI18n.bindAttr($btnSpeed, 'title', 'speedButton', params);
+    } else {
+      $btnSpeed.setAttribute('aria-label', tr('speedButton', params));
+      $btnSpeed.title = tr('speedButton', params);
+    }
   }
+  syncToolbarHints();
 }
 
 function applyPlaybackSpeed(rate = Number(currentPlaybackSpeed)) {
@@ -1992,17 +2030,16 @@ function applyPlaybackSpeed(rate = Number(currentPlaybackSpeed)) {
 
 updateSpeedUI();
 
-$speedButtons.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const rate = btn.dataset.speedChoice;
-    if (!VALID_SPEEDS.includes(rate) || rate === currentPlaybackSpeed) return;
-    currentPlaybackSpeed = rate;
-    updateSpeedUI();
-    try { localStorage.setItem(PLAYBACK_SPEED_KEY, rate); } catch (_) {}
-    if (pendingPlaybackRate !== null) pendingPlaybackRate = Number(rate);
-    applyPlaybackSpeed(Number(rate));
-    announce(tr('annSpeed', { rate }));
-  });
+$btnSpeed?.addEventListener('click', () => {
+  if (isControlDisabled($btnSpeed)) return;
+  const idx = VALID_SPEEDS.indexOf(currentPlaybackSpeed);
+  const rate = VALID_SPEEDS[(idx + 1) % VALID_SPEEDS.length];
+  currentPlaybackSpeed = rate;
+  updateSpeedUI();
+  try { localStorage.setItem(PLAYBACK_SPEED_KEY, rate); } catch (_) {}
+  if (pendingPlaybackRate !== null) pendingPlaybackRate = Number(rate);
+  applyPlaybackSpeed(Number(rate));
+  announce(tr('annSpeed', { rate }));
 });
 
 // Cross-tab synchronization for playback & stage preferences

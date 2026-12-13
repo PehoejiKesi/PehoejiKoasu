@@ -63,6 +63,8 @@ window.PEHOEJI_I18N['zh-TW'] = {
   playPauseTitle: '播放／暫停 (空白鍵)',
   nextSong: '下一首歌',
   nextSongTitle: '下一首歌 (N)',
+  restartSong: '從頭播放這首歌',
+  restartSongTitle: '從頭播放這首歌 (N)',
   prevLine: '上一句',
   prevLineTitle: '上一句 (←)',
   nextLine: '下一句',
@@ -85,6 +87,7 @@ window.PEHOEJI_I18N['zh-TW'] = {
   autoplayBlockedMsg: '瀏覽器封鎖了自動播放。請按「立即播放」以開啟聲音；若要日後自動播放，請在瀏覽器設定中允許此網站播放音效。',
   autoplayPlayNow: '立即播放',
   speedAria: '播放速度',
+  speedButton: '播放速度 {rate}×（按一下切換）',
   fallbackDefault: '內嵌 YouTube 播放器無法於此載入影片。',
   openOnYoutube: '前往 YouTube 觀看',
 
