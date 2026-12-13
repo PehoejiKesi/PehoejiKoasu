@@ -1,0 +1,39 @@
+name: Stamp version
+
+# After every push to main, write the time into js/version.js and commit it
+# with that same timestamp, so the footer version is the newest commit's time.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stamp-version
+  cancel-in-progress: false
+
+jobs:
+  stamp:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Write version and commit
+        env:
+          TZ: Asia/Taipei
+        run: |
+          now=$(date +%s)
+          version="v.$(date -d "@$now" +%Y%m%d-%H%M%S)"
+          sed -i -E "s/^window\.PEHOEJI_VERSION = '[^']*';/window.PEHOEJI_VERSION = '${version}';/" js/version.js
+          grep -q "'${version}'" js/version.js
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add js/version.js
+          GIT_AUTHOR_DATE="$now +0800" GIT_COMMITTER_DATE="$now +0800" \
+            git commit -m "Stamp version ${version}"
+          # A newer push to main will get its own stamp, so a rejected push is fine.
+          git push origin HEAD:main || echo "main moved on; the next run stamps it."

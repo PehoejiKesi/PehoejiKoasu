@@ -3164,6 +3164,15 @@ input.toggle-switch[type="checkbox"]:focus-visible {
   align-items: center;
 }
 
+.footer-version {
+  font-size: 0.76rem;
+  opacity: 0.8;
+}
+
+.footer-version:empty {
+  display: none;
+}
+
 .footer-notice {
   margin: 0;
   max-width: 62ch;
