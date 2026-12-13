@@ -67,7 +67,7 @@
       ]
     },
     {
-      "text": "Ūi lí sióng bô jīn-su",
+      "text": "Ūi lí-sióng bô jīn-su",
       "source": "audio-mms-nan-ctc",
       "syllables": [
         {
@@ -78,27 +78,32 @@
         {
           "text": "lí",
           "start": 32.01,
-          "end": 32.49
+          "end": 32.49,
+          "join": 1
         },
         {
           "text": "sióng",
           "start": 32.49,
-          "end": 33.02
+          "end": 33.02,
+          "join": 1
         },
         {
           "text": "bô",
           "start": 33.45,
-          "end": 33.83
+          "end": 33.83,
+          "join": 2
         },
         {
           "text": "jīn",
           "start": 33.83,
-          "end": 34.43
+          "end": 34.43,
+          "join": 3
         },
         {
           "text": "su",
           "start": 34.43,
-          "end": 34.82
+          "end": 34.82,
+          "join": 3
         }
       ]
     },
@@ -587,7 +592,7 @@
       ]
     },
     {
-      "text": "Ūi lí sióng bô jīn-su",
+      "text": "Ūi lí-sióng bô jīn-su",
       "source": "audio-mms-nan-ctc",
       "syllables": [
         {
@@ -598,27 +603,32 @@
         {
           "text": "lí",
           "start": 115.23,
-          "end": 115.71
+          "end": 115.71,
+          "join": 1
         },
         {
           "text": "sióng",
           "start": 115.71,
-          "end": 116.69
+          "end": 116.69,
+          "join": 1
         },
         {
           "text": "bô",
           "start": 116.69,
-          "end": 117.17
+          "end": 117.17,
+          "join": 2
         },
         {
           "text": "jīn",
           "start": 117.17,
-          "end": 117.65
+          "end": 117.65,
+          "join": 3
         },
         {
           "text": "su",
           "start": 117.65,
-          "end": 118.207
+          "end": 118.207,
+          "join": 3
         }
       ]
     },

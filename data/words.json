@@ -1,7 +1,7 @@
 {
   "songs": 255,
-  "totalTokens": 52942,
-  "uniqueWords": 3937,
+  "totalTokens": 52937,
+  "uniqueWords": 3936,
   "words": [
     {
       "word": "ê",
@@ -261,7 +261,7 @@
     },
     {
       "word": "lí",
-      "count": 2819,
+      "count": 2817,
       "songCount": 215,
       "songs": [
         "yt--ku1lXbCJ6o",
@@ -1670,8 +1670,8 @@
     },
     {
       "word": "hō͘",
-      "count": 475,
-      "songCount": 130,
+      "count": 472,
+      "songCount": 129,
       "songs": [
         "yt--ku1lXbCJ6o",
         "yt-0rp3pP2Xwhs",
@@ -1733,7 +1733,6 @@
         "yt-WHANnuPJ_1M",
         "yt-WQKhV-IYYpA",
         "yt-We_EqrSOCfo",
-        "yt-WxXJ901uFcE",
         "yt-XaGs8W6MNpM",
         "yt-Y2XnXHjKjGQ",
         "yt-YZ3zElcK4SU",
@@ -16636,6 +16635,21 @@
       "norm": "li--ah"
     },
     {
+      "word": "lí-sióng",
+      "count": 13,
+      "songCount": 7,
+      "songs": [
+        "yt--v8DxrOVUds",
+        "yt-EjdvI22Bmuo",
+        "yt-bDvPKSDu1j4",
+        "yt-fh_gSLX9QI4",
+        "yt-idU-KNeFkII",
+        "yt-swJ1LHSs-Go",
+        "yt-x-OinY-8bxc"
+      ],
+      "norm": "li-siong"
+    },
+    {
       "word": "miā-tiong",
       "count": 13,
       "songCount": 3,
@@ -18046,20 +18060,6 @@
         "yt-rwK5CmunLIg"
       ],
       "norm": "lam-jin"
-    },
-    {
-      "word": "lí-sióng",
-      "count": 11,
-      "songCount": 6,
-      "songs": [
-        "yt--v8DxrOVUds",
-        "yt-EjdvI22Bmuo",
-        "yt-fh_gSLX9QI4",
-        "yt-idU-KNeFkII",
-        "yt-swJ1LHSs-Go",
-        "yt-x-OinY-8bxc"
-      ],
-      "norm": "li-siong"
     },
     {
       "word": "móa-móa",
@@ -19942,6 +19942,17 @@
         "yt-qu7PteBRKOM"
       ],
       "norm": "tai"
+    },
+    {
+      "word": "têng-thâu",
+      "count": 9,
+      "songCount": 3,
+      "songs": [
+        "yt-cGu1pvP54m0",
+        "yt-dux3KBb6cSo",
+        "yt-n5J4T0nsR1c"
+      ],
+      "norm": "teng-thau"
     },
     {
       "word": "tîⁿ-mî",
@@ -24060,16 +24071,6 @@
       "norm": "teng-si-lang"
     },
     {
-      "word": "têng-thâu",
-      "count": 6,
-      "songCount": 2,
-      "songs": [
-        "yt-cGu1pvP54m0",
-        "yt-dux3KBb6cSo"
-      ],
-      "norm": "teng-thau"
-    },
-    {
       "word": "tùi-thāi",
       "count": 6,
       "songCount": 3,
@@ -25715,16 +25716,6 @@
         "yt-tyjFYbElIP4"
       ],
       "norm": "siam-siam-sih-sih"
-    },
-    {
-      "word": "sióng",
-      "count": 5,
-      "songCount": 2,
-      "songs": [
-        "yt-GIq2Y-fvqeA",
-        "yt-bDvPKSDu1j4"
-      ],
-      "norm": "siong"
     },
     {
       "word": "siū-khó͘",
@@ -30399,13 +30390,13 @@
       "norm": "hok-khi"
     },
     {
-      "word": "hong-hong-hō͘",
+      "word": "hong-hong-hō͘-hō͘",
       "count": 3,
       "songCount": 1,
       "songs": [
         "yt-WxXJ901uFcE"
       ],
-      "norm": "hong-hong-ho"
+      "norm": "hong-hong-ho-ho"
     },
     {
       "word": "hong-lōng",
@@ -33425,6 +33416,15 @@
       "norm": "sio-lo"
     },
     {
+      "word": "sióng",
+      "count": 3,
+      "songCount": 1,
+      "songs": [
+        "yt-GIq2Y-fvqeA"
+      ],
+      "norm": "siong"
+    },
+    {
       "word": "siù-kiû",
       "count": 3,
       "songCount": 1,
@@ -33863,15 +33863,6 @@
         "yt-1HNSDUwWmF4"
       ],
       "norm": "teng-kng"
-    },
-    {
-      "word": "teng-thâu",
-      "count": 3,
-      "songCount": 1,
-      "songs": [
-        "yt-n5J4T0nsR1c"
-      ],
-      "norm": "teng-thau"
     },
     {
       "word": "thang-mn̂g-piⁿ",
@@ -48394,13 +48385,13 @@
       "norm": "uh-oh"
     },
     {
-      "word": "ài--tio̍h-ê",
+      "word": "ài--tio̍h--ê",
       "count": 1,
       "songCount": 1,
       "songs": [
         "yt-jTIldq-m2cY"
       ],
-      "norm": "ai--tioh-e"
+      "norm": "ai--tioh--e"
     },
     {
       "word": "ài-bō͘",

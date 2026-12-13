@@ -104,7 +104,7 @@
       ]
     },
     {
-      "text": "Ài--tio̍h-ê éng-oán m̄-chai tin-sioh tham-sim ê lâng",
+      "text": "Ài--tio̍h--ê éng-oán m̄-chai tin-sioh tham-sim ê lâng",
       "source": "audio-onset-estimate",
       "syllables": [
         {
@@ -125,52 +125,62 @@
         {
           "text": "éng",
           "start": 36.93,
-          "end": 37.73
+          "end": 37.73,
+          "join": 1
         },
         {
           "text": "oán",
           "start": 37.73,
-          "end": 38.53
+          "end": 38.53,
+          "join": 1
         },
         {
           "text": "m̄",
           "start": 38.53,
-          "end": 38.93
+          "end": 38.93,
+          "join": 2
         },
         {
           "text": "chai",
           "start": 38.93,
-          "end": 39.47
+          "end": 39.47,
+          "join": 2
         },
         {
           "text": "tin",
           "start": 39.47,
-          "end": 39.85
+          "end": 39.85,
+          "join": 3
         },
         {
           "text": "sioh",
           "start": 39.85,
-          "end": 40.17
+          "end": 40.17,
+          "join": 3
         },
         {
           "text": "tham",
           "start": 40.17,
-          "end": 40.69
+          "end": 40.69,
+          "join": 4
         },
         {
           "text": "sim",
           "start": 40.69,
-          "end": 40.97
+          "end": 40.97,
+          "join": 4
         },
         {
           "text": "ê",
           "start": 40.97,
-          "end": 41.77
+          "end": 41.77,
+          "join": 5
         },
         {
           "text": "lâng",
           "start": 41.77,
-          "end": 41.99
+          "end": 41.99,
+          "join": 6
         }
       ]
     },

@@ -22,7 +22,7 @@ Video ID: n5J4T0nsR1c
 [1:20] Kám-sī góa bô-kàu tiōng-iàu
 [1:25] Chiah ē hâm-lūi khiā chāi hēng-hok ê pōe-āu
 [1:32] Iân-hūn--ah
-[1:34] Bōe-tàng teng-thâu
+[1:34] Bōe-tàng têng-thâu
 [1:37] Sè-giân--ah siong-sim chioh-kháu
 [1:41] Chit tōaⁿ su-liām
 [1:48] Hô-sî chiah ē liáu
@@ -36,13 +36,13 @@ Video ID: n5J4T0nsR1c
 [2:50] Kám-sī góa bô-kàu tiōng-iàu
 [2:53] Chiah ē hâm-lūi khiā chāi hēng-hok ê pōe-āu
 [3:01] Iân-hūn--ah
-[3:03] Bōe-tàng teng-thâu
+[3:03] Bōe-tàng têng-thâu
 [3:05] Sè-giân--ah
 [3:08] Siong-sim chioh-kháu chit tōaⁿ su-liām hô-sî chiah ē liáu
 [3:22] Goân-liōng góa bōe-tàng hôe-thâu
 [3:27] Kám-sī góa bô-kàu tiōng-iàu
 [3:30] Chiah ē hâm-lūi
 [3:35] Khiā chāi hēng-hok ê pōe-āu
-[3:39] Iân-hūn--ah bōe-tàng teng-thâu
+[3:39] Iân-hūn--ah bōe-tàng têng-thâu
 [3:42] Sè-giân--ah siong-sim chioh-kháu
 [3:47] Chit tōaⁿ su-liām hô-sî chiah ē liáu

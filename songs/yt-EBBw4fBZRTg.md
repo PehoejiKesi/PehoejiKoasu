@@ -24,7 +24,7 @@ Video ID: EBBw4fBZRTg
 [0:41] Chhin-chhiūⁿ chiáu-chiah chū-iû poe
 [0:44] O͘h chheng-chhun té-té
 [0:46] M̄-bián pháiⁿ-sè
-[0:47] Kha-pō͘ ū chìn koh ū thè
+[0:48] Kha-pō͘ ū chìn koh ū thè
 [0:50] O͘h kûn chhēng té-té
 [0:53] Mài siūⁿ hiah chē
 [0:55] Sûi tio̍h im-ga̍k lin-long se̍h
@@ -44,7 +44,7 @@ Video ID: EBBw4fBZRTg
 [1:34] Chhin-chhiūⁿ chiáu-chiah chū-iû poe
 [1:37] O͘h chheng-chhun té-té
 [1:39] M̄-bián pháiⁿ-sè
-[1:40] Kha-pō͘ ū chìn koh ū thè
+[1:41] Kha-pō͘ ū chìn koh ū thè
 [1:43] O͘h kûn chhēng té-té
 [1:46] Mài siūⁿ hiah chē
 [1:48] Sûi tio̍h im-ga̍k lin-long se̍h

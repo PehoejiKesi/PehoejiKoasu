@@ -22,7 +22,7 @@ Video ID: WxXJ901uFcE
 [1:06] Ah kiâⁿ-chûn-lâng cháu se-tang
 [1:10] Ōaⁿ lâi kèng-jiân sī chit khoán tap-àn
 [1:14] Loân-loân-put-siá lí chi̍t-lâng
-[1:19] Ah hong-hong-hō͘ hō͘ kúi-lō tang
+[1:19] Ah hong-hong-hō͘-hō͘ kúi-lō tang
 [1:26] Káng-piⁿ lâi sio-sàng
 [1:34] Chêng hô-í kham
 [2:00] Chhi-chêng ê bāng
@@ -34,13 +34,13 @@ Video ID: WxXJ901uFcE
 [2:39] Ah kiâⁿ-chûn-lâng cháu se-tang
 [2:44] Ōaⁿ lâi kèng-jiân sī chit khoán tap-àn
 [2:52] Loân-loân-put-siá lí chi̍t-lâng
-[2:57] Ah hong-hong-hō͘ hō͘ kúi-lō tang
+[2:57] Ah hong-hong-hō͘-hō͘ kúi-lō tang
 [3:00] Káng-piⁿ lâi sio-sàng
 [3:03] Chêng hô-í kham
 [3:09] Loân-loân-put-siá lí chi̍t-lâng
 [3:12] Ah kiâⁿ-chûn-lâng cháu se-tang
 [3:17] Ōaⁿ lâi kèng-jiân sī chit khoán tap-àn
 [3:27] Loân-loân-put-siá lí chi̍t-lâng
-[3:30] Ah hong-hong-hō͘ hō͘ kúi-lō tang
+[3:30] Ah hong-hong-hō͘-hō͘ kúi-lō tang
 [3:36] Káng-piⁿ lâi sio-sàng
 [3:41] Chêng hô-í kham

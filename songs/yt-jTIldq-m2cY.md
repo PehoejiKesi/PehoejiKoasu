@@ -16,7 +16,7 @@ Video ID: jTIldq-m2cY
 [0:18] Tit bōe tio̍h
 [0:24] Éng-oán lân-bōng siōng hó
 [0:30] Sin-piⁿ--ê
-[0:36] Ài--tio̍h-ê éng-oán m̄-chai tin-sioh tham-sim ê lâng
+[0:36] Ài--tio̍h--ê éng-oán m̄-chai tin-sioh tham-sim ê lâng
 [0:42] Tit--tio̍h--ê éng-oán hiâm siuⁿ chió
 [0:45] Tham kòe-khì tham bī-lâi
 [0:49] Hiān-chāi jû-hô sī hó

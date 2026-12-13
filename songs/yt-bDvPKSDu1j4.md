@@ -14,7 +14,7 @@ Video ID: bDvPKSDu1j4
 
 [0:20] O͘-tó͘-kho͘h it-chih
 [0:26] Sī góa ê chì-khì
-[0:32] Ūi lí sióng bô jīn-su
+[0:32] Ūi lí-sióng bô jīn-su
 [0:37] Hùn-tàu kúi-lō nî
 [0:40] Sim-ài ê lú-jîn
 [0:43] Góa í-keng chhut-thâu-thiⁿ
@@ -29,7 +29,7 @@ Video ID: bDvPKSDu1j4
 [1:26] Hiòng-chiân kiâⁿ--chhut-khì
 [1:45] O͘-tó͘-kho͘h it-chih
 [1:50] Sī góa ê chì-khì
-[1:55] Ūi lí sióng bô jīn-su
+[1:55] Ūi lí-sióng bô jīn-su
 [2:00] Hùn-tàu kúi-lō nî
 [2:05] Sim-ài ê lú-jîn góa í-keng chhut-thâu-thiⁿ
 [2:10] Kám-siā lí bô hòng-khì

@@ -382,63 +382,63 @@
         {
           "text": "M̄",
           "start": 46.0,
-          "end": 46.28
+          "end": 46.52
         },
         {
           "text": "bián",
-          "start": 46.28,
-          "end": 46.48
+          "start": 46.52,
+          "end": 46.94
         },
         {
           "text": "pháiⁿ",
-          "start": 46.48,
-          "end": 46.7
+          "start": 46.94,
+          "end": 47.36
         },
         {
           "text": "sè",
-          "start": 46.7,
-          "end": 47.0
+          "start": 47.36,
+          "end": 48.0
         }
       ]
     },
     {
       "text": "Kha-pō͘ ū chìn koh ū thè",
-      "source": "audio-mms-nan-ctc",
+      "source": "audio-onset-estimate",
       "syllables": [
         {
           "text": "Kha",
-          "start": 47.142,
-          "end": 47.32
+          "start": 48.0,
+          "end": 48.18
         },
         {
           "text": "pō͘",
-          "start": 47.32,
-          "end": 47.58
+          "start": 48.18,
+          "end": 48.58
         },
         {
           "text": "ū",
-          "start": 47.58,
-          "end": 47.72
+          "start": 48.58,
+          "end": 49.0
         },
         {
           "text": "chìn",
-          "start": 47.72,
-          "end": 48.0
+          "start": 49.0,
+          "end": 49.22
         },
         {
           "text": "koh",
-          "start": 48.0,
-          "end": 48.16
+          "start": 49.22,
+          "end": 49.42
         },
         {
           "text": "ū",
-          "start": 48.16,
-          "end": 48.4
+          "start": 49.42,
+          "end": 49.64
         },
         {
           "text": "thè",
-          "start": 48.4,
-          "end": 49.041
+          "start": 49.64,
+          "end": 49.98
         }
       ]
     },
@@ -1072,63 +1072,63 @@
         {
           "text": "M̄",
           "start": 99.0,
-          "end": 99.24
+          "end": 99.49
         },
         {
           "text": "bián",
-          "start": 99.24,
-          "end": 99.46
+          "start": 99.49,
+          "end": 99.91
         },
         {
           "text": "pháiⁿ",
-          "start": 99.46,
-          "end": 99.7
+          "start": 99.91,
+          "end": 100.33
         },
         {
           "text": "sè",
-          "start": 99.7,
-          "end": 100.0
+          "start": 100.33,
+          "end": 100.99
         }
       ]
     },
     {
       "text": "Kha-pō͘ ū chìn koh ū thè",
-      "source": "audio-mms-nan-ctc",
+      "source": "audio-onset-estimate",
       "syllables": [
         {
           "text": "Kha",
-          "start": 100.122,
-          "end": 100.3
+          "start": 100.99,
+          "end": 101.15
         },
         {
           "text": "pō͘",
-          "start": 100.3,
-          "end": 100.56
+          "start": 101.15,
+          "end": 101.55
         },
         {
           "text": "ū",
-          "start": 100.56,
-          "end": 100.7
+          "start": 101.55,
+          "end": 101.97
         },
         {
           "text": "chìn",
-          "start": 100.7,
-          "end": 100.96
+          "start": 101.97,
+          "end": 102.19
         },
         {
           "text": "koh",
-          "start": 100.96,
-          "end": 101.12
+          "start": 102.19,
+          "end": 102.39
         },
         {
           "text": "ū",
-          "start": 101.12,
-          "end": 101.38
+          "start": 102.39,
+          "end": 102.79
         },
         {
           "text": "thè",
-          "start": 101.38,
-          "end": 102.001
+          "start": 102.79,
+          "end": 102.99
         }
       ]
     },
