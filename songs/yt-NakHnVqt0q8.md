@@ -58,6 +58,8 @@ Video ID: NakHnVqt0q8
 [3:51] Góa í-keng bô-miā hōng-pôe
 [3:54] Ōaⁿ lâng sàng hoe siá chêng-phoe
 [3:57] Lí bô-kàu chu-keh
+[4:05] Chiông-kim í-āu
+[4:07] Lí kiâⁿ lí ê
 [4:10] Góa kiâⁿ góa ê
 [4:12] Hō͘ siong mài sio-chhōe
 [4:14] Lí lán í-keng bô koan-hē

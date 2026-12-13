@@ -12,6 +12,8 @@ Video ID: sg3_ZkFxvAo
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
 
+[0:27] Ài-chêng m̄-sī kóng-kóng--ê niâ-niâ
+[0:33] Ū ná bô tiō chún-tú-soah
 [0:40] Hoe khui hoe siā chá tiō khòaⁿ-phòa
 [0:47] Phian-phian tùi lí bô-khah-choa̍h
 [1:03] Ài gún m̄-thang kóng-kóng--ê niâ-niâ

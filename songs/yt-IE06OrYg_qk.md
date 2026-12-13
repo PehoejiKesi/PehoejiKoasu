@@ -17,7 +17,7 @@ Video ID: IE06OrYg_qk
 [0:20] Gō͘-chióng khì-bī--ioh
 [0:22] Nā thiaⁿ chi̍t-kù góa ài lí móa-bīn sī âng-kì-kì
 [0:27] Iû-kî sī sió-ko͘-niû sim-lāi sī chin hoaⁿ-hí
-[0:31] Piáu-bīn siōng i kek kah chin siūⁿ-khì--o͘h
+[0:31] Piáu-bīn siōng i kek kah chin siū-khì--o͘h
 [0:36] Chho͘-loân ài-chêng sng-kam-tiⁿ
 [0:40] Gō͘-chióng khì-bī--ioh
 [0:43] Nā thiaⁿ chi̍t-kù góa ài lí
@@ -34,7 +34,7 @@ Video ID: IE06OrYg_qk
 [1:29] Sio-kún-kún ti̍t-ti̍t-khì
 [2:34] Kông-loân ê lâng ū ióng-khì
 [2:36] M̄-kiaⁿ it-chhè--ioh
-[2:39] Bô-lūn saⁿ-keng ia̍h pòaⁿ-mî
+[2:39] Bô-lūn saⁿ-kiⁿ ia̍h pòaⁿ-mî
 [2:42] Bōng-á-po͘ iā káⁿ khì
 [2:44] Chí-iàu sī sim-ài--ê sî-sî lâi bīn tùi bīn
 [2:46] Chiah ē lâi chhiūⁿ siáu-káu

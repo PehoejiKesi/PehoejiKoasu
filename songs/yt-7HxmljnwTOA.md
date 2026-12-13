@@ -44,6 +44,7 @@ Video ID: 7HxmljnwTOA
 [2:31] Tō tòng-chòe siong-sim bô io̍h i ba̍k-sái thun lo̍h-khì
 [2:33] Koài góa chhi-chêng ài-tio̍h lí chí-iàu sī ū-chêng koh ū-gī
 [2:39] Tiō ē liáu-kái chin-chêng bī
+[2:43] Sè-kan ê khí-khí-lo̍h-lo̍h che̍k-bo̍k mî
 [2:48] Sng-kam-tiⁿ khó͘ siap ê chu-bī
 [2:52] Lâi-lâi-khì-khì chêng lân lī
 [2:54] Bô-liáu-sî sim-thâu tah siong-pi

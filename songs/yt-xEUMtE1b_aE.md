@@ -27,7 +27,7 @@ Video ID: xEUMtE1b_aE
 [1:32] Chūn-chūn hong
 [1:35] Chiong bāng chhoe sòaⁿ gún ko͘-toaⁿ iáⁿ
 [1:38] Bô-chêng hái-éng
-[1:43] Kóaⁿ bòe khui ài lí ê góa
+[1:43] Kóaⁿ bōe khui ài lí ê góa
 [1:48] Lí ê miâ khek gún sim-koaⁿ
 [1:50] Iā tán tī chia
 [2:23] Phâng tio̍h gún sim-koaⁿ
@@ -45,7 +45,7 @@ Video ID: xEUMtE1b_aE
 [3:14] Chūn-chūn hong
 [3:18] Chiong bāng chhoe sòaⁿ gún ko͘-toaⁿ iáⁿ
 [3:23] Bô-chêng hái-éng
-[3:26] Kóaⁿ bòe khui ài lí ê góa
+[3:26] Kóaⁿ bōe khui ài lí ê góa
 [3:30] Lí ê miâ khek gún sim-koaⁿ
 [3:32] Iā tán tī chia
 [3:40] Ài lí ê sim tōa-siaⁿ hoah
@@ -55,6 +55,6 @@ Video ID: xEUMtE1b_aE
 [3:57] Chūn-chūn hong
 [4:01] Chiong bāng chhoe sòaⁿ gún ko͘-toaⁿ iáⁿ
 [4:05] Bô-chêng hái-éng
-[4:09] Kóaⁿ bòe khui ài lí ê góa
+[4:09] Kóaⁿ bōe khui ài lí ê góa
 [4:13] Lí ê miâ khek gún sim-koaⁿ
 [4:16] Iā tán tī chia
