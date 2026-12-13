@@ -15,7 +15,7 @@ Video ID: ggCKF3zb-M8
 [0:18] Tiàm chit khoán sè-kan kiâⁿ-ta̍h
 [0:26] Kám-chêng khǹg chi̍t-pêng
 [0:28] Tông-chêng bô tông-chêng
-[0:32] Mā sī chū-kí ê chiân-têng
+[0:32] Mā sī chū-kí ê chiân-thêng
 [0:35] Ē khǹg chāi ba̍k-chiu-lāi ê pi-ai
 [0:40] Chin-chiàⁿ chhim
 [0:42] Siūⁿ-beh kóng

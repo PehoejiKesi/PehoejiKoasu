@@ -28,8 +28,12 @@ Video ID: NRt-Y7CHWY8
 [1:35] Hoe lo̍h-thô͘ hoe lo̍h-thô͘
 [1:45] Ū siáⁿ-lâng thang khòaⁿ-kò͘
 [1:49] Bô-chêng hong-hō͘ gō͘ gún chiân-tô͘
-[1:53] Hoe-lúi nā lo̍h boeh jî-hô͘
+[1:53] Hoe-lúi nā lo̍h boeh jî-hô
 [2:13] Ú-iā hoe ú-iā hoe
 [2:22] Siū hong-ú chhoe lo̍h-tōe
 [2:28] Bô-lâng khòaⁿ-kìⁿ mî-ji̍t oàn-chhoeh
 [2:31] Hoe siā lo̍h-thô͘ put-chài hôe
+[2:41] Ú bô-chêng ú bô-chêng
+[2:45] Bô siūⁿ gún ê chiân-thêng
+[2:49] Pēng bô khòaⁿ-kò͘ loán-jio̍k sim-sèng
+[2:54] Hō͘ gún chiân-tô͘ sit kong-bêng

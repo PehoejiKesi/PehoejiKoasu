@@ -1496,7 +1496,7 @@
       "syllables": [
         {
           "text": "Chi̍t",
-          "start": 192.23,
+          "start": 192.231,
           "end": 192.59
         },
         {
@@ -1522,7 +1522,7 @@
         {
           "text": "siaⁿ",
           "start": 194.49,
-          "end": 195.468
+          "end": 195
         }
       ]
     },
@@ -1532,23 +1532,23 @@
       "syllables": [
         {
           "text": "Bô",
-          "start": 214.75,
-          "end": 215.35
+          "start": 195.0,
+          "end": 195.52
         },
         {
           "text": "nāi",
-          "start": 215.35,
-          "end": 215.95
+          "start": 195.52,
+          "end": 195.9
         },
         {
           "text": "bô",
-          "start": 215.95,
-          "end": 216.77
+          "start": 195.9,
+          "end": 196.28
         },
         {
           "text": "nāi",
-          "start": 216.77,
-          "end": 218.49
+          "start": 196.28,
+          "end": 197.0
         }
       ]
     },
@@ -1558,38 +1558,346 @@
       "syllables": [
         {
           "text": "Phōaⁿ",
-          "start": 227.75,
-          "end": 228.53
+          "start": 197.0,
+          "end": 197.64
         },
         {
           "text": "chàu",
-          "start": 228.53,
-          "end": 229.53
+          "start": 197.64,
+          "end": 198.0
         },
         {
           "text": "che",
-          "start": 229.53,
-          "end": 229.93
+          "start": 198.0,
+          "end": 198.36
         },
         {
           "text": "che̍k",
-          "start": 229.93,
-          "end": 230.27
+          "start": 198.36,
+          "end": 198.7
         },
         {
           "text": "bo̍k",
-          "start": 230.27,
-          "end": 230.65
+          "start": 198.7,
+          "end": 199.04
         },
         {
           "text": "ê",
-          "start": 230.65,
-          "end": 231.67
+          "start": 199.04,
+          "end": 200.1
         },
         {
           "text": "koa",
+          "start": 200.1,
+          "end": 201.0
+        }
+      ]
+    },
+    {
+      "text": "Lâi tûi tûi tûi góa ê sim-koaⁿ",
+      "source": "audio-onset-estimate",
+      "syllables": [
+        {
+          "text": "Lâi",
+          "start": 201.0,
+          "end": 201.18
+        },
+        {
+          "text": "tûi",
+          "start": 201.18,
+          "end": 201.84
+        },
+        {
+          "text": "tûi",
+          "start": 201.84,
+          "end": 202.2
+        },
+        {
+          "text": "tûi",
+          "start": 202.2,
+          "end": 202.74
+        },
+        {
+          "text": "góa",
+          "start": 202.74,
+          "end": 203.26
+        },
+        {
+          "text": "ê",
+          "start": 203.26,
+          "end": 203.64
+        },
+        {
+          "text": "sim",
+          "start": 203.64,
+          "end": 204.32
+        },
+        {
+          "text": "koaⁿ",
+          "start": 204.32,
+          "end": 204.78
+        }
+      ]
+    },
+    {
+      "text": "Hō͘ lí khòaⁿ góa ê sim thiàⁿ",
+      "source": "audio-onset-estimate",
+      "syllables": [
+        {
+          "text": "Hō͘",
+          "start": 204.98,
+          "end": 205.36
+        },
+        {
+          "text": "lí",
+          "start": 205.36,
+          "end": 206.08
+        },
+        {
+          "text": "khòaⁿ",
+          "start": 206.08,
+          "end": 206.44
+        },
+        {
+          "text": "góa",
+          "start": 206.44,
+          "end": 207.12
+        },
+        {
+          "text": "ê",
+          "start": 207.12,
+          "end": 207.5
+        },
+        {
+          "text": "sim",
+          "start": 207.5,
+          "end": 208.52
+        },
+        {
+          "text": "thiàⁿ",
+          "start": 208.52,
+          "end": 209
+        }
+      ]
+    },
+    {
+      "text": "Chi̍t mî ê hóe-chhia siaⁿ",
+      "source": "audio-onset-estimate",
+      "syllables": [
+        {
+          "text": "Chi̍t",
+          "start": 209.0,
+          "end": 209.22
+        },
+        {
+          "text": "mî",
+          "start": 209.22,
+          "end": 209.56
+        },
+        {
+          "text": "ê",
+          "start": 209.56,
+          "end": 210.28
+        },
+        {
+          "text": "hóe",
+          "start": 210.28,
+          "end": 210.64
+        },
+        {
+          "text": "chhia",
+          "start": 210.64,
+          "end": 211.3
+        },
+        {
+          "text": "siaⁿ",
+          "start": 211.3,
+          "end": 212.0
+        }
+      ]
+    },
+    {
+      "text": "Pó-tiōng pó-tiōng",
+      "source": "audio-onset-estimate",
+      "syllables": [
+        {
+          "text": "Pó",
+          "start": 212.0,
+          "end": 212.4
+        },
+        {
+          "text": "tiōng",
+          "start": 212.4,
+          "end": 212.74
+        },
+        {
+          "text": "pó",
+          "start": 212.74,
+          "end": 213.12
+        },
+        {
+          "text": "tiōng",
+          "start": 213.12,
+          "end": 214.0
+        }
+      ]
+    },
+    {
+      "text": "Chài-hōe--lah góa ê ài",
+      "source": "audio-onset-estimate",
+      "syllables": [
+        {
+          "text": "Chài",
+          "start": 214.0,
+          "end": 214.84
+        },
+        {
+          "text": "hōe",
+          "start": 214.84,
+          "end": 215.5
+        },
+        {
+          "text": "lah",
+          "start": 215.5,
+          "end": 215.94
+        },
+        {
+          "text": "góa",
+          "start": 215.94,
+          "end": 216.32
+        },
+        {
+          "text": "ê",
+          "start": 216.32,
+          "end": 216.9
+        },
+        {
+          "text": "ài",
+          "start": 216.9,
+          "end": 217.9
+        }
+      ]
+    },
+    {
+      "text": "Ah léng-léng ê goe̍h",
+      "source": "audio-onset-estimate",
+      "syllables": [
+        {
+          "text": "Ah",
+          "start": 219.75,
+          "end": 220.47
+        },
+        {
+          "text": "léng",
+          "start": 220.47,
+          "end": 221.15
+        },
+        {
+          "text": "léng",
+          "start": 221.15,
+          "end": 222.19
+        },
+        {
+          "text": "ê",
+          "start": 222.19,
+          "end": 222.91
+        },
+        {
+          "text": "goe̍h",
+          "start": 222.91,
+          "end": 223.49
+        }
+      ]
+    },
+    {
+      "text": "Góa chhiáⁿ lí khòaⁿ-māi",
+      "source": "audio-onset-estimate",
+      "syllables": [
+        {
+          "text": "Góa",
+          "start": 223.75,
+          "end": 224.33
+        },
+        {
+          "text": "chhiáⁿ",
+          "start": 224.33,
+          "end": 225.35
+        },
+        {
+          "text": "lí",
+          "start": 225.35,
+          "end": 225.73
+        },
+        {
+          "text": "khòaⁿ",
+          "start": 225.73,
+          "end": 226.45
+        },
+        {
+          "text": "māi",
+          "start": 226.45,
+          "end": 227.49
+        }
+      ]
+    },
+    {
+      "text": "Khòaⁿ kim-iā góa bōe-tàng àn-nāi ê ba̍k-sái",
+      "source": "audio-mms-nan-ctc",
+      "syllables": [
+        {
+          "text": "Khòaⁿ",
+          "start": 227.971,
+          "end": 228.37
+        },
+        {
+          "text": "kim",
+          "start": 228.37,
+          "end": 228.71
+        },
+        {
+          "text": "iā",
+          "start": 228.71,
+          "end": 229.05
+        },
+        {
+          "text": "góa",
+          "start": 229.05,
+          "end": 229.53
+        },
+        {
+          "text": "bōe",
+          "start": 229.53,
+          "end": 229.91
+        },
+        {
+          "text": "tàng",
+          "start": 229.91,
+          "end": 230.23
+        },
+        {
+          "text": "àn",
+          "start": 230.23,
+          "end": 230.63
+        },
+        {
+          "text": "nāi",
+          "start": 230.63,
+          "end": 231.22
+        },
+        {
+          "text": "ê",
           "start": 231.67,
-          "end": 232.55
+          "end": 232.37
+        },
+        {
+          "text": "ba̍k",
+          "start": 232.37,
+          "end": 232.79
+        },
+        {
+          "text": "sái",
+          "start": 232.79,
+          "end": 233.354
         }
       ]
     },
@@ -1635,7 +1943,197 @@
         {
           "text": "koaⁿ",
           "start": 239.03,
-          "end": 241.2
+          "end": 239.647
+        }
+      ]
+    },
+    {
+      "text": "Hō͘ lí khòaⁿ góa ê sim thiàⁿ",
+      "source": "audio-mms-nan-ctc",
+      "syllables": [
+        {
+          "text": "Hō͘",
+          "start": 240.75,
+          "end": 241.15
+        },
+        {
+          "text": "lí",
+          "start": 241.15,
+          "end": 241.71
+        },
+        {
+          "text": "khòaⁿ",
+          "start": 241.71,
+          "end": 242.21
+        },
+        {
+          "text": "góa",
+          "start": 242.21,
+          "end": 242.87
+        },
+        {
+          "text": "ê",
+          "start": 242.87,
+          "end": 243.25
+        },
+        {
+          "text": "sim",
+          "start": 243.25,
+          "end": 243.77
+        },
+        {
+          "text": "thiàⁿ",
+          "start": 243.77,
+          "end": 244.929
+        }
+      ]
+    },
+    {
+      "text": "Chi̍t mî ê chhiu-hō͘ siaⁿ",
+      "source": "audio-mms-nan-ctc",
+      "syllables": [
+        {
+          "text": "Chi̍t",
+          "start": 244.929,
+          "end": 245.21
+        },
+        {
+          "text": "mî",
+          "start": 245.21,
+          "end": 246.05
+        },
+        {
+          "text": "ê",
+          "start": 246.05,
+          "end": 246.21
+        },
+        {
+          "text": "chhiu",
+          "start": 246.21,
+          "end": 246.69
+        },
+        {
+          "text": "hō͘",
+          "start": 246.69,
+          "end": 247.13
+        },
+        {
+          "text": "siaⁿ",
+          "start": 247.13,
+          "end": 248
+        }
+      ]
+    },
+    {
+      "text": "Bô-nāi bô-nāi",
+      "source": "audio-onset-estimate",
+      "syllables": [
+        {
+          "text": "Bô",
+          "start": 248.0,
+          "end": 248.52
+        },
+        {
+          "text": "nāi",
+          "start": 248.52,
+          "end": 248.9
+        },
+        {
+          "text": "bô",
+          "start": 248.9,
+          "end": 249.58
+        },
+        {
+          "text": "nāi",
+          "start": 249.58,
+          "end": 250.0
+        }
+      ]
+    },
+    {
+      "text": "Phōaⁿ-chàu che che̍k-bo̍k ê koa",
+      "source": "audio-onset-estimate",
+      "syllables": [
+        {
+          "text": "Phōaⁿ",
+          "start": 250.0,
+          "end": 250.34
+        },
+        {
+          "text": "chàu",
+          "start": 250.34,
+          "end": 250.62
+        },
+        {
+          "text": "che",
+          "start": 250.62,
+          "end": 251.0
+        },
+        {
+          "text": "che̍k",
+          "start": 251.0,
+          "end": 251.34
+        },
+        {
+          "text": "bo̍k",
+          "start": 251.34,
+          "end": 251.68
+        },
+        {
+          "text": "ê",
+          "start": 251.68,
+          "end": 252.4
+        },
+        {
+          "text": "koa",
+          "start": 252.4,
+          "end": 252.98
+        }
+      ]
+    },
+    {
+      "text": "Lâi tûi tûi tûi góa ê sim-koaⁿ",
+      "source": "audio-mms-nan-ctc",
+      "syllables": [
+        {
+          "text": "Lâi",
+          "start": 253.342,
+          "end": 253.66
+        },
+        {
+          "text": "tûi",
+          "start": 253.78,
+          "end": 254.02
+        },
+        {
+          "text": "tûi",
+          "start": 254.02,
+          "end": 254.36
+        },
+        {
+          "text": "tûi",
+          "start": 254.36,
+          "end": 254.68
+        },
+        {
+          "text": "góa",
+          "start": 254.68,
+          "end": 255.04
+        },
+        {
+          "text": "ê",
+          "start": 255.04,
+          "end": 255.36
+        },
+        {
+          "text": "sim",
+          "start": 255.36,
+          "end": 255.86
+        },
+        {
+          "text": "koaⁿ",
+          "start": 255.86,
+          "end": 258
         }
       ]
     },
@@ -1645,38 +2143,38 @@
       "syllables": [
         {
           "text": "Hō͘",
-          "start": 257.75,
-          "end": 257.99
+          "start": 258.0,
+          "end": 258.68
         },
         {
           "text": "lí",
-          "start": 257.99,
-          "end": 258.23
+          "start": 258.68,
+          "end": 259.06
         },
         {
           "text": "khòaⁿ",
-          "start": 258.23,
-          "end": 258.67
+          "start": 259.06,
+          "end": 259.42
         },
         {
           "text": "góa",
-          "start": 258.67,
-          "end": 259.05
+          "start": 259.42,
+          "end": 260.1
         },
         {
           "text": "ê",
-          "start": 259.05,
-          "end": 259.25
+          "start": 260.1,
+          "end": 260.86
         },
         {
           "text": "sim",
-          "start": 259.25,
-          "end": 259.43
+          "start": 260.86,
+          "end": 261.16
         },
         {
           "text": "thiàⁿ",
-          "start": 259.43,
-          "end": 259.99
+          "start": 261.16,
+          "end": 262.0
         }
       ]
     },
@@ -1686,33 +2184,33 @@
       "syllables": [
         {
           "text": "Chi̍t",
-          "start": 259.99,
-          "end": 260.39
+          "start": 262.0,
+          "end": 262.22
         },
         {
           "text": "mî",
-          "start": 260.39,
-          "end": 260.87
+          "start": 262.22,
+          "end": 262.56
         },
         {
           "text": "ê",
-          "start": 260.87,
-          "end": 261.17
+          "start": 262.56,
+          "end": 262.92
         },
         {
           "text": "hóe",
-          "start": 261.17,
-          "end": 261.69
+          "start": 262.92,
+          "end": 263.26
         },
         {
           "text": "chhia",
-          "start": 261.69,
-          "end": 262.21
+          "start": 263.26,
+          "end": 263.64
         },
         {
           "text": "siaⁿ",
-          "start": 262.21,
-          "end": 262.99
+          "start": 263.64,
+          "end": 264.0
         }
       ]
     },
@@ -1722,59 +2220,59 @@
       "syllables": [
         {
           "text": "Pó",
-          "start": 262.99,
-          "end": 263.27
+          "start": 264.0,
+          "end": 264.48
         },
         {
           "text": "tiōng",
-          "start": 263.27,
-          "end": 263.87
+          "start": 264.48,
+          "end": 265.0
         },
         {
           "text": "pó",
-          "start": 263.87,
-          "end": 264.49
+          "start": 265.0,
+          "end": 265.38
         },
         {
           "text": "tiōng",
-          "start": 264.49,
-          "end": 264.99
+          "start": 265.38,
+          "end": 266.0
         }
       ]
     },
     {
       "text": "Chài-hōe--lah góa ê ài",
-      "source": "audio-onset-estimate",
+      "source": "audio-mms-nan-ctc",
       "syllables": [
         {
           "text": "Chài",
-          "start": 264.99,
-          "end": 265.39
+          "start": 266.182,
+          "end": 266.6
         },
         {
           "text": "hōe",
-          "start": 265.39,
-          "end": 266.05
+          "start": 266.6,
+          "end": 267.0
         },
         {
           "text": "lah",
-          "start": 266.05,
-          "end": 266.41
+          "start": 267.0,
+          "end": 267.46
         },
         {
           "text": "góa",
-          "start": 266.41,
-          "end": 267.47
+          "start": 267.46,
+          "end": 268.0
         },
         {
           "text": "ê",
-          "start": 267.47,
-          "end": 267.91
+          "start": 268.0,
+          "end": 268.52
         },
         {
           "text": "ài",
-          "start": 267.91,
-          "end": 268.89
+          "start": 268.52,
+          "end": 269.426
         }
       ]
     },

@@ -27,7 +27,7 @@ Video ID: PB4jWsd8WsY
 [2:30] Kín tńg-lâi gún sin-piⁿ
 [3:13] Hó-chhin-chhiūⁿ su-bō͘ ê lâng
 [3:22] Iu-bí ê koa-siaⁿ jiáu-loān gún hīⁿ
-[3:31] Tāng góa siūⁿ-tio̍h lí un-jiû hó chêng-ì
+[3:31] Tng góa siūⁿ-tio̍h lí un-jiû hó chêng-ì
 [3:39] Siaⁿ-siaⁿ kiò-tio̍h lí
 [3:50] Sim-ài--ê kín tńg-lâi
 [3:54] Kín tńg-lâi gún sin-piⁿ

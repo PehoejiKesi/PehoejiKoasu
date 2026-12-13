@@ -38,7 +38,11 @@ Video ID: lbpgKhi3S0U
 [2:43] Choân ūi lí hong-liû ê lâng-kheh-hiaⁿ
 [3:19] Nā thiaⁿ-tio̍h kó͘-siaⁿ gún ê sim-chêng tiō khòaⁿ-oa̍h
 [3:27] The̍h-chhut gún lī-lo̍h ê pún-niá
-[3:29] Ián-chhiùⁿ gún tiⁿ-bi̍t ê koa-siaⁿ
-[3:35] Nā thiaⁿ-tio̍h kó͘-siaⁿ gún ê sim-chêng ē khòaⁿ-oa̍h
-[3:40] Bô ì-kàu khoân-kéng ê thoa-bôa
-[3:43] Chhiùⁿ-chhut gún pi-chêng ê koa-siaⁿ
+[3:31] Ián-chhiùⁿ gún ai-oàn ê koa-siaⁿ
+[3:35] Nā ū thiaⁿ-tio̍h kó͘-siaⁿ gún ê sim-chêng tiō khòaⁿ-oa̍h
+[3:42] M̄-thang tòng-chòe gún hong-tō͘ khin-phû
+[3:47] Choân bāng lí jia̍t-chêng ê lâng-kheh-hiaⁿ
+[3:51] Koa-siaⁿ chin bê-lâng gún ê sim-chêng sī àm-tām
+[3:58] Ji̍t-ji̍t iā-iā teh chòe-bāng
+[4:02] Tńg-lâi-khì góa
+[4:12] Góa un-loán ê kò͘-hiong

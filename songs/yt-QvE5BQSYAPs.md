@@ -12,7 +12,7 @@ Video ID: QvE5BQSYAPs
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
 
-[0:38] Kiâⁿ chhut chit-ê mn̄g
+[0:38] Kiâⁿ chhut chit-ê mn̂g
 [0:40] Góa beh lâi-tńg
 [0:42] Tńg-khì góa ê kò͘-hiong
 [0:44] Góa ê ka-mn̂g
@@ -54,7 +54,7 @@ Video ID: QvE5BQSYAPs
 [2:13] Sī kám-kak ko͘-toaⁿ
 [2:15] Bô-lâng ē-tàng tín-tāng tio̍h góa
 [2:21] Tān-sī bô-lâng ē-tàng tín-tāng tio̍h góa
-[2:23] Lán lâi chioh-mn̄g
+[2:49] Lán lâi chioh-mn̄g
 [2:51] Lō͘-piⁿ ê o͘-jí-sáng
 [2:53] Chit-tiâu lō͘ hām khah-chá
 [2:55] Ná lóng bô kâng

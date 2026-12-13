@@ -49,12 +49,25 @@ Video ID: MkLnGNrGYIs
 [3:04] Lâi tûi tûi tûi góa ê sim-koaⁿ
 [3:08] Hō͘ lí khòaⁿ góa ê sim thiàⁿ
 [3:12] Chi̍t mî ê chhiu-hō͘ siaⁿ
-[3:35] Bô-nāi bô-nāi
-[3:48] Phōaⁿ-chàu che che̍k-bo̍k ê koa
+[3:15] Bô-nāi bô-nāi
+[3:17] Phōaⁿ-chàu che che̍k-bo̍k ê koa
+[3:21] Lâi tûi tûi tûi góa ê sim-koaⁿ
+[3:25] Hō͘ lí khòaⁿ góa ê sim thiàⁿ
+[3:29] Chi̍t mî ê hóe-chhia siaⁿ
+[3:32] Pó-tiōng pó-tiōng
+[3:34] Chài-hōe--lah góa ê ài
+[3:40] Ah léng-léng ê goe̍h
+[3:44] Góa chhiáⁿ lí khòaⁿ-māi
+[3:48] Khòaⁿ kim-iā góa bōe-tàng àn-nāi ê ba̍k-sái
 [3:56] Lâi tûi tûi tûi góa ê sim-koaⁿ
+[4:01] Hō͘ lí khòaⁿ góa ê sim thiàⁿ
+[4:05] Chi̍t mî ê chhiu-hō͘ siaⁿ
+[4:08] Bô-nāi bô-nāi
+[4:10] Phōaⁿ-chàu che che̍k-bo̍k ê koa
+[4:13] Lâi tûi tûi tûi góa ê sim-koaⁿ
 [4:18] Hō͘ lí khòaⁿ góa ê sim thiàⁿ
-[4:20] Chi̍t mî ê hóe-chhia siaⁿ
-[4:23] Pó-tiōng pó-tiōng
-[4:25] Chài-hōe--lah góa ê ài
+[4:22] Chi̍t mî ê hóe-chhia siaⁿ
+[4:24] Pó-tiōng pó-tiōng
+[4:26] Chài-hōe--lah góa ê ài
 [4:30] Chi̍t mî hō͘ tiām-tiām teh lo̍h
 [4:37] Goe̍h bông-bông àm-tām ê lō͘

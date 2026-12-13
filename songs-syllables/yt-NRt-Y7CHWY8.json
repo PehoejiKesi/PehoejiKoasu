@@ -600,7 +600,7 @@
       ]
     },
     {
-      "text": "Hoe-lúi nā lo̍h boeh jî-hô͘",
+      "text": "Hoe-lúi nā lo̍h boeh jî-hô",
       "source": "audio-onset-estimate",
       "syllables": [
         {
@@ -634,7 +634,7 @@
           "end": 116.89
         },
         {
-          "text": "hô͘",
+          "text": "hô",
           "start": 116.89,
           "end": 117.55
         }
@@ -796,6 +796,165 @@
           "text": "hôe",
           "start": 154.63,
           "end": 155.55
+        }
+      ]
+    },
+    {
+      "text": "Ú bô-chêng ú bô-chêng",
+      "source": "audio-onset-estimate",
+      "syllables": [
+        {
+          "text": "Ú",
+          "start": 160.75,
+          "end": 161.23
+        },
+        {
+          "text": "bô",
+          "start": 161.23,
+          "end": 161.77
+        },
+        {
+          "text": "chêng",
+          "start": 161.77,
+          "end": 162.19
+        },
+        {
+          "text": "ú",
+          "start": 162.19,
+          "end": 163.35
+        },
+        {
+          "text": "bô",
+          "start": 163.35,
+          "end": 164.19
+        },
+        {
+          "text": "chêng",
+          "start": 164.19,
+          "end": 164.89
+        }
+      ]
+    },
+    {
+      "text": "Bô siūⁿ gún ê chiân-thêng",
+      "source": "audio-onset-estimate",
+      "syllables": [
+        {
+          "text": "Bô",
+          "start": 164.89,
+          "end": 165.49
+        },
+        {
+          "text": "siūⁿ",
+          "start": 165.49,
+          "end": 166.03
+        },
+        {
+          "text": "gún",
+          "start": 166.03,
+          "end": 166.69
+        },
+        {
+          "text": "ê",
+          "start": 166.69,
+          "end": 167.29
+        },
+        {
+          "text": "chiân",
+          "start": 167.29,
+          "end": 168.09
+        },
+        {
+          "text": "thêng",
+          "start": 168.09,
+          "end": 168.89
+        }
+      ]
+    },
+    {
+      "text": "Pēng bô khòaⁿ-kò͘ loán-jio̍k sim-sèng",
+      "source": "audio-onset-estimate",
+      "syllables": [
+        {
+          "text": "Pēng",
+          "start": 168.89,
+          "end": 169.31
+        },
+        {
+          "text": "bô",
+          "start": 169.31,
+          "end": 170.45
+        },
+        {
+          "text": "khòaⁿ",
+          "start": 170.45,
+          "end": 171.21
+        },
+        {
+          "text": "kò͘",
+          "start": 171.21,
+          "end": 171.77
+        },
+        {
+          "text": "loán",
+          "start": 171.77,
+          "end": 172.39
+        },
+        {
+          "text": "jio̍k",
+          "start": 172.39,
+          "end": 172.83
+        },
+        {
+          "text": "sim",
+          "start": 172.83,
+          "end": 173.55
+        },
+        {
+          "text": "sèng",
+          "start": 173.55,
+          "end": 173.99
+        }
+      ]
+    },
+    {
+      "text": "Hō͘ gún chiân-tô͘ sit kong-bêng",
+      "source": "audio-onset-estimate",
+      "syllables": [
+        {
+          "text": "Hō͘",
+          "start": 173.99,
+          "end": 174.45
+        },
+        {
+          "text": "gún",
+          "start": 174.45,
+          "end": 175.23
+        },
+        {
+          "text": "chiân",
+          "start": 175.23,
+          "end": 175.95
+        },
+        {
+          "text": "tô͘",
+          "start": 175.95,
+          "end": 176.43
+        },
+        {
+          "text": "sit",
+          "start": 176.43,
+          "end": 176.83
+        },
+        {
+          "text": "kong",
+          "start": 176.83,
+          "end": 177.65
+        },
+        {
+          "text": "bêng",
+          "start": 177.65,
+          "end": 178.55
         }
       ]
     }

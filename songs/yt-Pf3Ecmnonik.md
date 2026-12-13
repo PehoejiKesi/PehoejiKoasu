@@ -36,7 +36,13 @@ Video ID: Pf3Ecmnonik
 [2:14] Saⁿ-hun thiⁿ chù-tiāⁿ
 [2:18] Chhit-hun khò phah-piàⁿ
 [2:21] Ài piàⁿ chiah ē iâⁿ
-[2:55] Ū sî khí ū sî lo̍h
+[2:28] Chi̍t-sî sit-chì m̄-bián oàn-thàn
+[2:33] Chi̍t-sî lo̍k-phek m̄-bián tám-hân
+[2:39] Ná thang sit-khì hi-bāng
+[2:42] Múi-ji̍t chùi-bâng-bâng
+[2:45] Bô hûn ū thé chhin-chhiūⁿ tiū-chháu-lâng
+[2:50] Jîn-seng khó-pí sī hái-siōng ê pho-lōng
+[2:56] Ū sî khí ū sî lo̍h
 [3:02] Hó-ūn pháiⁿ-ūn
 [3:05] Chóng mā ài chiàu-khí-kang lâi kiâⁿ
 [3:08] Saⁿ-hun thiⁿ chù-tiāⁿ
