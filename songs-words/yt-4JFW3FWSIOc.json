@@ -900,28 +900,49 @@
       ]
     },
     {
-      "start": 197.75,
-      "end": 201.49,
+      "start": 196.793,
+      "end": 199.489,
+      "words": [
+        {
+          "text": "Chiú-chùi",
+          "start": 196.793,
+          "end": 197.79
+        },
+        {
+          "text": "ê",
+          "start": 197.79,
+          "end": 198.13
+        },
+        {
+          "text": "goe̍h-niû",
+          "start": 198.13,
+          "end": 199.489
+        }
+      ]
+    },
+    {
+      "start": 199.75,
+      "end": 203.49,
       "words": [
         {
           "text": "Chhiò",
-          "start": 197.75,
-          "end": 198.81
-        },
-        {
-          "text": "gún",
-          "start": 198.81,
-          "end": 199.43
-        },
-        {
-          "text": "thài",
-          "start": 199.43,
+          "start": 199.75,
           "end": 200.23
         },
         {
-          "text": "chhim-chêng",
+          "text": "gún",
           "start": 200.23,
-          "end": 201.49
+          "end": 201.05
+        },
+        {
+          "text": "thài",
+          "start": 201.05,
+          "end": 202.05
+        },
+        {
+          "text": "chhim-chêng",
+          "start": 202.05,
+          "end": 203.49
         }
       ]
     },

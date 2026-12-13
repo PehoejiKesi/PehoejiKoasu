@@ -29,7 +29,7 @@ Video ID: -laWz7wzEU4
 [1:17] Tui-hun chhia-chām lí sàng góa
 [1:20] Gán-sîn kau-chhò ê liû-loân
 [1:22] Lūi-iáⁿ siang-siang
-[1:24] I-i-lán-siá góa m̄ pàng
+[1:24] I-i-lân-siá góa m̄ pàng
 [1:26] Góa ê ài-jîn
 [1:31] Góa tán lí tán lí sêng-kong ê sî-kan
 [1:36] Tńg-lâi chhōa góa
@@ -54,7 +54,7 @@ Video ID: -laWz7wzEU4
 [2:57] Tui-hun chhia-chām lí sàng góa
 [3:00] Gán-sîn kau-chhò ê liû-loân
 [3:02] Lūi-iáⁿ siang-siang
-[3:04] I-i-lán-siá góa m̄ pàng
+[3:04] I-i-lân-siá góa m̄ pàng
 [3:07] Góa ê ài-jîn
 [3:11] Góa tán lí tán lí sêng-kong ê sî-kan
 [3:15] Tńg-lâi chhōa góa
@@ -65,7 +65,7 @@ Video ID: -laWz7wzEU4
 [3:37] Tui-hun chhia-chām lí sàng góa
 [3:40] Gán-sîn kau-chhò ê liû-loân
 [3:44] Lūi-iáⁿ siang-siang
-[3:46] I-i-lán-siá góa m̄ pàng
+[3:46] I-i-lân-siá góa m̄ pàng
 [3:50] Góa ê ài-jîn
 [3:52] Góa tán lí tán lí sêng-kong ê sî-kan
 [3:56] Tńg-lâi chhōa góa

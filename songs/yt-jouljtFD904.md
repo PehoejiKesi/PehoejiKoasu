@@ -17,7 +17,7 @@ Video ID: jouljtFD904
 [0:35] Hong-tiong chúi-ian
 [0:38] Hūn lân siau su-bō͘ ê siuⁿ-si chêng lân liáu
 [0:45] Kóng chi̍t-kù góa goān-ì
-[0:49] Ūi lí chàu ūi lí lâu
+[0:49] Ūi lí cháu ūi lí lâu
 [0:53] Sim-koaⁿ lâi kiat-kui-kiû
 [0:59] Ūi lí mî-mî háu
 [1:02] Hù-chhut ê chêng-gī
@@ -32,7 +32,7 @@ Video ID: jouljtFD904
 [2:09] Hong-tiong chúi-ian
 [2:12] Hūn lân siau su-bō͘ ê siuⁿ-si chêng lân liáu
 [2:20] Kóng chi̍t-kù góa goān-ì
-[2:24] Ūi lí chàu ūi lí lâu
+[2:24] Ūi lí cháu ūi lí lâu
 [2:28] Sim-koaⁿ lâi kiat-kui-kiû
 [2:33] Ūi lí mî-mî háu
 [2:37] Hù-chhut ê chêng-gī

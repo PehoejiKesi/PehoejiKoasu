@@ -46,7 +46,8 @@ Video ID: 4JFW3FWSIOc
 [2:40] Iā-sek chīn ê sî-chūn
 [2:44] Bāng lí chhian-chhian-bān-bān ê ài
 [2:47] Thiàⁿ ji̍p sim
-[3:18] Chhiò gún thài chhim-chêng
+[3:16] Chiú-chùi ê goe̍h-niû
+[3:20] Chhiò gún thài chhim-chêng
 [3:24] Saⁿ-nî chiah sǹg chi̍t-jūn
 [3:26] Chi̍t-khek bô lí
 [3:28] Góa sim sng chiú-chùi ê goe̍h-niû

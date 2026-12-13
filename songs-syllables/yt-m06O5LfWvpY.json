@@ -1325,43 +1325,84 @@
       ]
     },
     {
+      "text": "Tùi gún ê ài bô lâu miâ",
+      "source": "audio-onset-estimate",
+      "syllables": [
+        {
+          "text": "Tùi",
+          "start": 189.75,
+          "end": 190.49
+        },
+        {
+          "text": "gún",
+          "start": 190.49,
+          "end": 190.81
+        },
+        {
+          "text": "ê",
+          "start": 190.81,
+          "end": 191.17
+        },
+        {
+          "text": "ài",
+          "start": 191.17,
+          "end": 191.55
+        },
+        {
+          "text": "bô",
+          "start": 191.55,
+          "end": 191.93
+        },
+        {
+          "text": "lâu",
+          "start": 191.93,
+          "end": 192.27
+        },
+        {
+          "text": "miâ",
+          "start": 192.27,
+          "end": 192.99
+        }
+      ]
+    },
+    {
       "text": "Gún iu-goân ūi lí khian-kòa",
       "source": "audio-onset-estimate",
       "syllables": [
         {
           "text": "Gún",
-          "start": 191.75,
-          "end": 192.27
-        },
-        {
-          "text": "iu",
-          "start": 192.27,
-          "end": 192.83
-        },
-        {
-          "text": "goân",
-          "start": 192.83,
+          "start": 192.99,
           "end": 193.41
         },
         {
-          "text": "ūi",
+          "text": "iu",
           "start": 193.41,
           "end": 194.15
         },
         {
-          "text": "lí",
+          "text": "goân",
           "start": 194.15,
-          "end": 194.79
+          "end": 194.81
+        },
+        {
+          "text": "ūi",
+          "start": 194.81,
+          "end": 195.47
+        },
+        {
+          "text": "lí",
+          "start": 195.47,
+          "end": 196.03
         },
         {
           "text": "khian",
-          "start": 194.79,
-          "end": 195.49
+          "start": 196.03,
+          "end": 196.77
         },
         {
           "text": "kòa",
-          "start": 195.49,
-          "end": 196.55
+          "start": 196.77,
+          "end": 197.55
         }
       ]
     },

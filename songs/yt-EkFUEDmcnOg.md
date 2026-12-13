@@ -26,27 +26,24 @@ Video ID: EkFUEDmcnOg
 [1:19] Hì-lāng gún ê sim
 [1:22] Hoe nā ū chhì
 [1:25] Lóng sī in-ūi lí
-[1:33] Oàn-thàn lí to-chêng ê lâm-jî
-[1:44] Chiong góa tòng-chòe
-[1:56] Hong-tîn ê hoe-lúi
-[1:58] It-phiàn chin-chêng
-[2:00] Òaⁿ lâi lūi-tih
-[2:03] Ài m̄-tio̍h lâng
-[2:07] Siūⁿ lâi chin iàn-khì
-[2:11] Lí ê sin-piⁿ
-[2:15] Ūi lí thò͘ chhut
-[2:26] Chin-sim ê phang-khùi
+[2:00] Oàn-thàn lí to-chêng ê lâm-jî
+[2:07] Chiong góa tòng-chòe
+[2:09] Hong-tîn ê hoe-lúi
+[2:14] It-phiàn chin-chêng
+[2:18] Ōaⁿ lâi lūi-tih
+[2:22] Ài m̄-tio̍h lâng
+[2:24] Siūⁿ lâi chin iàn-khì
 [2:32] Ah chhi-sim ê mûi-kùi
-[2:35] M̄-kiaⁿ hong-kôaⁿ
-[2:39] Hoe khui chí ūi lí
+[2:36] M̄-kiaⁿ hong-kôaⁿ
+[2:38] Hoe khui chí ūi lí
 [2:44] Siáng chai lí léng-hoeh po̍k-hēng
-[2:48] Hì-lāng gún ê sim
+[2:47] Hì-lāng gún ê sim
 [2:50] Hoe nā ū chhì
 [2:53] Lóng sī in-ūi lí
-[3:07] Oàn-thàn lí to-chêng ê lâm-jî
-[3:17] Chiong góa tòng-chòe
-[3:29] Hong-tîn ê hoe-lúi
-[3:39] It-phiàn chin-chêng
-[3:44] Òaⁿ lâi lūi-tih
-[3:46] Ài m̄-tio̍h lâng
-[3:52] Siūⁿ lâi chin iàn-khì
+[3:31] Ah chhi-sim ê mûi-kùi
+[3:35] M̄-kiaⁿ hong-kôaⁿ
+[3:37] Hoe khui chí ūi lí
+[3:43] Siáng chai lí léng-hoeh po̍k-hēng
+[3:46] Hì-lāng gún ê sim
+[3:49] Hoe nā ū chhì
+[3:52] Lóng sī in-ūi lí

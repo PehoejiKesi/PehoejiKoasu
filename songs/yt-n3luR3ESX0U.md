@@ -36,12 +36,19 @@ Video ID: n3luR3ESX0U
 [2:08] Ióng-kám chiàn kang-san
 [2:12] Chhiong-phòa lân-koan
 [2:14] Si̍t-hiān góa sim-goān
-[2:47] Chiong sûn-kim ê chì-khì
-[2:53] Bôa sêng kiàm ah jîn-seng ê ǹg-bāng
-[3:02] Hēng-hok bí-boán
+[2:44] Ah jîn-seng ê ǹg-bāng
+[2:47] Hēng-hok bí-boán
+[2:49] Tui-kiû ê lí-sióng
+[2:51] Chi̍t-lâng chi̍t-khoán lóng bô-kāng
+[2:54] Lú-jîn iā ū bāng
+[2:58] Ióng-kám chiàn kang-san
+[3:01] Chhiong-phòa lân-koan
+[3:04] Si̍t-hiān góa sim-goān
+[3:09] Ah jîn-seng ê ǹg-bāng
+[3:13] Hēng-hok bí-boán
 [3:15] Tui-kiû ê lí-sióng
 [3:17] Chi̍t-lâng chi̍t-khoán lóng bô-kāng
-[3:21] Lú-jîn iā ū bāng
+[3:20] Lú-jîn iā ū bāng
 [3:24] Ióng-kám chiàn kang-san
 [3:27] Chhiong-phòa lân-koan
-[3:29] Si̍t-hiān góa sim-goān
+[3:30] Si̍t-hiān góa sim-goān

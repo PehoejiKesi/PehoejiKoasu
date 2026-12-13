@@ -879,89 +879,38 @@
       ]
     },
     {
-      "text": "Chiong sûn-kim ê chì-khì",
+      "text": "Ah jîn-seng ê ǹg-bāng",
       "source": "audio-onset-estimate",
       "syllables": [
         {
-          "text": "Chiong",
-          "start": 166.75,
-          "end": 167.49
-        },
-        {
-          "text": "sûn",
-          "start": 167.49,
-          "end": 167.99
-        },
-        {
-          "text": "kim",
-          "start": 167.99,
-          "end": 168.49
-        },
-        {
-          "text": "ê",
-          "start": 168.49,
-          "end": 169.49
-        },
-        {
-          "text": "chì",
-          "start": 169.49,
-          "end": 169.99
-        },
-        {
-          "text": "khì",
-          "start": 169.99,
-          "end": 170.89
-        }
-      ]
-    },
-    {
-      "text": "Bôa sêng kiàm ah jîn-seng ê ǹg-bāng",
-      "source": "audio-onset-estimate",
-      "syllables": [
-        {
-          "text": "Bôa",
-          "start": 172.75,
-          "end": 173.49
-        },
-        {
-          "text": "sêng",
-          "start": 173.49,
-          "end": 173.99
-        },
-        {
-          "text": "kiàm",
-          "start": 173.99,
-          "end": 174.99
-        },
-        {
-          "text": "ah",
-          "start": 174.99,
-          "end": 175.49
+          "text": "Ah",
+          "start": 163.75,
+          "end": 164.49
         },
         {
           "text": "jîn",
-          "start": 175.49,
-          "end": 175.99
+          "start": 164.49,
+          "end": 164.99
         },
         {
           "text": "seng",
-          "start": 175.99,
-          "end": 176.49
+          "start": 164.99,
+          "end": 165.49
         },
         {
           "text": "ê",
-          "start": 176.49,
-          "end": 177.49
+          "start": 165.49,
+          "end": 165.99
         },
         {
           "text": "ǹg",
-          "start": 177.49,
-          "end": 177.99
+          "start": 165.99,
+          "end": 166.49
         },
         {
           "text": "bāng",
-          "start": 177.99,
-          "end": 178.85
+          "start": 166.49,
+          "end": 166.99
         }
       ]
     },
@@ -971,54 +920,54 @@
       "syllables": [
         {
           "text": "Hēng",
-          "start": 181.75,
-          "end": 182.51
+          "start": 166.99,
+          "end": 167.49
         },
         {
           "text": "hok",
-          "start": 182.51,
-          "end": 182.99
+          "start": 167.49,
+          "end": 167.99
         },
         {
           "text": "bí",
-          "start": 182.99,
-          "end": 183.99
+          "start": 167.99,
+          "end": 168.49
         },
         {
           "text": "boán",
-          "start": 183.99,
-          "end": 185.49
+          "start": 168.49,
+          "end": 168.99
         }
       ]
     },
     {
       "text": "Tui-kiû ê lí-sióng",
-      "source": "audio-mms-nan-ctc",
+      "source": "audio-onset-estimate",
       "syllables": [
         {
           "text": "Tui",
-          "start": 194.871,
-          "end": 195.13
+          "start": 168.99,
+          "end": 169.49
         },
         {
           "text": "kiû",
-          "start": 195.13,
-          "end": 195.73
+          "start": 169.49,
+          "end": 169.75
         },
         {
           "text": "ê",
-          "start": 195.73,
-          "end": 195.99
+          "start": 169.75,
+          "end": 169.99
         },
         {
           "text": "lí",
-          "start": 195.99,
-          "end": 196.35
+          "start": 169.99,
+          "end": 170.49
         },
         {
           "text": "sióng",
-          "start": 196.35,
-          "end": 196.91
+          "start": 170.49,
+          "end": 170.99
         }
       ]
     },
@@ -1028,38 +977,38 @@
       "syllables": [
         {
           "text": "Chi̍t",
-          "start": 196.91,
-          "end": 197.13
+          "start": 170.99,
+          "end": 171.13
         },
         {
           "text": "lâng",
-          "start": 197.13,
-          "end": 197.29
+          "start": 171.13,
+          "end": 171.29
         },
         {
           "text": "chi̍t",
-          "start": 197.29,
-          "end": 197.49
+          "start": 171.29,
+          "end": 171.49
         },
         {
           "text": "khoán",
-          "start": 197.49,
-          "end": 197.83
+          "start": 171.49,
+          "end": 171.83
         },
         {
           "text": "lóng",
-          "start": 197.83,
-          "end": 198.35
+          "start": 171.83,
+          "end": 172.35
         },
         {
           "text": "bô",
-          "start": 198.35,
-          "end": 198.99
+          "start": 172.35,
+          "end": 172.99
         },
         {
           "text": "kāng",
-          "start": 198.99,
-          "end": 200.949
+          "start": 172.99,
+          "end": 173.728
         }
       ]
     },
@@ -1069,28 +1018,28 @@
       "syllables": [
         {
           "text": "Lú",
-          "start": 200.95,
-          "end": 201.49
+          "start": 173.75,
+          "end": 174.37
         },
         {
           "text": "jîn",
-          "start": 201.49,
-          "end": 201.99
+          "start": 174.37,
+          "end": 174.99
         },
         {
           "text": "iā",
-          "start": 201.99,
-          "end": 202.49
+          "start": 174.99,
+          "end": 175.49
         },
         {
           "text": "ū",
-          "start": 202.49,
-          "end": 203.49
+          "start": 175.49,
+          "end": 176.49
         },
         {
           "text": "bāng",
-          "start": 203.49,
-          "end": 203.99
+          "start": 176.49,
+          "end": 177.49
         }
       ]
     },
@@ -1100,7 +1049,260 @@
       "syllables": [
         {
           "text": "Ióng",
-          "start": 203.99,
+          "start": 177.75,
+          "end": 178.49
+        },
+        {
+          "text": "kám",
+          "start": 178.49,
+          "end": 178.99
+        },
+        {
+          "text": "chiàn",
+          "start": 178.99,
+          "end": 179.49
+        },
+        {
+          "text": "kang",
+          "start": 179.49,
+          "end": 180.49
+        },
+        {
+          "text": "san",
+          "start": 180.49,
+          "end": 180.99
+        }
+      ]
+    },
+    {
+      "text": "Chhiong-phòa lân-koan",
+      "source": "audio-mms-nan-ctc",
+      "syllables": [
+        {
+          "text": "Chhiong",
+          "start": 181.512,
+          "end": 181.85
+        },
+        {
+          "text": "phòa",
+          "start": 181.85,
+          "end": 182.49
+        },
+        {
+          "text": "lân",
+          "start": 182.49,
+          "end": 182.99
+        },
+        {
+          "text": "koan",
+          "start": 182.99,
+          "end": 184
+        }
+      ]
+    },
+    {
+      "text": "Si̍t-hiān góa sim-goān",
+      "source": "audio-onset-estimate",
+      "syllables": [
+        {
+          "text": "Si̍t",
+          "start": 184.0,
+          "end": 184.48
+        },
+        {
+          "text": "hiān",
+          "start": 184.48,
+          "end": 185.0
+        },
+        {
+          "text": "góa",
+          "start": 185.0,
+          "end": 185.5
+        },
+        {
+          "text": "sim",
+          "start": 185.5,
+          "end": 186.0
+        },
+        {
+          "text": "goān",
+          "start": 186.0,
+          "end": 187.5
+        }
+      ]
+    },
+    {
+      "text": "Ah jîn-seng ê ǹg-bāng",
+      "source": "audio-onset-estimate",
+      "syllables": [
+        {
+          "text": "Ah",
+          "start": 188.75,
+          "end": 188.99
+        },
+        {
+          "text": "jîn",
+          "start": 188.99,
+          "end": 189.87
+        },
+        {
+          "text": "seng",
+          "start": 189.87,
+          "end": 190.49
+        },
+        {
+          "text": "ê",
+          "start": 190.49,
+          "end": 190.99
+        },
+        {
+          "text": "ǹg",
+          "start": 190.99,
+          "end": 191.75
+        },
+        {
+          "text": "bāng",
+          "start": 191.75,
+          "end": 192.89
+        }
+      ]
+    },
+    {
+      "text": "Hēng-hok bí-boán",
+      "source": "audio-onset-estimate",
+      "syllables": [
+        {
+          "text": "Hēng",
+          "start": 192.94,
+          "end": 193.5
+        },
+        {
+          "text": "hok",
+          "start": 193.5,
+          "end": 193.98
+        },
+        {
+          "text": "bí",
+          "start": 193.98,
+          "end": 194.48
+        },
+        {
+          "text": "boán",
+          "start": 194.48,
+          "end": 195.0
+        }
+      ]
+    },
+    {
+      "text": "Tui-kiû ê lí-sióng",
+      "source": "audio-onset-estimate",
+      "syllables": [
+        {
+          "text": "Tui",
+          "start": 195.0,
+          "end": 195.48
+        },
+        {
+          "text": "kiû",
+          "start": 195.48,
+          "end": 195.74
+        },
+        {
+          "text": "ê",
+          "start": 195.74,
+          "end": 196.0
+        },
+        {
+          "text": "lí",
+          "start": 196.0,
+          "end": 196.48
+        },
+        {
+          "text": "sióng",
+          "start": 196.48,
+          "end": 197.0
+        }
+      ]
+    },
+    {
+      "text": "Chi̍t-lâng chi̍t-khoán lóng bô-kāng",
+      "source": "audio-mms-nan-ctc",
+      "syllables": [
+        {
+          "text": "Chi̍t",
+          "start": 197.0,
+          "end": 197.12
+        },
+        {
+          "text": "lâng",
+          "start": 197.12,
+          "end": 197.28
+        },
+        {
+          "text": "chi̍t",
+          "start": 197.28,
+          "end": 197.5
+        },
+        {
+          "text": "khoán",
+          "start": 197.5,
+          "end": 197.82
+        },
+        {
+          "text": "lóng",
+          "start": 197.82,
+          "end": 198.36
+        },
+        {
+          "text": "bô",
+          "start": 198.36,
+          "end": 198.98
+        },
+        {
+          "text": "kāng",
+          "start": 198.98,
+          "end": 199.746
+        }
+      ]
+    },
+    {
+      "text": "Lú-jîn iā ū bāng",
+      "source": "audio-mms-nan-ctc",
+      "syllables": [
+        {
+          "text": "Lú",
+          "start": 199.891,
+          "end": 200.37
+        },
+        {
+          "text": "jîn",
+          "start": 200.37,
+          "end": 201.13
+        },
+        {
+          "text": "iā",
+          "start": 201.13,
+          "end": 202.73
+        },
+        {
+          "text": "ū",
+          "start": 202.73,
+          "end": 202.99
+        },
+        {
+          "text": "bāng",
+          "start": 202.99,
+          "end": 203.5
+        }
+      ]
+    },
+    {
+      "text": "Ióng-kám chiàn kang-san",
+      "source": "audio-onset-estimate",
+      "syllables": [
+        {
+          "text": "Ióng",
+          "start": 203.75,
           "end": 204.49
         },
         {
@@ -1127,27 +1329,27 @@
     },
     {
       "text": "Chhiong-phòa lân-koan",
-      "source": "audio-onset-estimate",
+      "source": "audio-mms-nan-ctc",
       "syllables": [
         {
           "text": "Chhiong",
-          "start": 206.99,
-          "end": 207.49
+          "start": 207.492,
+          "end": 207.83
         },
         {
           "text": "phòa",
-          "start": 207.49,
-          "end": 207.99
-        },
-        {
-          "text": "lân",
-          "start": 207.99,
+          "start": 207.83,
           "end": 208.37
         },
         {
-          "text": "koan",
+          "text": "lân",
           "start": 208.37,
           "end": 208.99
+        },
+        {
+          "text": "koan",
+          "start": 208.99,
+          "end": 209.688
         }
       ]
     },
@@ -1157,28 +1359,28 @@
       "syllables": [
         {
           "text": "Si̍t",
-          "start": 208.99,
-          "end": 209.25
+          "start": 209.75,
+          "end": 210.13
         },
         {
           "text": "hiān",
-          "start": 209.25,
-          "end": 209.99
-        },
-        {
-          "text": "góa",
-          "start": 209.99,
+          "start": 210.13,
           "end": 210.99
         },
         {
-          "text": "sim",
+          "text": "góa",
           "start": 210.99,
           "end": 211.49
         },
         {
-          "text": "goān",
+          "text": "sim",
           "start": 211.49,
-          "end": 212.49
+          "end": 212.27
+        },
+        {
+          "text": "goān",
+          "start": 212.27,
+          "end": 213.49
         }
       ]
     }

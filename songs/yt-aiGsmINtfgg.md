@@ -39,14 +39,21 @@ Video ID: aiGsmINtfgg
 [2:35] Thâu-chang bān-bān-á pe̍h
 [2:39] Hôe-thâu mn̄g kò͘-hiong
 [2:42] Chhiⁿ-so͘ piàn-sêng chi̍t tiâu koe
-[2:49] M̄-chai sòe-goa̍t hô-sî ōaⁿ sin ôe
-[2:53] Chi̍t nî chi̍t nî bô tâng-chê
-[3:04] M̄-chai ji̍t-goe̍h hô-sî sù-kùi kòe
-[3:15] Chhun khì chhiu lâi hō͘ ōaⁿ soeh
-[3:25] M̄-chai bí-lē hô-sî iā chiām thè
-[3:37] Chhiⁿ àm chhiⁿ kng sim lo̍h-tōe
-[3:48] Sòe-goa̍t--ah chhiáⁿ lí sió-tán chi̍t-ē
-[3:52] Jîn-seng gōng-gōng-á poe
+[2:50] M̄-chai sòe-goa̍t hô-sî ōaⁿ sin ôe
+[2:54] Chi̍t nî chi̍t nî bô tâng-chê
+[2:58] M̄-chai ji̍t-goe̍h hô-sî sù-kùi kòe
+[3:01] Chhun khì chhiu lâi hō͘ ōaⁿ soeh
+[3:05] M̄-chai bí-lē hô-sî iā chiām thè
+[3:09] Chhiⁿ àm chhiⁿ kng sim lo̍h-tōe
+[3:13] Sòe-goa̍t--ah chhiáⁿ lí sió-tán chi̍t-ē
+[3:25] M̄-chai sòe-goa̍t hô-sî ōaⁿ sin ôe
+[3:28] Chi̍t nî chi̍t nî bô tâng-chê
+[3:32] M̄-chai ji̍t-goe̍h hô-sî sù-kùi kòe
+[3:35] Chhun khì chhiu lâi hō͘ ōaⁿ soeh
+[3:40] M̄-chai bí-lē hô-sî iā chiām thè
+[3:44] Chhiⁿ àm chhiⁿ kng sim lo̍h-tōe
+[3:47] Sòe-goa̍t--ah chhiáⁿ lí sió-tán chi̍t-ē
+[3:56] Jîn-seng gōng-gōng-á poe
 [3:58] Nî-hòe bān-bān-á chōe
 [4:02] Gia̍h-thâu m̄-káⁿ mn̄g
 [4:08] Chheng-chhun kám ū lâng khéng bōe

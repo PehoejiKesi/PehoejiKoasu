@@ -52,7 +52,8 @@ Video ID: m06O5LfWvpY
 [2:56] Lâm tio̍h gún chóaⁿ-iūⁿ kiâⁿ
 [3:02] M̄-kam lī-khui iā bô-nāi
 [3:04] Ài kàu sim thiàⁿ
-[3:12] Gún iu-goân ūi lí khian-kòa
+[3:10] Tùi gún ê ài bô lâu miâ
+[3:13] Gún iu-goân ūi lí khian-kòa
 [3:19] Iân-hūn poah-lāng lán ê miā
 [3:24] Siūⁿ lí ê bāng chóaⁿ-iūⁿ soah
 [3:30] Sim chhùi ê lūi-iáⁿ

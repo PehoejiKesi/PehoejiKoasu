@@ -31,11 +31,14 @@ Video ID: mylVhiEboUw
 [1:56] Sit sek ê chheng-chhun liáu gōng-kang
 [2:00] Hiông-hiông chi̍t-chhùi hō͘ chùi
 [2:05] Oàn chêng-lâng hô-sî kiōng-tō͘ loân-ài bāng
-[2:39] Iā-iā ko͘-toaⁿ iā-iā bâng
-[2:41] Chêng-lūi móa-bīn siú khang-pâng
-[2:43] Ūi-hô bô-lâng sioh hoe-châng
-[2:57] Hoe khui hoe tng-âng
-[3:00] Chhōe-bô ô͘-tia̍p lāng
-[3:03] Sit sek ê chheng-chhun liáu gōng-kang
-[3:07] Hiông-hiông chi̍t-chhùi hō͘ chùi
-[3:14] Oàn chêng-lâng hô-sî kiōng-tō͘ loân-ài bāng
+[2:36] Ta̍p-ji̍p tio̍h chi̍t-tōaⁿ
+[2:39] Mî-mî ê loân-ài bāng
+[2:42] Cháu-chhōe bāng-tiong ê chhi-chêng-lâng
+[2:48] Siáng chai thiⁿ piàn o͘-hûn kàng
+[2:53] Soah lâi chêng-hūn sa-bô-cháng
+[2:59] Hi-gūi ê loân-chêng
+[3:01] Goân-lâi chi̍t-tiûⁿ khang
+[3:04] Thè-sek ê chin-chêng bôa gōng-lâng
+[3:10] Hi-bāng hûn khui goe̍h îⁿ lō͘-chúi kam
+[3:15] Móa-bīn chhun-sek phōaⁿ hoe-châng
+[3:19] Tán-thāi lí kiâⁿ-ji̍p un-jiû ê loân-ài bāng
