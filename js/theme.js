@@ -37,7 +37,8 @@
       const val = btn.dataset.themeChoice;
       btn.setAttribute('aria-pressed', String(val === choice));
       if (val === 'system') {
-        btn.textContent = systemLabel;
+        const labelEl = btn.querySelector('[data-theme-label]') || btn;
+        labelEl.textContent = systemLabel;
       }
     });
 
@@ -106,34 +107,97 @@
     applyTimecodeMode(resolved);
   }
 
-  // Wire native <dialog> helpers (click backdrop to dismiss)
+  // Top-layer exit transition support probe (handles Firefox discrete display quirk)
+  let supportsDisplayTransition;
+  function canTransitionDisplay() {
+    if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+    if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+      return false;
+    }
+    const probe = document.createElement('div');
+    probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+    document.body.appendChild(probe);
+    getComputedStyle(probe).display;
+    probe.style.display = 'none';
+    supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+    probe.remove();
+    return supportsDisplayTransition;
+  }
+
+  function supportsTopLayerExit() {
+    return Boolean(window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay());
+  }
+
+  async function closeDialogAnimated(dialog) {
+    if (!dialog || !dialog.open) return;
+    if (!supportsTopLayerExit()) {
+      dialog.setAttribute('data-closing', '');
+      const animations = typeof dialog.getAnimations === 'function'
+        ? dialog.getAnimations({ subtree: true })
+        : [];
+      if (animations.length > 0) {
+        await Promise.race([
+          Promise.allSettled(animations.map((a) => a.finished)),
+          new Promise((r) => setTimeout(r, 400)),
+        ]);
+      }
+      if (!dialog.hasAttribute('data-closing')) return;
+      dialog.removeAttribute('data-closing');
+    }
+    dialog.close();
+  }
+
+  function isPointerOutsideDialog(e, dialog) {
+    const r = dialog.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  }
+
+  // Wire native <dialog> helpers (with closedby="any" and exit animation fallbacks)
   function wireDialog(triggerId, dialogId) {
     const dialog = document.getElementById(dialogId);
     if (!dialog) return;
+
+    const openDialog = () => {
+      dialog.removeAttribute('data-closing');
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else dialog.setAttribute('open', '');
+    };
+
     document.querySelectorAll(`[data-open-dialog="${dialogId}"]`).forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (typeof dialog.showModal === 'function') dialog.showModal();
-        else dialog.setAttribute('open', '');
-      });
+      btn.addEventListener('click', openDialog);
     });
     if (triggerId) {
       const btn = document.getElementById(triggerId);
-      if (btn) {
-        btn.addEventListener('click', () => {
-          if (typeof dialog.showModal === 'function') dialog.showModal();
-          else dialog.setAttribute('open', '');
-        });
-      }
+      if (btn) btn.addEventListener('click', openDialog);
     }
     dialog.querySelectorAll('[data-close-dialog]').forEach((closeBtn) => {
-      closeBtn.addEventListener('click', () => dialog.close());
+      closeBtn.addEventListener('click', () => closeDialogAnimated(dialog));
     });
-    dialog.addEventListener('click', (e) => {
-      if (e.target === dialog) dialog.close();
+
+    // Route Esc / cancel through animated close when native top-layer exit isn't supported
+    dialog.addEventListener('cancel', (e) => {
+      if (!supportsTopLayerExit()) {
+        e.preventDefault();
+        closeDialogAnimated(dialog);
+      }
     });
+
+    // Fallback for browsers without native <dialog closedby="any">
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      let pressedOutside = false;
+      dialog.addEventListener('pointerdown', (e) => {
+        pressedOutside = isPointerOutsideDialog(e, dialog);
+      });
+      dialog.addEventListener('pointerup', (e) => {
+        if (pressedOutside && isPointerOutsideDialog(e, dialog)) {
+          closeDialogAnimated(dialog);
+        }
+        pressedOutside = false;
+      });
+    }
   }
 
-  // Expose minimal API for app.js
+  // Expose minimal API for app.js & editor.js
   window.PehoejiPrefs = {
     getAutoScroll,
     setAutoScroll,
@@ -144,6 +208,7 @@
     setLyricSize,
     getStoredTheme,
     setTheme,
+    closeDialog: (el) => closeDialogAnimated(typeof el === 'string' ? document.getElementById(el) : el),
   };
 
   function init() {
@@ -169,7 +234,10 @@
     }
 
     document.querySelectorAll('[data-timecode-mode-choice]').forEach((btn) => {
-      btn.addEventListener('click', () => setTimecodeMode(btn.dataset.timecodeModeChoice));
+      btn.addEventListener('click', () => {
+        if (btn.disabled || btn.getAttribute('aria-disabled') === 'true') return;
+        setTimecodeMode(btn.dataset.timecodeModeChoice);
+      });
     });
 
     // Keep system indicator current without ever erasing a user's stored override
@@ -190,6 +258,7 @@
     wireDialog('btnOpenDisplay', 'displayDialog');
     wireDialog('btnOpenGuide', 'guideDialog');
     wireDialog(null, 'playbackDialog');
+    wireDialog(null, 'songPickerDialog');
   }
 
   if (document.readyState === 'loading') {

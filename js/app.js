@@ -9,6 +9,8 @@ const SONGS = window.PEHOEJI_SONGS || [];
 const PLAYBACK_MODE_KEY = 'poj-playback-mode';
 const PLAYBACK_SPEED_KEY = 'poj-playback-speed';
 const YOUTUBE_CONTROLS_KEY = 'poj-youtube-controls';
+const FOCUS_MODE_KEY = 'poj-focus-mode';
+const LOOP_LINE_KEY = 'poj-loop-line';
 const LYRIC_PREVIEW_LEAD_SECONDS = 0.5;
 const LONG_LYRIC_WAIT_SECONDS = 10;
 const LONG_WAIT_PREVIEW_LEAD_SECONDS = 3;
@@ -32,7 +34,7 @@ let playbackMode = getStoredPlaybackMode();
 let shuffleQueue = [];
 let pollTimer = null;
 let lastShownIndex = -1;
-let loopLine = false;
+let loopLine = getStoredLoopLine();
 let isScrubbing = false;
 let pendingPlaybackRate = null;
 let activeQuery = '';
@@ -68,7 +70,9 @@ let karaokeState = null;
 let karaokeRaf = null;
 let longWaitPreviewStart = null;
 
+const $controls = document.getElementById('controls');
 const $btnPlayPause = document.getElementById('btnPlayPause');
+const $btnNextSong = document.getElementById('btnNextSong');
 const $iconPlay = document.getElementById('iconPlay');
 const $iconPause = document.getElementById('iconPause');
 const $playPauseLabel = document.getElementById('playPauseLabel');
@@ -79,7 +83,8 @@ const $btnLoop = document.getElementById('btnLoopLine');
 const $btnShuffleSongs = document.getElementById('btnShuffleSongs');
 const $btnRepeatSong = document.getElementById('btnRepeatSong');
 const $linkAddEditSong = document.getElementById('linkAddEditSong');
-const $playbackSpeed = document.getElementById('playbackSpeed');
+const $speedButtons = Array.from(document.querySelectorAll('[data-speed-choice]'));
+const $playbackSpeedValue = document.getElementById('playbackSpeedValue');
 const $youtubeControls = document.getElementById('youtubeControls');
 const $mediaWrap = document.getElementById('mediaWrap');
 
@@ -269,7 +274,7 @@ function subsequenceScore(haystack, needle) {
 }
 
 function splitOriginalArtists(credit) {
-  return credit.split(/、|\s+[&+]\s+/).map((name) => name.trim()).filter(Boolean);
+  return String(credit || '').split(/[,，、]|\s+[&+]\s+/).map((name) => name.trim()).filter(Boolean);
 }
 
 function artistFromTag(tag) {
@@ -555,7 +560,23 @@ function setSvgVisible(el, visible) {
   else el.setAttribute('hidden', '');
 }
 
-function setFocusMode(enabled) {
+function getStoredFocusMode() {
+  try {
+    return localStorage.getItem(FOCUS_MODE_KEY) === 'true';
+  } catch (_) {
+    return false;
+  }
+}
+
+function getStoredLoopLine() {
+  try {
+    return localStorage.getItem(LOOP_LINE_KEY) === 'true';
+  } catch (_) {
+    return false;
+  }
+}
+
+function setFocusMode(enabled, { persist = true, announceChange = true } = {}) {
   focusMode = Boolean(enabled);
   if (focusMode) {
     document.documentElement.setAttribute('data-focus-mode', 'true');
@@ -563,12 +584,23 @@ function setFocusMode(enabled) {
   } else {
     document.documentElement.removeAttribute('data-focus-mode');
   }
+  if (persist) {
+    try { localStorage.setItem(FOCUS_MODE_KEY, String(focusMode)); } catch (_) {}
+  }
   if ($btnFocusMode) $btnFocusMode.setAttribute('aria-pressed', String(focusMode));
   setSvgVisible($iconFocusEnter, !focusMode);
   setSvgVisible($iconFocusExit, focusMode);
-  if ($focusModeLabel) $focusModeLabel.textContent = focusMode ? tr('exitFit') : tr('bestFit');
-  announce(focusMode ? tr('annFocusOn') : tr('annFocusOff'));
+  if ($focusModeLabel) {
+    const focusKey = focusMode ? 'exitFit' : 'bestFit';
+    if (window.PehoejiI18n) window.PehoejiI18n.bind($focusModeLabel, focusKey);
+    else $focusModeLabel.textContent = tr(focusKey);
+  }
+  if (announceChange) {
+    announce(focusMode ? tr('annFocusOn') : tr('annFocusOff'));
+  }
 }
+
+setFocusMode(getStoredFocusMode(), { persist: false, announceChange: false });
 
 if ($btnFocusMode) {
   $btnFocusMode.addEventListener('click', () => setFocusMode(!focusMode));
@@ -666,7 +698,7 @@ function renderLyrics(segs) {
     const pojEl = document.createElement('span');
     pojEl.className = 'lyric-poj';
     pojEl.lang = 'nan-Latn-pehoeji';
-    pojEl.appendChild(createHighlightedFragment(seg.poj, activeQuery));
+    pojEl.appendChild(createKinsokuFragment(seg.poj, activeQuery));
     col.appendChild(pojEl);
 
     row.append(ts, col);
@@ -707,8 +739,22 @@ $btnCloseInspector.addEventListener('click', () => {
   lastInspectedWord = null;
 });
 
+function isControlDisabled(el) {
+  return !el || el.disabled || el.getAttribute('aria-disabled') === 'true';
+}
+
+function setToolbarButtonDisabled(el, disabled) {
+  if (!el) return;
+  if (disabled) el.setAttribute('aria-disabled', 'true');
+  else el.removeAttribute('aria-disabled');
+}
+
 function setControlsEnabled(enabled) {
-  [$btnPlayPause, $btnPrev, $btnReplay, $btnNext, $btnLoop, $seekSlider, $playbackSpeed].forEach((b) => {
+  [$btnPlayPause, $btnPrev, $btnReplay, $btnNext, $btnLoop].forEach((b) => {
+    setToolbarButtonDisabled(b, !enabled);
+  });
+  setToolbarButtonDisabled($btnNextSong, !enabled || SONGS.length <= 1);
+  [$seekSlider, ...$speedButtons].forEach((b) => {
     if (b) b.disabled = !enabled;
   });
 }
@@ -797,13 +843,16 @@ function updateSourceBadge() {
 
   document.querySelectorAll('[data-timecode-mode-choice]').forEach((btn) => {
     const choice = btn.dataset.timecodeModeChoice;
+    const inToolbar = Boolean($controls && $controls.contains(btn));
     btn.setAttribute('aria-pressed', String(choice === effective));
     if (choice === 'syllable') {
-      btn.disabled = !hasTiming;
+      if (inToolbar) setToolbarButtonDisabled(btn, !hasTiming);
+      else btn.disabled = !hasTiming;
       btn.classList.toggle('is-unavailable', !hasTiming);
       btn.title = hasTiming ? '' : tr('tcSyllableUnavailableTitle');
     } else {
-      btn.disabled = false;
+      if (inToolbar) setToolbarButtonDisabled(btn, false);
+      else btn.disabled = false;
       btn.classList.remove('is-unavailable');
     }
   });
@@ -817,14 +866,82 @@ function updateSourceBadge() {
 
 }
 
+function clearKaraokeSweep() {
+  if (!karaokeState) return;
+  karaokeState.syllables.forEach((unit) => {
+    if (unit.lastFill !== '0%') {
+      unit.el.style.setProperty('--karaoke-fill', '0%');
+      unit.lastFill = '0%';
+    }
+  });
+  karaokeState.connectors.forEach((connector) => {
+    if (connector.filled) {
+      connector.el.classList.remove('is-swept');
+      connector.filled = false;
+    }
+  });
+}
+
 function hideKaraokeDot() {
   if ($karaokeDot) $karaokeDot.hidden = true;
+  clearKaraokeSweep();
+}
+
+// Kinsoku (禁則処理): keep closing/trailing punctuation attached to the preceding
+// word and opening punctuation attached to the following word so punctuation never
+// starts a wrapped line or dangles at the end of a line.
+const KINSOKU_NO_START_RE = /^[,.;:!?…‥—–~～·・)\]}”’»›、。，．；：！？）］｝」』】》〉〕〗〙〛]/;
+const KINSOKU_NO_END_RE = /[(\[{“‘«‹（［｛「『【《〈〔〖〘〚]$/;
+
+function segmentKinsokuGroups(text) {
+  const groups = [];
+  for (const match of text.matchAll(/\s+|\S+/g)) {
+    const [tok] = match;
+    const start = match.index;
+    const end = start + tok.length;
+    const isSpace = /^\s+$/.test(tok);
+    if (!isSpace && groups.length >= 2 && groups[groups.length - 1].isSpace
+      && !groups[groups.length - 2].isSpace
+      && (KINSOKU_NO_START_RE.test(tok) || KINSOKU_NO_END_RE.test(groups[groups.length - 2].text))) {
+      const space = groups.pop();
+      const prev = groups[groups.length - 1];
+      prev.text += space.text + tok;
+      prev.end = end;
+      prev.atomic = true;
+    } else {
+      groups.push({
+        text: tok,
+        start,
+        end,
+        isSpace,
+        atomic: !isSpace && /[^\p{L}\p{M}\p{N}]/u.test(tok),
+      });
+    }
+  }
+  return groups;
+}
+
+function createKinsokuFragment(text, query = '') {
+  const frag = document.createDocumentFragment();
+  if (!text) return frag;
+  for (const group of segmentKinsokuGroups(text)) {
+    if (group.atomic) {
+      const span = document.createElement('span');
+      span.className = 'lyric-kinsoku';
+      span.appendChild(createHighlightedFragment(group.text, query));
+      frag.appendChild(span);
+    } else {
+      frag.appendChild(createHighlightedFragment(group.text, query));
+    }
+  }
+  return frag;
 }
 
 function buildKaraokeSyllables(seg, index) {
   $nowLyricCurrent.replaceChildren();
   const line = isKaraokeEnabled() ? currentSong.syllableTiming[index] : null;
   const syllables = [];
+  const connectors = [];
   let unitIndex = 0;
 
   function appendUntimedText(parent, text) {
@@ -837,21 +954,22 @@ function buildKaraokeSyllables(seg, index) {
     for (const part of text.split(/(\p{P}+)/u)) {
       if (!part) continue;
       if (/^\p{P}/u.test(part)) {
-        parent.appendChild(document.createTextNode(part));
+        const punct = document.createElement('span');
+        punct.className = 'karaoke-punct';
+        punct.textContent = part;
+        parent.appendChild(punct);
+        connectors.push({ el: punct, afterIndex: syllables.length - 1, filled: false });
       } else {
         parent.appendChild(createHighlightedFragment(part, activeQuery));
       }
     }
   }
 
-  for (const match of seg.poj.matchAll(/\s+|\S+/g)) {
-    const [text] = match;
-    const hyphenated = text.includes('-');
-    const parent = hyphenated ? document.createElement('span') : $nowLyricCurrent;
-    const end = match.index + text.length;
-    let offset = match.index;
+  for (const group of segmentKinsokuGroups(seg.poj)) {
+    const parent = group.atomic ? document.createElement('span') : $nowLyricCurrent;
+    let offset = group.start;
 
-    while (line && line.syllables[unitIndex]?.offset < end) {
+    while (line && line.syllables[unitIndex]?.offset < group.end) {
       const unit = line.syllables[unitIndex];
       appendUntimedText(parent, seg.poj.slice(offset, unit.offset));
       unitIndex += 1;
@@ -859,19 +977,27 @@ function buildKaraokeSyllables(seg, index) {
       el.className = 'karaoke-syllable';
       el.appendChild(createHighlightedFragment(unit.text, activeQuery));
       parent.appendChild(el);
-      syllables.push({ ...unit, el });
+      syllables.push({ ...unit, el, lastFill: '0%' });
       offset = unit.offset + unit.text.length;
     }
 
-    appendUntimedText(parent, seg.poj.slice(offset, end));
-    if (hyphenated) {
-      parent.className = 'now-lyric-hyphenated';
+    appendUntimedText(parent, seg.poj.slice(offset, group.end));
+    if (group.atomic) {
+      parent.className = 'now-lyric-token';
       $nowLyricCurrent.appendChild(parent);
     }
   }
 
-  karaokeState = line ? { syllables } : null;
+  karaokeState = line ? { syllables, connectors } : null;
   updateSourceBadge();
+}
+
+const KARAOKE_SWEEP_RATIO = 0.5;
+
+function getSyllableSweepEnd(unit) {
+  const activeEnd = unit.rests?.length ? Math.min(unit.end, unit.rests[0].start) : unit.end;
+  const span = Math.max(0, activeEnd - unit.start);
+  return unit.start + span * KARAOKE_SWEEP_RATIO;
 }
 
 function renderKaraokeAtTime(nowSec, isPlaying) {
@@ -880,12 +1006,44 @@ function renderKaraokeAtTime(nowSec, isPlaying) {
     return;
   }
 
-  const { syllables } = karaokeState;
+  const { syllables, connectors } = karaokeState;
   // Keep the last started syllable selected during gaps in the line.
   const index = syllables.findLastIndex((unit) => unit.start <= nowSec);
   if (index < 0) {
     hideKaraokeDot();
     return;
+  }
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (let i = 0; i < syllables.length; i++) {
+    const s = syllables[i];
+    const sweepEnd = getSyllableSweepEnd(s);
+    let fillPct = '0%';
+    if (nowSec >= sweepEnd || (nowSec >= s.start && sweepEnd <= s.start)) {
+      fillPct = '100%';
+    } else if (nowSec >= s.start) {
+      if (reducedMotion) {
+        fillPct = '100%';
+      } else {
+        const p = Math.min(1, Math.max(0, (nowSec - s.start) / (sweepEnd - s.start)));
+        fillPct = `${(p * 100).toFixed(1)}%`;
+      }
+    }
+    if (s.lastFill !== fillPct) {
+      s.el.style.setProperty('--karaoke-fill', fillPct);
+      s.lastFill = fillPct;
+    }
+  }
+
+  for (let i = 0; i < connectors.length; i++) {
+    const connector = connectors[i];
+    const shouldFill = connector.afterIndex < 0
+      ? nowSec >= syllables[0].start
+      : nowSec >= getSyllableSweepEnd(syllables[connector.afterIndex]) || connector.afterIndex < index;
+    if (connector.filled !== shouldFill) {
+      connector.el.classList.toggle('is-swept', shouldFill);
+      connector.filled = shouldFill;
+    }
   }
 
   if (!$karaokeDot || !$nowLyricKaraokeWrap) return;
@@ -905,28 +1063,60 @@ function renderKaraokeAtTime(nowSec, isPlaying) {
     return;
   }
 
+  $karaokeDot.hidden = false;
+  $karaokeDot.classList.toggle('is-resting', !isPlaying);
+
   const curRect = unit.el.getBoundingClientRect();
+  const unitStyle = getComputedStyle(unit.el);
+  const padTop = parseFloat(unitStyle.paddingTop) || 0;
+  const padBottom = parseFloat(unitStyle.paddingBottom) || 0;
+  const curTop = curRect.top + padTop;
+  const curHeight = Math.max(1, curRect.height - padTop - padBottom);
   const nextUnit = syllables[index + 1];
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isCompact = window.innerWidth < 860;
-  const dotOffset = isCompact ? 10 : 12;
-  const arcHeight = isCompact ? 9 : 12;
+  const isCompact = wrapRect.width <= 480;
+  const dotSize = $karaokeDot.offsetHeight || (isCompact ? 9 : 10);
+  const clearance = isCompact ? 4 : 5;
+  const desiredArc = isCompact ? 8 : 11;
+  const rowThreshold = Math.max(4, curHeight * 0.5);
+
+  // Measure the immediately preceding wrapped row so the dot never touches it.
+  let prevRowTop = null;
+  let prevRowBottom = null;
+  for (let i = index - 1; i >= 0; i--) {
+    const r = syllables[i].el.getBoundingClientRect();
+    const rTop = r.top + padTop;
+    const rBottom = r.bottom - padBottom;
+    if (curTop - rTop > rowThreshold) {
+      if (prevRowTop === null) {
+        prevRowTop = rTop;
+        prevRowBottom = rBottom;
+      } else if (Math.abs(rTop - prevRowTop) <= rowThreshold) {
+        prevRowBottom = Math.max(prevRowBottom, rBottom);
+      } else {
+        break;
+      }
+    }
+  }
+
+  // Dot is anchored at its bottom-center (margin-top: -dotSize).
+  const restY = curTop - wrapRect.top - clearance;
+  const ceilingY = prevRowBottom !== null ? (prevRowBottom - wrapRect.top + 4) : 2;
+  const arcHeight = Math.min(desiredArc, Math.max(0, restY - dotSize - ceilingY));
+
   let x = curRect.left - wrapRect.left + curRect.width / 2;
-  let y = curRect.top - wrapRect.top - dotOffset;
+  let y = restY;
 
   if (isPlaying && !reducedMotion && nowSec < motionEnd) {
     const progress = (nowSec - motionStart) / (motionEnd - motionStart);
     const nextRect = nextUnit?.el.getBoundingClientRect();
-    const sameRow = nextRect?.top === curRect.top;
+    const sameRow = Boolean(nextRect) && Math.abs((nextRect.top + padTop) - curTop) <= rowThreshold;
     if (sameRow && nextUnit.start === motionEnd) {
       const nextX = nextRect.left - wrapRect.left + nextRect.width / 2;
       x += (nextX - x) * progress;
     }
-    y -= Math.sin(Math.PI * progress) * arcHeight * (sameRow ? 1 : 0.65);
+    y -= Math.sin(Math.PI * progress) * arcHeight * (sameRow ? 1 : 0.7);
   }
 
-  $karaokeDot.hidden = false;
-  $karaokeDot.classList.toggle('is-resting', !isPlaying);
   $karaokeDot.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
 }
 
@@ -990,7 +1180,9 @@ function updateNowLyricStage(index) {
   if (!$nowLyricCurrent) return;
   const next = currentSong?.segments[index + 1];
   if ($nowLyricNextBox) {
-    if (next && $nowLyricNext.textContent !== next.poj) $nowLyricNext.textContent = next.poj;
+    if (next && $nowLyricNext.textContent !== next.poj) {
+      $nowLyricNext.replaceChildren(createKinsokuFragment(next.poj));
+    }
     $nowLyricNextBox.hidden = !next;
     $nowLyricNextBox.classList.remove('is-near-start');
   }
@@ -1001,7 +1193,8 @@ function updateNowLyricStage(index) {
     hideKaraokeDot();
     if ($nowLyricKaraokeWrap) $nowLyricKaraokeWrap.classList.add('is-intro-mode');
     $nowLyricTime.textContent = '0:00';
-    $nowLyricCurrent.textContent = tr('selectSongPrompt');
+    if (window.PehoejiI18n) window.PehoejiI18n.bind($nowLyricCurrent, 'selectSongPrompt');
+    else $nowLyricCurrent.textContent = tr('selectSongPrompt');
     $nowLyricCurrent.classList.add('is-intro');
     return;
   }
@@ -1013,8 +1206,10 @@ function updateNowLyricStage(index) {
     hideKaraokeDot();
     if ($nowLyricKaraokeWrap) $nowLyricKaraokeWrap.classList.add('is-intro-mode');
     const first = segs[0];
-    $nowLyricTime.textContent = formatDuration(first.start);
-    $nowLyricCurrent.textContent = tr('introText', { start: formatDuration(first.start) });
+    const startStr = formatDuration(first.start);
+    $nowLyricTime.textContent = startStr;
+    if (window.PehoejiI18n) window.PehoejiI18n.bind($nowLyricCurrent, 'introText', { start: startStr });
+    else $nowLyricCurrent.textContent = tr('introText', { start: startStr });
     $nowLyricCurrent.classList.add('is-intro');
     return;
   }
@@ -1023,6 +1218,7 @@ function updateNowLyricStage(index) {
   const start = isKaraokeEnabled() ? currentSong.syllableTiming[index]?.start ?? seg.start : seg.start;
   $nowLyricTime.textContent = formatDuration(start);
   $nowLyricCurrent.classList.remove('is-intro');
+  if (window.PehoejiI18n) window.PehoejiI18n.release($nowLyricCurrent);
   buildKaraokeSyllables(seg, index);
 }
 
@@ -1088,14 +1284,13 @@ async function loadSong(songId, { autoplay = false } = {}) {
   pendingSongLoad = request;
 
   lastShownIndex = -1;
-  loopLine = false;
   isScrubbing = false;
-  $btnLoop.setAttribute('aria-pressed', 'false');
+  $btnLoop.setAttribute('aria-pressed', String(loopLine));
   $wordInspector.hidden = true;
   lastInspectedWord = null;
   clearPlayerFallback();
 
-  $lyrics.innerHTML = `<li class="lyrics-placeholder">${tr('loadingLyrics')}</li>`;
+  $lyrics.innerHTML = `<li class="lyrics-placeholder" data-i18n="loadingLyrics">${tr('loadingLyrics')}</li>`;
   $lyricsScroll.scrollTop = 0;
 
   try {
@@ -1143,6 +1338,7 @@ async function loadSong(songId, { autoplay = false } = {}) {
       hasTimedLyrics: parsed.hasTimedLyrics,
     };
 
+    if (window.PehoejiI18n) window.PehoejiI18n.release($songTitle);
     $songTitle.textContent = title;
     if ($linkAddEditSong) {
       $linkAddEditSong.href = `editor.html?song=${encodeURIComponent(songId)}`;
@@ -1180,7 +1376,7 @@ async function loadSong(songId, { autoplay = false } = {}) {
   } catch (err) {
     if (pendingSongLoad !== request) return;
     console.error('Failed to load song:', err);
-    $lyrics.innerHTML = `<li class="lyrics-placeholder">${tr('loadError')}</li>`;
+    $lyrics.innerHTML = `<li class="lyrics-placeholder" data-i18n="loadError">${tr('loadError')}</li>`;
   } finally {
     if (pendingSongLoad === request) pendingSongLoad = null;
   }
@@ -1222,7 +1418,7 @@ function highlightActiveRow(index, shouldScroll = true) {
     else el.removeAttribute('aria-current');
   });
 
-  if (shouldScroll && index >= 0 && rows[index] && document.activeElement !== $linkAddEditSong) {
+  if (shouldScroll && index >= 0 && rows[index]) {
     const allowScroll = window.PehoejiPrefs ? window.PehoejiPrefs.getAutoScroll() : true;
     if (allowScroll) {
       const row = rows[index];
@@ -1323,7 +1519,7 @@ function disableYouTubeCaptions() {
 
 function loadVideo(videoId, autoplay) {
   if (!videoId) return;
-  pendingPlaybackRate = Number($playbackSpeed.value);
+  pendingPlaybackRate = Number(currentPlaybackSpeed);
   playingVideoId = null;
   if (player && playerReady) {
     try {
@@ -1479,10 +1675,16 @@ function updatePlayPauseText() {
       playing = player.getPlayerState() === 1;
     } catch (_) {}
   }
-  if ($playPauseLabel) $playPauseLabel.textContent = playing ? tr('pause') : tr('play');
+  const playKey = playing ? 'pause' : 'play';
+  const ariaKey = playing ? 'pauseAria' : 'playAria';
+  if ($playPauseLabel) {
+    if (window.PehoejiI18n) window.PehoejiI18n.bind($playPauseLabel, playKey);
+    else $playPauseLabel.textContent = tr(playKey);
+  }
   setSvgVisible($iconPlay, !playing);
   setSvgVisible($iconPause, playing);
-  $btnPlayPause.setAttribute('aria-label', playing ? tr('pauseAria') : tr('playAria'));
+  if (window.PehoejiI18n) window.PehoejiI18n.bindAttr($btnPlayPause, 'aria', ariaKey);
+  else $btnPlayPause.setAttribute('aria-label', tr(ariaKey));
 }
 
 window.onYouTubeIframeAPIReady = function onYouTubeIframeAPIReady() {
@@ -1493,16 +1695,54 @@ window.onYouTubeIframeAPIReady = function onYouTubeIframeAPIReady() {
   }
 };
 
+function getNextSongPool() {
+  const filtered = (activeQuery.trim() || activeTag)
+    ? searchSongs(activeQuery, activeTag).map((r) => r.song)
+    : SONGS;
+  return filtered.length > 1 ? filtered : SONGS;
+}
+
+function pickNextSongId({ preferShuffle = true } = {}) {
+  const pool = getNextSongPool();
+  if (pool.length <= 1) return null;
+  const currentId = currentSong?.id;
+
+  if (preferShuffle && playbackMode === 'shuffle') {
+    const poolIds = new Set(pool.map((song) => song.id));
+    shuffleQueue = shuffleQueue.filter((id) => id !== currentId && poolIds.has(id));
+    if (!shuffleQueue.length) {
+      shuffleQueue = pool.map((song) => song.id).filter((id) => id !== currentId);
+    }
+    const index = Math.floor(Math.random() * shuffleQueue.length);
+    const [nextId] = shuffleQueue.splice(index, 1);
+    return nextId || null;
+  }
+
+  const curIdx = pool.findIndex((song) => song.id === currentId);
+  const nextIdx = curIdx >= 0 ? (curIdx + 1) % pool.length : 0;
+  return pool[nextIdx]?.id || null;
+}
+
+function playNextSong() {
+  if (isControlDisabled($btnNextSong)) return;
+  const nextId = pickNextSongId({ preferShuffle: true });
+  if (nextId) loadSong(nextId, { autoplay: true });
+}
+
 // ============================================================
 // Playback Preferences, Keyboard Shortcuts & Word Lookup
 // ============================================================
 $btnPlayPause.addEventListener('click', () => {
-  if (!player || !playerReady) return;
+  if (isControlDisabled($btnPlayPause) || !player || !playerReady) return;
   try {
     if (player.getPlayerState() === 1) player.pauseVideo();
     else player.playVideo();
   } catch (_) {}
 });
+
+if ($btnNextSong) {
+  $btnNextSong.addEventListener('click', playNextSong);
+}
 
 $btnAutoplayNow.addEventListener('click', () => {
   if (!player || !playerReady) return;
@@ -1514,28 +1754,130 @@ $btnAutoplayNow.addEventListener('click', () => {
 });
 
 $btnPrev.addEventListener('click', () => {
-  if (!currentSong) return;
+  if (isControlDisabled($btnPrev) || !currentSong) return;
   const cur = lastShownIndex < 0 ? 0 : lastShownIndex;
   seekToLine(Math.max(0, cur - 1), false);
 });
 
 $btnReplay.addEventListener('click', () => {
-  if (!currentSong) return;
+  if (isControlDisabled($btnReplay) || !currentSong) return;
   const cur = lastShownIndex < 0 ? 0 : lastShownIndex;
   seekToLine(cur, true);
 });
 
 $btnNext.addEventListener('click', () => {
-  if (!currentSong) return;
+  if (isControlDisabled($btnNext) || !currentSong) return;
   const cur = lastShownIndex < 0 ? -1 : lastShownIndex;
   seekToLine(Math.min(currentSong.segments.length - 1, cur + 1), false);
 });
 
-$btnLoop.addEventListener('click', () => {
-  loopLine = !loopLine;
+function setLoopLine(enabled, { persist = true, announceChange = true } = {}) {
+  loopLine = Boolean(enabled);
   $btnLoop.setAttribute('aria-pressed', String(loopLine));
-  announce(loopLine ? tr('annLoopOn') : tr('annLoopOff'));
+  if (persist) {
+    try { localStorage.setItem(LOOP_LINE_KEY, String(loopLine)); } catch (_) {}
+  }
+  if (announceChange) {
+    announce(loopLine ? tr('annLoopOn') : tr('annLoopOff'));
+  }
+}
+
+setLoopLine(loopLine, { persist: false, announceChange: false });
+
+$btnLoop.addEventListener('click', () => {
+  if (isControlDisabled($btnLoop)) return;
+  setLoopLine(!loopLine);
 });
+
+// Toolbar roving-tabindex fallback (only when native focusgroup is unsupported)
+function initToolbarNavigation() {
+  if (!$controls || ('focusGroup' in HTMLElement.prototype)) return;
+  const items = Array.from($controls.querySelectorAll('button'));
+  if (!items.length) return;
+
+  items.forEach((btn, i) => {
+    btn.tabIndex = i === 0 ? 0 : -1;
+  });
+
+  $controls.addEventListener('focusin', ({ target }) => {
+    if (items.includes(target)) {
+      items.forEach((btn) => {
+        btn.tabIndex = btn === target ? 0 : -1;
+      });
+    }
+  });
+
+  $controls.addEventListener('keydown', (e) => {
+    const idx = items.indexOf(document.activeElement);
+    if (idx < 0) return;
+    const rtl = getComputedStyle($controls).direction === 'rtl';
+    let nextIdx = -1;
+    if (e.key === 'ArrowRight') nextIdx = (idx + (rtl ? -1 : 1) + items.length) % items.length;
+    else if (e.key === 'ArrowLeft') nextIdx = (idx + (rtl ? 1 : -1) + items.length) % items.length;
+    else if (e.key === 'Home') nextIdx = 0;
+    else if (e.key === 'End') nextIdx = items.length - 1;
+
+    if (nextIdx >= 0) {
+      e.preventDefault();
+      items[nextIdx].focus();
+    }
+  });
+}
+
+// Progressive hint tooltips for toolbar buttons (only when interestfor + anchor positioning work)
+const toolbarHints = [];
+
+function normalizeHintText(str) {
+  return String(str || '').replace(/\s+/g, ' ').trim().toLowerCase();
+}
+
+function syncToolbarHintAria(btn, tip) {
+  const hintText = normalizeHintText(tip.textContent);
+  const accName = normalizeHintText(btn.getAttribute('aria-label') || btn.textContent);
+  if (!hintText || hintText === accName) {
+    tip.removeAttribute('role');
+    if (btn.getAttribute('aria-describedby') === tip.id) {
+      btn.removeAttribute('aria-describedby');
+    }
+  } else {
+    tip.setAttribute('role', 'tooltip');
+    if (!btn.hasAttribute('aria-describedby')) {
+      btn.setAttribute('aria-describedby', tip.id);
+    }
+  }
+}
+
+function initToolbarHints() {
+  if (!$controls) return;
+  if (!('interestForElement' in HTMLButtonElement.prototype) || !CSS.supports('position-area', 'block-end')) {
+    return;
+  }
+  $controls.querySelectorAll('button[title]').forEach((btn, i) => {
+    const tip = document.createElement('div');
+    tip.id = `deck-tip-${i}`;
+    tip.className = 'deck-hint';
+    tip.setAttribute('popover', 'hint');
+    tip.textContent = btn.getAttribute('title') || '';
+    btn.setAttribute('interestfor', tip.id);
+    btn.removeAttribute('title');
+    syncToolbarHintAria(btn, tip);
+    document.body.append(tip);
+    toolbarHints.push({ btn, tip });
+  });
+}
+
+function syncToolbarHints() {
+  toolbarHints.forEach(({ btn, tip }) => {
+    const titleKey = btn.dataset.i18nTitle;
+    const text = titleKey ? tr(titleKey) : (btn.getAttribute('title') || tip.textContent);
+    tip.textContent = text;
+    btn.removeAttribute('title');
+    syncToolbarHintAria(btn, tip);
+  });
+}
+
+initToolbarNavigation();
+initToolbarHints();
 
 function getStoredPlaybackMode() {
   try {
@@ -1564,8 +1906,7 @@ try {
   $youtubeControls.checked = localStorage.getItem(YOUTUBE_CONTROLS_KEY) === 'true';
 } catch (_) {}
 
-$youtubeControls.addEventListener('change', () => {
-  try { localStorage.setItem(YOUTUBE_CONTROLS_KEY, String($youtubeControls.checked)); } catch (_) {}
+function rebuildPlayerForControls() {
   if (!player || !currentSong) return;
 
   const next = pendingVideo || { id: currentSong.videoId, autoplay: false };
@@ -1592,6 +1933,11 @@ $youtubeControls.addEventListener('change', () => {
   $mediaWrap.replaceChildren(mount);
   pendingVideo = next;
   initPlayer(next.id);
+}
+
+$youtubeControls.addEventListener('change', () => {
+  try { localStorage.setItem(YOUTUBE_CONTROLS_KEY, String($youtubeControls.checked)); } catch (_) {}
+  rebuildPlayerForControls();
 });
 
 // Scrubber range input events
@@ -1613,24 +1959,69 @@ $seekSlider.addEventListener('change', () => {
   }
 });
 
-function applyPlaybackSpeed(rate = Number($playbackSpeed.value)) {
+const VALID_SPEEDS = ['0.75', '0.85', '1', '1.25'];
+let currentPlaybackSpeed = (() => {
+  try {
+    const stored = localStorage.getItem(PLAYBACK_SPEED_KEY);
+    if (VALID_SPEEDS.includes(stored)) return stored;
+  } catch (_) {}
+  return '1';
+})();
+
+function updateSpeedUI() {
+  $speedButtons.forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.speedChoice === currentPlaybackSpeed));
+  });
+  if ($playbackSpeedValue) {
+    $playbackSpeedValue.textContent = `${currentPlaybackSpeed}×`;
+  }
+}
+
+function applyPlaybackSpeed(rate = Number(currentPlaybackSpeed)) {
   if (!playerReady) return;
   try { player.setPlaybackRate(rate); } catch (_) {}
 }
 
-try {
-  const storedSpeed = localStorage.getItem(PLAYBACK_SPEED_KEY);
-  if (Array.from($playbackSpeed.options).some((option) => option.value === storedSpeed)) {
-    $playbackSpeed.value = storedSpeed;
-  }
-} catch (_) {}
+updateSpeedUI();
 
-$playbackSpeed.addEventListener('change', () => {
-  const rate = $playbackSpeed.value;
-  try { localStorage.setItem(PLAYBACK_SPEED_KEY, rate); } catch (_) {}
-  if (pendingPlaybackRate !== null) pendingPlaybackRate = Number(rate);
-  applyPlaybackSpeed();
-  announce(tr('annSpeed', { rate }));
+$speedButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const rate = btn.dataset.speedChoice;
+    if (!VALID_SPEEDS.includes(rate) || rate === currentPlaybackSpeed) return;
+    currentPlaybackSpeed = rate;
+    updateSpeedUI();
+    try { localStorage.setItem(PLAYBACK_SPEED_KEY, rate); } catch (_) {}
+    if (pendingPlaybackRate !== null) pendingPlaybackRate = Number(rate);
+    applyPlaybackSpeed(Number(rate));
+    announce(tr('annSpeed', { rate }));
+  });
+});
+
+// Cross-tab synchronization for playback & stage preferences
+window.addEventListener('storage', (e) => {
+  if (e.key === PLAYBACK_MODE_KEY) {
+    playbackMode = getStoredPlaybackMode();
+    updatePlaybackModeButtons();
+  } else if (e.key === PLAYBACK_SPEED_KEY) {
+    const stored = e.newValue;
+    const nextSpeed = VALID_SPEEDS.includes(stored) ? stored : '1';
+    if (nextSpeed !== currentPlaybackSpeed) {
+      currentPlaybackSpeed = nextSpeed;
+      updateSpeedUI();
+      if (pendingPlaybackRate !== null) pendingPlaybackRate = Number(nextSpeed);
+      applyPlaybackSpeed(Number(nextSpeed));
+    }
+  } else if (e.key === YOUTUBE_CONTROLS_KEY) {
+    const nextChecked = e.newValue === 'true';
+    if ($youtubeControls.checked !== nextChecked) {
+      $youtubeControls.checked = nextChecked;
+      rebuildPlayerForControls();
+    }
+  } else if (e.key === FOCUS_MODE_KEY) {
+    setFocusMode(getStoredFocusMode(), { persist: false, announceChange: false });
+  } else if (e.key === LOOP_LINE_KEY) {
+    setLoopLine(getStoredLoopLine(), { persist: false, announceChange: false });
+  }
 });
 
 // Keep bouncing karaoke dot aligned on resize, focus mode toggle, or pref change
@@ -1644,6 +2035,9 @@ function refreshKaraokeStatic() {
 }
 
 window.addEventListener('resize', () => requestAnimationFrame(refreshKaraokeStatic));
+if (window.ResizeObserver && $nowLyricKaraokeWrap) {
+  new ResizeObserver(() => requestAnimationFrame(refreshKaraokeStatic)).observe($nowLyricKaraokeWrap);
+}
 window.addEventListener('poj:timecode-mode', () => {
   stopKaraokeLoop();
   updateNowLyricStage(lastShownIndex);
@@ -1673,6 +2067,8 @@ document.addEventListener('keydown', (e) => {
   if (document.querySelector('dialog[open]')) return;
   if (e.metaKey || e.ctrlKey || e.altKey) return;
 
+  const inToolbar = Boolean(e.target && e.target.closest && e.target.closest('[role="toolbar"]'));
+
   if (e.key === '/') {
     e.preventDefault();
     $songSearch.focus();
@@ -1680,12 +2076,15 @@ document.addEventListener('keydown', (e) => {
   } else if (e.key === ' ' && tag !== 'BUTTON' && tag !== 'A') {
     e.preventDefault();
     $btnPlayPause.click();
-  } else if (e.key === 'ArrowLeft' || e.key === '[') {
+  } else if ((e.key === 'ArrowLeft' && !inToolbar) || e.key === '[') {
     e.preventDefault();
     $btnPrev.click();
-  } else if (e.key === 'ArrowRight' || e.key === ']') {
+  } else if ((e.key === 'ArrowRight' && !inToolbar) || e.key === ']') {
     e.preventDefault();
     $btnNext.click();
+  } else if (e.key === 'n' || e.key === 'N') {
+    e.preventDefault();
+    playNextSong();
   } else if (e.key === 'r' || e.key === 'R') {
     e.preventDefault();
     $btnReplay.click();
@@ -1846,7 +2245,12 @@ if (window.PehoejiI18n) {
   window.PehoejiI18n.onChange(() => {
     renderCatalog(searchSongs(activeQuery, activeTag));
     updatePlayPauseText();
-    if ($focusModeLabel) $focusModeLabel.textContent = focusMode ? tr('exitFit') : tr('bestFit');
+    syncToolbarHints();
+    if ($focusModeLabel) {
+    const focusKey = focusMode ? 'exitFit' : 'bestFit';
+    if (window.PehoejiI18n) window.PehoejiI18n.bind($focusModeLabel, focusKey);
+    else $focusModeLabel.textContent = tr(focusKey);
+  }
     if (currentSong) {
       renderCurrentSongMeta();
       renderLyrics(currentSong.segments);

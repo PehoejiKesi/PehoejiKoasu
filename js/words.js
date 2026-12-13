@@ -14,10 +14,41 @@
   const $tierBar = document.getElementById('tierBar');
   const $sort = document.getElementById('wordSort');
 
+  const WORDS_TIER_KEY = 'poj-words-tier';
+  const WORDS_SORT_KEY = 'poj-words-sort';
+  const VALID_TIERS = ['all', 'core', 'common', 'rare'];
+  const VALID_SORTS = ['freq', 'songs', 'alpha'];
+
+  function safeGet(key) {
+    try { return localStorage.getItem(key); } catch (_) { return null; }
+  }
+  function safeSet(key, val) {
+    try { localStorage.setItem(key, val); } catch (_) {}
+  }
+
+  function getStoredTier() {
+    const val = safeGet(WORDS_TIER_KEY);
+    return VALID_TIERS.includes(val) ? val : 'all';
+  }
+  function getStoredSort() {
+    const val = safeGet(WORDS_SORT_KEY);
+    return VALID_SORTS.includes(val) ? val : 'freq';
+  }
+
   let allWords = [];
-  let currentTier = 'all';
-  let currentSort = 'freq';
+  let currentTier = getStoredTier();
+  let currentSort = getStoredSort();
   let currentQuery = '';
+
+  function syncTierUI() {
+    $tierBar.querySelectorAll('[data-tier]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.tier === currentTier));
+    });
+  }
+
+  function syncSortUI() {
+    if ($sort && $sort.value !== currentSort) $sort.value = currentSort;
+  }
 
   const numFmt = new Intl.NumberFormat();
   const tr = (key, params) => (window.PehoejiI18n ? window.PehoejiI18n.t(key, params) : key);
@@ -110,10 +141,12 @@
   function renderGrid() {
     const list = getFilteredWords();
     $grid.innerHTML = '';
-    $resultCount.textContent = tr('wordResultCount', {
+    const countParams = {
       shown: numFmt.format(list.length),
       total: numFmt.format(allWords.length),
-    });
+    };
+    if (window.PehoejiI18n) window.PehoejiI18n.bind($resultCount, 'wordResultCount', countParams);
+    else $resultCount.textContent = tr('wordResultCount', countParams);
 
     if (!list.length) {
       const li = document.createElement('li');
@@ -127,11 +160,10 @@
       btn.addEventListener('click', () => {
         currentQuery = '';
         currentTier = 'all';
+        safeSet(WORDS_TIER_KEY, currentTier);
         $search.value = '';
         $clearBtn.hidden = true;
-        $tierBar.querySelectorAll('[data-tier]').forEach((b) => {
-          b.setAttribute('aria-pressed', String(b.dataset.tier === 'all'));
-        });
+        syncTierUI();
         renderGrid();
       });
       li.append(p, btn);
@@ -141,16 +173,24 @@
 
     const frag = document.createDocumentFragment();
     list.forEach((w) => {
+      const tierClass = w.count >= 10 ? 'tier-core' : w.count >= 3 ? 'tier-common' : 'tier-rare';
+
       const li = document.createElement('li');
       li.className = 'word-card-item';
 
-      const tierClass = w.count >= 10 ? 'tier-core' : w.count >= 3 ? 'tier-common' : 'tier-rare';
+      // Unified word card container holding two clear actions:
+      // 1. word-link — open matching songs on this site
+      // 2. word-chhoe — look up the word on ChhoeTaigi dictionary (external)
+      const card = document.createElement('div');
+      card.className = `word-card ${tierClass}`;
+
+      // Main action: open songs containing this word
       const a = document.createElement('a');
       a.href = `index.html?q=${encodeURIComponent(w.word)}`;
-      a.className = `word-pill ${tierClass}`;
+      a.className = 'word-link';
 
       const top = document.createElement('span');
-      top.className = 'word-pill-top';
+      top.className = 'word-link-top';
 
       const wordSpan = document.createElement('span');
       wordSpan.className = 'word';
@@ -164,23 +204,30 @@
       top.append(wordSpan, countSpan);
 
       const meta = document.createElement('span');
-      meta.className = 'word-pill-meta';
+      meta.className = 'word-link-meta';
       const sc = w.songCount || 1;
       meta.textContent = tr('songCountUnit', { n: sc });
 
       a.append(top, meta);
-      li.appendChild(a);
+      card.appendChild(a);
 
       // ChhoeTaigi dictionary lookup (opens in a new tab)
       const chhoe = document.createElement('a');
       chhoe.target = '_blank';
       chhoe.rel = 'noopener noreferrer';
       chhoe.className = 'word-chhoe';
-      chhoe.href = `https://chhoe.taigi.info/s?s=${encodeURIComponent(w.word)}&f=e&lmjf=pu&lmj=${encodeURIComponent(w.word)}`;
+      const chhoeQuery = encodeURIComponent(w.norm || normalize(w.word));
+      chhoe.href = `https://chhoe.taigi.info/s?s=${chhoeQuery}&f=e&lmjf=pu&lmj=${chhoeQuery}`;
       chhoe.setAttribute('aria-label', tr('chhoeTaigi', { word: w.word }));
       chhoe.title = tr('chhoeTaigi', { word: w.word });
-      chhoe.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h5v5M22 19l-7-7 7-7"/></svg><span>ChhoeTaigi</span>';
-      li.appendChild(chhoe);
+      chhoe.innerHTML =
+        '<svg class="word-chhoe-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>' +
+        '<span class="word-chhoe-label"></span>' +
+        '<svg class="word-chhoe-ext" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M7 7h10v10"></path></svg>';
+      chhoe.querySelector('.word-chhoe-label').textContent = tr('chhoeTaigiBtn');
+      card.appendChild(chhoe);
+
+      li.appendChild(card);
       frag.appendChild(li);
     });
     $grid.appendChild(frag);
@@ -221,19 +268,33 @@
   $tierBar.querySelectorAll('[data-tier]').forEach((btn) => {
     btn.addEventListener('click', () => {
       currentTier = btn.dataset.tier;
-      $tierBar.querySelectorAll('[data-tier]').forEach((b) => {
-        b.setAttribute('aria-pressed', String(b === btn));
-      });
+      safeSet(WORDS_TIER_KEY, currentTier);
+      syncTierUI();
       renderGrid();
     });
   });
 
   $sort.addEventListener('change', (e) => {
     currentSort = e.target.value;
+    safeSet(WORDS_SORT_KEY, currentSort);
     renderGrid();
   });
 
+  window.addEventListener('storage', (e) => {
+    if (e.key === WORDS_TIER_KEY) {
+      currentTier = getStoredTier();
+      syncTierUI();
+      if (allWords.length) renderGrid();
+    } else if (e.key === WORDS_SORT_KEY) {
+      currentSort = getStoredSort();
+      syncSortUI();
+      if (allWords.length) renderGrid();
+    }
+  });
+
   // Boot
+  syncTierUI();
+  syncSortUI();
   const params = new URLSearchParams(window.location.search);
   const initialQ = params.get('q') || '';
   if (initialQ) {
@@ -257,7 +318,8 @@
     })
     .catch((err) => {
       console.error('Failed to load words.json:', err);
-      $resultCount.textContent = tr('failedVocab');
+      if (window.PehoejiI18n) window.PehoejiI18n.bind($resultCount, 'failedVocab');
+      else $resultCount.textContent = tr('failedVocab');
     });
 
   if (window.PehoejiI18n) {
