@@ -13,6 +13,8 @@ Video ID: sKwIcvv__sY
 ## Lyrics (POJ / Pe̍h-ōe-jī)
 
 [0:15] Khong-si̍p kéng-pò
+[0:21] Khong-si̍p kéng-pò
+[0:27] Khong-si̍p kéng-pò
 [0:47] Goán a-kong khong-si̍p ê sî chá tō í-keng poa̍h-lo̍h soaⁿ-kha
 [0:50] Goán a-má ê ti-tiâu hō͘ in sio kah chhàu-hóe-ta
 [0:54] Goán a-pah siōng-pan ê thn̂g-chhiúⁿ khì hō͘ sàu kah chi̍t khang chi̍t khiah
@@ -22,7 +24,7 @@ Video ID: sKwIcvv__sY
 [1:13] Hoe-lêng-ki poe lâi ê sî sǹg-sǹg kiò sī ū-kàu tōa-siaⁿ
 [1:18] Lí hn̄g-hn̄g bô khòaⁿ-tio̍h lâng sī í-keng tō chai-iáⁿ
 [1:22] Ah chit khoán ê tāi-chì
-[1:25] Ah ha̍k-hāu lóng bô thê
+[1:26] Ah ha̍k-hāu lóng bô thê
 [1:31] Ah hit-tang-chūn-á chiah-nī sîn-pì
 [1:37] Thiaⁿ-kóng sī Bí-kun beh lâi chà Tâi-oân ê Ji̍t-pún peng-á
 [1:41] Thiaⁿ-kóng lán lóng-chóng chhiùⁿ tio̍h Ji̍t-pún ê kun-koa

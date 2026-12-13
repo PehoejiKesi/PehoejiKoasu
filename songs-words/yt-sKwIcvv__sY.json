@@ -22,6 +22,38 @@
       ]
     },
     {
+      "start": 20.75,
+      "end": 24.49,
+      "words": [
+        {
+          "text": "Khong-si̍p",
+          "start": 20.75,
+          "end": 22.25
+        },
+        {
+          "text": "kéng-pò",
+          "start": 22.25,
+          "end": 24.49
+        }
+      ]
+    },
+    {
+      "start": 26.75,
+      "end": 30.49,
+      "words": [
+        {
+          "text": "Khong-si̍p",
+          "start": 26.75,
+          "end": 28.21
+        },
+        {
+          "text": "kéng-pò",
+          "start": 28.21,
+          "end": 30.49
+        }
+      ]
+    },
+    {
       "start": 46.75,
       "end": 49.99,
       "words": [
@@ -455,64 +487,64 @@
       ]
     },
     {
-      "start": 83.556,
-      "end": 85,
+      "start": 83.555,
+      "end": 85.308,
       "words": [
         {
           "text": "Ah",
-          "start": 83.556,
-          "end": 83.7
+          "start": 83.555,
+          "end": 83.69
         },
         {
           "text": "chit",
-          "start": 83.7,
-          "end": 83.94
+          "start": 83.69,
+          "end": 83.87
         },
         {
           "text": "khoán",
-          "start": 83.94,
-          "end": 84.18
+          "start": 83.87,
+          "end": 84.11
         },
         {
           "text": "ê",
-          "start": 84.18,
-          "end": 84.32
+          "start": 84.11,
+          "end": 84.33
         },
         {
           "text": "tāi-chì",
-          "start": 84.32,
-          "end": 85
+          "start": 84.33,
+          "end": 85.308
         }
       ]
     },
     {
-      "start": 85.0,
-      "end": 88.9,
+      "start": 85.75,
+      "end": 89.89,
       "words": [
         {
           "text": "Ah",
-          "start": 85.0,
-          "end": 85.3
+          "start": 85.75,
+          "end": 86.29
         },
         {
           "text": "ha̍k-hāu",
-          "start": 85.3,
-          "end": 86.54
+          "start": 86.29,
+          "end": 87.31
         },
         {
           "text": "lóng",
-          "start": 86.54,
-          "end": 87.3
+          "start": 87.31,
+          "end": 88.25
         },
         {
           "text": "bô",
-          "start": 87.3,
-          "end": 88.24
+          "start": 88.25,
+          "end": 89.21
         },
         {
           "text": "thê",
-          "start": 88.24,
-          "end": 88.9
+          "start": 89.21,
+          "end": 89.89
         }
       ]
     },
