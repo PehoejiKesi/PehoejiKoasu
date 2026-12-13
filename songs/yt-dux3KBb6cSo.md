@@ -14,10 +14,10 @@ Video ID: dux3KBb6cSo
 
 [0:08] Kā chí thiàⁿ sim hoàn chì-hàu
 [0:15] Chhái-i gû-chhin pôe lí lāu
-[0:38] I--á lí ná bōe jīn-tit góa
+[0:38] Î-á lí ná bōe jīn-tit góa
 [0:46] Lí chóaⁿ-ē kiaⁿ-hiâⁿ tui tio̍h góa
 [0:50] Kiò góa thè lí chhōe lí ê gín-á
-[0:58] I--á lí pí tio̍h kiàⁿ-tiong ê góa
+[0:58] Î-á lí pí tio̍h kiàⁿ-tiong ê góa
 [1:04] Lí kóng hit-ê
 [1:07] Sī lí phàng-kìⁿ ê sim-koaⁿ-á
 [1:12] Chiām-chiām bū ê iā-teng hā
@@ -32,10 +32,10 @@ Video ID: dux3KBb6cSo
 [1:58] Sim éng-oán liâm sio-óa
 [2:02] Góa lân-siá goân-lâi chòe tōa ê hēng-hok
 [2:09] Sī lí ê khian-kòa
-[2:28] I--á lí ná bōe jīn-tit góa
+[2:28] Î-á lí ná bōe jīn-tit góa
 [2:36] Lí chóaⁿ-ē kiaⁿ-hiâⁿ tui tio̍h góa
 [2:40] Kiò góa thè lí chhōe lí ê gín-á
-[2:48] I--á lí pí tio̍h kiàⁿ-tiong ê góa
+[2:48] Î-á lí pí tio̍h kiàⁿ-tiong ê góa
 [2:55] Lí kóng hit-ê
 [2:58] Sī lí phàng-kìⁿ ê sim-koaⁿ-á
 [3:02] Chiām-chiām bū ê iā-teng hā

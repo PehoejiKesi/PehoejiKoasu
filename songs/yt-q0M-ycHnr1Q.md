@@ -22,7 +22,7 @@ Video ID: q0M-ycHnr1Q
 [0:59] Kiâⁿ-ji̍p góa ê sè-kài
 [1:02] Koh chhiūⁿ iâu-oán ê thiⁿ-piⁿ
 [1:10] Í-keng si̍p-koàn lí ê súi
-[1:14] Chiah-ē khòaⁿ chhiⁿ lóng sī lí
+[1:14] Chiah ē khòaⁿ chhiⁿ lóng sī lí
 [1:18] Hong chhoe chháu tōng lóng sī lí ê siaⁿ-im
 [1:24] Chi̍t-iā ná ē mî chiah tn̂g
 [1:28] Tán-thāi lō͘-chúi ê hoe-lúi
@@ -40,7 +40,7 @@ Video ID: q0M-ycHnr1Q
 [2:49] Kiâⁿ-ji̍p góa ê sè-kài
 [2:52] Koh chhiūⁿ iâu-oán ê thiⁿ-piⁿ
 [2:58] Í-keng si̍p-koàn lí ê súi
-[3:02] Chiah-ē khòaⁿ chhiⁿ lóng sī lí
+[3:02] Chiah ē khòaⁿ chhiⁿ lóng sī lí
 [3:06] Hong chhoe chháu tōng lóng sī lí ê siaⁿ-im
 [3:12] Chi̍t-iā ná ē mî chiah tn̂g
 [3:16] Tán-thāi lō͘-chúi ê hoe-lúi
@@ -49,7 +49,7 @@ Video ID: q0M-ycHnr1Q
 [3:31] Khan-tio̍h lí góa goān-ì
 [3:34] Su-liām hòa chòe ô͘-tia̍p bāng-tiong kìⁿ
 [3:43] Í-keng si̍p-koàn lí ê súi
-[3:46] Chiah-ē khòaⁿ chhiⁿ lóng sī lí
+[3:46] Chiah ē khòaⁿ chhiⁿ lóng sī lí
 [3:50] Hong chhoe chháu tōng lóng sī lí ê siaⁿ-im
 [3:58] Chi̍t-iā ná ē mî chiah tn̂g
 [4:01] Tán-thāi lō͘-chúi ê hoe-lúi

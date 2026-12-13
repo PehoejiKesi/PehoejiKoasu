@@ -22,9 +22,9 @@ Video ID: SxbW2uGTWxU
 [1:21] Chhin-chhiūⁿ lán m̄-bat hun-khui
 [1:28] Nā-sī koh kìⁿ lí chi̍t-bīn kám kóng ē chhut-chhùi
 [1:36] Chóng--sī tī lo̍h-hō͘ ê sî-chūn lâi siūⁿ-khí lí
-[1:42] Sit-bîn ê àm-bîn péng-lâi-péng-khì
+[1:42] Sit-bîn ê àm-mî péng-lâi-péng-khì
 [1:46] Lí sī góa sim-lāi ê pì-bi̍t
-[1:52] Chi̍t chhàng tō it jī-cha̍p nî
+[1:52] Chi̍t chhàng tō chi̍t-jī-cha̍p nî
 [1:58] Khoài-lo̍k ê sî-chūn siūⁿ-khí lí ê chhiò-bīn
 [2:02] Siūⁿ-beh lám-tio̍h lí lí bô tī sin-piⁿ
 [2:07] Su-liām góa chiām-chiām koàn-sì
@@ -39,9 +39,9 @@ Video ID: SxbW2uGTWxU
 [2:52] Ke-á-lō͘ ê ne-óng iû-oân siám-siám-sih-sih
 [2:59] Siūⁿ-beh koh kìⁿ lí chi̍t-bīn
 [3:04] Chóng--sī tī lo̍h-hō͘ ê sî-chūn lâi siūⁿ-khí lí
-[3:10] Sit-bîn ê àm-bîn péng-lâi-péng-khì
+[3:10] Sit-bîn ê àm-mî péng-lâi-péng-khì
 [3:14] Lí sī góa sim-lāi ê pì-bi̍t
-[3:20] Chi̍t chhàng tō it jī-cha̍p nî
+[3:20] Chi̍t chhàng tō chi̍t-jī-cha̍p nî
 [3:26] Khoài-lo̍k ê sî-chūn siūⁿ-khí lí ê chhiò-bīn
 [3:30] Siūⁿ-beh lám-tio̍h lí lí bô tī sin-piⁿ
 [3:34] Su-liām góa í-keng koàn-sì
