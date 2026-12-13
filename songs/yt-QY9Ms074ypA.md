@@ -14,7 +14,7 @@ Video ID: QY9Ms074ypA
 
 [0:30] Hong-tiong khin-khin poe
 [0:34] Sim-lāi chi̍t kù ōe
-[0:37] Ng-bāng lí thiàⁿ-sioh lú-jîn-hoe
+[0:37] Ǹg-bāng lí thiàⁿ-sioh lú-jîn-hoe
 [0:44] Chùi-lâng ê chêng-ì
 [0:48] Tán-thāi ê bí-lē
 [0:52] Tùi lí kóng-chhut sim bān-bān
@@ -28,7 +28,7 @@ Video ID: QY9Ms074ypA
 [1:24] Góa it-seng chí ūi lí ài chi̍t hôe
 [2:05] Hong-tiong khin-khin poe
 [2:08] Sim-lāi chi̍t kù ōe
-[2:12] Ng-bāng lí thiàⁿ-sioh lú-jîn-hoe
+[2:12] Ǹg-bāng lí thiàⁿ-sioh lú-jîn-hoe
 [2:19] Chùi-lâng ê chêng-ì
 [2:23] Tán-thāi ê bí-lē
 [2:26] Tùi lí kóng-chhut sim bān-bān

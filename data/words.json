@@ -1,7 +1,7 @@
 {
   "songs": 111,
   "totalTokens": 23430,
-  "uniqueWords": 2241,
+  "uniqueWords": 2240,
   "words": [
     {
       "word": "ê",
@@ -11796,6 +11796,17 @@
       "norm": "u-si-chun"
     },
     {
+      "word": "ǹg-bāng",
+      "count": 5,
+      "songCount": 3,
+      "songs": [
+        "yt-QY9Ms074ypA",
+        "yt-w5POPn9LXAs",
+        "yt-wi-iK-787hM"
+      ],
+      "norm": "ng-bang"
+    },
+    {
       "word": "a-lò͘-hah",
       "count": 4,
       "songCount": 1,
@@ -17882,16 +17893,6 @@
       "norm": "ui-ti"
     },
     {
-      "word": "ǹg-bāng",
-      "count": 3,
-      "songCount": 2,
-      "songs": [
-        "yt-w5POPn9LXAs",
-        "yt-wi-iK-787hM"
-      ],
-      "norm": "ng-bang"
-    },
-    {
       "word": "a-bú--ah",
       "count": 2,
       "songCount": 1,
@@ -21018,15 +21019,6 @@
       "norm": "ne-ong"
     },
     {
-      "word": "ng-bāng",
-      "count": 2,
-      "songCount": 1,
-      "songs": [
-        "yt-QY9Ms074ypA"
-      ],
-      "norm": "ng-bang"
-    },
-    {
       "word": "ngó͘-lō͘",
       "count": 2,
       "songCount": 1,
@@ -21034,6 +21026,15 @@
         "yt-oJ1KxOAGv7A"
       ],
       "norm": "ngo-lo"
+    },
+    {
+      "word": "niú",
+      "count": 2,
+      "songCount": 1,
+      "songs": [
+        "yt-PfC2LyJaEUM"
+      ],
+      "norm": "niu"
     },
     {
       "word": "nn̄g-lâng",
@@ -21061,15 +21062,6 @@
         "yt-Oa-9q1RB1SQ"
       ],
       "norm": "nau-hai"
-    },
-    {
-      "word": "níu",
-      "count": 2,
-      "songCount": 1,
-      "songs": [
-        "yt-PfC2LyJaEUM"
-      ],
-      "norm": "niu"
     },
     {
       "word": "nā-bô",

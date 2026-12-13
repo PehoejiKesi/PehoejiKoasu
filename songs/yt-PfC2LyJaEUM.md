@@ -15,7 +15,7 @@ Video ID: PfC2LyJaEUM
 [0:26] Thâu-chêng ê sió-chiá si̍t-chāi seⁿ-chò chiok iù-khí
 [0:30] Phê-bah hún-hún iū-koh tiám ian-chi
 [0:34] Kiâⁿ-lō͘ si̍t-chāi ū-iáⁿ chiok ū-bī
-[0:37] Níu lâi níu khì khòaⁿ kah sim-hoe khui
+[0:37] Niú lâi niú khì khòaⁿ kah sim-hoe khui
 [0:40] Thâu-chêng ê sió-chiá si̍t-chāi tāi-hong koh lêng-lāi
 [0:44] Thâu-mn̂g o͘-kim iū-koh ū phang-bī
 [0:48] Âng-âng ê chhùi-tûn kah pe̍h-pe̍h ê chhùi-khí
