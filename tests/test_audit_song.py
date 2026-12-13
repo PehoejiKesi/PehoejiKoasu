@@ -248,6 +248,33 @@ class TestCheck8aHygiene(unittest.TestCase):
         self.assertIn("Checked syllable 'kòk'", msgs)
         self.assertIn("Multiple tone marks", msgs)
 
+    def test_tone9_double_acute_passes(self) -> None:
+        findings = self._run_8a(
+            [
+                ("0:10", "Kha̋ng-páng a̋ ő góa lâi"),
+            ]
+        )
+        self.assertEqual([f.message for f in findings], [])
+
+    def test_japanese_romaji_exempt_while_kpl_leaks_still_fail(self) -> None:
+        clean_findings = self._run_8a(
+            [
+                ("0:10", "Ginza Yūrakuchō Ueno Tōkyō"),
+                ("0:15", "Tsugaru Fukuoka Yokohama"),
+            ]
+        )
+        self.assertEqual([f.message for f in clean_findings], [])
+
+        leak_findings = self._run_8a(
+            [
+                ("0:10", "tsàu tshù kue"),
+            ]
+        )
+        msgs = "\n".join(f.message for f in leak_findings)
+        self.assertIn("tsàu", msgs)
+        self.assertIn("tshù", msgs)
+        self.assertIn("kue", msgs)
+
 
 class TestCheck8bCorpusDiff(unittest.TestCase):
     def setUp(self) -> None:

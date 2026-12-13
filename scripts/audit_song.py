@@ -37,6 +37,7 @@ TONE_MARKS = {
     "\u0304": 7,  # macron
     "\u030d": 8,  # vertical line above
     "\u0306": 9,  # breve (rare)
+    "\u030b": 9,  # double acute (tone 9, e.g. kha̋ng-páng)
 }
 DOT_ABOVE_RIGHT = "\u0358"
 SUPERSCRIPT_N = "\u207f"
@@ -72,6 +73,17 @@ ENGLISH_LOANWORDS = {
     "waiting", "want", "way", "we", "with", "woman", "yeah", "yes", "you",
     "young", "your",
 }
+
+# Brief Japanese romaji place names / loanwords permitted in Taigi songs.
+JAPANESE_LOANWORDS = {
+    "arigatō", "asakusa", "densha", "fukuoka", "furusato", "ginza",
+    "hokkaidō", "kamisama", "kanpai", "kimono", "kōbe", "kyōto",
+    "nagasaki", "nagoya", "namida", "okinawa", "onsen", "ōsaka",
+    "otoko", "ramen", "sakura", "sapporo", "sayonara", "shibuya",
+    "shinjuku", "sushi", "tōkyō", "tsugaru", "ueno", "yokohama",
+    "yūrakuchō",
+}
+NON_POJ_LATIN_RE = re.compile(r"[dfqrvwxyz]")
 
 # Empirical minimal-pair watchlist (single words and space-separated bigrams).
 MINIMAL_PAIR_WATCHLIST: dict[str, str] = {
@@ -232,6 +244,26 @@ def _is_english_loanword(word_lower: str) -> bool:
     if "'" in clean and clean.split("'", 1)[0] in ENGLISH_LOANWORDS:
         return True
     return False
+
+
+def _is_loanword_or_romaji(word_lower: str) -> bool:
+    """Return True for brief English loanwords or Japanese romaji place names/loanwords."""
+    if _is_english_loanword(word_lower):
+        return True
+    clean = unicodedata.normalize("NFC", word_lower.strip("'"))
+    if clean in JAPANESE_LOANWORDS:
+        return True
+    if SUPERSCRIPT_N in clean:
+        return False
+    nfd = unicodedata.normalize("NFD", clean)
+    if DOT_ABOVE_RIGHT in nfd:
+        return False
+    # Allow only Hepburn macrons (\u0304) as combining marks on non-POJ-inventory tokens
+    combining = [ch for ch in nfd if unicodedata.category(ch) == "Mn"]
+    if any(ch != "\u0304" for ch in combining):
+        return False
+    base = "".join(ch for ch in nfd if unicodedata.category(ch) != "Mn")
+    return bool(NON_POJ_LATIN_RE.search(base))
 
 
 def check_poj_syllable(syllable: str, line_no: int) -> list[Finding]:
@@ -489,13 +521,13 @@ def check_8a_hygiene(song_id: str, song_path: Path) -> tuple[list[Finding], dict
             if not word:
                 continue
             word_lower = unicodedata.normalize("NFC", word.lower())
-            if _is_english_loanword(word_lower):
+            if _is_loanword_or_romaji(word_lower):
                 continue
             for syl in re.split(r"-+", word):
                 syl_clean = _strip_word_punct(syl)
                 if not syl_clean:
                     continue
-                if _is_english_loanword(unicodedata.normalize("NFC", syl_clean.lower())):
+                if _is_loanword_or_romaji(unicodedata.normalize("NFC", syl_clean.lower())):
                     continue
                 findings.extend(check_poj_syllable(syl_clean, lineno))
 
