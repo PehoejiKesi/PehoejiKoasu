@@ -23,7 +23,7 @@ Video ID: eDqr_xw6OZ0
 [1:22] Kāng-khoán ê seng-oa̍h, m̄-chai beh chóaⁿ-iūⁿ kòe
 [1:29] Sī m̄ sī hù-chhut só͘-ū sim-hoeh
 [1:32] Chiah chai-iáⁿ bōe-tàng tit-tio̍h hiah chē
-[1:40] Bān-bān khì kám-kak, iōng-sim khì thé-hōe
+[1:36] Bān-bān khì kám-kak, iōng-sim khì thé-hōe
 [1:44] Ài-chêng m̄-sī jîn-seng ê it-chhè
 [2:18] Ū-sî ūi-tio̍h kám-chêng ê put-jû-ì
 [2:25] Sim-lāi úi-khut it-ti̍t siūⁿ lóng bōe khui
@@ -41,7 +41,7 @@ Video ID: eDqr_xw6OZ0
 [4:03] Kāng-khoán ê seng-oa̍h, m̄-chai beh chóaⁿ-iūⁿ kòe
 [4:09] Sī m̄ sī hù-chhut só͘-ū sim-hoeh
 [4:12] Chiah chai-iáⁿ bōe-tàng tit-tio̍h hiah chē
-[4:20] Bān-bān khì kám-kak, iōng-sim khì thé-hōe
+[4:16] Bān-bān khì kám-kak, iōng-sim khì thé-hōe
 [4:22] Ài-chêng m̄-sī jîn-seng ê it-chhè
 [4:29] Bān-bān khì kám-kak, iōng-sim khì thé-hōe
 [4:36] Ài-chêng m̄-sī jîn-seng ê it-chhè

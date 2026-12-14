@@ -31,12 +31,12 @@ Video ID: AgFDs2WuecQ
 [2:37] Chheng-chhun-bāng ài-kòe ê lâng
 [2:42] Phōaⁿ gún kim-seng bān-bān kiâⁿ
 [2:47] Goe̍h ji̍p thang iā-sek bông-bông
-[2:54] Jîn-seng nā hóe-chhia chi̍t chām koh chi̍t chām
+[2:52] Jîn-seng nā hóe-chhia chi̍t chām koh chi̍t chām
 [2:57] Lō͘ bōe thêng sim-goān oân-sêng
 [3:02] Ài-hūn un-oàn lóng sī chêng
 [3:10] Góa ê it-seng hong-hong-hō͘-hō͘ gún ê miā
 [3:16] Chhi-sim lóng ū thiⁿ lâi thiàⁿ
-[3:22] Lán nn̄g lâng iân-hūn bô sòaⁿ
+[3:20] Lán nn̄g lâng iân-hūn bô sòaⁿ
 [3:25] Kám-siā lí kah góa lâi chò-phōaⁿ
 [3:35] Ah, m̄-thang ko͘-hū gún ê lâng
 [3:45] Ah, lí sī góa kim-seng éng-oán ê hi-bāng

@@ -35,7 +35,7 @@ Video ID: fYZ1zcbVS2U
 [2:00] Góa ê sim chi̍t-hun chi̍t-hun ūi lí sńg
 [2:03] M̄-koán lō͘ ū gōa khám-khiat gōa khó͘-būn
 [2:08] Góa ê ài-chêng
-[2:13] Góa ê ba̍k-sái bô chhun
+[2:11] Góa ê ba̍k-sái bô chhun
 [2:38] Góa m̄-bat siūⁿ-kòe ài-tio̍h chi̍t ê lâng
 [2:42] Sî-kan ū gōa tn̂g
 [2:47] Chiong i ê chhiò-iông, chiong i ê ba̍k-sái
@@ -51,12 +51,12 @@ Video ID: fYZ1zcbVS2U
 [3:35] Góa ê sim chi̍t-hun chi̍t-hun ūi lí sńg
 [3:40] M̄-koán lō͘ ū gōa khám-khiat gōa khó͘-būn
 [3:45] Góa ê ài-chêng
-[3:48] Góa ê ba̍k-sái bô chhun
+[3:47] Góa ê ba̍k-sái bô chhun
 [3:54] Góa ê ài chi̍t-tiám chi̍t-tih kau hō͘ lí
 [4:00] Góa ka-kī lóng bô pó-liû lóng bô chhun
 [4:03] Góa ū phah-sǹg, góa ū àn-sǹg
 [4:09] Sèⁿ-miā gōa tn̂g tio̍h kah lí kiâⁿ gōa hn̄g
 [4:14] Góa ê sim chi̍t-hun chi̍t-hun ūi lí sńg
 [4:19] M̄-koán lō͘ ū gōa khám-khiat gōa khó͘-būn
-[4:24] Góa ê ài-chêng
-[4:27] Góa ê ba̍k-sái bô chhun
+[4:23] Góa ê ài-chêng
+[4:25] Góa ê ba̍k-sái bô chhun
