@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import array
+import io
 import json
 import math
 import subprocess
@@ -10,8 +11,10 @@ import sys
 import tempfile
 import unicodedata
 import unittest
+import urllib.error
 import wave
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -554,6 +557,337 @@ class TestBatchDiffAndAlignHelpers(unittest.TestCase):
             text=True,
         )
         self.assertEqual(proc_strict.returncode, 1)
+
+
+class _FakeHTTPResponse:
+    def __init__(self, body: str, status: int = 200, headers: dict[str, str] | None = None) -> None:
+        self._data = body.encode("utf-8")
+        self.status = status
+        self.headers = headers or {}
+
+    def read(self) -> bytes:
+        return self._data
+
+    def getcode(self) -> int:
+        return self.status
+
+    def __enter__(self) -> _FakeHTTPResponse:
+        return self
+
+    def __exit__(self, exc_type, exc, tb) -> bool:
+        return False
+
+
+def _make_embed_html(
+    *,
+    status: str = "OK",
+    playable_in_embed: bool | None = True,
+    video_flags_playable: bool | None = True,
+    reason: str | None = None,
+    error_screen: dict | None = None,
+    channel: str = "Test Channel",
+    title: str = "Test Song",
+) -> str:
+    pps: dict = {"status": status}
+    if playable_in_embed is not None:
+        pps["playableInEmbed"] = playable_in_embed
+    if reason is not None:
+        pps["reason"] = reason
+    if error_screen is not None:
+        pps["errorScreen"] = error_screen
+    epr: dict = {
+        "previewPlayabilityStatus": pps,
+        "embedPreview": {
+            "thumbnailPreviewRenderer": {
+                "title": {"runs": [{"text": title}]},
+                "videoDetails": {
+                    "embeddedPlayerOverlayVideoDetailsRenderer": {
+                        "expandedRenderer": {
+                            "embeddedPlayerOverlayVideoDetailsExpandedRenderer": {
+                                "title": {"runs": [{"text": channel}]}
+                            }
+                        }
+                    }
+                },
+            }
+        },
+    }
+    if video_flags_playable is not None:
+        epr["videoFlags"] = {"playableInEmbed": video_flags_playable}
+    cfg = {"PLAYER_VARS": {"embedded_player_response": json.dumps(epr, ensure_ascii=False)}}
+    return f"<html><script>ytcfg.set({json.dumps(cfg, ensure_ascii=False)});</script></html>"
+
+
+def _make_watch_html(
+    *,
+    status: str = "OK",
+    playable_in_embed: bool | None = True,
+    reason: str | None = None,
+    error_screen: dict | None = None,
+    is_private: bool = False,
+    channel: str = "Test Channel",
+    title: str = "Test Song",
+) -> str:
+    ps: dict = {"status": status}
+    if playable_in_embed is not None:
+        ps["playableInEmbed"] = playable_in_embed
+    if reason is not None:
+        ps["reason"] = reason
+    if error_screen is not None:
+        ps["errorScreen"] = error_screen
+    pr = {
+        "playabilityStatus": ps,
+        "videoDetails": {
+            "title": title,
+            "author": channel,
+            "isPrivate": is_private,
+        },
+    }
+    return f"<html><script>var ytInitialPlayerResponse = {json.dumps(pr, ensure_ascii=False)};</script></html>"
+
+
+class TestCheckEmbed(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmp = tempfile.TemporaryDirectory()
+        self.repo = Path(self.tmp.name)
+
+    def tearDown(self) -> None:
+        self.tmp.cleanup()
+
+    def test_embeddable_video_passes_and_sends_referer(self) -> None:
+        seen_headers: list[dict[str, str]] = []
+
+        def fake_opener(req, timeout=15.0):
+            seen_headers.append(dict(req.header_items()))
+            if "/embed/" in req.full_url:
+                return _FakeHTTPResponse(_make_embed_html(status="OK", playable_in_embed=True))
+            return _FakeHTTPResponse(_make_watch_html(status="OK", playable_in_embed=True))
+
+        out_file = self.repo / "out" / "embed.json"
+        with mock.patch("sys.stdout", new=io.StringIO()):
+            code, payload = audit_song.run_check_embed(
+                ["XaGs8W6MNpM"],
+                repo_root=self.repo,
+                workers=1,
+                referer="https://koasu.poj.tw/",
+                as_json=True,
+                out_path=out_file,
+                request_delay=0.0,
+                sleep_fn=lambda _: None,
+                opener=fake_opener,
+            )
+        self.assertEqual(code, 0)
+        self.assertEqual(payload["overall"], "PASS")
+        self.assertEqual(payload["counts"], {"total": 1, "pass": 1, "fail": 0, "warn": 0, "error": 0})
+        self.assertEqual(payload["results"][0]["songId"], "yt-XaGs8W6MNpM")
+        self.assertEqual(payload["results"][0]["videoId"], "XaGs8W6MNpM")
+        self.assertTrue(payload["results"][0]["playableInEmbed"])
+        self.assertEqual(len(seen_headers), 1)
+        for hdrs in seen_headers:
+            self.assertEqual(hdrs.get("Referer"), "https://koasu.poj.tw/")
+            self.assertIn("Mozilla/5.0", hdrs.get("User-agent", ""))
+        self.assertTrue(out_file.is_file())
+        written = json.loads(out_file.read_text(encoding="utf-8"))
+        self.assertEqual(written["overall"], "PASS")
+
+    def test_playable_in_embed_false_fails(self) -> None:
+        def fake_opener(req, timeout=15.0):
+            if "/embed/" in req.full_url:
+                return _FakeHTTPResponse(
+                    _make_embed_html(
+                        status="UNPLAYABLE",
+                        playable_in_embed=False,
+                        video_flags_playable=False,
+                        reason="Playback on other websites has been disabled by the video owner",
+                    )
+                )
+            return _FakeHTTPResponse(
+                _make_watch_html(
+                    status="OK",
+                    playable_in_embed=False,
+                )
+            )
+
+        with mock.patch("sys.stdout", new=io.StringIO()):
+            code, payload = audit_song.run_check_embed(
+                ["yt-Blocked1234"],
+                repo_root=self.repo,
+                workers=1,
+                request_delay=0.0,
+                sleep_fn=lambda _: None,
+                opener=fake_opener,
+            )
+        self.assertEqual(code, 1)
+        self.assertEqual(payload["overall"], "FAIL")
+        res = payload["results"][0]
+        self.assertEqual(res["verdict"], "FAIL")
+        self.assertIs(res["playableInEmbed"], False)
+        self.assertIn("Playback on other websites has been disabled", res["reason"])
+
+    def test_embed_unplayable_or_login_required_fails_even_when_watch_ok(self) -> None:
+        for embed_status, err_title in (
+            ("UNPLAYABLE", "Video unavailable"),
+            ("LOGIN_REQUIRED", "Sign in to confirm your age"),
+        ):
+            def fake_opener(req, timeout=15.0, _st=embed_status, _title=err_title):
+                if "/embed/" in req.full_url:
+                    return _FakeHTTPResponse(
+                        _make_embed_html(
+                            status=_st,
+                            playable_in_embed=None,
+                            video_flags_playable=None,
+                            error_screen={
+                                "playerErrorMessageRenderer": {
+                                    "reason": {"simpleText": _title},
+                                    "subreason": {"runs": [{"text": "Watch on YouTube"}]},
+                                }
+                            },
+                        )
+                    )
+                return _FakeHTTPResponse(_make_watch_html(status="OK", playable_in_embed=True))
+
+            with mock.patch("sys.stdout", new=io.StringIO()):
+                code, payload = audit_song.run_check_embed(
+                    ["EmbedFail01"],
+                    repo_root=self.repo,
+                    workers=1,
+                    verify_watch=True,
+                    request_delay=0.0,
+                    sleep_fn=lambda _: None,
+                    opener=fake_opener,
+                )
+            self.assertEqual(code, 1)
+            res = payload["results"][0]
+            self.assertEqual(res["verdict"], "FAIL")
+            self.assertEqual(res["status"], embed_status)
+            self.assertIn(err_title, res["reason"])
+
+    def test_raw_videoid_and_yt_prefix_normalization_and_dedup(self) -> None:
+        self.assertEqual(audit_song.normalize_embed_target("XaGs8W6MNpM"), ("yt-XaGs8W6MNpM", "XaGs8W6MNpM"))
+        self.assertEqual(audit_song.normalize_embed_target("yt-XaGs8W6MNpM"), ("yt-XaGs8W6MNpM", "XaGs8W6MNpM"))
+        with self.assertRaises(ValueError):
+            audit_song.normalize_embed_target("too-short")
+
+        resolved = audit_song.resolve_embed_targets(
+            ["XaGs8W6MNpM", "yt-XaGs8W6MNpM", "bad_id"],
+            repo_root=self.repo,
+        )
+        self.assertEqual(len(resolved), 2)
+        self.assertEqual(resolved[0]["songId"], "yt-XaGs8W6MNpM")
+        self.assertEqual(resolved[0]["videoId"], "XaGs8W6MNpM")
+        self.assertTrue(resolved[1]["invalid"])
+
+    def test_batch_diff_target_resolution(self) -> None:
+        subprocess.run(["git", "init", "-b", "main"], cwd=self.repo, check=True, stdout=subprocess.DEVNULL)
+        subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=self.repo, check=True)
+        subprocess.run(["git", "config", "user.name", "Test"], cwd=self.repo, check=True)
+        (self.repo / "songs").mkdir()
+        (self.repo / "songs" / "yt-BaseSong001.md").write_text("---\nvideoId: BaseSong001\n---\n", encoding="utf-8")
+        (self.repo / "songs" / "yt-DelSong0002.md").write_text("---\nvideoId: DelSong0002\n---\n", encoding="utf-8")
+        subprocess.run(["git", "add", "."], cwd=self.repo, check=True)
+        subprocess.run(["git", "commit", "-m", "base"], cwd=self.repo, check=True, stdout=subprocess.DEVNULL)
+        subprocess.run(["git", "checkout", "-b", "feat"], cwd=self.repo, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+        # Add one song, modify one song, delete one song
+        (self.repo / "songs" / "yt-Added000003.md").write_text("---\nvideoId: Added000003\n---\n", encoding="utf-8")
+        (self.repo / "songs" / "yt-BaseSong001.md").write_text("---\nvideoId: BaseSong001\ntitle: X\n---\n", encoding="utf-8")
+        (self.repo / "songs" / "yt-DelSong0002.md").unlink()
+        subprocess.run(["git", "add", "-A"], cwd=self.repo, check=True)
+
+        song_ids = audit_song.resolve_batch_diff_song_ids(self.repo, "main")
+        self.assertEqual(song_ids, ["yt-Added000003", "yt-BaseSong001"])
+
+    def test_transient_network_retry_recovers_and_exhausted_retries_error(self) -> None:
+        # 1. Recovers after transient 429 and URLError
+        attempts = {"embed": 0, "watch": 0}
+        sleeps: list[float] = []
+
+        def flaky_opener(req, timeout=15.0):
+            if "/embed/" in req.full_url:
+                attempts["embed"] += 1
+                if attempts["embed"] == 1:
+                    raise urllib.error.HTTPError(req.full_url, 429, "Too Many Requests", {}, None)
+                return _FakeHTTPResponse(_make_embed_html(status="OK", playable_in_embed=True))
+            attempts["watch"] += 1
+            if attempts["watch"] == 1:
+                raise urllib.error.URLError("temporary reset")
+            return _FakeHTTPResponse(_make_watch_html(status="OK", playable_in_embed=True))
+
+        with mock.patch("sys.stdout", new=io.StringIO()):
+            code, payload = audit_song.run_check_embed(
+                ["RetryPass01"],
+                repo_root=self.repo,
+                workers=1,
+                verify_watch=True,
+                max_retries=2,
+                backoff_base=0.5,
+                request_delay=0.0,
+                sleep_fn=sleeps.append,
+                opener=flaky_opener,
+            )
+        self.assertEqual(code, 0)
+        self.assertEqual(payload["results"][0]["verdict"], "PASS")
+        self.assertEqual(attempts, {"embed": 2, "watch": 2})
+        self.assertEqual(len(sleeps), 2)
+
+        # 2. Persistent network failure must report ERROR and non-zero exit code (never PASS)
+        def always_fail_opener(req, timeout=15.0):
+            raise urllib.error.URLError("connection refused")
+
+        with mock.patch("sys.stdout", new=io.StringIO()):
+            code_err, payload_err = audit_song.run_check_embed(
+                ["NetFail0001"],
+                repo_root=self.repo,
+                workers=1,
+                max_retries=2,
+                backoff_base=0.1,
+                request_delay=0.0,
+                sleep_fn=lambda _: None,
+                opener=always_fail_opener,
+            )
+        self.assertEqual(code_err, 1)
+        self.assertEqual(payload_err["overall"], "ERROR")
+        self.assertEqual(payload_err["results"][0]["verdict"], "ERROR")
+        self.assertIn("connection refused", payload_err["results"][0]["reason"])
+
+    def test_audit_check_embed_flag_default_offline_and_enabled_runs_3b(self) -> None:
+        vid = "AuditEmb001"
+        sid = f"yt-{vid}"
+        md = build_song_md(vid, [("0:05", "Góa lâi"), ("0:10", "Lí khì")], duration=30)
+        syl = build_syllable_json(
+            sid,
+            vid,
+            [
+                ("Góa lâi", 5.0, 8.0, "audio-mms-nan-vocals", None),
+                ("Lí khì", 10.0, 13.0, "audio-mms-nan-vocals", None),
+            ],
+        )
+        write_song_triplet(self.repo, sid, vid, md, syl)
+        corpus = audit_song.CorpusIndex({"góa": 10, "lâi": 10, "lí": 10, "khì": 10})
+
+        # Default (check_embed=False): zero network calls
+        with mock.patch("urllib.request.urlopen", side_effect=AssertionError("Network must not be called")):
+            res_offline = audit_song.audit_song(sid, self.repo, corpus)
+        self.assertEqual(res_offline["status"], "PASS")
+        self.assertFalse(any(f["check"] == "3b" for f in res_offline["findings"]))
+
+        # Enabled (check_embed=True) with blocked video -> Check 3b FAIL
+        def blocked_opener(req, timeout=15.0):
+            if "/embed/" in req.full_url:
+                return _FakeHTTPResponse(_make_embed_html(status="UNPLAYABLE", playable_in_embed=False, reason="Embedding disabled"))
+            return _FakeHTTPResponse(_make_watch_html(status="OK", playable_in_embed=False))
+
+        res_online = audit_song.audit_song(
+            sid,
+            self.repo,
+            corpus,
+            check_embed=True,
+            embed_opener=blocked_opener,
+        )
+        self.assertEqual(res_online["status"], "FAIL")
+        f3b = [f for f in res_online["findings"] if f["check"] == "3b"]
+        self.assertEqual(len(f3b), 1)
+        self.assertEqual(f3b[0]["severity"], "FAIL")
 
 
 if __name__ == "__main__":

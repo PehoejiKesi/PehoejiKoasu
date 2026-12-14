@@ -5,20 +5,27 @@ from __future__ import annotations
 
 import argparse
 import array
+import concurrent.futures
 import hashlib
+import http.client
 import json
 import math
 import os
+import random
 import re
 import shutil
 import subprocess
 import sys
+import threading
+import time
 import unicodedata
+import urllib.error
+import urllib.request
 import wave
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 ROOT = SCRIPT_DIR.parent
@@ -1368,6 +1375,809 @@ def check_batch_diff(repo_root: Path, base_ref: str) -> tuple[list[Finding], lis
 
 
 # ---------------------------------------------------------------------------
+# Check 3b / Subcommand 3: YouTube embeddability checker (check-embed)
+# ---------------------------------------------------------------------------
+
+DEFAULT_EMBED_REFERER = "https://koasu.poj.tw/"
+DEFAULT_USER_AGENT = (
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
+YOUTUBE_VIDEO_ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
+RETRYABLE_HTTP_CODES = {429, 500, 502, 503, 504}
+EMBED_FAIL_STATUSES = {
+    "UNPLAYABLE",
+    "ERROR",
+    "LOGIN_REQUIRED",
+    "AGE_CHECK_REQUIRED",
+    "CONTENT_CHECK_REQUIRED",
+    "LIVE_STREAM_OFFLINE",
+}
+EMBED_BLOCK_REASON_RE = re.compile(
+    r"(?:playback on other websites has been disabled"
+    r"|error\s*(?:code:?\s*)?(?:101|150|152|153)"
+    r"|video unavailable"
+    r"|this video is private"
+    r"|this video has been removed"
+    r"|sign in to confirm your age"
+    r"|embedding disabled"
+    r"|無法播放)",
+    re.IGNORECASE,
+)
+
+
+def normalize_embed_target(target: str) -> tuple[str, str]:
+    """Normalize a raw 11-char <videoId> or yt-<videoId> song ID into (song_id, video_id)."""
+    cleaned = target.strip()
+    if cleaned.startswith("yt-"):
+        video_id = cleaned[3:]
+        song_id = cleaned
+    else:
+        video_id = cleaned
+        song_id = f"yt-{video_id}"
+    if not YOUTUBE_VIDEO_ID_RE.fullmatch(video_id):
+        raise ValueError(f"Invalid YouTube video ID or song ID: {target!r}")
+    return song_id, video_id
+
+
+def resolve_batch_diff_song_ids(repo_root: Path, base_ref: str) -> list[str]:
+    """Return sorted yt-* song IDs for songs/yt-*.md files added or modified relative to base_ref."""
+    try:
+        merge_base = subprocess.check_output(
+            ["git", "merge-base", base_ref, "HEAD"],
+            cwd=str(repo_root),
+            stderr=subprocess.DEVNULL,
+            text=True,
+        ).strip()
+    except subprocess.SubprocessError:
+        merge_base = base_ref
+
+    diff_out = subprocess.check_output(
+        ["git", "diff", "--name-status", "--diff-filter=AMR", merge_base],
+        cwd=str(repo_root),
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+    song_ids: set[str] = set()
+    for line in diff_out.splitlines():
+        if not line.strip():
+            continue
+        parts = line.split("\t")
+        path = parts[-1].strip()
+        if re.fullmatch(r"songs/yt-[^/]+\.md", path):
+            song_ids.add(Path(path).stem)
+    return sorted(song_ids)
+
+
+def load_catalog_metadata(repo_root: Path) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
+    """Load catalog entries from js/songs-catalog.js and index them by videoId."""
+    catalog_path = repo_root / "js" / "songs-catalog.js"
+    if not catalog_path.is_file():
+        return [], {}
+    entries = parse_catalog_js(catalog_path.read_text(encoding="utf-8"))
+    by_vid: dict[str, dict[str, Any]] = {}
+    for entry in entries:
+        vid = entry.get("videoId", "").strip()
+        if not vid and entry.get("id", "").startswith("yt-"):
+            vid = entry["id"][3:]
+        if vid:
+            by_vid[vid] = entry
+    return entries, by_vid
+
+
+def resolve_embed_targets(
+    targets: list[str],
+    *,
+    repo_root: Path = ROOT,
+    all_songs: bool = False,
+    batch_diff: str | None = None,
+) -> list[dict[str, Any]]:
+    """Resolve positional IDs, --all, and/or --batch-diff into deduplicated target dicts."""
+    catalog_entries, catalog_by_vid = load_catalog_metadata(repo_root)
+    raw_targets: list[str] = []
+
+    if all_songs:
+        for entry in catalog_entries:
+            eid = entry.get("id") or (f"yt-{entry['videoId']}" if entry.get("videoId") else "")
+            if eid:
+                raw_targets.append(eid)
+    if batch_diff:
+        raw_targets.extend(resolve_batch_diff_song_ids(repo_root, batch_diff))
+    raw_targets.extend(targets)
+
+    resolved: list[dict[str, Any]] = []
+    seen_vids: set[str] = set()
+    for raw in raw_targets:
+        try:
+            song_id, video_id = normalize_embed_target(raw)
+        except ValueError:
+            # Keep invalid IDs in the list so they are reported as FAIL rather than silently skipped
+            resolved.append(
+                {
+                    "songId": raw,
+                    "videoId": raw,
+                    "invalid": True,
+                }
+            )
+            continue
+        if video_id in seen_vids:
+            continue
+        seen_vids.add(video_id)
+        meta = catalog_by_vid.get(video_id, {})
+        resolved.append(
+            {
+                "songId": meta.get("id") or song_id,
+                "videoId": video_id,
+                "title": meta.get("title"),
+                "artist": meta.get("artist"),
+                "published": meta.get("published"),
+                "invalid": False,
+            }
+        )
+    return resolved
+
+
+def _extract_json_object_after(text: str, start_pos: int) -> dict[str, Any] | None:
+    brace_pos = text.find("{", start_pos)
+    if brace_pos == -1:
+        return None
+    decoder = json.JSONDecoder()
+    try:
+        obj, _ = decoder.raw_decode(text, brace_pos)
+    except json.JSONDecodeError:
+        return None
+    return obj if isinstance(obj, dict) else None
+
+
+def _extract_text_runs(obj: Any) -> str:
+    if isinstance(obj, str):
+        return obj.strip()
+    if isinstance(obj, dict):
+        if isinstance(obj.get("simpleText"), str):
+            return obj["simpleText"].strip()
+        if isinstance(obj.get("content"), str):
+            return obj["content"].strip()
+        runs = obj.get("runs")
+        if isinstance(runs, list):
+            parts = [str(r.get("text", "")) for r in runs if isinstance(r, dict) and r.get("text")]
+            return "".join(parts).strip()
+    return ""
+
+
+def _extract_error_screen_text(status_obj: dict[str, Any]) -> str | None:
+    parts: list[str] = []
+
+    def _add(text: str) -> None:
+        cleaned = " ".join(text.split())
+        if cleaned and cleaned not in parts:
+            parts.append(cleaned)
+
+    if isinstance(status_obj.get("reason"), str):
+        _add(status_obj["reason"])
+
+    if isinstance(status_obj.get("messages"), list):
+        for msg in status_obj["messages"]:
+            if isinstance(msg, str):
+                _add(msg)
+
+    err_screen = status_obj.get("errorScreen")
+    if isinstance(err_screen, dict):
+        pemr = err_screen.get("playerErrorMessageRenderer")
+        if isinstance(pemr, dict):
+            _add(_extract_text_runs(pemr.get("reason")))
+            _add(_extract_text_runs(pemr.get("subreason")))
+
+        pir = err_screen.get("playerInterstitialRenderer")
+        if isinstance(pir, dict):
+            ivm = pir.get("content", {}).get("interstitialViewModel", {})
+            if isinstance(ivm, dict):
+                _add(_extract_text_runs(ivm.get("title")))
+                _add(_extract_text_runs(ivm.get("description")))
+
+        cdr = err_screen.get("confirmDialogRenderer")
+        if isinstance(cdr, dict):
+            _add(_extract_text_runs(cdr.get("title")))
+            for dm in cdr.get("dialogMessages", []) or []:
+                _add(_extract_text_runs(dm))
+
+    return " — ".join(parts) if parts else None
+
+
+def parse_embed_page_html(html: str) -> dict[str, Any]:
+    """Parse embedded_player_response / ytcfg / PLAYER_VARS from YouTube /embed/<videoId> HTML."""
+    epr: dict[str, Any] | None = None
+
+    # 1. Stringified JSON inside ytcfg.set(...) / PLAYER_VARS: "embedded_player_response":"{...}"
+    m = re.search(r'"embedded_player_response"\s*:\s*"((?:\\.|[^"\\])*)"', html)
+    if m:
+        try:
+            unescaped = json.loads('"' + m.group(1) + '"')
+            parsed = json.loads(unescaped)
+            if isinstance(parsed, dict):
+                epr = parsed
+        except json.JSONDecodeError:
+            epr = None
+
+    # 2. Direct JSON object: "embedded_player_response":{...}
+    if epr is None:
+        m_obj = re.search(r'"embedded_player_response"\s*:\s*\{', html)
+        if m_obj:
+            epr = _extract_json_object_after(html, m_obj.start())
+
+    # 3. Fallback: inspect ytcfg.set({...}) -> PLAYER_VARS.embedded_player_response
+    if epr is None:
+        for m_cfg in re.finditer(r"ytcfg\.set\s*\(\s*\{", html):
+            cfg = _extract_json_object_after(html, m_cfg.start())
+            if not isinstance(cfg, dict):
+                continue
+            pvars = cfg.get("PLAYER_VARS")
+            raw_epr = pvars.get("embedded_player_response") if isinstance(pvars, dict) else cfg.get("embedded_player_response")
+            if isinstance(raw_epr, str):
+                try:
+                    parsed = json.loads(raw_epr)
+                    if isinstance(parsed, dict):
+                        epr = parsed
+                        break
+                except json.JSONDecodeError:
+                    pass
+            elif isinstance(raw_epr, dict):
+                epr = raw_epr
+                break
+
+    if epr is None:
+        return {
+            "found": False,
+            "status": None,
+            "playableInEmbed": None,
+            "videoFlagsPlayableInEmbed": None,
+            "reason": None,
+            "channel": None,
+            "title": None,
+        }
+
+    pps = epr.get("previewPlayabilityStatus")
+    if not isinstance(pps, dict):
+        pps = epr.get("playabilityStatus") if isinstance(epr.get("playabilityStatus"), dict) else {}
+
+    vflags = epr.get("videoFlags") if isinstance(epr.get("videoFlags"), dict) else {}
+
+    # Extract title / channel from embedPreview if present
+    title: str | None = None
+    channel: str | None = None
+    tpr = (
+        epr.get("embedPreview", {})
+        .get("thumbnailPreviewRenderer", {})
+        if isinstance(epr.get("embedPreview"), dict)
+        else {}
+    )
+    if isinstance(tpr, dict):
+        t = _extract_text_runs(tpr.get("title"))
+        if t:
+            title = t
+        vd = tpr.get("videoDetails", {}).get("embeddedPlayerOverlayVideoDetailsRenderer", {})
+        if isinstance(vd, dict):
+            expanded = vd.get("expandedRenderer", {}).get("embeddedPlayerOverlayVideoDetailsExpandedRenderer", {})
+            if isinstance(expanded, dict):
+                ch = _extract_text_runs(expanded.get("title"))
+                if ch:
+                    channel = ch
+
+    return {
+        "found": True,
+        "status": pps.get("status") if isinstance(pps.get("status"), str) else None,
+        "playableInEmbed": pps.get("playableInEmbed") if isinstance(pps.get("playableInEmbed"), bool) else None,
+        "videoFlagsPlayableInEmbed": (
+            vflags.get("playableInEmbed") if isinstance(vflags.get("playableInEmbed"), bool) else None
+        ),
+        "reason": _extract_error_screen_text(pps),
+        "channel": channel,
+        "title": title,
+    }
+
+
+def parse_watch_page_html(html: str) -> dict[str, Any]:
+    """Parse ytInitialPlayerResponse from YouTube /watch?v=<videoId> HTML."""
+    pr: dict[str, Any] | None = None
+    m = re.search(r"ytInitialPlayerResponse\s*=\s*\{", html)
+    if m:
+        pr = _extract_json_object_after(html, m.start())
+
+    if pr is None:
+        return {
+            "found": False,
+            "status": None,
+            "playableInEmbed": None,
+            "reason": None,
+            "isPrivate": None,
+            "channel": None,
+            "title": None,
+        }
+
+    ps = pr.get("playabilityStatus") if isinstance(pr.get("playabilityStatus"), dict) else {}
+    vd = pr.get("videoDetails") if isinstance(pr.get("videoDetails"), dict) else {}
+    mf = (
+        pr.get("microformat", {}).get("playerMicroformatRenderer", {})
+        if isinstance(pr.get("microformat"), dict)
+        else {}
+    )
+    channel = vd.get("author") or (mf.get("ownerChannelName") if isinstance(mf, dict) else None)
+    title = vd.get("title") if isinstance(vd.get("title"), str) else None
+    is_private = vd.get("isPrivate") if isinstance(vd.get("isPrivate"), bool) else None
+
+    return {
+        "found": True,
+        "status": ps.get("status") if isinstance(ps.get("status"), str) else None,
+        "playableInEmbed": ps.get("playableInEmbed") if isinstance(ps.get("playableInEmbed"), bool) else None,
+        "reason": _extract_error_screen_text(ps),
+        "isPrivate": is_private,
+        "channel": channel if isinstance(channel, str) and channel.strip() else None,
+        "title": title,
+    }
+
+
+def fetch_url_with_retry(
+    url: str,
+    *,
+    referer: str = DEFAULT_EMBED_REFERER,
+    timeout: float = 15.0,
+    max_retries: int = 3,
+    backoff_base: float = 1.0,
+    sleep_fn: Callable[[float], None] = time.sleep,
+    opener: Callable[..., Any] | None = None,
+) -> tuple[int, str]:
+    """Fetch a URL with realistic browser headers, Referer, and exponential backoff on transient failures."""
+    open_fn = opener or urllib.request.urlopen
+    headers = {
+        "User-Agent": DEFAULT_USER_AGENT,
+        "Accept-Language": "en-US,en;q=0.9",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Referer": referer,
+    }
+
+    last_exc: Exception | None = None
+    for attempt in range(max_retries + 1):
+        req = urllib.request.Request(url, headers=headers)
+        try:
+            with open_fn(req, timeout=timeout) as resp:
+                status = getattr(resp, "status", None)
+                if status is None and hasattr(resp, "getcode"):
+                    status = resp.getcode()
+                status_int = int(status) if status is not None else 200
+                body = resp.read().decode("utf-8", errors="replace")
+                if status_int in RETRYABLE_HTTP_CODES:
+                    raise urllib.error.HTTPError(url, status_int, f"HTTP {status_int}", getattr(resp, "headers", None), None)
+                return status_int, body
+        except urllib.error.HTTPError as exc:
+            last_exc = exc
+            if exc.code not in RETRYABLE_HTTP_CODES or attempt >= max_retries:
+                raise
+            retry_after = None
+            if exc.headers:
+                ra_raw = exc.headers.get("Retry-After")
+                if ra_raw and ra_raw.strip().isdigit():
+                    retry_after = float(ra_raw.strip())
+            delay = retry_after if retry_after is not None else (backoff_base * (2**attempt) + random.uniform(0.0, 0.35))
+            sleep_fn(delay)
+        except (urllib.error.URLError, TimeoutError, http.client.HTTPException, OSError) as exc:
+            last_exc = exc
+            if attempt >= max_retries:
+                raise
+            delay = backoff_base * (2**attempt) + random.uniform(0.0, 0.35)
+            sleep_fn(delay)
+
+    assert last_exc is not None
+    raise last_exc
+
+
+def classify_embed_responses(
+    embed_info: dict[str, Any],
+    watch_info: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Combine parsed /embed (and optional /watch) playability signals into PASS, FAIL, WARN, or ERROR."""
+    watch = watch_info or {}
+    embed_found = bool(embed_info.get("found"))
+    watch_checked = watch_info is not None
+    watch_found = bool(watch.get("found")) if watch_checked else False
+    embed_status = embed_info.get("status")
+    watch_status = watch.get("status") if watch_checked else None
+    embed_pie = embed_info.get("playableInEmbed")
+    embed_flags_pie = embed_info.get("videoFlagsPlayableInEmbed")
+    watch_pie = watch.get("playableInEmbed") if watch_checked else None
+    embed_reason = embed_info.get("reason")
+    watch_reason = watch.get("reason") if watch_checked else None
+    is_private = watch.get("isPrivate") if watch_checked else None
+
+    reasons: list[str] = []
+
+    def _add_reason(msg: str | None) -> None:
+        if msg and msg not in reasons:
+            reasons.append(msg)
+
+    # Effective playableInEmbed: False wins over True; otherwise True if either confirms True.
+    if embed_pie is False or embed_flags_pie is False or watch_pie is False:
+        effective_pie: bool | None = False
+    elif (embed_reason and EMBED_BLOCK_REASON_RE.search(embed_reason)) or (
+        watch_reason and EMBED_BLOCK_REASON_RE.search(watch_reason)
+    ):
+        effective_pie = False
+    elif embed_pie is True or embed_flags_pie is True or watch_pie is True:
+        effective_pie = True
+    else:
+        effective_pie = None
+
+    # Confirmed FAIL conditions from either endpoint
+    failed = False
+    if embed_pie is False or embed_flags_pie is False:
+        failed = True
+        _add_reason(embed_reason or "Embed page reports playableInEmbed=false")
+    if watch_pie is False:
+        failed = True
+        _add_reason(watch_reason or "Watch page reports playableInEmbed=false")
+    if is_private is True:
+        failed = True
+        _add_reason(watch_reason or "Video is private")
+    if embed_status and embed_status != "OK":
+        failed = True
+        _add_reason(embed_reason or f"Embed previewPlayabilityStatus.status={embed_status}")
+    if watch_status and watch_status != "OK":
+        failed = True
+        _add_reason(watch_reason or f"Watch playabilityStatus.status={watch_status}")
+    if embed_reason and EMBED_BLOCK_REASON_RE.search(embed_reason):
+        failed = True
+        _add_reason(embed_reason)
+    if watch_reason and EMBED_BLOCK_REASON_RE.search(watch_reason):
+        failed = True
+        _add_reason(watch_reason)
+
+    effective_status = (
+        embed_status
+        if (embed_status and embed_status != "OK")
+        else (watch_status if (watch_status and watch_status != "OK") else (embed_status or watch_status or "UNKNOWN"))
+    )
+
+    if failed:
+        if effective_pie is None and effective_status in EMBED_FAIL_STATUSES:
+            effective_pie = False
+        return {
+            "verdict": "FAIL",
+            "status": effective_status,
+            "playableInEmbed": effective_pie,
+            "reason": "; ".join(reasons) if reasons else "Video is not embeddable",
+        }
+
+    if not embed_found and (not watch_checked or not watch_found):
+        return {
+            "verdict": "ERROR",
+            "status": effective_status,
+            "playableInEmbed": effective_pie,
+            "reason": "Could not parse YouTube player response (embed embedded_player_response)",
+        }
+
+    if watch_checked and not watch_found:
+        return {
+            "verdict": "ERROR",
+            "status": effective_status,
+            "playableInEmbed": effective_pie,
+            "reason": "Could not parse YouTube player response (watch ytInitialPlayerResponse)",
+        }
+
+    embed_ok = embed_found and embed_status == "OK"
+    watch_ok = (not watch_checked) or (watch_found and watch_status == "OK")
+    if embed_ok and watch_ok and effective_pie is True:
+        return {
+            "verdict": "PASS",
+            "status": "OK",
+            "playableInEmbed": True,
+            "reason": None,
+        }
+
+    return {
+        "verdict": "WARN",
+        "status": effective_status,
+        "playableInEmbed": effective_pie,
+        "reason": "Ambiguous playability response (status=OK without explicit playableInEmbed=true)",
+    }
+
+
+def check_video_embed(
+    target: dict[str, Any],
+    *,
+    referer: str = DEFAULT_EMBED_REFERER,
+    verify_watch: bool = False,
+    timeout: float = 15.0,
+    max_retries: int = 3,
+    backoff_base: float = 1.0,
+    request_delay: float = 0.0,
+    sleep_fn: Callable[[float], None] = time.sleep,
+    opener: Callable[..., Any] | None = None,
+) -> dict[str, Any]:
+    """Check whether a single YouTube video is playable in an embed on referer.
+
+    Always inspects https://www.youtube.com/embed/<videoId> first (with Referer).
+    Cross-checks https://www.youtube.com/watch?v=<videoId> when verify_watch=True
+    or when the embed response is ambiguous/incomplete.
+    """
+    song_id = target["songId"]
+    video_id = target["videoId"]
+    base_result: dict[str, Any] = {
+        "songId": song_id,
+        "videoId": video_id,
+        "title": target.get("title"),
+        "artist": target.get("artist"),
+        "published": target.get("published"),
+        "channel": None,
+    }
+
+    if target.get("invalid") or not YOUTUBE_VIDEO_ID_RE.fullmatch(video_id):
+        return {
+            **base_result,
+            "verdict": "FAIL",
+            "status": "INVALID_ID",
+            "playableInEmbed": False,
+            "reason": f"Invalid YouTube video ID: {video_id!r}",
+            "embed": None,
+            "watch": None,
+        }
+
+    embed_url = f"https://www.youtube.com/embed/{video_id}"
+    watch_url = f"https://www.youtube.com/watch?v={video_id}"
+
+    # 1. Always fetch /embed/<videoId> first
+    if request_delay > 0:
+        sleep_fn(request_delay)
+    try:
+        _, embed_html = fetch_url_with_retry(
+            embed_url,
+            referer=referer,
+            timeout=timeout,
+            max_retries=max_retries,
+            backoff_base=backoff_base,
+            sleep_fn=sleep_fn,
+            opener=opener,
+        )
+        embed_info = parse_embed_page_html(embed_html)
+    except urllib.error.HTTPError as exc:
+        is_404 = exc.code == 404
+        return {
+            **base_result,
+            "verdict": "FAIL" if is_404 else "ERROR",
+            "status": "HTTP_404" if is_404 else "NETWORK_ERROR",
+            "playableInEmbed": False if is_404 else None,
+            "reason": f"embed HTTP {exc.code}: {exc.reason}",
+            "embed": None,
+            "watch": None,
+        }
+    except Exception as exc:  # noqa: BLE001
+        return {
+            **base_result,
+            "verdict": "ERROR",
+            "status": "NETWORK_ERROR",
+            "playableInEmbed": None,
+            "reason": f"embed error: {exc}",
+            "embed": None,
+            "watch": None,
+        }
+
+    embed_only = classify_embed_responses(embed_info, None)
+    need_watch = verify_watch or embed_only["verdict"] in {"WARN", "ERROR"}
+
+    watch_info: dict[str, Any] | None = None
+    if need_watch:
+        if request_delay > 0:
+            sleep_fn(request_delay)
+        try:
+            _, watch_html = fetch_url_with_retry(
+                watch_url,
+                referer=referer,
+                timeout=timeout,
+                max_retries=max_retries,
+                backoff_base=backoff_base,
+                sleep_fn=sleep_fn,
+                opener=opener,
+            )
+            watch_info = parse_watch_page_html(watch_html)
+        except urllib.error.HTTPError as exc:
+            # Never mask a confirmed embed FAIL behind a transient watch 429/5xx
+            if embed_only["verdict"] == "FAIL":
+                watch_info = None
+            else:
+                is_404 = exc.code == 404
+                return {
+                    **base_result,
+                    "verdict": "FAIL" if is_404 else "ERROR",
+                    "status": "HTTP_404" if is_404 else "NETWORK_ERROR",
+                    "playableInEmbed": False if is_404 else None,
+                    "reason": f"watch HTTP {exc.code}: {exc.reason}",
+                    "channel": embed_info.get("channel"),
+                    "embed": {
+                        "status": embed_info.get("status"),
+                        "playableInEmbed": embed_info.get("playableInEmbed"),
+                        "videoFlagsPlayableInEmbed": embed_info.get("videoFlagsPlayableInEmbed"),
+                        "reason": embed_info.get("reason"),
+                    },
+                    "watch": None,
+                }
+        except Exception as exc:  # noqa: BLE001
+            if embed_only["verdict"] == "FAIL":
+                watch_info = None
+            else:
+                return {
+                    **base_result,
+                    "verdict": "ERROR",
+                    "status": "NETWORK_ERROR",
+                    "playableInEmbed": None,
+                    "reason": f"watch error: {exc}",
+                    "channel": embed_info.get("channel"),
+                    "embed": {
+                        "status": embed_info.get("status"),
+                        "playableInEmbed": embed_info.get("playableInEmbed"),
+                        "videoFlagsPlayableInEmbed": embed_info.get("videoFlagsPlayableInEmbed"),
+                        "reason": embed_info.get("reason"),
+                    },
+                    "watch": None,
+                }
+
+    classified = classify_embed_responses(embed_info, watch_info)
+    channel = (watch_info or {}).get("channel") or embed_info.get("channel")
+    title = base_result["title"] or (watch_info or {}).get("title") or embed_info.get("title")
+
+    return {
+        **base_result,
+        "title": title,
+        "channel": channel,
+        "verdict": classified["verdict"],
+        "status": classified["status"],
+        "playableInEmbed": classified["playableInEmbed"],
+        "reason": classified["reason"],
+        "embed": {
+            "status": embed_info.get("status"),
+            "playableInEmbed": embed_info.get("playableInEmbed"),
+            "videoFlagsPlayableInEmbed": embed_info.get("videoFlagsPlayableInEmbed"),
+            "reason": embed_info.get("reason"),
+        },
+        "watch": (
+            {
+                "status": watch_info.get("status"),
+                "playableInEmbed": watch_info.get("playableInEmbed"),
+                "isPrivate": watch_info.get("isPrivate"),
+                "reason": watch_info.get("reason"),
+            }
+            if watch_info is not None
+            else None
+        ),
+    }
+
+
+def _print_embed_human_report(payload: dict[str, Any]) -> None:
+    counts = payload["counts"]
+    print(
+        f"Embed check summary: {payload['overall']} | checked={counts['total']} "
+        f"| pass={counts['pass']} | fail={counts['fail']} | warn={counts['warn']} | error={counts['error']} "
+        f"| referer={payload['referer']}"
+    )
+    for item in payload["results"]:
+        verdict = item["verdict"]
+        title_part = f" {item['title']}" if item.get("title") else ""
+        artist_part = f" ({item['artist']})" if item.get("artist") else ""
+        if verdict == "PASS":
+            print(f"  PASS  {item['songId']} ({item['videoId']}){title_part}{artist_part}")
+        else:
+            print(
+                f"  {verdict:<5s} {item['songId']} ({item['videoId']}){title_part}{artist_part} "
+                f"| status={item.get('status')} | playableInEmbed={item.get('playableInEmbed')} "
+                f"| reason={item.get('reason')}"
+            )
+
+
+def run_check_embed(
+    targets: list[str],
+    *,
+    repo_root: Path = ROOT,
+    all_songs: bool = False,
+    batch_diff: str | None = None,
+    workers: int = 4,
+    referer: str = DEFAULT_EMBED_REFERER,
+    verify_watch: bool = False,
+    as_json: bool = False,
+    out_path: Path | None = None,
+    timeout: float = 15.0,
+    max_retries: int = 3,
+    backoff_base: float = 1.0,
+    request_delay: float = 0.12,
+    sleep_fn: Callable[[float], None] = time.sleep,
+    opener: Callable[..., Any] | None = None,
+) -> tuple[int, dict[str, Any]]:
+    resolved = resolve_embed_targets(
+        targets,
+        repo_root=repo_root,
+        all_songs=all_songs,
+        batch_diff=batch_diff,
+    )
+
+    workers = max(1, int(workers))
+    results: list[dict[str, Any]] = [{} for _ in resolved]
+    rate_lock = threading.Lock()
+    last_req_ts = [0.0]
+
+    def _paced_sleep(seconds: float) -> None:
+        if seconds <= 0:
+            return
+        with rate_lock:
+            now = time.monotonic()
+            wait = (last_req_ts[0] + seconds) - now
+            if wait > 0:
+                sleep_fn(wait)
+            last_req_ts[0] = time.monotonic()
+
+    def _worker(idx: int, item: dict[str, Any]) -> tuple[int, dict[str, Any]]:
+        if request_delay > 0:
+            _paced_sleep(request_delay)
+        res = check_video_embed(
+            item,
+            referer=referer,
+            verify_watch=verify_watch,
+            timeout=timeout,
+            max_retries=max_retries,
+            backoff_base=backoff_base,
+            request_delay=0.0,
+            sleep_fn=sleep_fn,
+            opener=opener,
+        )
+        return idx, res
+
+    if workers == 1 or len(resolved) <= 1:
+        for idx, item in enumerate(resolved):
+            _, res = _worker(idx, item)
+            results[idx] = res
+    else:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+            futs = [pool.submit(_worker, idx, item) for idx, item in enumerate(resolved)]
+            for fut in concurrent.futures.as_completed(futs):
+                idx, res = fut.result()
+                results[idx] = res
+
+    pass_count = sum(1 for r in results if r.get("verdict") == "PASS")
+    fail_count = sum(1 for r in results if r.get("verdict") == "FAIL")
+    warn_count = sum(1 for r in results if r.get("verdict") == "WARN")
+    error_count = sum(1 for r in results if r.get("verdict") == "ERROR")
+
+    if fail_count > 0:
+        overall = "FAIL"
+    elif error_count > 0:
+        overall = "ERROR"
+    elif warn_count > 0:
+        overall = "WARN"
+    else:
+        overall = "PASS"
+
+    payload = {
+        "overall": overall,
+        "referer": referer,
+        "counts": {
+            "total": len(results),
+            "pass": pass_count,
+            "fail": fail_count,
+            "warn": warn_count,
+            "error": error_count,
+        },
+        "results": results,
+    }
+
+    rendered_json = json.dumps(payload, ensure_ascii=False, indent=2)
+    if out_path is not None:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(rendered_json + "\n", encoding="utf-8")
+
+    if as_json:
+        print(rendered_json)
+    else:
+        _print_embed_human_report(payload)
+
+    exit_code = 0 if (len(results) > 0 and pass_count == len(results)) else 1
+    return exit_code, payload
+
+
+# ---------------------------------------------------------------------------
 # Audit runner & formatting
 # ---------------------------------------------------------------------------
 
@@ -1376,6 +2186,10 @@ def audit_song(
     repo_root: Path,
     corpus_index: CorpusIndex,
     vocals_dir: Path | None = None,
+    *,
+    check_embed: bool = False,
+    referer: str = DEFAULT_EMBED_REFERER,
+    embed_opener: Callable[..., Any] | None = None,
 ) -> dict[str, Any]:
     song_path = repo_root / "songs" / f"{song_id}.md"
     if not song_path.is_file():
@@ -1390,7 +2204,55 @@ def audit_song(
     f8b = check_8b_corpus(parsed, corpus_index)
     f7, timing_meta = check_7_canary(song_id, repo_root, parsed, vocals_dir=vocals_dir)
 
-    all_findings = f8a + f8b + f7
+    f3b: list[Finding] = []
+    if check_embed:
+        video_id = parsed["front_matter"].get("videoId", "").strip()
+        if not video_id and song_id.startswith("yt-"):
+            video_id = song_id[3:]
+        embed_res = check_video_embed(
+            {"songId": song_id, "videoId": video_id, "invalid": False},
+            referer=referer,
+            opener=embed_opener,
+        )
+        verdict = embed_res["verdict"]
+        if verdict == "PASS":
+            f3b.append(
+                Finding(
+                    "3b",
+                    "PASS",
+                    f"YouTube embeddable ({video_id}: status=OK, playableInEmbed=True)",
+                    detail={"videoId": video_id, "channel": embed_res.get("channel")},
+                )
+            )
+        elif verdict == "WARN":
+            f3b.append(
+                Finding(
+                    "3b",
+                    "WARN",
+                    f"YouTube embed check warning ({video_id}): {embed_res.get('reason')}",
+                    detail={
+                        "videoId": video_id,
+                        "status": embed_res.get("status"),
+                        "playableInEmbed": embed_res.get("playableInEmbed"),
+                    },
+                )
+            )
+        else:
+            f3b.append(
+                Finding(
+                    "3b",
+                    "FAIL",
+                    f"YouTube embed check {verdict.lower()} ({video_id}): {embed_res.get('reason')}",
+                    detail={
+                        "videoId": video_id,
+                        "verdict": verdict,
+                        "status": embed_res.get("status"),
+                        "playableInEmbed": embed_res.get("playableInEmbed"),
+                    },
+                )
+            )
+
+    all_findings = f3b + f8a + f8b + f7
     severities = {f.severity for f in all_findings}
     if "FAIL" in severities:
         status = "FAIL"
@@ -1420,6 +2282,8 @@ def run_audit(
     vocals_dir: Path | None = None,
     corpus_ref: str | None = "origin/main",
     batch_diff: str | None = None,
+    check_embed: bool = False,
+    referer: str = DEFAULT_EMBED_REFERER,
     as_json: bool = False,
     strict: bool = False,
 ) -> tuple[int, dict[str, Any]]:
@@ -1441,7 +2305,17 @@ def run_audit(
     corpus_counts, corpus_source = load_corpus_counts(repo_root, corpus_ref)
     corpus_index = CorpusIndex(corpus_counts)
 
-    results = [audit_song(sid, repo_root, corpus_index, vocals_dir=vocals_dir) for sid in target_ids]
+    results = [
+        audit_song(
+            sid,
+            repo_root,
+            corpus_index,
+            vocals_dir=vocals_dir,
+            check_embed=check_embed,
+            referer=referer,
+        )
+        for sid in target_ids
+    ]
 
     total_fail = sum(r["counts"]["fail"] for r in results if "counts" in r) + sum(
         1 for f in batch_findings if f.severity == "FAIL"
@@ -1741,9 +2615,56 @@ def build_parser() -> argparse.ArgumentParser:
         help="Git ref for baseline data/words.json (default: origin/main; falls back to local)",
     )
     p_audit.add_argument("--batch-diff", metavar="BASE_REF", help="Verify batch diff scope, catalog, and words.json parity")
+    p_audit.add_argument(
+        "--check-embed",
+        action="store_true",
+        default=False,
+        help="Also verify YouTube IFrame embeddability as Check 3b (makes live network requests)",
+    )
+    p_audit.add_argument(
+        "--referer",
+        default=DEFAULT_EMBED_REFERER,
+        help=f"Referer header for --check-embed (default: {DEFAULT_EMBED_REFERER})",
+    )
     p_audit.add_argument("--json", action="store_true", dest="as_json", help="Output structured JSON report")
     p_audit.add_argument("--strict", action="store_true", help="Return non-zero exit code on WARN as well as FAIL")
     p_audit.add_argument("--repo-root", type=Path, default=ROOT, help=argparse.SUPPRESS)
+
+    p_embed = subparsers.add_parser(
+        "check-embed",
+        help="Check whether YouTube videos are playable in an embedded IFrame player",
+    )
+    p_embed.add_argument(
+        "targets",
+        nargs="*",
+        help="Raw 11-char <videoId> or yt-<videoId> song IDs to check",
+    )
+    p_embed.add_argument("--all", action="store_true", help="Check all songs in js/songs-catalog.js")
+    p_embed.add_argument(
+        "--batch-diff",
+        metavar="BASE_REF",
+        help="Check all songs/yt-*.md files added or modified relative to BASE_REF",
+    )
+    p_embed.add_argument(
+        "--workers",
+        type=int,
+        default=4,
+        help="Number of concurrent workers (default: 4)",
+    )
+    p_embed.add_argument(
+        "--referer",
+        default=DEFAULT_EMBED_REFERER,
+        help=f"Referer header sent to YouTube (default: {DEFAULT_EMBED_REFERER})",
+    )
+    p_embed.add_argument(
+        "--verify-watch",
+        action="store_true",
+        default=False,
+        help="Also fetch /watch?v=<videoId> for every video (default: only when /embed is ambiguous)",
+    )
+    p_embed.add_argument("--json", action="store_true", dest="as_json", help="Output structured JSON report")
+    p_embed.add_argument("--out", type=Path, help="Optional file path to write JSON report")
+    p_embed.add_argument("--repo-root", type=Path, default=ROOT, help=argparse.SUPPRESS)
 
     p_align = subparsers.add_parser("align-batch", help="Run sequential Demucs + MMS-nan alignment and post-audit")
     p_align.add_argument("song_ids", nargs="+", help="Song IDs to align sequentially")
@@ -1775,8 +2696,26 @@ def main(argv: list[str] | None = None) -> int:
             vocals_dir=args.vocals_dir.expanduser().resolve() if args.vocals_dir else None,
             corpus_ref=args.corpus_ref,
             batch_diff=args.batch_diff,
+            check_embed=args.check_embed,
+            referer=args.referer,
             as_json=args.as_json,
             strict=args.strict,
+        )
+        return exit_code
+
+    if args.command == "check-embed":
+        if not args.all and not args.targets and not args.batch_diff:
+            parser.error("Provide one or more <videoId|yt-videoId>, --all, or --batch-diff <base_ref>")
+        exit_code, _ = run_check_embed(
+            args.targets,
+            repo_root=args.repo_root.resolve(),
+            all_songs=args.all,
+            batch_diff=args.batch_diff,
+            workers=args.workers,
+            referer=args.referer,
+            verify_watch=args.verify_watch,
+            as_json=args.as_json,
+            out_path=args.out.expanduser().resolve() if args.out else None,
         )
         return exit_code
 

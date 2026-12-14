@@ -8,6 +8,14 @@ Pehoeji Koasu is a **static** site. Each song is one markdown file in `songs/`. 
 
 ## 1. Add a new song file
 
+Before downloading audio or drafting a song file, verify that the candidate YouTube video allows embedded IFrame playback on `koasu.poj.tw` (videos with embedding disabled trigger YouTube Error 101/150 in the player):
+
+```sh
+python3 scripts/audit_song.py check-embed <videoId>
+```
+
+Only proceed if `check-embed` exits `0` (`PASS`).
+
 For a new song, paste its YouTube URL into the editor and use the generated song ID as `<id>`. Koasu prefixes the original, case-sensitive YouTube video ID with `yt-`. For example, `https://youtu.be/Jb3z-jMUdBk` becomes `yt-Jb3z-jMUdBk`. Watch URLs, share URLs, and bare video IDs for the same recording generate the same song ID.
 
 Song IDs use `<platform-prefix>-<native-id>`. Each future platform gets a distinct lowercase prefix and defines how to extract and validate its native ID for use in paths. A future Vimeo integration could use `vm-123456789`, for example. Koasu stores the prefixed `id` for its own files and links and keeps the native `videoId` for the embed.
