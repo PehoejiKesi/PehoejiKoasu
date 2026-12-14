@@ -29,9 +29,9 @@ Video ID: B6_BJYQqv_8
 [1:12] Sī m̄-sī lí ē tán góa
 [1:15] Gún ài ê lâng
 [1:31] Cha hoe-lúi ê âng
-[1:34] Chi̍t siaⁿ piàn-chò hoán-pe̍h ê thâu-mn̂g
+[1:34] Chi̍t siaⁿ piàn-chò hoán-pe̍h ê thâu-chang
 [1:38] Ah pē-bú thiàⁿ-thàng
-[1:41] Lóng bô tāi-liām gún m̄-sī kò͘-ì
+[1:41] Lóng bô tài-liām gún m̄-sī thiau-kang
 [1:46] Chí in-ūi chhù-lāi ê mn̂g-thang
 [1:51] Koaiⁿ bōe tiâu bí-bāng
 [1:53] Góa siūⁿ-kóng góa phah-piàⁿ it-tēng ū hit kang

@@ -36,10 +36,11 @@ Video ID: BMmbIU8NqIU
 [2:54] Tong-chho͘ sè-hàn bōe-hù hō͘ lí liáu-kái lí sī gún ê sìⁿ-miā
 [3:01] Kiò gún ê miâ gún su-iàu lí lâi chò-phōaⁿ
 [3:07] Jîn-seng ê lō͘-tô͘ gún ài lí khan gún kiâⁿ
-[3:41] Kiò gún ê miâ gún su-iàu lí lâi chò-phōaⁿ
+[3:37] Kiò gún ê miâ gún iōng it-seng chim-chiok thiaⁿ
+[3:44] Tong-chho͘ sè-hàn bōe-hù hō͘ lí liáu-kái lí sī gún ê sìⁿ-miā
+[3:51] Kiò gún ê miâ gún su-iàu lí lâi chò-phōaⁿ
 [3:58] Jîn-seng ê lō͘-tô͘ gún ài lí khan gún kiâⁿ
 [4:08] Kiò gún ê miâ gún iōng it-seng chim-chiok thiaⁿ
 [4:15] Tong-chho͘ sè-hàn bōe-hù hō͘ lí liáu-kái lí sī gún ê sìⁿ-miā
 [4:21] Kiò gún ê miâ gún su-iàu lí lâi chò-phōaⁿ
 [4:35] Jîn-seng ê lō͘-tô͘ gún ài lí khan gún kiâⁿ
-[5:09] Jîn-seng ê lō͘-tô͘ gún ài lí khan gún kiâⁿ
