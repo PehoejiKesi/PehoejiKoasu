@@ -40,8 +40,9 @@ The audio timing engine supports multiple forced-alignment backends via `--align
 - `mms-nan`: Meta’s Massively Multilingual Speech (`facebook/mms-1b-all`, `nan` adapter) with stanza-level forced alignment (10–28 s blocks bounded by quiet vocal gaps), tone-9 (`U+030B`) stripping, anchor-preserving partial DP (`conf >= 0.40` locked directly; low-confidence and loanword spans interpolated between locked neighbors), and POJ phonetic boundary snapping on `vocals.wav`. [MMS model and license](https://huggingface.co/facebook/mms-1b-all) · [Taigi forced-alignment study](https://aclanthology.org/2026.rocling-main.42/)
 - `mms-fa`: `torchaudio.pipelines.MMS_FA` (300M boundary aligner), mapping POJ syllables to `a–z` + `'` with `*` wildcard tokens for loanwords and OOVs.
 - `omniasr`: `aadel4/omniASR-CTC-1B` (Hugging Face `Wav2Vec2ForCTC` port of Meta’s Apache-2.0 `facebook/omniASR-CTC-1B` supporting `nan_Latn`).
-- `sofa`: Stage 2 singing-oriented forced aligner adapter reading `--sofa-ckpt`, `KOASU_SOFA_CKPT`, or `/Volumes/AI4TB/orca/models/koasu-sofa-poj/best.ckpt` together with `scripts/poj_g2p.py` (~45 Taigi phonemes plus `AP`/`SP`).
-- `auto`: Picks `sofa` automatically when a trained checkpoint exists, otherwise uses the top-scoring verified aligner from the Gold Benchmark.
+- `sofa`: Stage 2 pitch-aware 10 ms Taigi POJ singing forced aligner (`scripts/sofa_poj_model.py`, `scripts/train_sofa_poj.py`) using 80-bin log-mel + normalized log-F0 / voicing / delta-F0 / RMS features, a multi-scale 1D U-Net + Conformer + BiGRU backbone (~15M params), blank-free `ForwardSum` + Boundary BCE + 1D TV smoothness training, and a Joint Occupancy + Edge Viterbi decoder with optional inter-syllable `SP` silence states and optional 10 ms `mms-nan` posterior fusion. Reads `--sofa-ckpt`, `KOASU_SOFA_CKPT`, or `/Volumes/AI4TB/orca/models/koasu-sofa-poj/best.ckpt` together with `scripts/poj_g2p.py` (45 Taigi phonemes including `AP`/`SP`).
+- `sofa-hybrid`: Explicit hybrid mode combining `sofa` and `mms-nan`.
+- `auto`: Picks `sofa` automatically when a trained checkpoint exists, otherwise uses `mms-nan`.
 
 Audio-aligned syllable JSONs record true audible vocal attack and release timestamps (with zero hardcoded `-200 ms` bias). The web player applies a `+125 ms` karaoke read-ahead (`KARAOKE_AUDIO_READ_AHEAD_SEC = 0.125`) during playback on `audio-*` lines while keeping `screen-color-sweep` lines at `0 ms` extra offset and keeping line-looping, seeking, and Word Wall clips at exact unshifted timestamps.
 
@@ -74,11 +75,41 @@ To prepare and run the multi-aligner Gold Benchmark (keeping all downloaded medi
 # 1. CPU-only media preparation
 uv run --offline --with numpy --with scipy python3 scripts/benchmark_aligners.py --count 10 --prepare-only
 
-# 2. Single sequential GPU benchmark run (Demucs + all aligners)
+# 2. Single sequential GPU benchmark run (Demucs + aligners)
 ~/.local/bin/gpu-run env PYTORCH_ENABLE_MPS_FALLBACK=1 \
-  uv run --with numpy --with scipy --with torch --with torchaudio --with transformers --with demucs \
-  python3 scripts/benchmark_aligners.py --count 10 --aligners legacy-mms-nan mms-nan mms-fa omniasr
+  uv run --offline --with numpy --with scipy --with torch --with torchaudio --with transformers --with demucs \
+  python3 scripts/benchmark_aligners.py --count 10 --aligners legacy-mms-nan mms-nan sofa
 ```
+
+### Stage 2 Pitch-Aware Taigi POJ SOFA Training & Held-Out Gold Benchmark
+
+All training audio, Demucs vocal stems, and 10 ms mel+F0 caches live outside git under `/Volumes/AI4TB/orca/cache/koasu-sofa-train`, and the trained checkpoint is saved to `/Volumes/AI4TB/orca/models/koasu-sofa-poj/best.ckpt` (strictly isolated from the 10 unseen Gold Benchmark songs):
+
+```sh
+# 1. CPU-only audio preparation for non-benchmark training songs
+uv run --offline --with numpy --with scipy python3 scripts/train_sofa_poj.py --stage download
+
+# 2. Sequential GPU Demucs vocal separation + stanza dataset curation
+~/.local/bin/gpu-run env PYTORCH_ENABLE_MPS_FALLBACK=1 \
+  uv run --offline --with numpy --with scipy --with torch --with torchaudio --with transformers --with demucs \
+  python3 scripts/train_sofa_poj.py --stage demucs
+~/.local/bin/gpu-run env PYTORCH_ENABLE_MPS_FALLBACK=1 \
+  uv run --offline --with numpy --with scipy --with torch --with torchaudio --with transformers \
+  python3 scripts/train_sofa_poj.py --stage build-dataset
+
+# 3. Sequential GPU training (batch_size <= 8 + grad accumulation)
+~/.local/bin/gpu-run env PYTORCH_ENABLE_MPS_FALLBACK=1 \
+  uv run --offline --with numpy --with scipy --with torch --with torchaudio --with transformers \
+  python3 scripts/train_sofa_poj.py --stage train --epochs 25 --batch-size 4 --grad-accum 4 --lr 6e-4
+```
+
+**Unseen 10-Song Gold Benchmark Comparison** (363 total lines across 10 unseen songs; 135 KTV gold onsets with constant visual lead compensated):
+
+| Aligner | Median (ms) | <= 50 ms | <= 100 ms | <= 150 ms | p95 (ms) | % Fallback | Notes |
+|---|---:|---:|---:|---:|---:|---:|---|
+| `legacy-mms-nan` | 147.0 | 17.8% | 34.8% | 51.9% | 486.9 | 74.9% | Pre-Phase-1 per-line CTC (-200 ms bias, 0.65 s/syl cap), 45.7s |
+| `mms-nan` | 124.0 | 17.8% | 39.3% | 64.4% | 309.4 | 14.0% | Phase 1 stanza CTC + partial DP + POJ snapping, 64.1s |
+| `sofa` | **112.0** | **23.7%** | **45.2%** | **64.4%** | 324.6 | **0.6%** | Stage 2 10 ms pitch-aware SOFA + Joint Occupancy/Edge Viterbi (2/363 fallback lines, 8/10 songs at 0.0% fallback), 67.3s |
 
 Deterministic Taigi POJ grapheme-to-phoneme conversion (~45 phonemes, tone 9 `U+0306`/`U+030B`, `o͘`, `ⁿ`, syllabic `m`/`ng`, loanword detection, and `SOFA` `AP`/`SP` export) lives in `scripts/poj_g2p.py`.
 

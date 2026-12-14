@@ -22,7 +22,7 @@ TONE_MARKS = dict.fromkeys(map(ord, "\u0300\u0301\u0302\u0304\u0306\u030b\u030c\
 DEFAULT_SOFA_CKPT = Path("/Volumes/AI4TB/orca/models/koasu-sofa-poj/best.ckpt")
 # Updated from Gold Benchmark results; --aligner auto checks SOFA checkpoint first.
 DEFAULT_AUTO_ALIGNER = "mms-nan"
-SUPPORTED_ALIGNERS = ("auto", "mms-nan", "mms-fa", "omniasr", "sofa")
+SUPPORTED_ALIGNERS = ("auto", "mms-nan", "mms-fa", "omniasr", "sofa", "sofa-hybrid")
 
 
 def without_tones(text: str) -> str:
@@ -496,15 +496,24 @@ class SofaAligner(BaseSyllableAligner):
     def is_available(cls, ckpt_path: str | Path | None = None) -> bool:
         return cls.resolve_checkpoint(ckpt_path).is_file()
 
-    def __init__(self, wav, *, ckpt_path: str | Path | None = None, runner=None):
+    def __init__(self, wav, *, ckpt_path: str | Path | None = None, runner=None, edge_weight: float | None = None):
         self.ckpt_path = self.resolve_checkpoint(ckpt_path)
         self.runner = runner
+        self.edge_weight = edge_weight
         self.samples = self.read_samples(wav) if wav is not None else None
         if self.runner is None and not self.ckpt_path.is_file():
             raise FileNotFoundError(
                 f"SOFA checkpoint not found at {self.ckpt_path}. "
                 "Provide --sofa-ckpt or set KOASU_SOFA_CKPT once Stage 2 training completes."
             )
+
+    def _ensure_runner(self):
+        if self.runner is not None:
+            return self.runner
+        from sofa_poj_model import SofaInferenceRunner
+
+        self.runner = SofaInferenceRunner(self.ckpt_path, edge_weight=self.edge_weight)
+        return self.runner
 
     def build_phoneme_plan(self, syllables):
         """Return (flat_phonemes, syllable_phone_ranges) using poj_g2p.py."""
@@ -532,14 +541,13 @@ class SofaAligner(BaseSyllableAligner):
         if len(clip) < self.sample_rate / 4:
             return None
 
-        if self.runner is None:
-            raise RuntimeError(
-                f"SOFA runtime inference backend not attached for checkpoint {self.ckpt_path}. "
-                "Install the Stage 2 SOFA package or pass a custom runner callable."
-            )
-
+        runner = self._ensure_runner()
         # Runner contract: runner(clip, sample_rate, phones, ckpt_path) -> list[(start_rel, end_rel, conf)]
-        phone_spans = self.runner(clip, self.sample_rate, phones, self.ckpt_path)
+        syl_starts = {a for a, _ in ranges}
+        try:
+            phone_spans = runner(clip, self.sample_rate, phones, self.ckpt_path, optional_sp_before=syl_starts)
+        except TypeError:
+            phone_spans = runner(clip, self.sample_rate, phones, self.ckpt_path)
         if not phone_spans or len(phone_spans) != len(phones):
             return None
 
@@ -551,6 +559,67 @@ class SofaAligner(BaseSyllableAligner):
             spans.append((origin + float(seg[0][0]), origin + float(seg[-1][1])))
             confidence.append(float(mean(item[2] for item in seg)))
         return spans, confidence
+
+
+class SofaHybridAligner(BaseSyllableAligner):
+    """Hybrid aligner combining 10 ms pitch-aware SOFA with MMS-nan CTC anchor fusion."""
+
+    sample_rate = 16000
+    aligner_name = "sofa-hybrid"
+
+    def __init__(
+        self,
+        wav,
+        *,
+        ckpt_path: str | Path | None = None,
+        local_files_only: bool = True,
+        sofa_weight: float = 0.65,
+    ):
+        self.samples = self.read_samples(wav) if wav is not None else None
+        self.sofa = SofaAligner(None, ckpt_path=ckpt_path)
+        self.mms = MmsNanAligner(None, local_files_only=local_files_only)
+        self.sofa_weight = float(sofa_weight)
+
+    def align_with_confidence(self, syllables, start, end, *, samples=None):
+        recording = self.samples if samples is None else samples
+        if recording is None or not syllables:
+            return None
+
+        sofa_res = self.sofa.align_with_confidence(syllables, start, end, samples=recording)
+        mms_res = self.mms.align_with_confidence(syllables, start, end, samples=recording)
+
+        if sofa_res is None:
+            return mms_res
+        if mms_res is None:
+            return sofa_res
+
+        sofa_spans, sofa_confs = sofa_res
+        mms_spans, mms_confs = mms_res
+        if len(sofa_spans) != len(mms_spans):
+            return sofa_res
+
+        fused_spans: list[tuple[float, float]] = []
+        fused_confs: list[float] = []
+        prev_end = start
+        for (sa, sb), sc, (ma, mb), mc in zip(sofa_spans, sofa_confs, mms_spans, mms_confs):
+            # When both agree within 250 ms, confidence-weighted blend favoring SOFA's 10 ms precision.
+            # When they disagree strongly, trust the higher-confidence backend.
+            if abs(sa - ma) <= 0.25 and mc > 0.0:
+                w_s = self.sofa_weight * max(0.15, sc)
+                w_m = (1.0 - self.sofa_weight) * max(0.15, mc)
+                a = (w_s * sa + w_m * ma) / (w_s + w_m)
+                b = max(a + 0.04, sb)
+                conf = max(sc, 0.5 * (sc + mc))
+            elif mc >= sc + 0.25:
+                a, b, conf = ma, max(ma + 0.04, sb if sb > ma + 0.04 else mb), mc
+            else:
+                a, b, conf = sa, sb, sc
+            a = max(prev_end, a)
+            b = max(a + 0.04, b)
+            fused_spans.append((a, b))
+            fused_confs.append(float(conf))
+            prev_end = b
+        return fused_spans, fused_confs
 
 
 def resolve_auto_aligner_name(sofa_ckpt: str | Path | None = None) -> str:
@@ -577,4 +646,6 @@ def create_aligner(
         return OmniAsrAligner(wav, local_files_only=local_files_only)
     if selected == "sofa":
         return SofaAligner(wav, ckpt_path=sofa_ckpt)
+    if selected == "sofa-hybrid":
+        return SofaHybridAligner(wav, ckpt_path=sofa_ckpt, local_files_only=local_files_only)
     raise ValueError(f"Unsupported aligner {aligner_name!r}; choose from {SUPPORTED_ALIGNERS}")

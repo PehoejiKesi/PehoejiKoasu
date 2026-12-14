@@ -298,6 +298,43 @@ def screen_draft(song_id, video_id, lyrics, video, layout):
     return draft(song_id, video_id, result)
 
 
+def fit_dense_durations(
+    anchors,
+    window_start,
+    window_end,
+    energy,
+    hop,
+):
+    """Preserve dense 10 ms neural onset/release spans (SOFA) with quiet-tail trimming."""
+    if not anchors:
+        return None
+    spans = []
+    prev_end = window_start
+    n = len(anchors)
+    for i, (a, b) in enumerate(anchors):
+        s = max(prev_end, float(a))
+        e = min(window_end, max(s + 0.03, float(b)))
+        if i + 1 < n:
+            next_s = float(anchors[i + 1][0])
+            if next_s > s + 0.03:
+                e = min(e, next_s)
+        if e - s < 0.025:
+            return None
+        # Trim clearly silent trailing tail while keeping neural onset intact
+        earliest = math.ceil((s + 0.06) / hop)
+        latest = math.floor(e / hop)
+        if latest - earliest >= 12:
+            peak = max(energy[round(s / hop):latest], default=0)
+            quiet = max(0.06, float(peak) * 0.20)
+            for frame in range(earliest, latest - 11):
+                if max(energy[frame:latest - 3]) < quiet:
+                    e = max(s + 0.045, frame * hop)
+                    break
+        spans.append((s, e))
+        prev_end = e
+    return spans
+
+
 def fit_mms_durations(
     anchors,
     priors,
@@ -556,7 +593,7 @@ def transfer_repeated_phrases(lyrics, result, samples, rate, base=None):
 
     references = {}
     for index, line in enumerate(result):
-        if line and str(line.get("source", "")).startswith(("screen-", "audio-mms-nan-")):
+        if line and str(line.get("source", "")).startswith(("screen-", "audio-mms-nan-", "audio-sofa-")):
             references.setdefault(phrase_key(line), []).append(index)
 
     for index, line in enumerate(result):
@@ -853,7 +890,7 @@ def refine_missed_first_syllable(line, tag, lower, upper, aligner, samples, ener
     import numpy as np
     from align_word_timecodes import isolated_phrase_onset
 
-    if not line["source"].startswith("audio-mms-nan-") or len(line["syllables"]) < 3:
+    if not line["source"].startswith(("audio-mms-nan-", "audio-sofa-")) or len(line["syllables"]) < 3:
         return
     first, second, third = line["syllables"][:3]
     begin, boundary = (round(first[key] / hop) for key in ("start", "end"))
@@ -1064,19 +1101,34 @@ def align_stanzas(lyrics, result, aligner, model_inputs, duration, vocal_feature
                 # Soft [M:SS] sanity prior: reject wild drift (> 3.0 s) from tag.
                 if abs(line_anchors[0][0] - tag) > 3.0:
                     continue
+                # For dense aligners, reject a stanza slice if a syllable jumped across
+                # a >= 1.5 s inter-line silence into the next phrase (Pass 2 retries cleanly).
+                is_dense = getattr(aligner, "aligner_name", "") in ("sofa", "sofa-hybrid")
+                if is_dense and len(line_anchors) >= 2:
+                    if any(line_anchors[k + 1][0] - line_anchors[k][1] >= 1.5 for k in range(len(line_anchors) - 1)):
+                        continue
 
                 priors = duration_priors(line_toks)
-                spans = fit_mms_durations(
-                    line_anchors,
-                    priors,
-                    floor,
-                    ceiling,
-                    model_energy,
-                    model_onset,
-                    vocal_features[2] if vocal_features is not None else 0.01,
-                    confidences=line_confs,
-                    lock_threshold=lock_threshold,
-                )
+                if is_dense:
+                    spans = fit_dense_durations(
+                        line_anchors,
+                        floor,
+                        ceiling,
+                        model_energy,
+                        vocal_features[2] if vocal_features is not None else 0.01,
+                    )
+                else:
+                    spans = fit_mms_durations(
+                        line_anchors,
+                        priors,
+                        floor,
+                        ceiling,
+                        model_energy,
+                        model_onset,
+                        vocal_features[2] if vocal_features is not None else 0.01,
+                        confidences=line_confs,
+                        lock_threshold=lock_threshold,
+                    )
                 if not spans or spans[0][0] < prev_end - 1e-6:
                     continue
                 if abs(spans[0][0] - tag) > 3.0:
@@ -1216,16 +1268,20 @@ def audio_draft(
                             confidences = None
                             if not anchors:
                                 continue
-                        spans = fit_mms_durations(
-                            anchors,
-                            priors,
-                            begin,
-                            window_end,
-                            model_energy,
-                            model_onset,
-                            dp_hop,
-                            confidences=confidences,
-                        )
+                        is_dense = getattr(aligner, "aligner_name", "") in ("sofa", "sofa-hybrid")
+                        if is_dense:
+                            spans = fit_dense_durations(anchors, begin, window_end, model_energy, dp_hop)
+                        else:
+                            spans = fit_mms_durations(
+                                anchors,
+                                priors,
+                                begin,
+                                window_end,
+                                model_energy,
+                                model_onset,
+                                dp_hop,
+                                confidences=confidences,
+                            )
                         if spans:
                             result[index] = lyric_line(text, spans, source)
                             break
@@ -1342,7 +1398,7 @@ def main():
                 )
                 command.add_argument(
                     "--aligner",
-                    choices=("auto", "mms-nan", "mms-fa", "omniasr", "sofa"),
+                    choices=("auto", "mms-nan", "mms-fa", "omniasr", "sofa", "sofa-hybrid"),
                     default=None,
                     help="Forced-alignment backend (auto picks SOFA if checkpoint exists, else top verified aligner)",
                 )
