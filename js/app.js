@@ -14,6 +14,7 @@ const LOOP_LINE_KEY = 'poj-loop-line';
 const LYRIC_PREVIEW_LEAD_SECONDS = 0.5;
 const LONG_LYRIC_WAIT_SECONDS = 10;
 const LONG_WAIT_PREVIEW_LEAD_SECONDS = 3;
+const KARAOKE_AUDIO_READ_AHEAD_SEC = 0.125;
 
 const tr = (key, params) => (window.PehoejiI18n ? window.PehoejiI18n.t(key, params) : key);
 const trTag = (tag) => (window.PehoejiI18n ? window.PehoejiI18n.formatTag(tag) : tag);
@@ -821,7 +822,7 @@ function validateSyllableTiming(data, segments, songId, videoId) {
     });
     if (syllables.includes(null)) return null;
     previousEnd = end;
-    return { start: syllables[0].start, end, syllables };
+    return { start: syllables[0].start, end, source: typeof line.source === 'string' ? line.source : '', syllables };
   });
   if (data.status === 'reviewed' && timing.includes(null)) return null;
   return timing.some(Boolean) ? timing : null;
@@ -986,11 +987,18 @@ function buildKaraokeSyllables(seg, index) {
     }
   }
 
-  karaokeState = line ? { syllables, connectors } : null;
+  karaokeState = line ? { syllables, connectors, source: line.source || '' } : null;
   updateSourceBadge();
 }
 
 const KARAOKE_SWEEP_RATIO = 0.5;
+
+function getKaraokeReadAheadSec(line) {
+  const source = typeof line?.source === 'string' ? line.source : '';
+  if (source.startsWith('screen-')) return 0;
+  if (!source || source.startsWith('audio-')) return KARAOKE_AUDIO_READ_AHEAD_SEC;
+  return 0;
+}
 
 function getSyllableSweepEnd(unit) {
   const activeEnd = unit.rests?.length ? Math.min(unit.end, unit.rests[0].start) : unit.end;
@@ -1005,8 +1013,9 @@ function renderKaraokeAtTime(nowSec, isPlaying) {
   }
 
   const { syllables, connectors } = karaokeState;
+  const clockSec = isPlaying ? nowSec + getKaraokeReadAheadSec(karaokeState) : nowSec;
   // Keep the last started syllable selected during gaps in the line.
-  const index = syllables.findLastIndex((unit) => unit.start <= nowSec);
+  const index = syllables.findLastIndex((unit) => unit.start <= clockSec);
   if (index < 0) {
     hideKaraokeDot();
     return;
@@ -1017,13 +1026,13 @@ function renderKaraokeAtTime(nowSec, isPlaying) {
     const s = syllables[i];
     const sweepEnd = getSyllableSweepEnd(s);
     let fillPct = '0%';
-    if (nowSec >= sweepEnd || (nowSec >= s.start && sweepEnd <= s.start)) {
+    if (clockSec >= sweepEnd || (clockSec >= s.start && sweepEnd <= s.start)) {
       fillPct = '100%';
-    } else if (nowSec >= s.start) {
+    } else if (clockSec >= s.start) {
       if (reducedMotion) {
         fillPct = '100%';
       } else {
-        const p = Math.min(1, Math.max(0, (nowSec - s.start) / (sweepEnd - s.start)));
+        const p = Math.min(1, Math.max(0, (clockSec - s.start) / (sweepEnd - s.start)));
         fillPct = `${(p * 100).toFixed(1)}%`;
       }
     }
@@ -1036,8 +1045,8 @@ function renderKaraokeAtTime(nowSec, isPlaying) {
   for (let i = 0; i < connectors.length; i++) {
     const connector = connectors[i];
     const shouldFill = connector.afterIndex < 0
-      ? nowSec >= syllables[0].start
-      : nowSec >= getSyllableSweepEnd(syllables[connector.afterIndex]) || connector.afterIndex < index;
+      ? clockSec >= syllables[0].start
+      : clockSec >= getSyllableSweepEnd(syllables[connector.afterIndex]) || connector.afterIndex < index;
     if (connector.filled !== shouldFill) {
       connector.el.classList.toggle('is-swept', shouldFill);
       connector.filled = shouldFill;
@@ -1049,7 +1058,7 @@ function renderKaraokeAtTime(nowSec, isPlaying) {
   let motionStart = unit.start;
   let motionEnd = unit.end;
   for (const rest of unit.rests ?? []) {
-    if (nowSec < rest.end) {
+    if (clockSec < rest.end) {
       motionEnd = rest.start;
       break;
     }
@@ -1104,8 +1113,8 @@ function renderKaraokeAtTime(nowSec, isPlaying) {
   let x = curRect.left - wrapRect.left + curRect.width / 2;
   let y = restY;
 
-  if (isPlaying && !reducedMotion && nowSec < motionEnd) {
-    const progress = (nowSec - motionStart) / (motionEnd - motionStart);
+  if (isPlaying && !reducedMotion && clockSec < motionEnd) {
+    const progress = (clockSec - motionStart) / (motionEnd - motionStart);
     const nextRect = nextUnit?.el.getBoundingClientRect();
     const sameRow = Boolean(nextRect) && Math.abs((nextRect.top + padTop) - curTop) <= rowThreshold;
     if (sameRow && nextUnit.start === motionEnd) {
@@ -1139,7 +1148,7 @@ function syncLyricAtTime(now, playing) {
     }
   }
   const canPreview = playing && !loopLine && currentSong.hasTimedLyrics;
-  const index = findActive(now);
+  const index = findActive(now, playing);
   const nextIndex = index + 1;
   const nextSegmentStart = currentSong.segments[nextIndex]?.start;
   const nextStart = karaoke ? currentSong.syllableTiming[nextIndex]?.start ?? nextSegmentStart : nextSegmentStart;
@@ -1383,14 +1392,15 @@ async function loadSong(songId, { autoplay = false } = {}) {
 // ============================================================
 // Lyric Sync, Seeking & Line Looping
 // ============================================================
-function findActive(now) {
+function findActive(now, playing = false) {
   if (!currentSong || !currentSong.segments.length) return -1;
   const segs = currentSong.segments;
   if (!currentSong.hasTimedLyrics) return 0;
   if (isKaraokeEnabled()) {
     const timing = currentSong.syllableTiming;
     for (let i = segs.length - 1; i >= 0; i--) {
-      if (now >= (timing[i]?.start ?? segs[i].start)) return i;
+      const lead = playing ? getKaraokeReadAheadSec(timing[i]) : 0;
+      if (now + lead >= (timing[i]?.start ?? segs[i].start)) return i;
     }
     return -1;
   }

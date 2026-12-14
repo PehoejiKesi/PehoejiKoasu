@@ -35,13 +35,52 @@ Generated timing retains its `draft` status. Set `syllableTiming: true` for a us
 
 ## Model-assisted audio timing
 
-Meta’s Massively Multilingual Speech (MMS) model `facebook/mms-1b-all` provides a `nan` adapter for Southern Min, which includes Taigi. The adapter aligns established POJ lyrics inside each audio window and has published forced-alignment results on read speech. Use progressive screen fills where available and let the audio pass fill the gaps. [MMS model and license](https://huggingface.co/facebook/mms-1b-all) · [Taigi forced-alignment study](https://aclanthology.org/2026.rocling-main.42/)
+The audio timing engine supports multiple forced-alignment backends via `--aligner {auto,mms-nan,mms-fa,omniasr,sofa}` (keeping `--mms-nan` as a backward-compatible alias for `--aligner mms-nan`):
 
-Use a Python environment with SciPy, Transformers, PyTorch, and matching TorchAudio with `torchaudio.functional.forced_align`. The model and its `adapter.nan.safetensors` must be in the local Hugging Face cache. The audio command uses a 16 kHz mono 16-bit PCM WAV and reads the cache locally.
+- `mms-nan`: Meta’s Massively Multilingual Speech (`facebook/mms-1b-all`, `nan` adapter) with stanza-level forced alignment (10–28 s blocks bounded by quiet vocal gaps), tone-9 (`U+030B`) stripping, anchor-preserving partial DP (`conf >= 0.40` locked directly; low-confidence and loanword spans interpolated between locked neighbors), and POJ phonetic boundary snapping on `vocals.wav`. [MMS model and license](https://huggingface.co/facebook/mms-1b-all) · [Taigi forced-alignment study](https://aclanthology.org/2026.rocling-main.42/)
+- `mms-fa`: `torchaudio.pipelines.MMS_FA` (300M boundary aligner), mapping POJ syllables to `a–z` + `'` with `*` wildcard tokens for loanwords and OOVs.
+- `omniasr`: `aadel4/omniASR-CTC-1B` (Hugging Face `Wav2Vec2ForCTC` port of Meta’s Apache-2.0 `facebook/omniASR-CTC-1B` supporting `nan_Latn`).
+- `sofa`: Stage 2 singing-oriented forced aligner adapter reading `--sofa-ckpt`, `KOASU_SOFA_CKPT`, or `/Volumes/AI4TB/orca/models/koasu-sofa-poj/best.ckpt` together with `scripts/poj_g2p.py` (~45 Taigi phonemes plus `AP`/`SP`).
+- `auto`: Picks `sofa` automatically when a trained checkpoint exists, otherwise uses the top-scoring verified aligner from the Gold Benchmark.
+
+Audio-aligned syllable JSONs record true audible vocal attack and release timestamps (with zero hardcoded `-200 ms` bias). The web player applies a `+125 ms` karaoke read-ahead (`KARAOKE_AUDIO_READ_AHEAD_SEC = 0.125`) during playback on `audio-*` lines while keeping `screen-color-sweep` lines at `0 ms` extra offset and keeping line-looping, seeking, and Word Wall clips at exact unshifted timestamps.
+
+Use a Python environment with NumPy, SciPy, Transformers, PyTorch, and matching TorchAudio with `torchaudio.functional.forced_align`. The audio command uses a 16 kHz mono 16-bit PCM WAV.
 
 ```sh
-python scripts/syllable_timecodes.py audio "$song_id" "$work_dir/audio.wav" "songs-syllables/${song_id}.json" --base "$work_dir/screen.json" --mms-nan
+# Recommended: auto-select best verified aligner with a separated vocal stem
+~/.local/bin/gpu-run env PYTORCH_ENABLE_MPS_FALLBACK=1 \
+  uv run --offline --with numpy --with scipy --with torch --with torchaudio --with transformers \
+  python3 scripts/syllable_timecodes.py audio "$song_id" "$work_dir/audio.wav" \
+  "songs-syllables/${song_id}.json" --vocals "$work_dir/vocals.wav" --aligner auto
+
+# Backward-compatible --mms-nan alias (with optional --base screen sweeps)
+python scripts/syllable_timecodes.py audio "$song_id" "$work_dir/audio.wav" \
+  "songs-syllables/${song_id}.json" --base "$work_dir/screen.json" --mms-nan
 ```
+
+### Automated KTV sweep extraction & Gold Benchmark
+
+For KTV videos with progressive color-sweep lyrics, `scripts/ktv_sweep_extractor.py` auto-detects the active subtitle band and progressive fill timings without hand-coding per-line pixel boxes:
+
+```sh
+uv run --offline --with numpy python3 scripts/ktv_sweep_extractor.py \
+  "$song_id" "$work_dir/video.mkv" "$work_dir/screen.json"
+```
+
+To prepare and run the multi-aligner Gold Benchmark (keeping all downloaded media, Demucs stems, and benchmark caches outside git under `/Volumes/AI4TB/orca/cache/koasu-aligner-bench`):
+
+```sh
+# 1. CPU-only media preparation
+uv run --offline --with numpy --with scipy python3 scripts/benchmark_aligners.py --count 10 --prepare-only
+
+# 2. Single sequential GPU benchmark run (Demucs + all aligners)
+~/.local/bin/gpu-run env PYTORCH_ENABLE_MPS_FALLBACK=1 \
+  uv run --with numpy --with scipy --with torch --with torchaudio --with transformers --with demucs \
+  python3 scripts/benchmark_aligners.py --count 10 --aligners legacy-mms-nan mms-nan mms-fa omniasr
+```
+
+Deterministic Taigi POJ grapheme-to-phoneme conversion (~45 phonemes, tone 9 `U+0306`/`U+030B`, `o͘`, `ⁿ`, syllabic `m`/`ng`, loanword detection, and `SOFA` `AP`/`SP` export) lives in `scripts/poj_g2p.py`.
 
 For audio only, omit `--base`. Model-aligned lines carry `audio-mms-nan-ctc` in their `source` field. The aligner combines model scores for tonal variants of a letter and keeps the original POJ in the output. The duration pass uses the model frames as onset cues, fits syllable lengths against the audio, and leaves gaps where the audio drops to a sustained quiet level. If the first window fails, the model can retry with more lead-in inside the preceding line boundary. The command uses the onset estimator when a model result is unavailable or the duration fit moves too far from the model cues. Use the scorer to measure timing accuracy against independent marks.
 

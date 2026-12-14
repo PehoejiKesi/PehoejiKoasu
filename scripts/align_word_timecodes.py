@@ -415,7 +415,7 @@ def continuing_vocal_release(start, end, limit, energy, hop, samples, rate):
 
 
 def frication_energy(samples, rate, hop):
-    """Measure high-frequency consonant energy on the vocal stem's timing grid."""
+    """Measure high-frequency consonant energy (3.5-7.4 kHz) on the vocal stem's timing grid."""
     band = butter(4, (3500, 7400), btype="bandpass", fs=rate, output="sos")
     filtered = sosfiltfilt(band, samples)
     squares = np.r_[0., np.cumsum(filtered**2, dtype=np.float64)]
@@ -424,6 +424,147 @@ def frication_energy(samples, rate, hop):
     before = np.maximum(0, centers - width)
     after = np.minimum(len(filtered), centers + width)
     return median_filter(np.sqrt((squares[after] - squares[before]) / np.maximum(1, after - before)), size=3)
+
+
+def nasal_murmur_energy(samples, rate, hop):
+    """Measure low-frequency voiced nasal/lateral murmur energy (120-600 Hz) on the timing grid."""
+    band = butter(4, (120, 600), btype="bandpass", fs=rate, output="sos")
+    filtered = sosfiltfilt(band, samples)
+    squares = np.r_[0., np.cumsum(filtered**2, dtype=np.float64)]
+    width = round(rate * hop)
+    centers = np.arange(0, len(filtered) + 1, width)
+    before = np.maximum(0, centers - width)
+    after = np.minimum(len(filtered), centers + width)
+    return median_filter(np.sqrt((squares[after] - squares[before]) / np.maximum(1, after - before)), size=3)
+
+
+def estimate_f0_period(samples, rate, time_sec):
+    """Return autocorrelation fundamental period (in samples) for 85-600 Hz voicing, or None."""
+    center = round(time_sec * rate)
+    radius = round(0.023 * rate)
+    if center - radius < 0 or center + radius > len(samples):
+        return None
+    frame = samples[center - radius : center + radius].astype(np.float64)
+    if len(frame) != 2 * radius:
+        return None
+    frame -= frame.mean()
+    power = float(np.dot(frame, frame))
+    if power < 1e-5:
+        return None
+    lo, hi = round(rate / 600), round(rate / 85)
+    correlations = correlate(frame, frame)[len(frame) - 1 :] / power
+    peaks = np.flatnonzero(
+        (correlations[1:-1] > correlations[:-2]) & (correlations[1:-1] >= correlations[2:])
+    ) + 1
+    peaks = peaks[(peaks >= lo) & (peaks <= hi)]
+    if not len(peaks):
+        return None
+    threshold = max(0.60, float(correlations[peaks].max()) * 0.88)
+    return next((int(lag) for lag in peaks if correlations[lag] >= threshold), None)
+
+
+def is_f0_continuous(samples, rate, boundary_sec, *, delta=0.035):
+    """Return True when voicing pitch continues smoothly across boundary_sec (vibrato guard)."""
+    if samples is None or len(samples) == 0:
+        return False
+    p_before = estimate_f0_period(samples, rate, boundary_sec - delta)
+    p_after = estimate_f0_period(samples, rate, boundary_sec + delta)
+    if p_before is None or p_after is None:
+        return False
+    ratio = p_after / p_before
+    return 0.86 <= ratio <= 1.16
+
+
+def snap_poj_phonetic_boundaries(line, energy, high, murmur, hop, samples=None, rate=16000):
+    """Refine syllable boundaries on a vocal stem using POJ phonetic classes and F0 continuity."""
+    from poj_g2p import analyze_syllable
+
+    units = line["syllables"]
+    if not units:
+        return
+    n_frames = min(len(energy), len(high), len(murmur))
+
+    for i, unit in enumerate(units):
+        analysis = analyze_syllable(unit["text"])
+        prev_unit = units[i - 1] if i > 0 else None
+        lower = (prev_unit["start"] + 0.06) if prev_unit is not None else 0.0
+        cur_start = float(unit["start"])
+        cur_end = float(unit["end"])
+
+        # Protect sustained vibrato vowels from false internal splits.
+        vibrato_continuous = False
+        if prev_unit is not None and samples is not None and cur_start - prev_unit["end"] <= 0.04:
+            mid_idx = max(0, min(n_frames - 1, round(cur_start / hop)))
+            if energy[mid_idx] >= 0.14 and is_f0_continuous(samples, rate, cur_start):
+                vibrato_continuous = True
+
+        # 1. Aspirated/fricative initials (ph, th, kh, chh, s, ch): snap to 3.5-7.4 kHz burst onset.
+        if not vibrato_continuous and analysis.initial_class in {"aspirated", "fricative"}:
+            search_lo = max(0, round(max(lower, cur_start - 0.085) / hop))
+            search_hi = min(n_frames, round((cur_start + 0.025) / hop))
+            if search_hi - search_lo >= 3:
+                seg_h = high[search_lo:search_hi]
+                peak_h = float(np.max(seg_h))
+                if peak_h >= 0.0025:
+                    thresh_h = max(0.0014, peak_h * 0.28)
+                    hits = np.flatnonzero(seg_h >= thresh_h)
+                    if len(hits):
+                        burst_frame = search_lo + int(hits[0])
+                        lead_lo = max(0, burst_frame - 4)
+                        lead_quiet = (
+                            True
+                            if burst_frame == lead_lo
+                            else float(np.median(high[lead_lo:burst_frame])) < thresh_h * 0.75
+                        )
+                        cand = max(lower, burst_frame * hop - 0.005)
+                        if lead_quiet and 0.02 <= cur_start - cand <= 0.085 and cur_end - cand >= 0.06:
+                            unit["start"] = round(float(cand), 3)
+                            if prev_unit is not None and prev_unit["end"] > unit["start"]:
+                                prev_unit["end"] = unit["start"]
+
+        # 2. Voiced nasals/laterals (m, n, ng, l): snap to 120-600 Hz murmur onset.
+        elif not vibrato_continuous and analysis.initial_class == "nasal_lateral":
+            search_lo = max(0, round(max(lower, cur_start - 0.075) / hop))
+            search_hi = min(n_frames, round((cur_start + 0.02) / hop))
+            if search_hi - search_lo >= 3:
+                seg_m = murmur[search_lo:search_hi]
+                peak_m = float(np.max(seg_m))
+                if peak_m >= 0.015:
+                    thresh_m = max(0.008, peak_m * 0.30)
+                    hits = np.flatnonzero(seg_m >= thresh_m)
+                    if len(hits):
+                        m_frame = search_lo + int(hits[0])
+                        lead_lo = max(0, m_frame - 4)
+                        lead_quiet = (
+                            True
+                            if m_frame == lead_lo
+                            else float(np.median(murmur[lead_lo:m_frame])) < thresh_m * 0.72
+                        )
+                        cand = max(lower, m_frame * hop)
+                        if lead_quiet and 0.02 <= cur_start - cand <= 0.075 and cur_end - cand >= 0.06:
+                            unit["start"] = round(float(cand), 3)
+                            if prev_unit is not None and prev_unit["end"] > unit["start"]:
+                                prev_unit["end"] = unit["start"]
+
+        # 3. Checked finals (-p, -t, -k, -h): snap release to sharp stop closure.
+        if analysis.is_checked and cur_end - unit["start"] >= 0.16:
+            f0 = max(0, round(unit["start"] / hop))
+            f1 = min(n_frames, round(cur_end / hop))
+            if f1 - f0 >= 8:
+                seg_e = energy[f0:f1]
+                peak_idx = int(np.argmax(seg_e))
+                peak_val = float(seg_e[peak_idx])
+                if peak_val >= 0.14:
+                    closure_thresh = max(0.04, peak_val * 0.16)
+                    after_peak = seg_e[peak_idx + 1 :]
+                    low_mask = after_peak < closure_thresh
+                    # Require at least 30 ms of quiet closure after the stop.
+                    for offset in range(len(low_mask) - 2):
+                        if low_mask[offset] and low_mask[offset + 1] and low_mask[offset + 2]:
+                            cand_end = (f0 + peak_idx + 1 + offset) * hop + 0.02
+                            if cand_end >= unit["start"] + 0.07 and cur_end - cand_end >= 0.05:
+                                unit["end"] = round(float(cand_end), 3)
+                            break
 
 
 def internal_vocal_rests(start, end, energy, high, hop):
@@ -702,6 +843,111 @@ def align_line_syllables_dp(
         (base_sec + bounds[k] * grid_sec, base_sec + bounds[k + 1] * grid_sec)
         for k in range(n_syl)
     ]
+
+
+def align_spans_with_locked_anchors(
+    anchors: list[tuple[float, float]],
+    confidences: list[float],
+    priors: list[dict],
+    win_start: float,
+    win_end: float,
+    energy: np.ndarray,
+    onset: np.ndarray,
+    hop_sec: float,
+    *,
+    lock_threshold: float = 0.40,
+) -> list[tuple[float, float]]:
+    """Lock high-confidence CTC spans (>= lock_threshold) and DP-interpolate only weak/OOV runs."""
+    n = len(anchors)
+    if n == 0:
+        return []
+    if len(confidences) != n or len(priors) != n:
+        raise ValueError("anchors, confidences, and priors must have identical length")
+
+    locked = [conf >= lock_threshold for conf in confidences]
+    if not any(locked):
+        # No high-confidence anchors at all; fall back to standard anchor-guided DP.
+        starts = [max(a, win_start + i * 0.001) for i, (a, _) in enumerate(anchors)]
+        return align_line_syllables_dp(
+            max(win_start, starts[0]), win_end, priors, energy, onset, hop_sec, anchor_starts=starts
+        )
+
+    # First, place locked anchors monotonically inside [win_start, win_end].
+    resolved: list[tuple[float, float] | None] = [None] * n
+    cursor = win_start
+    for i in range(n):
+        if not locked[i]:
+            continue
+        a, b = anchors[i]
+        a = max(cursor, min(a, win_end - 0.04))
+        b = max(a + 0.04, min(b, win_end))
+        resolved[i] = (a, b)
+        cursor = b
+
+    # Ensure locked spans do not overlap later locked spans if clamped near win_end.
+    for i in range(n - 2, -1, -1):
+        if resolved[i] is None:
+            continue
+        next_locked = next((j for j in range(i + 1, n) if resolved[j] is not None), None)
+        if next_locked is not None and resolved[i][1] > resolved[next_locked][0]:
+            end_cap = resolved[next_locked][0]
+            start_val = min(resolved[i][0], end_cap - 0.04)
+            resolved[i] = (max(win_start, start_val), max(win_start + 0.04, end_cap))
+
+    # Fill each contiguous unlocked (low-confidence / OOV) run with localized DP.
+    i = 0
+    while i < n:
+        if resolved[i] is not None:
+            i += 1
+            continue
+        j = i
+        while j < n and resolved[j] is None:
+            j += 1
+        left_bound = resolved[i - 1][1] if i > 0 and resolved[i - 1] is not None else max(win_start, anchors[i][0])
+        right_bound = resolved[j][0] if j < n and resolved[j] is not None else min(win_end, max(anchors[j - 1][1], left_bound + 0.15 * (j - i)))
+        if right_bound <= left_bound + 0.04 * (j - i):
+            # Tight gap: distribute proportionally between bounds.
+            span = max(0.04 * (j - i), right_bound - left_bound)
+            weights = np.array([p["weight"] for p in priors[i:j]], dtype=np.float64)
+            weights /= float(weights.sum()) or 1.0
+            cur = left_bound
+            for offset, w in enumerate(weights):
+                nxt = cur + float(w) * span
+                resolved[i + offset] = (cur, nxt)
+                cur = nxt
+        else:
+            sub_spans = align_line_syllables_dp(
+                left_bound,
+                right_bound,
+                priors[i:j],
+                energy,
+                onset,
+                hop_sec,
+                fixed_start=(i > 0),
+            )
+            if sub_spans and len(sub_spans) == j - i:
+                sub_spans[0] = (left_bound, max(left_bound + 0.03, sub_spans[0][1]))
+                sub_spans[-1] = (min(sub_spans[-1][0], right_bound - 0.03), right_bound)
+                for offset, sp in enumerate(sub_spans):
+                    resolved[i + offset] = sp
+            else:
+                step = (right_bound - left_bound) / (j - i)
+                for offset in range(j - i):
+                    a = left_bound + offset * step
+                    resolved[i + offset] = (a, a + step)
+        i = j
+
+    # Final strict monotonicity pass.
+    out: list[tuple[float, float]] = []
+    for idx, sp in enumerate(resolved):
+        assert sp is not None
+        a, b = sp
+        if out and a < out[-1][1]:
+            a = out[-1][1]
+        if b <= a:
+            b = a + 0.04
+        out.append((a, b))
+    return out
 
 
 def align_song(song_id: str) -> dict:

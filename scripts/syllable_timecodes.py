@@ -298,12 +298,23 @@ def screen_draft(song_id, video_id, lyrics, video, layout):
     return draft(song_id, video_id, result)
 
 
-def fit_mms_durations(anchors, priors, window_start, window_end, energy, onset, hop):
-    from align_word_timecodes import align_line_syllables_dp
+def fit_mms_durations(
+    anchors,
+    priors,
+    window_start,
+    window_end,
+    energy,
+    onset,
+    hop,
+    *,
+    confidences=None,
+    lock_threshold=0.40,
+):
+    from align_word_timecodes import align_line_syllables_dp, align_spans_with_locked_anchors
 
-    # On the pilot recording the CTC frames generally lagged the karaoke cue.
-    # Search near an earlier onset without crossing the preceding lyric.
-    starts = [max(a - .20, window_start + i * .001) for i, (a, _) in enumerate(anchors)]
+    # Keep true audible vocal attack/release timestamps (no hardcoded -200 ms shift);
+    # the karaoke player applies +125 ms visual read-ahead on audio-aligned lines.
+    starts = [max(a, window_start + i * .001) for i, (a, _) in enumerate(anchors)]
     start = starts[0]
     last_end = anchors[-1][1]
     tail = energy[math.ceil(last_end / hop):math.floor(window_end / hop)]
@@ -314,15 +325,38 @@ def fit_mms_durations(anchors, priors, window_start, window_end, energy, onset, 
         window_end,
     )
     end = min(window_end, max(last_end, min(last_end + .35, tail_limit)))
-    # CTC blank frames can cover sustained vowels. Fit durations around the
-    # onsets, and keep rests where the audio supports a sustained quiet gap.
-    spans = align_line_syllables_dp(start, end, priors, energy, onset, hop, anchor_starts=starts)
+    # If per-syllable confidences contain both strong (>= lock_threshold) and weak/OOV spans,
+    # lock strong CTC spans directly and DP-interpolate only the weak/OOV gaps between them.
+    if (
+        confidences is not None
+        and len(confidences) == len(anchors)
+        and any(c >= lock_threshold for c in confidences)
+        and any(c < lock_threshold for c in confidences)
+    ):
+        spans = align_spans_with_locked_anchors(
+            anchors,
+            confidences,
+            priors,
+            window_start,
+            end,
+            energy,
+            onset,
+            hop,
+            lock_threshold=lock_threshold,
+        )
+    else:
+        # CTC blank frames can cover sustained vowels. Fit durations around the
+        # onsets, and keep rests where the audio supports a sustained quiet gap.
+        spans = align_line_syllables_dp(start, end, priors, energy, onset, hop, anchor_starts=starts)
     if not spans:
         return None
-    spans[0] = (start, spans[0][1])
-    spans[-1] = (spans[-1][0], end)
+    spans[0] = (max(window_start, spans[0][0]), spans[0][1])
+    spans[-1] = (spans[-1][0], min(window_end, max(spans[-1][0] + 0.055, end)))
     for i, (a, b) in enumerate(spans):
-        if b - a < .055 or abs(a - starts[i]) > .65:
+        conf = confidences[i] if confidences is not None and i < len(confidences) else 1.0
+        if b - a < .045:
+            return None
+        if conf >= lock_threshold and abs(a - starts[i]) > .65:
             return None
         # Search for a quiet tail only after the model's last token and
         # leave room for a short pickup immediately before the next onset.
@@ -860,39 +894,290 @@ def refine_missed_first_syllable(line, tag, lower, upper, aligner, samples, ener
         second["start"] = first["end"]
 
 
-def audio_draft(song_id, video_id, lyrics, wav, base, use_mms_nan=False, vocals=None):
+def _has_quiet_gap(energy, hop, start_sec, end_sec, min_gap_sec=1.5):
+    """Return True if [start_sec, end_sec] contains a contiguous quiet vocal gap >= min_gap_sec."""
+    import numpy as np
+
+    lo = max(0, int(round(start_sec / hop)))
+    hi = min(len(energy), int(round(end_sec / hop)))
+    if hi - lo < int(round(min_gap_sec / hop)):
+        return False
+    seg = energy[lo:hi]
+    peak = float(np.quantile(seg, 0.90)) if len(seg) else 0.0
+    quiet_thresh = min(0.06, max(0.025, peak * 0.12))
+    quiet = seg < quiet_thresh
+    edges = np.flatnonzero(np.diff(np.r_[False, quiet, False]))
+    return any((b - a) * hop >= min_gap_sec for a, b in zip(edges[::2], edges[1::2]))
+
+
+def group_lines_into_stanzas(
+    lyrics,
+    result,
+    duration,
+    vocal_features=None,
+    *,
+    min_stanza_sec=10.0,
+    max_stanza_sec=28.0,
+    quiet_gap_sec=1.5,
+):
+    """Group consecutive unresolved lines into contiguous 10-28 s vocal stanzas.
+
+    Uses ``>= quiet_gap_sec`` quiet gaps on ``vocals.wav`` when available, or
+    tag-spacing fallback when no vocal stem is supplied. Keeps ``[M:SS]`` tags
+    as soft priors rather than hard per-line truncation windows.
+    """
+    stanzas = []
+    n = len(lyrics)
+    v_energy, _, v_hop, _ = vocal_features if vocal_features is not None else (None, None, None, None)
+
+    i = 0
+    while i < n:
+        if result[i] is not None or not list(tokens(lyrics[i][1])):
+            i += 1
+            continue
+        group = [i]
+        group_first_tag = lyrics[i][0]
+        j = i + 1
+        while j < n:
+            if result[j] is not None or not list(tokens(lyrics[j][1])):
+                break
+            prev_tag = lyrics[j - 1][0]
+            curr_tag = lyrics[j][0]
+            next_tag = lyrics[j + 1][0] if j + 1 < n else duration
+            prev_syls = max(1, sum(1 for _ in tokens(lyrics[j - 1][1])))
+            curr_syls = max(1, sum(1 for _ in tokens(lyrics[j][1])))
+            est_end = min(duration, next_tag, curr_tag + max(4.5, curr_syls * 1.10))
+            prospective_span = est_end - group_first_tag
+            if prospective_span > max_stanza_sec:
+                break
+
+            current_span = curr_tag - group_first_tag
+            tag_gap = curr_tag - prev_tag
+            # Break at clear instrumental interludes even if < min_stanza_sec.
+            if v_energy is not None:
+                search_start = prev_tag + min(1.0, prev_syls * 0.25)
+                has_interlude = tag_gap >= 4.0 and _has_quiet_gap(
+                    v_energy, v_hop, search_start, curr_tag + 0.2, min_gap_sec=max(2.2, quiet_gap_sec)
+                )
+                has_breath_gap = current_span >= min_stanza_sec and _has_quiet_gap(
+                    v_energy, v_hop, search_start, curr_tag + 0.2, min_gap_sec=quiet_gap_sec
+                )
+                if has_interlude or has_breath_gap:
+                    break
+            else:
+                if tag_gap >= 6.0 or (current_span >= min_stanza_sec and tag_gap >= 3.5):
+                    break
+            group.append(j)
+            j += 1
+
+        first_idx = group[0]
+        last_idx = group[-1]
+        prev_resolved = result[first_idx - 1] if first_idx > 0 else None
+        next_resolved = result[last_idx + 1] if last_idx + 1 < n else None
+        prev_bound = prev_resolved["syllables"][-1]["end"] if prev_resolved else 0.0
+        stanza_start = max(prev_bound, lyrics[first_idx][0] - 0.80)
+
+        last_syl_count = max(1, sum(1 for _ in tokens(lyrics[last_idx][1])))
+        if next_resolved is not None:
+            stanza_end = next_resolved["syllables"][0]["start"]
+        elif last_idx + 1 < n:
+            next_tag = lyrics[last_idx + 1][0]
+            stanza_end = min(duration, next_tag + 0.25, lyrics[last_idx][0] + max(6.0, last_syl_count * 1.45))
+        else:
+            stanza_end = min(duration, lyrics[last_idx][0] + max(6.5, last_syl_count * 1.45))
+        if stanza_end > stanza_start + 0.4:
+            stanzas.append((group, stanza_start, stanza_end))
+        i = j
+
+    return stanzas
+
+
+def align_stanzas(lyrics, result, aligner, model_inputs, duration, vocal_features=None, *, lock_threshold=0.40):
+    """Force-align contiguous vocal stanzas in one pass using [M:SS] tags as soft priors."""
+    stanzas = group_lines_into_stanzas(lyrics, result, duration, vocal_features=vocal_features)
+    for group, stanza_start, stanza_end in stanzas:
+        if len(group) < 1:
+            continue
+        # Concatenate stanza syllables with unique word offsets across lines.
+        stanza_syllables = []
+        line_slices = []
+        word_offset = 0
+        for idx in group:
+            line_toks = list(tokens(lyrics[idx][1]))
+            start_pos = len(stanza_syllables)
+            for syl, w in line_toks:
+                stanza_syllables.append((syl, w + word_offset))
+            line_slices.append((idx, start_pos, len(stanza_syllables), line_toks))
+            if line_toks:
+                word_offset += line_toks[-1][1] + 1
+
+        if not stanza_syllables:
+            continue
+
+        for samples, model_energy, model_onset, source in model_inputs:
+            try:
+                if hasattr(aligner, "align_with_confidence"):
+                    aligned = aligner.align_with_confidence(
+                        stanza_syllables, stanza_start, stanza_end, samples=samples
+                    )
+                    if aligned is None:
+                        continue
+                    anchors, confidences = aligned
+                else:
+                    anchors = aligner.align(stanza_syllables, stanza_start, stanza_end, samples=samples)
+                    if anchors is None:
+                        continue
+                    confidences = [1.0] * len(anchors)
+            except (RuntimeError, ValueError) as error:
+                print(f"Stanza lines {group[0] + 1}-{group[-1] + 1}: {source} alignment failed: {error}")
+                continue
+
+            if not anchors or len(anchors) != len(stanza_syllables):
+                continue
+
+            # Slice stanza alignment back to individual lines with soft [M:SS] sanity checks.
+            accepted_any = False
+            prev_end = result[group[0] - 1]["syllables"][-1]["end"] if group[0] > 0 and result[group[0] - 1] else 0.0
+            for pos, (idx, a_lo, a_hi, line_toks) in enumerate(line_slices):
+                tag, text = lyrics[idx]
+                line_anchors = anchors[a_lo:a_hi]
+                line_confs = confidences[a_lo:a_hi]
+                valid_confs = [c for c in line_confs if c > 0.0]
+                strong_count = sum(c >= lock_threshold for c in line_confs)
+                if not valid_confs:
+                    continue
+                # Accept line if it has strong anchors or decent mean confidence (tolerate isolated OOV/weak spans).
+                if strong_count == 0 and (sum(valid_confs) / len(valid_confs)) < 0.45:
+                    continue
+                if strong_count < max(1, len(line_confs) // 4) and (sum(valid_confs) / len(valid_confs)) < 0.35:
+                    continue
+
+                next_line_start = (
+                    anchors[line_slices[pos + 1][1]][0]
+                    if pos + 1 < len(line_slices)
+                    else stanza_end
+                )
+                floor = max(prev_end, stanza_start, min(tag - 1.5, line_anchors[0][0]))
+                ceiling = min(stanza_end, max(line_anchors[-1][1] + 0.35, next_line_start))
+                if ceiling <= floor + 0.08:
+                    continue
+                # Soft [M:SS] sanity prior: reject wild drift (> 3.0 s) from tag.
+                if abs(line_anchors[0][0] - tag) > 3.0:
+                    continue
+
+                priors = duration_priors(line_toks)
+                spans = fit_mms_durations(
+                    line_anchors,
+                    priors,
+                    floor,
+                    ceiling,
+                    model_energy,
+                    model_onset,
+                    vocal_features[2] if vocal_features is not None else 0.01,
+                    confidences=line_confs,
+                    lock_threshold=lock_threshold,
+                )
+                if not spans or spans[0][0] < prev_end - 1e-6:
+                    continue
+                if abs(spans[0][0] - tag) > 3.0:
+                    continue
+                # Ensure non-overlap with the following resolved line if one exists.
+                next_resolved = result[idx + 1] if idx + 1 < len(result) else None
+                if next_resolved is not None and spans[-1][1] > next_resolved["syllables"][0]["start"]:
+                    continue
+                result[idx] = lyric_line(text, spans, source)
+                prev_end = result[idx]["syllables"][-1]["end"]
+                accepted_any = True
+
+            if accepted_any:
+                break
+
+
+def audio_draft(
+    song_id,
+    video_id,
+    lyrics,
+    wav,
+    base,
+    use_mms_nan=False,
+    vocals=None,
+    aligner_name=None,
+    sofa_ckpt=None,
+    aligner_instance=None,
+):
     from align_word_timecodes import (
-        align_line_syllables_dp, extract_vocal_features, frication_energy, internal_vocal_rests,
-        load_ocr_events, match_ocr_end, vocal_release,
+        align_line_syllables_dp,
+        extract_vocal_features,
+        frication_energy,
+        internal_vocal_rests,
+        load_ocr_events,
+        match_ocr_end,
+        nasal_murmur_energy,
+        snap_poj_phonetic_boundaries,
+        vocal_release,
     )
+    from mms_nan_alignment import BaseSyllableAligner, create_aligner, resolve_auto_aligner_name
 
     energy, onset, hop, duration = extract_vocal_features(wav)
     ocr = load_ocr_events(song_id)
     result = list(base["lines"]) if base else [None] * len(lyrics)
-    aligner = None
+
+    requested_aligner = aligner_name
+    if requested_aligner is None and use_mms_nan:
+        requested_aligner = "mms-nan"
+
+    aligner = aligner_instance
+    resolved_label = getattr(aligner, "aligner_name", None) if aligner is not None else None
+    if aligner is None and requested_aligner is not None and any(line is None for line in result):
+        try:
+            resolved_label = (
+                resolve_auto_aligner_name(sofa_ckpt) if requested_aligner == "auto" else requested_aligner
+            )
+            aligner = create_aligner(requested_aligner, wav, sofa_ckpt=sofa_ckpt)
+        except (ImportError, OSError, RuntimeError, ValueError) as error:
+            print(f"Aligner {requested_aligner!r} unavailable. Using audio onset estimates: {error}")
+
+    if resolved_label is None:
+        resolved_label = "mms-nan"
+
     vocal_features = None
     vocal_samples = None
-    model_inputs = [(None, energy, onset, "audio-mms-nan-ctc")]
-    if use_mms_nan and any(line is None for line in result):
-        try:
-            from mms_nan_alignment import MmsNanAligner
-            aligner = MmsNanAligner(wav)
-        except (ImportError, OSError, RuntimeError, ValueError) as error:
-            print(f"MMS Taigi adapter unavailable. Using audio onset estimates: {error}")
-        if vocals is not None:
-            candidate_features = extract_vocal_features(vocals)
-            if abs(candidate_features[3] - duration) > .05:
-                raise ValueError("The vocal stem must use the same duration and time origin as the original audio")
-            if aligner is not None:
-                candidate_samples = aligner.read_samples(vocals)
-                if is_duplicate_audio_track(aligner.samples, candidate_samples):
-                    print("Supplied vocal stem matches the original mix; ignoring it as independent evidence")
-                else:
-                    vocal_samples = candidate_samples
-                    vocal_features = candidate_features
-                    vocal_energy, vocal_onset, _, _ = vocal_features
-                    model_inputs.insert(0, (vocal_samples, vocal_energy, vocal_onset, "audio-mms-nan-vocals"))
+    sample_rate = getattr(aligner, "sample_rate", 16000) if aligner is not None else 16000
 
+    # Load and validate vocal stem whenever --vocals is passed (even if aligner is None).
+    if vocals is not None:
+        candidate_features = extract_vocal_features(vocals)
+        if abs(candidate_features[3] - duration) > .05:
+            raise ValueError("The vocal stem must use the same duration and time origin as the original audio")
+        mix_samples = (
+            aligner.samples
+            if aligner is not None and getattr(aligner, "samples", None) is not None
+            else BaseSyllableAligner.read_samples(wav)
+        )
+        candidate_samples = BaseSyllableAligner.read_samples(vocals)
+        if is_duplicate_audio_track(mix_samples, candidate_samples):
+            print("Supplied vocal stem matches the original mix; ignoring it as independent evidence")
+        else:
+            vocal_samples = candidate_samples
+            vocal_features = candidate_features
+
+    # Route vocal_features into ALL DP, silence-trimming, and release-trimming paths when available.
+    dp_energy, dp_onset, dp_hop = (
+        (vocal_features[0], vocal_features[1], vocal_features[2])
+        if vocal_features is not None
+        else (energy, onset, hop)
+    )
+
+    model_inputs = [(None, energy, onset, f"audio-{resolved_label}-ctc")]
+    if vocal_samples is not None and vocal_features is not None:
+        vocal_energy, vocal_onset, _, _ = vocal_features
+        model_inputs.insert(0, (vocal_samples, vocal_energy, vocal_onset, f"audio-{resolved_label}-vocals"))
+
+    # Pass 1: Stanza-level multi-line forced alignment (avoids per-line ballad truncation & [M:SS] clipping).
+    if aligner is not None and any(line is None for line in result):
+        align_stanzas(lyrics, result, aligner, model_inputs, duration, vocal_features=vocal_features)
+
+    # Pass 2: Per-line forced alignment & vocal-feature DP fallback for any lines unresolved by stanza pass.
     for index, (start, text) in enumerate(lyrics):
         if result[index] is not None:
             continue
@@ -906,7 +1191,7 @@ def audio_draft(song_id, video_id, lyrics, wav, base, use_mms_nan=False, vocals=
         limit = next_timing["syllables"][0]["start"] if next_timing else next_start
         ocr_end = match_ocr_end(start, next_start, ocr)
         window_end = min(duration, limit if limit is not None else duration,
-                         ocr_end if ocr_end is not None else start + max(3.5, len(syllables) * .65))
+                         ocr_end if ocr_end is not None else start + max(4.5, len(syllables) * 1.05))
         if window_end <= window_start:
             continue
         priors = duration_priors(syllables)
@@ -916,10 +1201,31 @@ def audio_draft(song_id, video_id, lyrics, wav, base, use_mms_nan=False, vocals=
             for samples, model_energy, model_onset, source in model_inputs:
                 try:
                     for begin in starts:
-                        anchors = aligner.align(syllables, begin, window_end, samples=samples)
-                        if not anchors:
-                            continue
-                        spans = fit_mms_durations(anchors, priors, begin, window_end, model_energy, model_onset, hop)
+                        if hasattr(aligner, "align_with_confidence"):
+                            aligned = aligner.align_with_confidence(syllables, begin, window_end, samples=samples)
+                            if not aligned:
+                                continue
+                            anchors, confidences = aligned
+                            valid_confs = [c for c in confidences if c > 0.0]
+                            if not valid_confs:
+                                continue
+                            if not any(c >= 0.40 for c in confidences) and (sum(valid_confs) / len(valid_confs)) < 0.45:
+                                continue
+                        else:
+                            anchors = aligner.align(syllables, begin, window_end, samples=samples)
+                            confidences = None
+                            if not anchors:
+                                continue
+                        spans = fit_mms_durations(
+                            anchors,
+                            priors,
+                            begin,
+                            window_end,
+                            model_energy,
+                            model_onset,
+                            dp_hop,
+                            confidences=confidences,
+                        )
                         if spans:
                             result[index] = lyric_line(text, spans, source)
                             break
@@ -930,8 +1236,9 @@ def audio_draft(song_id, video_id, lyrics, wav, base, use_mms_nan=False, vocals=
             if result[index] is not None:
                 continue
 
-        spans = align_line_syllables_dp(window_start, window_end, priors, energy, onset, hop)
-        if spans and spans[0][0] >= window_start - hop and spans[-1][1] <= window_end + hop:
+        # Always use vocal_features (dp_energy, dp_onset) when --vocals is supplied.
+        spans = align_line_syllables_dp(window_start, window_end, priors, dp_energy, dp_onset, dp_hop)
+        if spans and spans[0][0] >= window_start - dp_hop and spans[-1][1] <= window_end + dp_hop:
             spans = [(max(a, window_start), min(b, window_end)) for a, b in spans]
             if all(b - a >= .001 for a, b in spans):
                 fitted = fit_isolated_fallback(
@@ -940,12 +1247,17 @@ def audio_draft(song_id, video_id, lyrics, wav, base, use_mms_nan=False, vocals=
                 result[index] = lyric_line(
                     text, fitted or spans, "audio-vocal-onset" if fitted else "audio-onset-estimate",
                 )
+
     high = None
-    if vocal_samples is not None:
-        retry_with_neighbor_context(lyrics, result, aligner, vocal_samples, vocal_features, base)
-        transfer_repeated_phrases(lyrics, result, vocal_samples, aligner.sample_rate, base)
-        high = frication_energy(vocal_samples, aligner.sample_rate, vocal_features[2])
-        retry_clipped_fallbacks(lyrics, result, aligner, vocal_samples, vocal_features, high, base)
+    murmur = None
+    if vocal_samples is not None and vocal_features is not None:
+        if aligner is not None:
+            retry_with_neighbor_context(lyrics, result, aligner, vocal_samples, vocal_features, base)
+        transfer_repeated_phrases(lyrics, result, vocal_samples, sample_rate, base)
+        high = frication_energy(vocal_samples, sample_rate, vocal_features[2])
+        murmur = nasal_murmur_energy(vocal_samples, sample_rate, vocal_features[2])
+        if aligner is not None:
+            retry_clipped_fallbacks(lyrics, result, aligner, vocal_samples, vocal_features, high, base)
     if vocal_features is not None:
         vocal_energy, _, vocal_hop, _ = vocal_features
         generated_lines = [line for index, line in enumerate(result)
@@ -953,22 +1265,27 @@ def audio_draft(song_id, video_id, lyrics, wav, base, use_mms_nan=False, vocals=
         for line in generated_lines:
             if high is not None and line["source"] != "audio-repeated-vocals":
                 refine_consonant_onsets(line, vocal_energy, high, vocal_hop)
+                if murmur is not None:
+                    snap_poj_phonetic_boundaries(
+                        line, vocal_energy, high, murmur, vocal_hop, samples=vocal_samples, rate=sample_rate
+                    )
             for unit in line["syllables"]:
                 unit["end"] = round(vocal_release(unit["start"], unit["end"], vocal_energy, vocal_hop), 3)
         if vocal_samples is not None:
-            refine_phrase_edges(lyrics, result, vocal_features, vocal_samples, aligner.sample_rate, base)
-            for index, ((tag, _), line) in enumerate(zip(lyrics, result)):
-                if line is None or (base and base["lines"][index] is not None):
-                    continue
-                previous = result[index - 1] if index else None
-                following = result[index + 1] if index + 1 < len(result) else None
-                lower = previous["syllables"][-1]["end"] if previous else 0
-                upper = following["syllables"][0]["start"] if following else duration
-                try:
-                    refine_missed_first_syllable(line, tag, lower, upper, aligner, vocal_samples,
-                                                 vocal_energy, high, vocal_hop)
-                except (RuntimeError, ValueError) as error:
-                    print(f"Line {index + 1}: MMS entrance retry failed: {error}")
+            refine_phrase_edges(lyrics, result, vocal_features, vocal_samples, sample_rate, base)
+            if aligner is not None:
+                for index, ((tag, _), line) in enumerate(zip(lyrics, result)):
+                    if line is None or (base and base["lines"][index] is not None):
+                        continue
+                    previous = result[index - 1] if index else None
+                    following = result[index + 1] if index + 1 < len(result) else None
+                    lower = previous["syllables"][-1]["end"] if previous else 0
+                    upper = following["syllables"][0]["start"] if following else duration
+                    try:
+                        refine_missed_first_syllable(line, tag, lower, upper, aligner, vocal_samples,
+                                                     vocal_energy, high, vocal_hop)
+                    except (RuntimeError, ValueError) as error:
+                        print(f"Line {index + 1}: MMS entrance retry failed: {error}")
             for line in generated_lines:
                 for unit in line["syllables"]:
                     rests = internal_vocal_rests(unit["start"], unit["end"], vocal_energy, high, vocal_hop)
@@ -1017,11 +1334,23 @@ def main():
                 command.add_argument("--layout", type=Path, required=True)
             else:
                 command.add_argument("--base", type=Path)
-                command.add_argument("--vocals", type=Path, help="Optional time-aligned vocal-only 16 kHz mono WAV for MMS")
+                command.add_argument("--vocals", type=Path, help="Optional time-aligned vocal-only 16 kHz mono WAV")
                 command.add_argument(
                     "--mms-nan",
                     action="store_true",
-                    help="Try the cached MMS Taigi adapter before estimating onsets",
+                    help="Backward-compatible alias for --aligner mms-nan",
+                )
+                command.add_argument(
+                    "--aligner",
+                    choices=("auto", "mms-nan", "mms-fa", "omniasr", "sofa"),
+                    default=None,
+                    help="Forced-alignment backend (auto picks SOFA if checkpoint exists, else top verified aligner)",
+                )
+                command.add_argument(
+                    "--sofa-ckpt",
+                    type=Path,
+                    default=None,
+                    help="Optional path to a Stage 2 Taigi SOFA checkpoint",
                 )
         else:
             command.add_argument("timing", type=Path)
@@ -1034,12 +1363,20 @@ def main():
         if args.command == "screen":
             data = screen_draft(args.song_id, video_id, lyrics, args.media, read_json(args.layout))
         elif args.command == "audio":
-            if args.vocals and not args.mms_nan:
-                raise ValueError("--vocals requires --mms-nan")
             base = read_json(args.base) if args.base else None
             if base:
                 validate(base, args.song_id, video_id, lyrics)
-            data = audio_draft(args.song_id, video_id, lyrics, args.media, base, use_mms_nan=args.mms_nan, vocals=args.vocals)
+            data = audio_draft(
+                args.song_id,
+                video_id,
+                lyrics,
+                args.media,
+                base,
+                use_mms_nan=args.mms_nan,
+                vocals=args.vocals,
+                aligner_name=args.aligner,
+                sofa_ckpt=args.sofa_ckpt,
+            )
         else:
             data = read_json(args.timing)
         validate(data, args.song_id, video_id, lyrics)
