@@ -161,11 +161,19 @@ Use `scripts/audit_song.py` to check POJ orthography hygiene, `corpus-diff` mini
 # Audit one or more songs (optionally checking >25s mid-song / >45s outro gaps against vocal stems)
 python3 scripts/audit_song.py audit "$song_id" --vocals-dir "$work_dir"
 
+# Include live YouTube IFrame embeddability verification (Check 3b; disabled by default)
+python3 scripts/audit_song.py audit "$song_id" --check-embed
+
 # Audit the entire catalog (add --json for machine-readable output or --strict to fail on warnings)
 python3 scripts/audit_song.py audit --all
 
 # Verify a batch branch against origin/main (3*N+2 scope, catalog duplicates/sort, words.json SHA-256)
 python3 scripts/audit_song.py audit --batch-diff origin/main --vocals-dir "$work_dir"
+
+# Verify YouTube IFrame embeddability BEFORE downloading audio or adding a song (accepts <videoId> or yt-<videoId>)
+python3 scripts/audit_song.py check-embed "$video_id" "$song_id"
+python3 scripts/audit_song.py check-embed --batch-diff origin/main
+python3 scripts/audit_song.py check-embed --all --workers 4 --json --out /tmp/embed_audit.json
 ```
 
 To run sequential Demucs vocal separation, MMS-nan syllable alignment, word export, and a post-alignment audit across a batch under one `~/.local/bin/gpu-run` lock:
