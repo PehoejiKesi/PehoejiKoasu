@@ -22,7 +22,7 @@ Video ID: 1dDcyDt3Tws
 [1:10] Ah ah sī lí hāi gún sim-lāi bōe pêng-chēng
 [1:19] M̄-koh gún iā chin ū nāi-sèng
 [1:22] Ài lí ì-chì kian-tēng
-[1:26] Chóng ū chi̍t ji̍t hûn khui kìⁿ kong-bêng
+[1:25] Chóng ū chi̍t ji̍t hûn khui kìⁿ kong-bêng
 [1:49] Tiⁿ-bi̍t ê ài-chêng éng-oán sú lâng him-siān
 [1:57] Ji̍t-su-iā-bāng sim-sim sio khian-liân
 [2:05] Ūi ài lâi siū khok-hêng
@@ -32,11 +32,11 @@ Video ID: 1dDcyDt3Tws
 [2:29] Góa ū móa-pak ê jia̍t-chêng khó-sī lí--ah iû-goân léng-peng-peng
 [2:38] Ah ah sī lí hāi gún sim-lāi bōe pêng-chēng
 [2:46] M̄-koh gún iā chin ū nāi-sèng
-[2:50] Ài lí ì-chì kian-tēng
-[2:54] Chóng ū chi̍t ji̍t hûn khui kìⁿ kong-bêng
+[2:49] Ài lí ì-chì kian-tēng
+[2:51] Chóng ū chi̍t ji̍t hûn khui kìⁿ kong-bêng
 [2:59] Lí khó-pí hûn-tiong-goe̍h kòa chāi o͘-o͘-àm-àm ê thiⁿ-téng
 [3:07] Góa ū móa-pak ê jia̍t-chêng khó-sī lí--ah iû-goân léng-peng-peng
 [3:17] Ah sī lí hāi gún sim-lāi bōe pêng-chēng
 [3:24] M̄-koh gún iā chin ū nāi-sèng
-[3:28] Ài lí ì-chì kian-tēng
-[3:32] Chóng ū chi̍t ji̍t hûn khui kìⁿ kong-bêng
+[3:26] Ài lí ì-chì kian-tēng
+[3:29] Chóng ū chi̍t ji̍t hûn khui kìⁿ kong-bêng

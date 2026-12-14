@@ -14,7 +14,8 @@ Video ID: YgJ8ZKdQg4o
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
 
-[0:24] Pe̍h-sek ê ian-bū chūn-chūn phû chiūⁿ thiⁿ
+[0:24] Pe̍h-sek ê ian-bū
+[0:30] Chūn-chūn phû chiūⁿ thiⁿ
 [0:35] Bí-lē thiⁿ-chhiⁿ siám-siám-sih
 [0:41] Pah-hoe hâm-chêng tài-ì
 [0:46] Chho͘-loân un-ài chêng-ì in-hô lâi hun-lî

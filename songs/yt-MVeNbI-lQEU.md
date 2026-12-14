@@ -36,5 +36,5 @@ Video ID: MVeNbI-lQEU
 [2:04] M̄-thang koh-chài sim bâng-bâng
 [2:08] Kian-chhî sìn-sim kah hi-bāng
 [2:12] M̄-thang koh chò chhit-thô-lâng
-[2:16] Phiau-phiat phiau-phiat chhit-thô-lâng
+[2:17] Phiau-phiat phiau-phiat chhit-thô-lâng
 [2:20] Phiau-phiat phiau-phiat chhit-thô-lâng

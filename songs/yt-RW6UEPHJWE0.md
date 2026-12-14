@@ -18,7 +18,7 @@ Video ID: RW6UEPHJWE0
 [0:22] Siūⁿ-tio̍h siáⁿ-mih oa̍t-thâu tùi gún chhiò kah chhùi hi-hi
 [0:33] Chhiah chhiah-chhiah chhiah chhiah-chhiah
 [0:37] Chò chi̍t ê lông-ka lú-jî múi-ji̍t ta̍h chúi-chhia
-[0:48] Iû-goân iā sî-siông chhiùⁿ koa-si an-ùi sim khang-hi
+[0:51] Iû-goân iā sî-siông chhiùⁿ koa-si an-ùi sim khang-hi
 [1:19] Poe lâi iū poe khì chi̍t tùi pe̍h-lēng-si
 [1:28] Ín gún su-liām sim-ài ko-ko lân-bōng ê chêng-bī
 [1:38] Chhiah chhiah-chhiah chhiah chhiah-chhiah
