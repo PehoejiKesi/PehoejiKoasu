@@ -1,7 +1,8 @@
 name: Stamp version
 
-# After every push to main, write the time into js/version.js and commit it
-# with that same timestamp, so the footer version is the newest commit's time.
+# After every push to main, write the time into js/version.js, rebuild the
+# lyric search bundle (data/songs-index.json), and commit both with that same
+# timestamp, so the footer version is the newest commit's time.
 on:
   push:
     branches: [main]
@@ -22,7 +23,7 @@ jobs:
         with:
           ref: main
 
-      - name: Write version and commit
+      - name: Update version, song index, and commit
         env:
           TZ: Asia/Taipei
         run: |
@@ -30,9 +31,16 @@ jobs:
           version="v.$(date -d "@$now" +%Y%m%d-%H%M%S)"
           sed -i -E "s/^window\.PEHOEJI_VERSION = '[^']*';/window.PEHOEJI_VERSION = '${version}';/" js/version.js
           grep -q "'${version}'" js/version.js
+          if [ -f sw.js ]; then
+            sed -i -E "s/^const CACHE_VERSION = '[^']*';/const CACHE_VERSION = '${version}';/" sw.js
+            grep -q "'${version}'" sw.js
+          fi
+          # Rebuild the one-request lyric search bundle and sitemap.
+          python3 scripts/build_song_index.py
+          python3 scripts/build_sitemap.py
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add js/version.js
+          git add js/version.js sw.js data/songs-index.json sitemap.xml
           GIT_AUTHOR_DATE="$now +0800" GIT_COMMITTER_DATE="$now +0800" \
             git commit -m "Stamp version ${version}"
           # A newer push to main will get its own stamp, so a rejected push is fine.

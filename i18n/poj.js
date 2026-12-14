@@ -384,4 +384,12 @@ window.PEHOEJI_I18N.poj = {
   },
   coverCredit: 'Hoan-chhiùⁿ: {names}',
   originalCredit: 'Goân-chhiùⁿ: {name}',
+
+  // PWA
+  pwaInstallLabel: 'An-chong èng-iōng thêng-sek',
+  pwaInstallBtn: 'An-chong kàu chú-ōe-bīn',
+  pwaInstallHint: 'Kā Tâi-gí POJ Koa-sû Bāng an-chong tī chong-tì, khah kín khui koh thang lī-sòaⁿ tha̍k koa-sû.',
+  pwaUpdateAvailable: 'Ū sin pán-pún thang iōng.',
+  pwaReloadNow: 'Têng-sin chài-ji̍p',
+  pwaDismissUpdate: 'Koaiⁿ keng-sin thong-ti',
 };

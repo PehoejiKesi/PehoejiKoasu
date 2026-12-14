@@ -15,6 +15,10 @@ const LYRIC_PREVIEW_LEAD_SECONDS = 0.5;
 const LONG_LYRIC_WAIT_SECONDS = 10;
 const LONG_WAIT_PREVIEW_LEAD_SECONDS = 3;
 const KARAOKE_AUDIO_READ_AHEAD_SEC = 0.125;
+const IS_LOCAL_DEV = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+const FETCH_CACHE_MODE = IS_LOCAL_DEV ? 'no-cache' : 'default';
+const MAX_SYLLABLE_CACHE_ENTRIES = 40;
+const SCORE_TITLE_MATCH = 260;
 
 const tr = (key, params) => (window.PehoejiI18n ? window.PehoejiI18n.t(key, params) : key);
 const trTag = (tag) => (window.PehoejiI18n ? window.PehoejiI18n.formatTag(tag) : tag);
@@ -42,6 +46,14 @@ let activeQuery = '';
 let activeTag = '';
 let searchIndex = {}; // song ID -> parsed song document
 let corpusWords = new Map(); // lowercased word -> { word, count, songCount, norm }
+let corpusLoaded = false;
+let searchIndexReady = false;
+let searchIndexUrgent = false;
+let searchRefreshQueued = false;
+let searchIndexRequest = null;
+let corpusRequest = null;
+const inFlightFetches = new Map(); // url -> { url, songId, kind, controller, promise }
+const syllableTimingCache = new Map(); // songId -> raw JSON object | null (confirmed 404)
 
 // DOM refs
 const $songList = document.getElementById('songList');
@@ -318,7 +330,7 @@ function searchSongs(query, tagFilter) {
     let matchLine = null;
 
     for (const v of variants) {
-      if (doc.titleNorm.includes(v)) score = Math.max(score, 260);
+      if (doc.titleNorm.includes(v)) score = Math.max(score, SCORE_TITLE_MATCH);
       if (doc.artistNorm.includes(v)) score = Math.max(score, 200);
       if (doc.tagsNorm.includes(v)) score = Math.max(score, 170);
 
@@ -391,6 +403,12 @@ function updateUrlState() {
   window.history.replaceState(null, '', url.toString());
 }
 
+function updateSongDocumentMeta() {
+  if (currentSong && window.PehoejiSongMeta) {
+    window.PehoejiSongMeta.update(currentSong, tr('brandTitle'));
+  }
+}
+
 // ============================================================
 // Render Catalog
 // ============================================================
@@ -398,8 +416,12 @@ function formatSongTitle(title) {
   return title.trim().replace(/^《(.+)》$/u, '$1');
 }
 
+function setSongTitle(title) {
+  if (window.PehoejiI18n) window.PehoejiI18n.release($songTitle);
+  $songTitle.textContent = formatSongTitle(title);
+}
+
 function renderCatalog(results) {
-  $songList.innerHTML = '';
   const total = SONGS.length;
   const shown = results.length;
 
@@ -422,6 +444,12 @@ function renderCatalog(results) {
     const li = document.createElement('li');
     li.className = 'song-empty';
     const msg = document.createElement('p');
+    if (hasFilter && !searchIndexReady) {
+      msg.textContent = tr('loadingSongbook');
+      li.appendChild(msg);
+      $songList.replaceChildren(li);
+      return;
+    }
     msg.textContent = tr('noSongsMatch');
     const resetBtn = document.createElement('button');
     resetBtn.type = 'button';
@@ -429,10 +457,11 @@ function renderCatalog(results) {
     resetBtn.addEventListener('click', resetFilters);
     li.appendChild(msg);
     li.appendChild(resetBtn);
-    $songList.appendChild(li);
+    $songList.replaceChildren(li);
     return;
   }
 
+  const frag = document.createDocumentFragment();
   results.forEach(({ song, matchLine }, idx) => {
     const li = document.createElement('li');
     li.className = 'song-item';
@@ -480,15 +509,127 @@ function renderCatalog(results) {
       btn.appendChild(snip);
     }
 
-    btn.addEventListener('click', () => {
-      loadSong(song.id, { autoplay: true });
-      collapseMobileCatalog();
-    });
-
     li.appendChild(btn);
-    $songList.appendChild(li);
+    frag.appendChild(li);
   });
+  $songList.replaceChildren(frag);
 }
+
+let hoverPrefetchTimer = null;
+let hoverPrefetchSongId = null;
+let upcomingPrefetchHandle = null;
+let upcomingPrefetchUsesIdle = false;
+
+function canPrefetch() {
+  const conn = navigator.connection;
+  if (!conn) return true;
+  if (conn.saveData) return false;
+  return conn.effectiveType !== 'slow-2g' && conn.effectiveType !== '2g';
+}
+
+function prefetchSong(songId, { reason = 'hover' } = {}) {
+  if (!songId || !canPrefetch()) return;
+  if (pendingSongLoad?.songId === songId) return;
+  if (currentSong?.id === songId && (!currentSong.syllableTimingAvailable || currentSong.syllableTiming)) return;
+  const meta = SONGS.find((s) => s.id === songId);
+  if (!meta) return;
+
+  if (reason === 'hover') {
+    abortInFlightByKind('prefetch', songId);
+  }
+
+  const cachedDoc = searchIndex[songId];
+  if (!cachedDoc || cachedDoc.fetchFailed) {
+    fetchSongText(songId, { kind: 'prefetch', priority: 'low' })
+      .then((text) => {
+        if (!searchIndex[songId]?.fromSource) indexSongText(meta, text, { fromSource: true });
+      })
+      .catch(() => {});
+  }
+
+  const wantSyllables = Boolean(meta.syllableTiming) && prefersSyllableMode();
+  if (wantSyllables && !syllableTimingCache.has(songId)) {
+    fetchSyllableTimingData(songId, { kind: 'prefetch', priority: 'low' }).catch(() => {});
+  }
+}
+
+function scheduleUpcomingSongPrefetch() {
+  if (upcomingPrefetchHandle !== null) {
+    if (upcomingPrefetchUsesIdle && window.cancelIdleCallback) {
+      window.cancelIdleCallback(upcomingPrefetchHandle);
+    } else {
+      clearTimeout(upcomingPrefetchHandle);
+    }
+    upcomingPrefetchHandle = null;
+  }
+  if (!currentSong || playbackMode === 'repeat' || !canPrefetch()) return;
+  const run = () => {
+    upcomingPrefetchHandle = null;
+    const nextId = peekNextSongId({ preferShuffle: playbackMode === 'shuffle' });
+    if (nextId) prefetchSong(nextId, { reason: 'upcoming' });
+  };
+  if (window.requestIdleCallback) {
+    upcomingPrefetchUsesIdle = true;
+    upcomingPrefetchHandle = window.requestIdleCallback(run, { timeout: 2500 });
+  } else {
+    upcomingPrefetchUsesIdle = false;
+    upcomingPrefetchHandle = setTimeout(run, 1200);
+  }
+}
+
+function scheduleIntentPrefetch(songId) {
+  if (!songId || songId === hoverPrefetchSongId) return;
+  clearTimeout(hoverPrefetchTimer);
+  hoverPrefetchSongId = songId;
+  hoverPrefetchTimer = setTimeout(() => {
+    hoverPrefetchTimer = null;
+    prefetchSong(songId, { reason: 'hover' });
+  }, 65);
+}
+
+$songList.addEventListener('click', (e) => {
+  const btn = e.target.closest('.song-btn');
+  if (!btn) return;
+  const songId = btn.dataset.songId;
+  if (!songId) return;
+  clearTimeout(hoverPrefetchTimer);
+  hoverPrefetchTimer = null;
+  loadSong(songId, { autoplay: true });
+  collapseMobileCatalog();
+});
+
+$songList.addEventListener('pointerover', (e) => {
+  if (e.pointerType === 'touch') return;
+  const btn = e.target.closest('.song-btn');
+  if (!btn || (e.relatedTarget && btn.contains(e.relatedTarget))) return;
+  scheduleIntentPrefetch(btn.dataset.songId);
+});
+
+function cancelIntentPrefetch(songId) {
+  if (hoverPrefetchSongId === songId) {
+    clearTimeout(hoverPrefetchTimer);
+    hoverPrefetchTimer = null;
+    hoverPrefetchSongId = null;
+  }
+}
+
+$songList.addEventListener('pointerout', (e) => {
+  if (e.pointerType === 'touch') return;
+  const btn = e.target.closest('.song-btn');
+  if (!btn || (e.relatedTarget && btn.contains(e.relatedTarget))) return;
+  cancelIntentPrefetch(btn.dataset.songId);
+});
+
+$songList.addEventListener('focusin', (e) => {
+  const btn = e.target.closest('.song-btn');
+  if (btn) scheduleIntentPrefetch(btn.dataset.songId);
+});
+
+$songList.addEventListener('focusout', (e) => {
+  const btn = e.target.closest('.song-btn');
+  if (!btn || (e.relatedTarget && btn.contains(e.relatedTarget))) return;
+  cancelIntentPrefetch(btn.dataset.songId);
+});
 
 function applyFilters(announceUpdate = false) {
   const results = searchSongs(activeQuery, activeTag);
@@ -497,7 +638,7 @@ function applyFilters(announceUpdate = false) {
     button.setAttribute('aria-pressed', String(button.dataset.tag === activeTag));
   }
   if ($btnClearSearch) $btnClearSearch.hidden = !activeQuery;
-  if (announceUpdate) {
+  if (announceUpdate && (results.length > 0 || searchIndexReady)) {
     announce(tr('annFiltered', { shown: results.length, total: SONGS.length }));
   }
   // Re-highlight search terms in currently loaded song lyrics
@@ -519,8 +660,12 @@ function resetFilters() {
 // ============================================================
 // Mobile Catalog Drawer Toggle
 // ============================================================
+// Keep in sync with the compact-layout media queries in css/style.css: narrow
+// screens, plus phones held sideways (short, wide and touch-driven).
+const COMPACT_LAYOUT_QUERY = '(max-width: 859px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse)';
+
 function isMobileLayout() {
-  return window.matchMedia('(max-width: 859px)').matches;
+  return window.matchMedia(COMPACT_LAYOUT_QUERY).matches;
 }
 
 function setMobileCatalogOpen(open) {
@@ -583,6 +728,7 @@ function setFocusMode(enabled, { persist = true, announceChange = true } = {}) {
     setMobileCatalogOpen(false);
   } else {
     document.documentElement.removeAttribute('data-focus-mode');
+    window.PehoejiFullscreen?.exit();
   }
   if (persist) {
     try { localStorage.setItem(FOCUS_MODE_KEY, String(focusMode)); } catch (_) {}
@@ -602,8 +748,19 @@ function setFocusMode(enabled, { persist = true, announceChange = true } = {}) {
 
 setFocusMode(getStoredFocusMode(), { persist: false, announceChange: false });
 
+// Use this for Focus mode changes the person makes (button, F, Escape), since
+// browsers only allow full screen in answer to a tap or key press.
+function toggleFocusModeByUser(enabled = !focusMode) {
+  setFocusMode(enabled);
+  if (focusMode && isMobileLayout()) window.PehoejiFullscreen?.enter();
+}
+
+window.PehoejiFullscreen?.onExternalExit(() => {
+  if (focusMode) setFocusMode(false);
+});
+
 if ($btnFocusMode) {
-  $btnFocusMode.addEventListener('click', () => setFocusMode(!focusMode));
+  $btnFocusMode.addEventListener('click', () => toggleFocusModeByUser());
 }
 
 // ============================================================
@@ -658,6 +815,7 @@ function createSongMetaTag(tag, label) {
     activeQuery = '';
     $songSearch.value = '';
     if (focusMode) setFocusMode(false);
+    queueCatalogRefreshOnIndexReady({ urgent: true });
     applyFilters(true);
     updateUrlState();
     if (isMobileLayout()) {
@@ -711,10 +869,24 @@ function renderLyrics(segs) {
   });
 }
 
+function lookupCorpusWord(word) {
+  const key = word.toLowerCase().normalize('NFC');
+  return corpusWords.get(key) || corpusWords.get(`·${key}`);
+}
+
 function openWordInspector(word) {
   lastInspectedWord = word;
-  const key = word.toLowerCase().normalize('NFC');
-  const info = corpusWords.get(key);
+  const info = lookupCorpusWord(word);
+  if (!corpusLoaded) {
+    // Vocabulary is derived once indexing completes (or fetched on fallback); fill stats when ready.
+    ensureCorpusVocabulary().then(() => {
+      if (lastInspectedWord !== word || $wordInspector.hidden) return;
+      const refreshed = lookupCorpusWord(word);
+      if (refreshed) {
+        $inspectorStats.textContent = tr('wordStats', { count: refreshed.count, songs: refreshed.songCount });
+      }
+    });
+  }
   $inspectorWord.textContent = word;
   if (info) {
     $inspectorStats.textContent = tr('wordStats', { count: info.count, songs: info.songCount });
@@ -828,16 +1000,22 @@ function validateSyllableTiming(data, segments, songId, videoId) {
   return timing.some(Boolean) ? timing : null;
 }
 
+function prefersSyllableMode() {
+  return (window.PehoejiPrefs?.getTimecodeMode() ?? 'syllable') === 'syllable';
+}
+
 function hasSyllableTiming() {
   return Boolean(currentSong?.syllableTiming);
 }
 
 function isKaraokeEnabled() {
-  return hasSyllableTiming() && (window.PehoejiPrefs?.getTimecodeMode() ?? 'syllable') === 'syllable';
+  return hasSyllableTiming() && prefersSyllableMode();
 }
 
 function updateSourceBadge() {
-  const hasTiming = hasSyllableTiming();
+  const canSelectSyllable = Boolean(
+    currentSong?.syllableTiming || currentSong?.syllableTimingPending || currentSong?.syllableTimingAvailable
+  );
   const effective = isKaraokeEnabled() ? 'syllable' : 'sentence';
 
   document.querySelectorAll('[data-timecode-mode-choice]').forEach((btn) => {
@@ -845,10 +1023,10 @@ function updateSourceBadge() {
     const inToolbar = Boolean($controls && $controls.contains(btn));
     btn.setAttribute('aria-pressed', String(choice === effective));
     if (choice === 'syllable') {
-      if (inToolbar) setToolbarButtonDisabled(btn, !hasTiming);
-      else btn.disabled = !hasTiming;
-      btn.classList.toggle('is-unavailable', !hasTiming);
-      btn.title = hasTiming ? '' : tr('tcSyllableUnavailableTitle');
+      if (inToolbar) setToolbarButtonDisabled(btn, !canSelectSyllable);
+      else btn.disabled = !canSelectSyllable;
+      btn.classList.toggle('is-unavailable', !canSelectSyllable);
+      btn.title = canSelectSyllable ? '' : tr('tcSyllableUnavailableTitle');
     } else {
       if (inToolbar) setToolbarButtonDisabled(btn, false);
       else btn.disabled = false;
@@ -1264,9 +1442,44 @@ function showPlayerFallback(videoId, code) {
   $playerFallback.hidden = false;
 }
 
-function renderCurrentSongMeta() {
-  if (!currentSong) return;
-  const { artist, coverArtists } = currentSong;
+function getCurrentStageIndex(song = currentSong) {
+  if (!song?.segments.length) return -1;
+  if (lastShownIndex >= 0) return Math.min(lastShownIndex, song.segments.length - 1);
+  return song.segments[0].start === 0 ? 0 : -1;
+}
+
+function resolveSongMetadata(meta, parsed) {
+  return {
+    title: formatSongTitle(parsed.front?.title || meta.title),
+    artist: parsed.front?.artist || meta.artist,
+    coverArtists: parsed.coverArtists || window.PEHOEJI_PARSE_COVER_ARTISTS(parsed.front?.coverArtists),
+    videoId: parsed.front?.videoId || meta.videoId,
+    duration: Number(parsed.front?.duration) || meta.duration,
+    segments: parsed.segments.map((s) => ({ ...s })),
+  };
+}
+
+function highlightCatalogActiveSong(songId, { scrollIntoView = true } = {}) {
+  let activeCatalogBtn = null;
+  $songList.querySelectorAll('.song-btn').forEach((btn) => {
+    if (btn.dataset.songId === songId) {
+      btn.setAttribute('aria-current', 'true');
+      activeCatalogBtn = btn;
+    } else {
+      btn.removeAttribute('aria-current');
+    }
+  });
+  if (scrollIntoView && activeCatalogBtn && !isMobileLayout()) {
+    const listRect = $songList.getBoundingClientRect();
+    const btnRect = activeCatalogBtn.getBoundingClientRect();
+    if (btnRect.top < listRect.top || btnRect.bottom > listRect.bottom) {
+      const target = $songList.scrollTop + (btnRect.top - listRect.top) - ($songList.clientHeight / 2) + (btnRect.height / 2);
+      $songList.scrollTo({ top: Math.max(0, target), behavior: 'auto' });
+    }
+  }
+}
+
+function renderSongMeta({ artist, coverArtists = [], duration, lineCount = null }) {
   const tags = splitOriginalArtists(artist).map((name) =>
     createSongMetaTag(artistTagPrefix + name, coverArtists.length ? tr('originalCredit', { name }) : name)
   );
@@ -1278,62 +1491,190 @@ function renderCurrentSongMeta() {
   }
   const details = document.createElement('span');
   details.className = 'stage-meta-details';
-  const duration = formatDuration(currentSong.duration);
-  const lineCount = tr('linesBadge', { count: currentSong.segments.length });
-  details.textContent = `${duration} · ${lineCount}`;
+  const durText = formatDuration(duration);
+  details.textContent = lineCount === null
+    ? durText
+    : `${durText} · ${tr('linesBadge', { count: lineCount })}`;
   $songMeta.replaceChildren(...tags, details);
+}
+
+function renderPreliminarySongMeta(meta, coverArtists = []) {
+  renderSongMeta({ artist: meta.artist, coverArtists, duration: meta.duration });
+}
+
+function renderCurrentSongMeta() {
+  if (!currentSong) return;
+  renderSongMeta({
+    artist: currentSong.artist,
+    coverArtists: currentSong.coverArtists,
+    duration: currentSong.duration,
+    lineCount: currentSong.segments.length,
+  });
+}
+
+async function hydrateSongSyllables(song, { kind = 'active', priority } = {}) {
+  if (!song || song.syllableTiming || !song.syllableTimingAvailable || song.syllableTimingPending) return;
+  song.syllableTimingPending = true;
+  if (currentSong === song) updateSourceBadge();
+
+  try {
+    const timingData = await fetchSyllableTimingData(song.id, { kind, priority });
+    let validated = null;
+    if (timingData) {
+      try {
+        validated = validateSyllableTiming(timingData, song.segments, song.id, song.videoId);
+      } catch (_) {}
+    }
+    song.syllableTimingPending = false;
+    song.syllableTiming = validated;
+    song.syllableTimingAvailable = Boolean(validated);
+    if (currentSong !== song) return;
+
+    updateNowLyricStage(getCurrentStageIndex(song));
+    refreshKaraokeStatic();
+    if (validated && player && playerReady) {
+      try {
+        if (player.getPlayerState?.() === 1) startKaraokeLoop();
+      } catch (_) {}
+    }
+    scheduleUpcomingSongPrefetch();
+  } catch (_) {
+    song.syllableTimingPending = false;
+    if (currentSong === song) {
+      updateSourceBadge();
+      scheduleUpcomingSongPrefetch();
+    }
+  }
+}
+
+async function revalidateSongFromSource(meta, committedSong, previousRawText) {
+  try {
+    const freshText = await fetchSongText(meta.id, { kind: 'background', priority: 'low' });
+    if (freshText === previousRawText) {
+      if (searchIndex[meta.id]) searchIndex[meta.id].fromSource = true;
+      return;
+    }
+    const updated = indexSongText(meta, freshText, { fromSource: true });
+    if (corpusLoaded) rebuildCorpusWordsFromIndex();
+    if (currentSong !== committedSong) return;
+
+    const resolved = resolveSongMetadata(meta, updated);
+    const { title, artist, coverArtists, videoId, duration, segments: liveSegs } = resolved;
+    const prevVideoId = committedSong.videoId;
+
+    committedSong.title = title;
+    committedSong.artist = artist;
+    committedSong.coverArtists = coverArtists;
+    committedSong.duration = duration;
+    committedSong.segments = liveSegs;
+    committedSong.hasTimedLyrics = updated.hasTimedLyrics;
+
+    if (videoId !== prevVideoId) {
+      committedSong.videoId = videoId;
+      loadVideo(videoId, false);
+    }
+
+    if (committedSong.syllableTimingAvailable) {
+      const cachedSyl = getCachedSyllableTiming(meta.id, liveSegs, videoId);
+      if (cachedSyl.hit) {
+        committedSong.syllableTiming = cachedSyl.timing;
+        committedSong.syllableTimingAvailable = Boolean(cachedSyl.timing);
+      } else {
+        committedSong.syllableTiming = null;
+      }
+    }
+
+    setSongTitle(title);
+    renderCurrentSongMeta();
+    updateSongDocumentMeta();
+    syncSliderUI(player && playerReady ? (player.getCurrentTime?.() || 0) : 0, duration);
+    renderScrubberTicks(liveSegs, duration);
+    renderLyrics(committedSong.segments);
+    if (lastShownIndex >= liveSegs.length) {
+      lastShownIndex = liveSegs.length - 1;
+    }
+    const activeIdx = getCurrentStageIndex(committedSong);
+    if (activeIdx >= 0) highlightActiveRow(activeIdx, false);
+    updateNowLyricStage(activeIdx);
+    refreshKaraokeStatic();
+  } catch (_) {}
 }
 
 async function loadSong(songId, { autoplay = false } = {}) {
   const meta = SONGS.find((s) => s.id === songId);
   if (!meta) return;
-  const request = {};
+  const request = { songId };
   pendingSongLoad = request;
 
+  abortInFlightByKind('active', songId);
+  abortInFlightByKind('prefetch', songId);
+
   lastShownIndex = -1;
+  longWaitPreviewStart = null;
   isScrubbing = false;
   $btnLoop.setAttribute('aria-pressed', String(loopLine));
   $wordInspector.hidden = true;
   lastInspectedWord = null;
   clearPlayerFallback();
-
-  $lyrics.innerHTML = `<li class="lyrics-placeholder" data-i18n="loadingLyrics">${tr('loadingLyrics')}</li>`;
+  stopKaraokeLoop();
   $lyricsScroll.scrollTop = 0;
 
-  try {
-    let parsed;
-    if (searchIndex[songId] && !searchIndex[songId].fetchFailed && searchIndex[songId].segments.length > 0) {
-      parsed = searchIndex[songId];
-    } else {
-      const res = await fetch(`songs/${songId}.md`, { cache: 'no-cache' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const text = await res.text();
-      parsed = parseSongMd(text);
+  const cachedDoc = searchIndex[songId];
+  const hasCachedLyrics = Boolean(cachedDoc && !cachedDoc.fetchFailed && cachedDoc.segments.length > 0);
+  const wantSyllables = Boolean(meta.syllableTiming) && prefersSyllableMode();
+
+  const textPromise = hasCachedLyrics
+    ? null
+    : fetchSongText(songId, { kind: 'active', priority: 'high' });
+
+  let earlyTimingFailed = false;
+  if (wantSyllables && !syllableTimingCache.has(songId)) {
+    fetchSyllableTimingData(songId, { kind: 'active' }).catch(() => {
+      earlyTimingFailed = true;
+      return null;
+    });
+  }
+
+  // Stage 0: Optimistic title/meta/scrubber + synchronous video load inside user gesture
+  const initialVideoId = (hasCachedLyrics && cachedDoc.front?.videoId) || meta.videoId;
+  const initialDuration = (hasCachedLyrics && Number(cachedDoc.front?.duration)) || meta.duration;
+  if (!hasCachedLyrics) {
+    setSongTitle(meta.title);
+    if ($linkAddEditSong) {
+      $linkAddEditSong.href = `editor.html?song=${encodeURIComponent(songId)}`;
     }
+    renderPreliminarySongMeta(meta);
+    syncSliderUI(0, initialDuration);
+    renderScrubberTicks([], initialDuration);
+    highlightCatalogActiveSong(songId);
+    $lyrics.innerHTML = `<li class="lyrics-placeholder" data-i18n="loadingLyrics">${tr('loadingLyrics')}</li>`;
+  }
+  loadVideo(initialVideoId, autoplay);
 
-    const title = formatSongTitle(parsed.front?.title || meta.title);
-    const artist = parsed.front?.artist || meta.artist;
-    const coverArtists = parsed.coverArtists || window.PEHOEJI_PARSE_COVER_ARTISTS(parsed.front?.coverArtists);
-    const videoId = parsed.front?.videoId || meta.videoId;
-    const duration = Number(parsed.front?.duration) || meta.duration;
-
-    const liveSegs = parsed.segments.map((s) => ({ ...s }));
-
-    let syllableTiming = null;
-    if (meta.syllableTiming) {
+  try {
+    // Stage 1: Commit lyrics immediately without waiting on syllable timing JSON
+    let parsed;
+    if (hasCachedLyrics) {
+      parsed = cachedDoc;
+    } else {
       try {
-        const timingResponse = await fetch(`songs-syllables/${songId}.json`, { cache: 'no-cache' });
-        if (timingResponse.ok) {
-          const data = await timingResponse.json();
-          syllableTiming = validateSyllableTiming(data, liveSegs, songId, videoId);
-        }
-      } catch (_) {}
+        parsed = indexSongText(meta, await textPromise, { fromSource: true });
+      } catch (err) {
+        if (pendingSongLoad !== request || err?.name === 'AbortError') return;
+        // Offline or flaky network: fall back to the copy in the search bundle.
+        parsed = searchIndex[songId];
+        if (!parsed || parsed.fetchFailed || !parsed.segments.length) throw err;
+      }
     }
 
     if (pendingSongLoad !== request) return;
-    lastShownIndex = -1;
-    longWaitPreviewStart = null;
-    currentSong = {
+
+    const { title, artist, coverArtists, videoId, duration, segments: liveSegs } = resolveSongMetadata(meta, parsed);
+    const cachedSyl = meta.syllableTiming
+      ? getCachedSyllableTiming(songId, liveSegs, videoId)
+      : { hit: true, timing: null };
+
+    const committedSong = {
       id: songId,
       videoId,
       title,
@@ -1341,47 +1682,50 @@ async function loadSong(songId, { autoplay = false } = {}) {
       coverArtists,
       duration,
       segments: liveSegs,
-      syllableTiming,
+      syllableTiming: cachedSyl.timing,
+      syllableTimingPending: false,
+      syllableTimingAvailable: meta.syllableTiming
+        ? (cachedSyl.hit ? Boolean(cachedSyl.timing) : true)
+        : false,
       hasTimedLyrics: parsed.hasTimedLyrics,
     };
 
-    if (window.PehoejiI18n) window.PehoejiI18n.release($songTitle);
-    $songTitle.textContent = title;
+    lastShownIndex = -1;
+    longWaitPreviewStart = null;
+    currentSong = committedSong;
+
+    setSongTitle(title);
     if ($linkAddEditSong) {
       $linkAddEditSong.href = `editor.html?song=${encodeURIComponent(songId)}`;
     }
     renderCurrentSongMeta();
+    updateSongDocumentMeta();
 
     syncSliderUI(0, duration);
     renderScrubberTicks(liveSegs, duration);
     setControlsEnabled(true);
-    renderLyrics(currentSong.segments);
-    updateNowLyricStage(liveSegs.length && liveSegs[0].start === 0 ? 0 : -1);
+    renderLyrics(committedSong.segments);
+    updateNowLyricStage(getCurrentStageIndex(committedSong));
+    highlightCatalogActiveSong(songId);
 
-    // Update active state in catalog without resetting active search/tag filter
-    let activeCatalogBtn = null;
-    $songList.querySelectorAll('.song-btn').forEach((btn) => {
-      if (btn.dataset.songId === songId) {
-        btn.setAttribute('aria-current', 'true');
-        activeCatalogBtn = btn;
-      } else {
-        btn.removeAttribute('aria-current');
-      }
-    });
-    if (activeCatalogBtn && !isMobileLayout()) {
-      const listRect = $songList.getBoundingClientRect();
-      const btnRect = activeCatalogBtn.getBoundingClientRect();
-      if (btnRect.top < listRect.top || btnRect.bottom > listRect.bottom) {
-        const target = $songList.scrollTop + (btnRect.top - listRect.top) - ($songList.clientHeight / 2) + (btnRect.height / 2);
-        $songList.scrollTo({ top: Math.max(0, target), behavior: 'auto' });
-      }
+    if (videoId !== initialVideoId) {
+      loadVideo(videoId, autoplay);
     }
-
-    loadVideo(videoId, autoplay);
     updateUrlState();
     announce(tr('annLoaded', { title }));
+
+    // Stage 2: Non-blocking syllable upgrade, background source revalidation & upcoming prefetch
+    if (wantSyllables && !cachedSyl.hit && !earlyTimingFailed) {
+      hydrateSongSyllables(committedSong, { kind: 'active' });
+    } else {
+      scheduleUpcomingSongPrefetch();
+    }
+
+    if (hasCachedLyrics && !cachedDoc.fromSource) {
+      revalidateSongFromSource(meta, committedSong, cachedDoc.rawText);
+    }
   } catch (err) {
-    if (pendingSongLoad !== request) return;
+    if (pendingSongLoad !== request || err?.name === 'AbortError') return;
     console.error('Failed to load song:', err);
     $lyrics.innerHTML = `<li class="lyrics-placeholder" data-i18n="loadError">${tr('loadError')}</li>`;
   } finally {
@@ -1702,25 +2046,40 @@ function getNextSongPool() {
   return filtered.length > 1 ? filtered : SONGS;
 }
 
-function pickNextSongId({ preferShuffle = true } = {}) {
+function ensureShuffleQueue(pool, currentId) {
+  const poolIds = new Set(pool.map((song) => song.id));
+  shuffleQueue = shuffleQueue.filter((id) => id !== currentId && poolIds.has(id));
+  if (!shuffleQueue.length) {
+    shuffleQueue = pool.map((song) => song.id).filter((id) => id !== currentId);
+    for (let i = shuffleQueue.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffleQueue[i], shuffleQueue[j]] = [shuffleQueue[j], shuffleQueue[i]];
+    }
+  }
+}
+
+function peekNextSongId({ preferShuffle = true } = {}) {
+  if (playbackMode === 'repeat') return null;
   const pool = getNextSongPool();
   if (pool.length <= 1) return null;
   const currentId = currentSong?.id;
 
   if (preferShuffle && playbackMode === 'shuffle') {
-    const poolIds = new Set(pool.map((song) => song.id));
-    shuffleQueue = shuffleQueue.filter((id) => id !== currentId && poolIds.has(id));
-    if (!shuffleQueue.length) {
-      shuffleQueue = pool.map((song) => song.id).filter((id) => id !== currentId);
-    }
-    const index = Math.floor(Math.random() * shuffleQueue.length);
-    const [nextId] = shuffleQueue.splice(index, 1);
-    return nextId || null;
+    ensureShuffleQueue(pool, currentId);
+    return shuffleQueue[0] || null;
   }
 
   const curIdx = pool.findIndex((song) => song.id === currentId);
   const nextIdx = curIdx >= 0 ? (curIdx + 1) % pool.length : 0;
   return pool[nextIdx]?.id || null;
+}
+
+function pickNextSongId({ preferShuffle = true } = {}) {
+  const nextId = peekNextSongId({ preferShuffle });
+  if (nextId && preferShuffle && playbackMode === 'shuffle' && shuffleQueue[0] === nextId) {
+    shuffleQueue.shift();
+  }
+  return nextId;
 }
 
 function restartCurrentSong() {
@@ -1947,6 +2306,7 @@ function cyclePlaybackMode() {
   updatePlaybackModeButtons();
   try { localStorage.setItem(PLAYBACK_MODE_KEY, playbackMode); } catch (_) {}
   announce(tr(PLAYBACK_MODE_LABEL_KEYS[playbackMode]));
+  scheduleUpcomingSongPrefetch();
 }
 
 updatePlaybackModeButtons();
@@ -2095,7 +2455,12 @@ if (window.ResizeObserver && $nowLyricKaraokeWrap) {
 }
 window.addEventListener('poj:timecode-mode', () => {
   stopKaraokeLoop();
-  updateNowLyricStage(lastShownIndex);
+  if (prefersSyllableMode()
+    && currentSong && !currentSong.syllableTiming
+    && currentSong.syllableTimingAvailable && !currentSong.syllableTimingPending) {
+    hydrateSongSyllables(currentSong, { kind: 'active' });
+  }
+  updateNowLyricStage(getCurrentStageIndex());
   refreshKaraokeStatic();
   try {
     if (player && playerReady && player.getPlayerState() === 1) startKaraokeLoop();
@@ -2148,18 +2513,23 @@ document.addEventListener('keydown', (e) => {
     $btnLoop.click();
   } else if (e.key === 'f' || e.key === 'F') {
     e.preventDefault();
-    setFocusMode(!focusMode);
+    toggleFocusModeByUser();
   } else if (e.key === 'Escape' && focusMode) {
     e.preventDefault();
-    setFocusMode(false);
+    toggleFocusModeByUser(false);
   }
 });
 
 // Search input with IME-safe Enter handling
 let searchDebounce = null;
+$songSearch.addEventListener('focus', () => {
+  queueCatalogRefreshOnIndexReady({ urgent: true });
+});
+
 $songSearch.addEventListener('input', (e) => {
   activeQuery = e.target.value;
   $btnClearSearch.hidden = !activeQuery;
+  queueCatalogRefreshOnIndexReady({ urgent: true });
   clearTimeout(searchDebounce);
   searchDebounce = setTimeout(() => {
     applyFilters(true);
@@ -2178,6 +2548,16 @@ $songSearch.addEventListener('keydown', (e) => {
     if (results.length > 0) {
       loadSong(results[0].song.id, { autoplay: false });
       collapseMobileCatalog();
+    } else if (!searchIndexReady && activeQuery.trim()) {
+      const pendingQuery = activeQuery;
+      ensureSearchIndex({ urgent: true }).then(() => {
+        if (activeQuery !== pendingQuery) return;
+        const readyResults = applyFilters(true);
+        if (readyResults.length > 0) {
+          loadSong(readyResults[0].song.id, { autoplay: false });
+          collapseMobileCatalog();
+        }
+      });
     }
   } else if (e.key === 'Escape' && activeQuery) {
     e.preventDefault();
@@ -2199,56 +2579,302 @@ $btnClearSearch.addEventListener('click', () => {
 $btnResetFilters.addEventListener('click', resetFilters);
 
 // ============================================================
-// Initialization: Index Songs + Corpus Vocabulary + Initial Song
+// Cooperative Yielding, Fetch Coordinator & Bounded Caches
 // ============================================================
-async function buildSearchIndex() {
-  const fetches = SONGS.map(async (s) => {
-    try {
-      const res = await fetch(`songs/${s.id}.md`, { cache: 'no-cache' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const text = await res.text();
-      const parsed = parseSongMd(text);
-      const title = parsed.front.title || s.title;
-      const artist = parsed.front.artist || s.artist;
-      const coverArtists = window.PEHOEJI_PARSE_COVER_ARTISTS(parsed.front.coverArtists);
-      searchIndex[s.id] = {
-        ...parsed,
-        coverArtists,
-        titleNorm: normalize(title),
-        artistNorm: normalize([artist, ...coverArtists].join(' ')),
-        tagsNorm: coverArtists.length ? 'cover' : '',
-        pojNorm: normalize(parsed.pojText),
-        pojLoose: normalizeLoose(parsed.pojText),
-      };
-    } catch (_) {
-      searchIndex[s.id] = {
-        front: {},
-        segments: [],
-        fetchFailed: true,
-        pojText: '',
-        tokens: [],
-        normTokens: [],
-        hasTimedLyrics: false,
-        titleNorm: normalize(s.title),
-        artistNorm: normalize(s.artist),
-        tagsNorm: '',
-        pojNorm: '',
-        pojLoose: '',
-      };
+function yieldToMain() {
+  if ('scheduler' in window && typeof window.scheduler.yield === 'function') {
+    return window.scheduler.yield();
+  }
+  return new Promise((resolve) => setTimeout(resolve, 0));
+}
+
+function abortInFlightByKind(kind, keepSongId = null) {
+  for (const [url, entry] of inFlightFetches.entries()) {
+    if (entry.kind === kind && entry.songId !== keepSongId) {
+      inFlightFetches.delete(url);
+      entry.controller.abort();
     }
+  }
+}
+
+function fetchResource(url, { songId = null, as = 'text', allow404 = false, kind = 'active', priority } = {}) {
+  const existing = inFlightFetches.get(url);
+  if (existing && !existing.controller.signal.aborted) {
+    if (kind === 'active' && existing.kind === 'prefetch') {
+      existing.kind = 'active';
+    }
+    return existing.promise;
+  }
+
+  const controller = new AbortController();
+  const opts = { cache: FETCH_CACHE_MODE, signal: controller.signal };
+  if (priority) opts.priority = priority;
+
+  const entry = { url, songId, kind, controller, promise: null };
+  const promise = fetch(url, opts)
+    .then(async (res) => {
+      if (allow404 && res.status === 404) return null;
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return as === 'json' ? res.json() : res.text();
+    })
+    .finally(() => {
+      if (inFlightFetches.get(url)?.controller === controller) {
+        inFlightFetches.delete(url);
+      }
+    });
+
+  entry.promise = promise;
+  inFlightFetches.set(url, entry);
+  return promise;
+}
+
+function setSyllableTimingCache(songId, rawData) {
+  if (syllableTimingCache.has(songId)) syllableTimingCache.delete(songId);
+  syllableTimingCache.set(songId, rawData);
+  if (syllableTimingCache.size > MAX_SYLLABLE_CACHE_ENTRIES) {
+    syllableTimingCache.delete(syllableTimingCache.keys().next().value);
+  }
+}
+
+function getCachedSyllableTiming(songId, segments, videoId) {
+  if (!syllableTimingCache.has(songId)) return { hit: false, timing: null };
+  const rawData = syllableTimingCache.get(songId);
+  setSyllableTimingCache(songId, rawData);
+  if (!rawData) return { hit: true, timing: null };
+  try {
+    return { hit: true, timing: validateSyllableTiming(rawData, segments, songId, videoId) };
+  } catch (_) {
+    return { hit: true, timing: null };
+  }
+}
+
+function fetchSyllableTimingData(songId, { kind = 'active', priority } = {}) {
+  if (syllableTimingCache.has(songId)) {
+    const rawData = syllableTimingCache.get(songId);
+    setSyllableTimingCache(songId, rawData);
+    return Promise.resolve(rawData);
+  }
+  return fetchResource(`songs-syllables/${songId}.json`, {
+    songId,
+    as: 'json',
+    allow404: true,
+    kind,
+    priority,
+  }).then((data) => {
+    setSyllableTimingCache(songId, data);
+    return data;
   });
-  await Promise.all(fetches);
+}
+
+function fetchSongText(songId, { kind = 'active', priority } = {}) {
+  return fetchResource(`songs/${songId}.md`, { songId, as: 'text', kind, priority });
+}
+
+// ============================================================
+// Initialization: Initial Song first; Search Index deferred
+//
+// Startup only needs the catalog (js/songs-catalog.js, already in memory) and
+// the one song being opened. Everything else loads off the critical path:
+//   - lyric search index: one bundle (data/songs-index.json) instead of one
+//     request per song, parsed in short slices so playback stays responsive
+//   - corpus vocabulary: derived directly from searchIndex (words.json fallback)
+// ============================================================
+const INDEX_SLICE_BG_MS = 12;
+const INDEX_SLICE_URGENT_MS = 40;
+const INDEX_FALLBACK_CONCURRENCY = 6;
+
+function indexSongText(meta, text, { fromSource = false } = {}) {
+  const parsed = parseSongMd(text);
+  const title = parsed.front.title || meta.title;
+  const artist = parsed.front.artist || meta.artist;
+  const coverArtists = window.PEHOEJI_PARSE_COVER_ARTISTS(parsed.front.coverArtists);
+  const entry = {
+    ...parsed,
+    rawText: text,
+    fromSource,
+    coverArtists,
+    titleNorm: normalize(title),
+    artistNorm: normalize([artist, ...coverArtists].join(' ')),
+    tagsNorm: coverArtists.length ? 'cover' : '',
+    pojNorm: normalize(parsed.pojText),
+    pojLoose: normalizeLoose(parsed.pojText),
+  };
+  searchIndex[meta.id] = entry;
+  return entry;
+}
+
+function indexSongUnavailable(meta) {
+  searchIndex[meta.id] = {
+    front: {},
+    segments: [],
+    fetchFailed: true,
+    pojText: '',
+    tokens: [],
+    normTokens: [],
+    hasTimedLyrics: false,
+    titleNorm: normalize(meta.title),
+    artistNorm: normalize(meta.artist),
+    tagsNorm: '',
+    pojNorm: '',
+    pojLoose: '',
+  };
+}
+
+// Matches scripts/build_words.py STRIP (ASCII punctuation + fullwidth quotes/brackets/dashes)
+const CORPUS_STRIP_SET = new Set([...'!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~“”‘’「」『』（）—–…~']);
+
+function stripCorpusToken(part) {
+  let start = 0;
+  let end = part.length;
+  while (start < end && CORPUS_STRIP_SET.has(part[start])) start++;
+  while (end > start && CORPUS_STRIP_SET.has(part[end - 1])) end--;
+  return part.slice(start, end);
+}
+
+function rebuildCorpusWordsFromIndex() {
+  const nextMap = new Map();
+  let indexedCount = 0;
+  for (const meta of SONGS) {
+    const entry = searchIndex[meta.id];
+    if (!entry || entry.fetchFailed) continue;
+    indexedCount++;
+    const seen = new Set();
+    for (const seg of entry.segments) {
+      if (!seg.poj) continue;
+      for (const part of seg.poj.split(/\s+/)) {
+        const tok = stripCorpusToken(part);
+        if (!tok || /^[\d:\[\]]+$/.test(tok)) continue;
+        const key = tok.toLowerCase().normalize('NFC');
+        let rec = nextMap.get(key);
+        if (!rec) {
+          rec = { word: key, count: 0, songCount: 0 };
+          nextMap.set(key, rec);
+        }
+        rec.count++;
+        if (!seen.has(key)) {
+          seen.add(key);
+          rec.songCount++;
+        }
+      }
+    }
+  }
+  corpusWords = nextMap;
+  corpusLoaded = SONGS.length > 0 && indexedCount === SONGS.length;
+}
+
+async function buildSearchIndex({ urgent = false } = {}) {
+  try {
+    let bundle = {};
+    try {
+      const res = await fetch('data/songs-index.json', {
+        cache: FETCH_CACHE_MODE,
+        priority: (urgent || searchIndexUrgent) ? 'high' : 'low',
+      });
+      if (res.ok) bundle = (await res.json()).songs || {};
+    } catch (_) {}
+
+    const missing = [];
+    let sliceStart = performance.now();
+    for (const meta of SONGS) {
+      // A song fetched directly by loadSong() is newer than the bundle copy.
+      if (searchIndex[meta.id]?.fromSource) continue;
+      if (typeof bundle[meta.id] !== 'string') {
+        missing.push(meta);
+        continue;
+      }
+      indexSongText(meta, bundle[meta.id]);
+      const budget = searchIndexUrgent ? INDEX_SLICE_URGENT_MS : INDEX_SLICE_BG_MS;
+      if (performance.now() - sliceStart >= budget) {
+        await yieldToMain();
+        sliceStart = performance.now();
+      }
+    }
+
+    // Songs added after the bundle was built (or no bundle at all): fetch them one by one.
+    let next = 0;
+    const worker = async () => {
+      while (next < missing.length) {
+        const meta = missing[next++];
+        try {
+          let text;
+          for (let attempt = 0; attempt < 2; attempt++) {
+            try {
+              text = await fetchSongText(meta.id, {
+                kind: 'background',
+                priority: searchIndexUrgent ? 'high' : 'low',
+              });
+              break;
+            } catch (err) {
+              if (err?.name !== 'AbortError' || attempt === 1) throw err;
+            }
+          }
+          if (!searchIndex[meta.id]?.fromSource) indexSongText(meta, text, { fromSource: true });
+        } catch (_) {
+          if (!searchIndex[meta.id]) indexSongUnavailable(meta);
+        }
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(INDEX_FALLBACK_CONCURRENCY, missing.length) }, worker));
+  } finally {
+    rebuildCorpusWordsFromIndex();
+    searchIndexReady = true;
+  }
+}
+
+function ensureSearchIndex({ urgent = false } = {}) {
+  if (urgent) searchIndexUrgent = true;
+  if (!searchIndexRequest) searchIndexRequest = buildSearchIndex({ urgent });
+  return searchIndexRequest;
+}
+
+function queueCatalogRefreshOnIndexReady({ urgent = false } = {}) {
+  if (searchIndexReady) return;
+  const req = ensureSearchIndex({ urgent });
+  if (searchRefreshQueued) return;
+  searchRefreshQueued = true;
+  req.then(() => {
+    searchRefreshQueued = false;
+    refreshCatalog();
+  });
 }
 
 async function loadCorpusVocabulary() {
   try {
-    const res = await fetch('data/words.json', { cache: 'no-cache' });
-    if (!res.ok) return;
-    const data = await res.json();
+    const data = await fetchResource('data/words.json', { as: 'json', kind: 'background', priority: 'low' });
     (data.words || []).forEach((w) => {
       corpusWords.set(w.word.toLowerCase().normalize('NFC'), w);
     });
-  } catch (_) {}
+    corpusLoaded = true;
+  } catch (_) {
+    corpusRequest = null;
+  }
+}
+
+async function ensureCorpusVocabulary() {
+  if (corpusLoaded) return;
+  await ensureSearchIndex({ urgent: true });
+  if (corpusLoaded) return;
+  if (!corpusRequest) corpusRequest = loadCorpusVocabulary();
+  await corpusRequest;
+}
+
+// Re-run the active search against a newly available index without moving the list.
+function refreshCatalog() {
+  const scrollTop = $songList.scrollTop;
+  const activeEl = document.activeElement;
+  const focusedSongId = (activeEl && $songList.contains(activeEl))
+    ? activeEl.closest?.('.song-btn')?.dataset.songId
+    : null;
+  renderCatalog(searchSongs(activeQuery, activeTag));
+  $songList.scrollTop = scrollTop;
+  if (focusedSongId) {
+    for (const btn of $songList.querySelectorAll('.song-btn')) {
+      if (btn.dataset.songId === focusedSongId) {
+        btn.focus({ preventScroll: true });
+        break;
+      }
+    }
+  }
 }
 
 async function boot() {
@@ -2266,33 +2892,46 @@ async function boot() {
     activeTag = initialTag;
   }
 
-  // Render initial catalog immediately while markdown files index in parallel
-  renderCatalog(SONGS.map((song, i) => ({ song, score: SONGS.length - i, matchLine: null })));
+  // Catalog titles come from songs-catalog.js, so the list is usable at once.
+  renderCatalog(searchSongs(activeQuery, activeTag));
 
-  await Promise.all([buildSearchIndex(), loadCorpusVocabulary()]);
-
-  const results = applyFilters(false);
-
-  // Pick initial song: explicit ?song=, or top matching search result, or featured song #1
-  let targetSongId = null;
+  // Pick initial song: explicit ?song=, title fast-path, search/tag match, or song #1.
+  // Only a non-title search or tag link without ?song= waits for the lyric index;
+  // otherwise the initial song + YouTube API load immediately with zero bundle contention.
+  let targetSongId = SONGS[0].id;
+  let waitedForIndex = false;
   if (initialSong && SONGS.some((s) => s.id === initialSong)) {
     targetSongId = initialSong;
-  } else if (results.length > 0) {
-    targetSongId = results[0].song.id;
-  } else {
-    targetSongId = SONGS[0].id;
+  } else if (activeQuery.trim() || activeTag) {
+    const prelim = !activeTag ? searchSongs(activeQuery, '') : [];
+    if (prelim[0]?.score === SCORE_TITLE_MATCH) {
+      targetSongId = prelim[0].song.id;
+    } else {
+      await ensureSearchIndex({ urgent: true });
+      waitedForIndex = true;
+      refreshCatalog();
+      const results = searchSongs(activeQuery, activeTag);
+      if (results.length > 0) targetSongId = results[0].song.id;
+    }
   }
 
   await loadSong(targetSongId, { autoplay: true });
 
-  // If arriving from Word Wall with ?q=<word>, open the word inspector if it's a corpus word
-  if (initialQ && corpusWords.has(initialQ.toLowerCase().normalize('NFC'))) {
-    openWordInspector(initialQ);
-  }
-
   // On mobile, collapse the catalog once a song is auto-loaded so player & lyrics are front-and-center
   if (isMobileLayout()) {
     setMobileCatalogOpen(false);
+  }
+
+  if (!waitedForIndex) {
+    queueCatalogRefreshOnIndexReady({ urgent: Boolean(activeQuery.trim() || activeTag) });
+  }
+
+  // If arriving from Word Wall with ?q=<word>, open the word inspector if it's a corpus word
+  if (initialQ) {
+    await ensureCorpusVocabulary();
+    if (activeQuery === initialQ && lookupCorpusWord(initialQ)) {
+      openWordInspector(initialQ);
+    }
   }
 }
 
@@ -2308,6 +2947,7 @@ if (window.PehoejiI18n) {
   }
     if (currentSong) {
       renderCurrentSongMeta();
+      updateSongDocumentMeta();
       renderLyrics(currentSong.segments);
       if (lastShownIndex >= 0) highlightActiveRow(lastShownIndex, false);
       updateNowLyricStage(lastShownIndex >= 0 ? lastShownIndex : (currentSong.segments.length && currentSong.segments[0].start === 0 ? 0 : -1));

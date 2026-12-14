@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /scripts/
+Disallow: /functions/
+
+Sitemap: https://koasu.poj.tw/sitemap.xml

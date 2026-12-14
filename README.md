@@ -52,6 +52,7 @@ Pehoeji Koasu is a zero-build static web app—plain HTML, CSS, JavaScript, Mark
 ├── songs-syllables/        # Per-song 0.01s syllable karaoke timings (*.json)
 ├── songs-words/            # Per-song word timings (*.json) & karaoke timing docs
 ├── data/words.json         # Generated vocabulary frequency index for the Word Wall
+├── data/songs-index.json   # Generated bundle of songs/*.md for lyric search (rebuilt by CI)
 ├── functions/              # Cloudflare Pages Function proxy for syllable timing JSON
 └── scripts/                # Python utilities for Word Wall indexing & karaoke alignment
 ```
@@ -88,6 +89,7 @@ Open the **[Add / Edit PR Studio](https://koasu.poj.tw/editor)**, paste a YouTub
    ```sh
    python3 scripts/build_words.py
    ```
+   The lyric search bundle (`data/songs-index.json`) is rebuilt by GitHub Actions on every push to `main`; run `python3 scripts/build_song_index.py` only to refresh it for local testing.
 4. *(Optional)* Generate or refine syllable and word karaoke timings—see [`ADD_SONG.md`](ADD_SONG.md) and [`songs-words/README.md`](songs-words/README.md) for the complete guide and alignment scripts.
 
 ---

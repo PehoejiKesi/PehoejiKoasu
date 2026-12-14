@@ -1,20 +1,65 @@
 {
-  "name": "Tâi-gí Pe̍h-ōe-jī Koa-sû 白話字台語歌詞",
+  "id": "/",
+  "name": "Tâi-gí Pe̍h-ōe-jī Koa-sû 台語白話字歌詞網",
   "short_name": "POJ Koa-sû",
+  "description": "Sing and learn Taigi with time-coded Pe̍h-ōe-jī (POJ) song lyrics and a searchable vocabulary wall synced to YouTube music videos.",
+  "lang": "zh-TW",
+  "dir": "ltr",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#fffaf5",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#fff9f5",
   "theme_color": "#ff7e9d",
+  "categories": ["education", "music", "entertainment"],
   "icons": [
     {
-      "src": "assets/icon-192.png?v=4",
+      "src": "assets/icon-192.png?v=5",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "assets/icon-512.png?v=4",
+      "src": "assets/icon-512.png?v=5",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-192.png?v=5",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/icon-maskable-512.png?v=5",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Songbook",
+      "short_name": "Songs",
+      "description": "Open synced Taigi POJ song lyrics player",
+      "url": "./",
+      "icons": [{ "src": "assets/icon-192.png?v=5", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Word Wall",
+      "short_name": "Words",
+      "description": "Browse Pe̍h-ōe-jī vocabulary ranked by frequency",
+      "url": "./words.html",
+      "icons": [{ "src": "assets/icon-192.png?v=5", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Add / Edit Song",
+      "short_name": "Editor",
+      "description": "Add or refine POJ song lyrics and timecodes",
+      "url": "./editor.html",
+      "icons": [{ "src": "assets/icon-192.png?v=5", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

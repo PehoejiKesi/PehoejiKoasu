@@ -25,10 +25,28 @@
     return (val === 'light' || val === 'dark') ? val : 'system';
   }
 
+  const LIGHT_THEME_COLOR = '#ff7e9d';
+  const DARK_THEME_COLOR = '#1a141e';
+
+  function syncThemeColorMeta(choice) {
+    const metas = document.querySelectorAll('meta[name="theme-color"]');
+    if (!metas.length) return;
+    if (choice === 'light' || choice === 'dark') {
+      const color = choice === 'dark' ? DARK_THEME_COLOR : LIGHT_THEME_COLOR;
+      metas.forEach((m) => { m.content = color; });
+    } else {
+      metas.forEach((m) => {
+        const media = m.getAttribute('media') || '';
+        m.content = media.includes('dark') ? DARK_THEME_COLOR : LIGHT_THEME_COLOR;
+      });
+    }
+  }
+
   function applyTheme(choice) {
     if (metaScheme) {
       metaScheme.content = (choice === 'light' || choice === 'dark') ? choice : 'light dark';
     }
+    syncThemeColorMeta(choice);
     const sysMode = darkMql.matches ? 'dark' : 'light';
     const systemLabel = window.PehoejiI18n
       ? window.PehoejiI18n.t('themeSystem', { mode: sysMode })

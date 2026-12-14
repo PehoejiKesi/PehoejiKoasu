@@ -384,4 +384,12 @@ window.PEHOEJI_I18N.en = {
   },
   coverCredit: 'Cover: {names}',
   originalCredit: 'Original: {name}',
+
+  // PWA
+  pwaInstallLabel: 'App installation',
+  pwaInstallBtn: 'Install app',
+  pwaInstallHint: 'Install Pehoeji Koasu to your home screen for quick launch and offline lyrics.',
+  pwaUpdateAvailable: 'A new version is ready.',
+  pwaReloadNow: 'Reload',
+  pwaDismissUpdate: 'Dismiss update notice',
 };

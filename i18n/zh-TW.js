@@ -384,4 +384,12 @@ window.PEHOEJI_I18N['zh-TW'] = {
   },
   coverCredit: '翻唱：{names}',
   originalCredit: '原唱：{name}',
+
+  // PWA
+  pwaInstallLabel: '安裝應用程式',
+  pwaInstallBtn: '安裝到主畫面',
+  pwaInstallHint: '將台語白話字歌詞網安裝到裝置，快速開啟並支援離線閱讀已瀏覽的歌詞。',
+  pwaUpdateAvailable: '已有新版本可使用。',
+  pwaReloadNow: '重新載入',
+  pwaDismissUpdate: '關閉更新通知',
 };
