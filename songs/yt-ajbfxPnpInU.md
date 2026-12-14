@@ -18,7 +18,7 @@ Video ID: ajbfxPnpInU
 [0:50] Khòaⁿ lí ē cháu khòaⁿ lí chhut-sì siòng-phìⁿ chi̍t tōa tha̍h
 [0:57] Khin-khin thiaⁿ-tio̍h chhoán-khùi siaⁿ sim-koaⁿ pó-pòe kiáⁿ
 [1:05] Lí sī gún ê hēng-hok hi-bāng chim-chiok kā lí chhiâⁿ
-[1:12] Bāng lí cheng-kong bāng lí chai-chêng bāng lí kóaⁿ-kín tōa
+[1:12] Bāng lí cheng-kong bāng lí châi-chêng bāng lí kóaⁿ-kín tōa
 [1:20] Bāng lí kó͘-chui kiān-khong oa̍t-phoat m̄-kiaⁿ siū hong-kôaⁿ
 [1:28] Chiáu-á hong-chhoe lóng-chóng ē poe tàu-té ūi siáⁿ-mih
 [1:35] Hî-á chûn-chiah lóng sī bô kha án-chóaⁿ ē sóa-ūi
@@ -38,5 +38,5 @@ Video ID: ajbfxPnpInU
 [3:46] Hoe siā hoe khui thiⁿ àm thiⁿ kng kāng-khoán ê būn-tê
 [3:54] Khin-khin thiaⁿ-tio̍h chhoán-khùi siaⁿ sim-koaⁿ pó-pòe kiáⁿ
 [4:01] Lí sī gún ê hēng-hok hi-bāng chim-chiok kā lí chhiâⁿ
-[4:08] Bāng lí cheng-kong bāng lí chai-chêng bāng lí kóaⁿ-kín tōa
+[4:08] Bāng lí cheng-kong bāng lí châi-chêng bāng lí kóaⁿ-kín tōa
 [4:16] Bāng lí kó͘-chui kiān-khong oa̍t-phoat m̄-kiaⁿ siū hong-kôaⁿ

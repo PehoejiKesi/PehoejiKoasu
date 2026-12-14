@@ -10,130 +10,130 @@
       "syllables": [
         {
           "text": "Ūi",
-          "start": 33.852,
-          "end": 34.553
+          "start": 33.841,
+          "end": 34.521
         },
         {
           "text": "tio̍h",
-          "start": 34.754,
-          "end": 34.974
+          "start": 34.721,
+          "end": 34.941
         },
         {
           "text": "sim",
-          "start": 35.195,
-          "end": 35.916
+          "start": 35.141,
+          "end": 35.861
         },
         {
           "text": "ài",
-          "start": 36.116,
-          "end": 36.357
+          "start": 36.001,
+          "end": 36.321
         },
         {
           "text": "i",
-          "start": 36.357,
-          "end": 37.105
+          "start": 36.321,
+          "end": 37.04
         },
         {
           "text": "chi̍t",
-          "start": 37.105,
-          "end": 37.439
+          "start": 37.182,
+          "end": 37.382
         },
         {
           "text": "lâng",
-          "start": 37.98,
-          "end": 38.77
+          "start": 37.922,
+          "end": 38.74
         }
       ]
     },
     {
-      "text": "Chhùi-tûn chhùi-phôe boah âng-âng",
+      "text": "Chhùi-tûn chhùi-phóe boah âng-âng",
       "source": "audio-mms-nan-vocals",
       "syllables": [
         {
           "text": "Chhùi",
-          "start": 39.125,
-          "end": 39.423
+          "start": 39.202,
+          "end": 39.563
         },
         {
           "text": "tûn",
-          "start": 39.603,
-          "end": 39.743
+          "start": 39.563,
+          "end": 39.703
         },
         {
           "text": "chhùi",
-          "start": 39.825,
-          "end": 40.123
+          "start": 39.883,
+          "end": 40.083
         },
         {
-          "text": "phôe",
-          "start": 40.295,
-          "end": 40.483
+          "text": "phóe",
+          "start": 40.263,
+          "end": 40.443
         },
         {
           "text": "boah",
-          "start": 40.723,
-          "end": 41.203
+          "start": 40.683,
+          "end": 41.163
         },
         {
           "text": "âng",
-          "start": 41.763,
-          "end": 41.883
+          "start": 41.723,
+          "end": 41.863
         },
         {
           "text": "âng",
-          "start": 41.883,
-          "end": 44.145
+          "start": 41.863,
+          "end": 43.134
         }
       ]
     },
     {
       "text": "Lâi-kàu sek-ji̍t sioh-pia̍t ê hî-káng",
-      "source": "audio-mms-nan-ctc",
+      "source": "audio-onset-estimate",
       "syllables": [
         {
           "text": "Lâi",
-          "start": 44.858,
-          "end": 45.399
+          "start": 43.134,
+          "end": 43.99
         },
         {
           "text": "kàu",
-          "start": 45.86,
-          "end": 45.98
+          "start": 43.99,
+          "end": 44.67
         },
         {
           "text": "sek",
-          "start": 46.221,
-          "end": 46.962
+          "start": 44.67,
+          "end": 45.19
         },
         {
           "text": "ji̍t",
-          "start": 46.962,
-          "end": 47.544
+          "start": 45.19,
+          "end": 45.64
         },
         {
           "text": "sioh",
-          "start": 47.544,
-          "end": 47.764
+          "start": 45.725,
+          "end": 46.47
         },
         {
           "text": "pia̍t",
-          "start": 47.904,
-          "end": 48.025
+          "start": 46.47,
+          "end": 47.34
         },
         {
           "text": "ê",
-          "start": 48.025,
-          "end": 48.285
+          "start": 47.45,
+          "end": 47.85
         },
         {
           "text": "hî",
-          "start": 48.285,
-          "end": 48.345
+          "start": 47.85,
+          "end": 48.87
         },
         {
           "text": "káng",
-          "start": 49.027,
-          "end": 50.39
+          "start": 48.87,
+          "end": 50.35
         }
       ]
     },
@@ -143,28 +143,28 @@
       "syllables": [
         {
           "text": "Tán",
-          "start": 50.39,
-          "end": 51.33
+          "start": 50.35,
+          "end": 51.29
         },
         {
           "text": "kun",
-          "start": 51.33,
-          "end": 52.07
+          "start": 51.29,
+          "end": 52.01
         },
         {
           "text": "lí",
-          "start": 52.07,
-          "end": 52.37
+          "start": 52.01,
+          "end": 52.35
         },
         {
           "text": "hôe",
-          "start": 52.37,
-          "end": 53.13
+          "start": 52.35,
+          "end": 53.09
         },
         {
           "text": "hâng",
-          "start": 53.13,
-          "end": 55.358
+          "start": 53.09,
+          "end": 55.298
         }
       ]
     },
@@ -174,37 +174,37 @@
       "syllables": [
         {
           "text": "Bāng",
-          "start": 55.908,
-          "end": 56.389
+          "start": 55.87,
+          "end": 56.97
         },
         {
           "text": "ah",
-          "start": 57.029,
-          "end": 57.109
+          "start": 56.97,
+          "end": 57.19
         },
         {
           "text": "bāng",
-          "start": 57.309,
-          "end": 57.789
+          "start": 57.19,
+          "end": 58.11
         },
         {
           "text": "ah",
-          "start": 58.129,
-          "end": 58.409
+          "start": 58.11,
+          "end": 58.46
         },
         {
           "text": "tán",
-          "start": 58.689,
-          "end": 59.15
+          "start": 58.59,
+          "end": 59.53
         },
         {
           "text": "ah",
-          "start": 59.15,
-          "end": 59.81
+          "start": 59.53,
+          "end": 59.78
         },
         {
           "text": "tán",
-          "start": 60.01,
+          "start": 59.97,
           "end": 60.25
         }
       ]
@@ -215,38 +215,38 @@
       "syllables": [
         {
           "text": "Tán",
-          "start": 60.25,
-          "end": 60.701
+          "start": 61.442,
+          "end": 61.682
         },
         {
           "text": "bô",
-          "start": 60.701,
-          "end": 61.99
+          "start": 61.682,
+          "end": 62.102
         },
         {
           "text": "sim",
-          "start": 62.122,
-          "end": 62.262
+          "start": 62.102,
+          "end": 62.222
         },
         {
           "text": "ài",
-          "start": 62.523,
-          "end": 62.583
+          "start": 62.482,
+          "end": 62.543
         },
         {
           "text": "chûn",
-          "start": 62.823,
-          "end": 63.283
+          "start": 62.803,
+          "end": 63.223
         },
         {
           "text": "ji̍p",
-          "start": 63.283,
-          "end": 64.2
+          "start": 63.223,
+          "end": 64.16
         },
         {
           "text": "káng",
-          "start": 64.484,
-          "end": 64.994
+          "start": 64.444,
+          "end": 64.934
         }
       ]
     },
@@ -256,58 +256,58 @@
       "syllables": [
         {
           "text": "Bô",
-          "start": 67.286,
-          "end": 67.366
+          "start": 67.246,
+          "end": 67.326
         },
         {
           "text": "chhái",
-          "start": 67.585,
-          "end": 67.827
+          "start": 67.545,
+          "end": 67.786
         },
         {
           "text": "góa",
-          "start": 68.007,
-          "end": 68.127
+          "start": 67.967,
+          "end": 68.087
         },
         {
           "text": "bô",
-          "start": 68.367,
-          "end": 68.447
+          "start": 68.327,
+          "end": 68.407
         },
         {
           "text": "chhái",
-          "start": 69.027,
-          "end": 69.208
+          "start": 68.987,
+          "end": 69.168
         },
         {
           "text": "góa",
-          "start": 69.388,
-          "end": 69.508
+          "start": 69.348,
+          "end": 69.468
         },
         {
           "text": "chng",
-          "start": 69.508,
-          "end": 70.469
+          "start": 69.665,
+          "end": 69.908
         },
         {
           "text": "kah",
-          "start": 70.469,
-          "end": 70.609
+          "start": 70.408,
+          "end": 70.809
         },
         {
           "text": "súi",
-          "start": 71.109,
-          "end": 71.209
+          "start": 70.809,
+          "end": 71.389
         },
         {
           "text": "tang",
-          "start": 71.429,
-          "end": 71.589
+          "start": 71.389,
+          "end": 71.549
         },
         {
           "text": "tang",
-          "start": 71.589,
-          "end": 72.31
+          "start": 71.729,
+          "end": 72.28
         }
       ]
     },
@@ -317,38 +317,38 @@
       "syllables": [
         {
           "text": "Hái",
-          "start": 72.81,
-          "end": 72.99
+          "start": 72.77,
+          "end": 72.95
         },
         {
           "text": "hong",
-          "start": 73.211,
-          "end": 73.651
+          "start": 73.171,
+          "end": 73.591
         },
         {
           "text": "chhiò",
-          "start": 73.715,
-          "end": 73.991
+          "start": 73.685,
+          "end": 73.951
         },
         {
           "text": "góa",
-          "start": 74.592,
-          "end": 74.732
+          "start": 74.552,
+          "end": 74.692
         },
         {
           "text": "sī",
-          "start": 75.632,
-          "end": 76.093
+          "start": 75.592,
+          "end": 75.712
         },
         {
           "text": "gōng",
-          "start": 76.673,
-          "end": 77.154
+          "start": 76.633,
+          "end": 77.114
         },
         {
           "text": "lâng",
-          "start": 77.154,
-          "end": 78.1
+          "start": 77.114,
+          "end": 77.884
         }
       ]
     },
@@ -358,33 +358,33 @@
       "syllables": [
         {
           "text": "Hái",
-          "start": 78.37,
-          "end": 78.59
+          "start": 78.33,
+          "end": 78.55
         },
         {
           "text": "chiáu",
-          "start": 78.625,
-          "end": 79.24
+          "start": 78.615,
+          "end": 79.2
         },
         {
           "text": "chhiò",
-          "start": 79.39,
-          "end": 79.75
+          "start": 79.35,
+          "end": 79.73
         },
         {
           "text": "góa",
-          "start": 79.75,
-          "end": 80.065
+          "start": 79.73,
+          "end": 80.025
         },
         {
           "text": "khang",
-          "start": 80.065,
-          "end": 80.85
+          "start": 80.025,
+          "end": 80.81
         },
         {
           "text": "tán",
-          "start": 80.85,
-          "end": 81.447
+          "start": 80.81,
+          "end": 81.386
         }
       ]
     },
@@ -394,130 +394,130 @@
       "syllables": [
         {
           "text": "Ūi",
-          "start": 105.57,
-          "end": 106.481
+          "start": 105.53,
+          "end": 106.441
         },
         {
           "text": "tio̍h",
-          "start": 106.681,
-          "end": 106.881
+          "start": 106.641,
+          "end": 106.841
         },
         {
           "text": "sim",
-          "start": 107.101,
-          "end": 107.821
+          "start": 107.081,
+          "end": 107.781
         },
         {
           "text": "ài",
-          "start": 108.201,
-          "end": 108.321
+          "start": 108.141,
+          "end": 108.281
         },
         {
           "text": "i",
-          "start": 108.321,
-          "end": 109.055
+          "start": 108.281,
+          "end": 108.98
         },
         {
           "text": "chi̍t",
-          "start": 109.055,
-          "end": 109.322
+          "start": 109.025,
+          "end": 109.282
         },
         {
           "text": "lâng",
-          "start": 109.902,
-          "end": 110.7
+          "start": 109.842,
+          "end": 110.66
         }
       ]
     },
     {
-      "text": "Chhùi-tûn chhùi-phôe boah âng-âng",
+      "text": "Chhùi-tûn chhùi-phóe boah âng-âng",
       "source": "audio-mms-nan-vocals",
       "syllables": [
         {
           "text": "Chhùi",
-          "start": 111.035,
-          "end": 111.342
+          "start": 111.122,
+          "end": 111.302
         },
         {
           "text": "tûn",
-          "start": 111.543,
-          "end": 111.683
+          "start": 111.503,
+          "end": 111.643
         },
         {
           "text": "chhùi",
-          "start": 111.843,
-          "end": 112.023
+          "start": 111.823,
+          "end": 112.003
         },
         {
-          "text": "phôe",
-          "start": 112.195,
-          "end": 112.403
+          "text": "phóe",
+          "start": 112.155,
+          "end": 112.383
         },
         {
           "text": "boah",
-          "start": 112.643,
-          "end": 113.123
+          "start": 112.603,
+          "end": 113.083
         },
         {
           "text": "âng",
-          "start": 113.663,
-          "end": 113.783
+          "start": 113.363,
+          "end": 113.763
         },
         {
           "text": "âng",
-          "start": 113.783,
-          "end": 117.014
+          "start": 113.763,
+          "end": 114.914
         }
       ]
     },
     {
       "text": "Lâi-kàu sek-ji̍t sioh-pia̍t ê hî-káng",
-      "source": "audio-onset-estimate",
+      "source": "audio-mms-nan-ctc",
       "syllables": [
         {
           "text": "Lâi",
-          "start": 117.014,
-          "end": 117.69
+          "start": 115.275,
+          "end": 117.278
         },
         {
           "text": "kàu",
-          "start": 117.69,
-          "end": 118.45
+          "start": 117.719,
+          "end": 117.859
         },
         {
           "text": "sek",
-          "start": 118.45,
-          "end": 119.01
+          "start": 117.859,
+          "end": 118.68
         },
         {
           "text": "ji̍t",
-          "start": 119.01,
-          "end": 119.33
+          "start": 118.68,
+          "end": 119.23
         },
         {
           "text": "sioh",
-          "start": 119.39,
-          "end": 119.72
+          "start": 119.381,
+          "end": 119.662
         },
         {
           "text": "pia̍t",
-          "start": 119.79,
-          "end": 120.07
+          "start": 119.782,
+          "end": 119.882
         },
         {
           "text": "ê",
-          "start": 120.15,
-          "end": 120.81
+          "start": 119.882,
+          "end": 120.183
         },
         {
           "text": "hî",
-          "start": 120.81,
-          "end": 121.47
+          "start": 120.183,
+          "end": 120.243
         },
         {
           "text": "káng",
-          "start": 121.47,
-          "end": 122.29
+          "start": 120.904,
+          "end": 122.266
         }
       ]
     },
@@ -527,28 +527,28 @@
       "syllables": [
         {
           "text": "Tán",
-          "start": 122.29,
-          "end": 123.25
+          "start": 122.266,
+          "end": 122.726
         },
         {
           "text": "kun",
-          "start": 123.25,
-          "end": 123.71
+          "start": 123.267,
+          "end": 123.427
         },
         {
           "text": "lí",
-          "start": 123.71,
-          "end": 124.27
+          "start": 123.427,
+          "end": 124.267
         },
         {
           "text": "hôe",
-          "start": 124.27,
-          "end": 125.03
+          "start": 124.267,
+          "end": 124.427
         },
         {
           "text": "hâng",
-          "start": 125.03,
-          "end": 127.078
+          "start": 125.027,
+          "end": 127.058
         }
       ]
     },
@@ -558,38 +558,38 @@
       "syllables": [
         {
           "text": "Bāng",
-          "start": 127.808,
-          "end": 128.368
+          "start": 127.77,
+          "end": 128.89
         },
         {
           "text": "ah",
-          "start": 128.929,
-          "end": 129.009
+          "start": 128.89,
+          "end": 129.23
         },
         {
           "text": "bāng",
-          "start": 129.249,
-          "end": 129.669
+          "start": 129.23,
+          "end": 130.01
         },
         {
           "text": "ah",
-          "start": 130.029,
-          "end": 130.309
+          "start": 130.01,
+          "end": 130.33
         },
         {
           "text": "tán",
-          "start": 130.589,
-          "end": 131.049
+          "start": 130.47,
+          "end": 131.41
         },
         {
           "text": "ah",
-          "start": 131.049,
-          "end": 131.74
+          "start": 131.41,
+          "end": 131.67
         },
         {
           "text": "tán",
-          "start": 131.95,
-          "end": 132.66
+          "start": 131.83,
+          "end": 132.7
         }
       ]
     },
@@ -599,38 +599,38 @@
       "syllables": [
         {
           "text": "Tán",
-          "start": 133.36,
-          "end": 133.621
+          "start": 133.32,
+          "end": 133.46
         },
         {
           "text": "bô",
-          "start": 133.621,
-          "end": 134.041
+          "start": 133.46,
+          "end": 134.021
         },
         {
           "text": "sim",
-          "start": 134.041,
-          "end": 134.181
+          "start": 134.021,
+          "end": 134.161
         },
         {
           "text": "ài",
-          "start": 134.441,
-          "end": 134.521
+          "start": 134.381,
+          "end": 134.461
         },
         {
           "text": "chûn",
-          "start": 134.721,
-          "end": 135.221
+          "start": 134.821,
+          "end": 135.201
         },
         {
           "text": "ji̍p",
-          "start": 135.221,
-          "end": 136.241
+          "start": 135.201,
+          "end": 136.221
         },
         {
           "text": "káng",
-          "start": 136.241,
-          "end": 137.012
+          "start": 136.221,
+          "end": 136.952
         }
       ]
     },
@@ -640,58 +640,58 @@
       "syllables": [
         {
           "text": "Bô",
-          "start": 139.14,
-          "end": 139.48
+          "start": 139.122,
+          "end": 139.202
         },
         {
           "text": "chhái",
-          "start": 139.48,
-          "end": 139.88
+          "start": 139.435,
+          "end": 139.663
         },
         {
           "text": "góa",
-          "start": 139.88,
-          "end": 140.2
+          "start": 139.843,
+          "end": 139.963
         },
         {
           "text": "bô",
-          "start": 140.2,
-          "end": 140.88
+          "start": 140.203,
+          "end": 140.263
         },
         {
           "text": "chhái",
-          "start": 140.88,
-          "end": 141.26
+          "start": 140.883,
+          "end": 141.063
         },
         {
           "text": "góa",
-          "start": 141.26,
-          "end": 141.66
+          "start": 141.243,
+          "end": 141.363
         },
         {
           "text": "chng",
-          "start": 141.66,
-          "end": 142.36
+          "start": 141.575,
+          "end": 141.883
         },
         {
           "text": "kah",
-          "start": 142.36,
-          "end": 142.78
+          "start": 142.324,
+          "end": 142.484
         },
         {
           "text": "súi",
-          "start": 142.98,
-          "end": 143.28
+          "start": 142.484,
+          "end": 143.304
         },
         {
           "text": "tang",
-          "start": 143.28,
-          "end": 143.66
+          "start": 143.304,
+          "end": 143.424
         },
         {
           "text": "tang",
-          "start": 143.66,
-          "end": 144.21
+          "start": 143.644,
+          "end": 144.18
         }
       ]
     },
@@ -701,38 +701,38 @@
       "syllables": [
         {
           "text": "Hái",
-          "start": 144.704,
-          "end": 144.885
+          "start": 144.664,
+          "end": 144.845
         },
         {
           "text": "hong",
-          "start": 145.105,
-          "end": 145.545
+          "start": 145.065,
+          "end": 145.505
         },
         {
           "text": "chhiò",
-          "start": 145.645,
-          "end": 146.105
+          "start": 145.625,
+          "end": 146.085
         },
         {
           "text": "góa",
-          "start": 146.485,
-          "end": 146.625
+          "start": 146.445,
+          "end": 146.565
         },
         {
           "text": "sī",
-          "start": 147.545,
-          "end": 147.666
+          "start": 147.505,
+          "end": 147.625
         },
         {
           "text": "gōng",
-          "start": 148.606,
-          "end": 149.046
+          "start": 148.566,
+          "end": 149.026
         },
         {
           "text": "lâng",
-          "start": 149.046,
-          "end": 150.02
+          "start": 149.026,
+          "end": 149.97
         }
       ]
     },
@@ -742,33 +742,33 @@
       "syllables": [
         {
           "text": "Hái",
-          "start": 150.27,
-          "end": 150.51
+          "start": 150.21,
+          "end": 150.47
         },
         {
           "text": "chiáu",
-          "start": 150.63,
-          "end": 151.14
+          "start": 150.535,
+          "end": 151.11
         },
         {
           "text": "chhiò",
-          "start": 151.31,
-          "end": 151.65
+          "start": 151.27,
+          "end": 151.61
         },
         {
           "text": "góa",
-          "start": 151.65,
-          "end": 152.09
+          "start": 151.61,
+          "end": 152.05
         },
         {
           "text": "khang",
-          "start": 152.09,
-          "end": 152.79
+          "start": 152.05,
+          "end": 152.77
         },
         {
           "text": "tán",
-          "start": 152.79,
-          "end": 153.397
+          "start": 152.77,
+          "end": 153.437
         }
       ]
     },
@@ -778,79 +778,79 @@
       "syllables": [
         {
           "text": "Ūi",
-          "start": 156.21,
-          "end": 156.43
+          "start": 156.19,
+          "end": 156.41
         },
         {
           "text": "tio̍h",
-          "start": 156.43,
-          "end": 156.83
+          "start": 156.41,
+          "end": 156.81
         },
         {
           "text": "sim",
-          "start": 156.83,
-          "end": 157.63
+          "start": 156.81,
+          "end": 157.61
         },
         {
           "text": "ài",
-          "start": 157.63,
-          "end": 158.61
+          "start": 157.61,
+          "end": 158.35
         },
         {
           "text": "i",
-          "start": 158.61,
-          "end": 158.73
+          "start": 158.35,
+          "end": 158.69
         },
         {
           "text": "chi̍t",
-          "start": 158.87,
-          "end": 159.53
+          "start": 158.83,
+          "end": 159.49
         },
         {
           "text": "lâng",
-          "start": 159.53,
-          "end": 160.22
+          "start": 159.49,
+          "end": 160.14
         }
       ]
     },
     {
-      "text": "Chhùi-tûn chhùi-phôe boah âng-âng",
+      "text": "Chhùi-tûn chhùi-phóe boah âng-âng",
       "source": "audio-mms-nan-vocals",
       "syllables": [
         {
           "text": "Chhùi",
-          "start": 160.961,
-          "end": 161.281
+          "start": 160.14,
+          "end": 161.241
         },
         {
           "text": "tûn",
-          "start": 161.281,
-          "end": 161.421
+          "start": 161.241,
+          "end": 161.381
         },
         {
           "text": "chhùi",
-          "start": 161.505,
-          "end": 161.761
+          "start": 161.381,
+          "end": 161.941
         },
         {
-          "text": "phôe",
-          "start": 161.981,
-          "end": 162.101
+          "text": "phóe",
+          "start": 161.941,
+          "end": 162.041
         },
         {
           "text": "boah",
-          "start": 162.401,
-          "end": 162.581
+          "start": 162.361,
+          "end": 162.841
         },
         {
           "text": "âng",
-          "start": 162.581,
-          "end": 163.04
+          "start": 162.841,
+          "end": 163.43
         },
         {
           "text": "âng",
-          "start": 163.04,
-          "end": 164.172
+          "start": 163.68,
+          "end": 165.415
         }
       ]
     },
@@ -860,48 +860,48 @@
       "syllables": [
         {
           "text": "Lâi",
-          "start": 166.41,
-          "end": 166.93
+          "start": 166.37,
+          "end": 166.89
         },
         {
           "text": "kàu",
-          "start": 166.93,
-          "end": 167.49
+          "start": 166.89,
+          "end": 167.45
         },
         {
           "text": "sek",
-          "start": 167.49,
-          "end": 167.73
+          "start": 167.45,
+          "end": 167.7
         },
         {
           "text": "ji̍t",
-          "start": 167.87,
-          "end": 168.29
+          "start": 167.83,
+          "end": 168.25
         },
         {
           "text": "sioh",
-          "start": 168.29,
-          "end": 168.85
+          "start": 168.25,
+          "end": 168.81
         },
         {
           "text": "pia̍t",
-          "start": 168.85,
-          "end": 169.55
+          "start": 168.81,
+          "end": 169.51
         },
         {
           "text": "ê",
-          "start": 169.55,
-          "end": 170.19
+          "start": 169.51,
+          "end": 170.15
         },
         {
           "text": "hî",
-          "start": 170.19,
-          "end": 170.91
+          "start": 170.15,
+          "end": 170.87
         },
         {
           "text": "káng",
-          "start": 170.91,
-          "end": 172.03
+          "start": 170.87,
+          "end": 172.01
         }
       ]
     },
@@ -911,28 +911,28 @@
       "syllables": [
         {
           "text": "Tán",
-          "start": 172.04,
-          "end": 173.1
+          "start": 172.024,
+          "end": 172.745
         },
         {
           "text": "kun",
-          "start": 173.1,
-          "end": 173.5
+          "start": 173.045,
+          "end": 173.225
         },
         {
           "text": "lí",
-          "start": 173.5,
-          "end": 174.12
+          "start": 173.445,
+          "end": 173.545
         },
         {
           "text": "hôe",
-          "start": 174.12,
-          "end": 174.78
+          "start": 173.545,
+          "end": 174.765
         },
         {
           "text": "hâng",
-          "start": 174.78,
-          "end": 175.475
+          "start": 174.765,
+          "end": 175.435
         }
       ]
     },
@@ -942,38 +942,38 @@
       "syllables": [
         {
           "text": "Bāng",
-          "start": 177.626,
-          "end": 177.986
+          "start": 177.566,
+          "end": 178.607
         },
         {
           "text": "ah",
-          "start": 178.667,
-          "end": 178.767
+          "start": 178.647,
+          "end": 178.747
         },
         {
           "text": "bāng",
-          "start": 178.967,
-          "end": 179.587
+          "start": 178.927,
+          "end": 179.727
         },
         {
           "text": "ah",
-          "start": 179.587,
-          "end": 180.367
+          "start": 179.727,
+          "end": 180.327
         },
         {
           "text": "tán",
-          "start": 180.367,
-          "end": 181.108
+          "start": 180.327,
+          "end": 181.048
         },
         {
           "text": "ah",
-          "start": 181.448,
-          "end": 181.528
+          "start": 181.048,
+          "end": 181.51
         },
         {
           "text": "tán",
-          "start": 181.768,
-          "end": 182.68
+          "start": 181.728,
+          "end": 182.67
         }
       ]
     },
@@ -983,38 +983,38 @@
       "syllables": [
         {
           "text": "Tán",
-          "start": 182.92,
-          "end": 183.251
+          "start": 183.091,
+          "end": 183.231
         },
         {
           "text": "bô",
-          "start": 183.251,
-          "end": 183.812
+          "start": 183.231,
+          "end": 183.792
         },
         {
           "text": "sim",
-          "start": 183.812,
-          "end": 183.932
+          "start": 183.792,
+          "end": 183.912
         },
         {
           "text": "ài",
-          "start": 184.213,
-          "end": 184.393
+          "start": 184.133,
+          "end": 184.353
         },
         {
           "text": "chûn",
-          "start": 184.393,
-          "end": 185.39
+          "start": 184.353,
+          "end": 184.714
         },
         {
           "text": "ji̍p",
-          "start": 185.39,
-          "end": 186.31
+          "start": 184.714,
+          "end": 185.175
         },
         {
           "text": "káng",
-          "start": 186.31,
-          "end": 188.28
+          "start": 185.175,
+          "end": 188.942
         }
       ]
     },
@@ -1024,58 +1024,58 @@
       "syllables": [
         {
           "text": "Bô",
-          "start": 188.982,
-          "end": 189.062
+          "start": 188.942,
+          "end": 189.022
         },
         {
           "text": "chhái",
           "start": 189.242,
-          "end": 189.482
+          "end": 189.442
         },
         {
           "text": "góa",
-          "start": 189.682,
-          "end": 189.802
+          "start": 189.642,
+          "end": 189.762
         },
         {
           "text": "bô",
-          "start": 190.043,
-          "end": 190.123
+          "start": 190.003,
+          "end": 190.063
         },
         {
           "text": "chhái",
-          "start": 190.623,
-          "end": 190.863
+          "start": 190.643,
+          "end": 190.843
         },
         {
           "text": "góa",
-          "start": 191.044,
-          "end": 191.164
+          "start": 191.004,
+          "end": 191.144
         },
         {
           "text": "chng",
-          "start": 191.164,
-          "end": 192.145
+          "start": 191.144,
+          "end": 192.105
         },
         {
           "text": "kah",
-          "start": 192.145,
-          "end": 192.265
+          "start": 192.105,
+          "end": 192.245
         },
         {
           "text": "súi",
-          "start": 192.805,
-          "end": 192.885
+          "start": 192.245,
+          "end": 193.085
         },
         {
           "text": "tang",
-          "start": 193.126,
-          "end": 193.266
+          "start": 193.085,
+          "end": 193.226
         },
         {
           "text": "tang",
-          "start": 193.506,
-          "end": 194.016
+          "start": 193.226,
+          "end": 194.04
         }
       ]
     },
@@ -1085,38 +1085,38 @@
       "syllables": [
         {
           "text": "Hái",
-          "start": 194.49,
-          "end": 194.87
+          "start": 194.447,
+          "end": 194.627
         },
         {
           "text": "hong",
-          "start": 194.87,
-          "end": 195.51
+          "start": 194.847,
+          "end": 195.268
         },
         {
           "text": "chhiò",
-          "start": 195.51,
-          "end": 196.19
+          "start": 195.375,
+          "end": 195.988
         },
         {
           "text": "góa",
-          "start": 196.19,
-          "end": 196.94
+          "start": 195.988,
+          "end": 197.289
         },
         {
           "text": "sī",
-          "start": 197.29,
-          "end": 198.39
+          "start": 197.289,
+          "end": 197.409
         },
         {
           "text": "gōng",
-          "start": 198.39,
-          "end": 199.11
+          "start": 198.37,
+          "end": 198.811
         },
         {
           "text": "lâng",
-          "start": 199.11,
-          "end": 199.74
+          "start": 199.051,
+          "end": 199.581
         }
       ]
     },
@@ -1126,33 +1126,33 @@
       "syllables": [
         {
           "text": "Hái",
-          "start": 200.052,
-          "end": 200.192
+          "start": 200.01,
+          "end": 200.275
         },
         {
           "text": "chiáu",
-          "start": 200.305,
-          "end": 200.853
+          "start": 200.275,
+          "end": 200.89
         },
         {
           "text": "chhiò",
-          "start": 200.975,
-          "end": 201.273
+          "start": 201.05,
+          "end": 201.53
         },
         {
           "text": "góa",
-          "start": 201.493,
-          "end": 201.593
+          "start": 201.53,
+          "end": 201.81
         },
         {
           "text": "khang",
-          "start": 201.785,
-          "end": 202.354
+          "start": 201.81,
+          "end": 202.53
         },
         {
           "text": "tán",
-          "start": 202.354,
-          "end": 203.525
+          "start": 202.53,
+          "end": 203.124
         }
       ]
     }
