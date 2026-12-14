@@ -404,13 +404,13 @@ def run_benchmark(
         backend_name = "mms-nan" if aligner_key == "legacy-mms-nan" else aligner_key
         try:
             if backend_name not in loaded_aligners:
-                if backend_name == "sofa" and not SofaAligner.is_available(sofa_ckpt):
+                if backend_name in ("sofa", "sofa-hybrid") and not SofaAligner.is_available(sofa_ckpt):
                     raise FileNotFoundError(f"No SOFA checkpoint at {SofaAligner.resolve_checkpoint(sofa_ckpt)}")
                 loaded_aligners[backend_name] = create_aligner(
                     backend_name,
                     None,
                     sofa_ckpt=sofa_ckpt,
-                    local_files_only=(backend_name == "mms-nan"),
+                    local_files_only=(backend_name in ("mms-nan", "sofa-hybrid")),
                 )
             aligner_obj = loaded_aligners[backend_name]
         except Exception as exc:
