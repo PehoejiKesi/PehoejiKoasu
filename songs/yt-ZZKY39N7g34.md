@@ -36,8 +36,11 @@ Video ID: ZZKY39N7g34
 [2:44] Siūⁿ-beh bán ah éng-oán bán bē tio̍h
 [2:48] Chheng-san le̍k-súi bān-tiông khe
 [2:54] Kiâⁿ kàu khe-piⁿ chhōe bô i chi̍t ê
-[3:06] Ah ah chúi tiòng khe lâu put hôe
-[3:24] Se̍k-sāi sī chhin-chhiūⁿ hûn kòe goe̍h
+[3:02] Thiaⁿ-tio̍h chúi-lâu-siaⁿ
+[3:05] Ín gún sim-lāi ê oàn-chheh
+[3:10] Ah ah sian-thô ah bán bē tio̍h
+[3:16] Ah ah chúi tiòng khe lâu put hôe
+[3:28] Se̍k-sāi sī chhin-chhiūⁿ hûn kòe goe̍h
 [3:30] Kám iáu-ū siong-hông ê ki-hōe
 [3:35] Ah gún ê chin-chêng
 [3:40] Khó-pí thiⁿ-téng ê sian-thô

@@ -14,7 +14,7 @@ Video ID: K8x4b-LF4XI
 ## Lyrics (POJ / Pe̍h-ōe-jī)
 
 [0:26] Tôaⁿ hit tiâu pi-chêng loân-koa
-[0:34] Liû-lōng kàu chi-ūi
+[0:34] Liû-lōng kàu chit-ūi
 [0:43] Goe̍h-niû í-keng phû chiūⁿ soaⁿ
 [0:49] Phōaⁿ gún teh thó͘-khùi
 [0:59] Ah ah chho͘-loân hit ê lâng

@@ -17,7 +17,7 @@ Video ID: PdyC-DbNcz4
 [0:54] Su-liām ê àm-mî
 [0:58] Oàn-hūn siong-sim sio-tàu-tîⁿ
 [1:03] Góa ah góa góa chin siūⁿ lí
-[1:09] Kiâm-sng khó͘-siap sim teh ùi
+[1:09] Kiâm-sng khó͘-siap sim teh úi
 [1:15] It-seng bāng iā chhùi
 [1:19] Ná kham sng-hong chhiu-hō͘ hoe lî-ki
 [1:28] Ài-chêng ài-chêng chè
@@ -36,7 +36,7 @@ Video ID: PdyC-DbNcz4
 [2:46] Su-liām ê àm-mî
 [2:50] Oàn-hūn siong-sim sio-tàu-tîⁿ
 [2:56] Góa ah góa góa chin siūⁿ lí
-[3:02] Kiâm-sng khó͘-siap sim teh ùi
+[3:02] Kiâm-sng khó͘-siap sim teh úi
 [3:07] It-seng bāng iā chhùi
 [3:11] Ná kham sng-hong chhiu-hō͘ hoe lî-ki
 [3:20] Ài-chêng ài-chêng chè

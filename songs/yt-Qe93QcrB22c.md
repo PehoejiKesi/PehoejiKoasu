@@ -28,7 +28,7 @@ Video ID: Qe93QcrB22c
 [1:20] Gún ê tah-sim o͘-káu-hiaⁿ
 [1:24] Siau-iâu chū-chāi chin hó-miā
 [1:28] Ko͘-niû thiaⁿ-tio̍h sim-koaⁿ sîn-hûn tòe i kiâⁿ
-[1:32] Iang-saⁿ-thoa-sì kā i kiû chhin-chiâⁿ
+[1:32] Iang-saⁿ-thok-sì kā i kiû chhin-chiâⁿ
 [1:42] O͘-káu-hiaⁿ o͘-káu-hiaⁿ
 [1:46] O͘-káu-hiaⁿ o͘-káu-hiaⁿ
 [1:59] Soaⁿ-téng chi̍t ê o͘-káu-hiaⁿ
@@ -46,7 +46,7 @@ Video ID: Qe93QcrB22c
 [2:54] Gún ê tah-sim o͘-káu-hiaⁿ
 [2:58] Siau-iâu chū-chāi chin hó-miā
 [3:02] Ko͘-niû thiaⁿ-tio̍h sim-koaⁿ sîn-hûn tòe i kiâⁿ
-[3:06] Iang-saⁿ-thoa-sì kā i kiû chhin-chiâⁿ
+[3:06] Iang-saⁿ-thok-sì kā i kiû chhin-chiâⁿ
 [3:17] U-lay-e-lee U-lay-e-lee
 [3:24] Ū thiaⁿ siaⁿ khòaⁿ bô iáⁿ U-lay-e-lee
 [3:31] U-lay-e-lee U-lay-e-lee
