@@ -78,7 +78,7 @@ window.PEHOEJI_SONGS = [
   { id: 'yt-_EWl4wyidLo', videoId: '_EWl4wyidLo', title: '《水潑落地難收回》', artist: '黃乙玲', duration: 243, wordTiming: true, syllableTiming: true, published: '2023-06-25' },
   { id: 'yt-RW6UEPHJWE0', videoId: 'RW6UEPHJWE0', title: '《水車姑娘》', artist: '陳淑樺', coverArtists: ['黃乙玲'], duration: 190, wordTiming: true, syllableTiming: true, published: '2023-06-25' },
   { id: 'yt-JV3UUyF9RsM', videoId: 'JV3UUyF9RsM', title: '《六月割菜假有心》', artist: '黃乙玲', duration: 237, wordTiming: true, syllableTiming: true, published: '2023-06-25' },
-  { id: 'yt-EbHNv7yEAMw', videoId: 'EbHNv7yEAMw', title: '《心酸酸》', artist: '純純', coverArtists: ['黃乙玲'], duration: 216, wordTiming: true, syllableTiming: true, published: '2023-06-25' },
+  { id: 'yt-EbHNv7yEAMw', videoId: 'EbHNv7yEAMw', title: '《心酸酸》', artist: '秀鑾', coverArtists: ['黃乙玲'], duration: 216, wordTiming: true, syllableTiming: true, published: '2023-06-25' },
   { id: 'yt-_77GkdK-vhI', videoId: '_77GkdK-vhI', title: '《真心等待你》', artist: '吳俊宏、廖婉君', duration: 316, wordTiming: true, syllableTiming: true, published: '2023-06-19' },
   { id: 'yt-WQKhV-IYYpA', videoId: 'WQKhV-IYYpA', title: '《雪花舞》', artist: '林琇琪', duration: 300, wordTiming: true, syllableTiming: true, published: '2023-06-16' },
   { id: 'yt-Y2XnXHjKjGQ', videoId: 'Y2XnXHjKjGQ', title: '《一生只有你》', artist: '蔡小虎', duration: 279, wordTiming: true, syllableTiming: true, published: '2023-06-04' },

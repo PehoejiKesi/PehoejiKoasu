@@ -12,7 +12,7 @@ Video ID: e-9TcF1Oyi4
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
 
-[0:29] Mài kā góa tòng--leh hō͘ góa lâi thiàu lo̍h-khì bān-tiōng chhim-kheⁿ
+[0:33] Mài kā góa tòng--leh hō͘ góa lâi thiàu lo̍h-khì bān-tiōng chhim-kheⁿ
 [0:39] Chi̍t phìⁿ o͘-àm hō͘ góa lâi hun bē chheng sī-hui bān-hāng
 [0:48] Tûi-tio̍h sim-koaⁿ án-chóaⁿ lâi siū-tio̍h chit poaⁿ thoa-bôa
 [0:55] Poe lo̍h chi kan ē-tàng lâi hiáng-siū tio̍h khang-pe̍h ê bāng

@@ -15,8 +15,8 @@ Video ID: EFwLLQtTrac
 [0:12] Lî lî lî lî
 [0:24] Lî lî lî lî
 [0:31] Lî lî lî lî
-[0:37] Mn̄g chīn sè-kan lâm-lú sim ai-ai
-[0:43] Ūi-liáu chhùn-chhùn chêng
+[0:37] Mn̄g chīn sè-kan lâm-lú sim
+[0:43] Ai-ai ūi-liáu chhùn-chhùn chêng
 [0:49] Mn̄g hoe kim-seng sī ūi siáng chèng
 [0:55] Chêng sī ūi siáng tēng
 [1:02] Bāng-lāi hit lúi mûi-kùi
@@ -27,8 +27,8 @@ Video ID: EFwLLQtTrac
 [1:32] Kòe-liáu kim-seng thàn hô-seng
 [1:38] Chi̍t ki mûi-kùi iân tēng kim-seng
 [1:45] Kim-seng thāi hô-seng
-[2:11] Mn̄g chīn sè-kan lâm-lú sim ai-ai
-[2:22] Ūi-liáu chhùn-chhùn chêng
+[2:15] Mn̄g chīn sè-kan lâm-lú sim
+[2:22] Ai-ai ūi-liáu chhùn-chhùn chêng
 [2:28] Mn̄g hoe kim-seng sī ūi siáng chèng
 [2:34] Chêng sī ūi siáng tēng
 [2:40] Bāng-lāi hit lúi mûi-kùi

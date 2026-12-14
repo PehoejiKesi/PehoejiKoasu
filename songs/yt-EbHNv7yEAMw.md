@@ -1,14 +1,14 @@
 ---
 videoId: EbHNv7yEAMw
 title: 《心酸酸》
-artist: 純純
+artist: 秀鑾
 coverArtists: ["黃乙玲"]
 duration: 216
 status: done
 ---
 
 # 《心酸酸》
-Artist: 純純
+Artist: 秀鑾
 Video ID: EbHNv7yEAMw
 
 ## Lyrics (POJ / Pe̍h-ōe-jī)
@@ -23,5 +23,5 @@ Video ID: EbHNv7yEAMw
 [1:54] Hō͘ gún tán bô sim sng-sng
 [2:29] It-sî piàn-sim bōe àn-sǹg
 [2:41] Chhiu-hong chhám-tām chháu-bo̍k n̂g
-[2:52] Hong léng chêng léng sī bô ng
+[2:52] Hong léng chêng léng sī bô ǹg
 [3:04] Kong-kéng ín gún sim sng-sng
