@@ -266,6 +266,7 @@ window.PEHOEJI_SONGS = [
   { id: 'yt-2IG-FsjOCn4', videoId: '2IG-FsjOCn4', title: '《將心比心》', artist: '唐儷、吳俊宏', duration: 245, wordTiming: true, syllableTiming: true, published: '2019-03-04' },
   { id: 'yt-G3NpmAqFqu0', videoId: 'G3NpmAqFqu0', title: '《嘟嘟好》', artist: '李千那', duration: 264, wordTiming: true, syllableTiming: true, published: '2019-02-27' },
   { id: 'yt-0jCuYbFGoHs', videoId: '0jCuYbFGoHs', title: '《何必留戀》', artist: '林姍', duration: 208, wordTiming: true, syllableTiming: true, published: '2019-02-27' },
+  { id: 'yt-pQZJQtZsoms', videoId: 'pQZJQtZsoms', title: '《心肝插一刀》', artist: '黃妃', duration: 261, wordTiming: true, syllableTiming: true, published: '2019-02-22' },
   { id: 'yt-1r7eLP4703k', videoId: '1r7eLP4703k', title: '《彼時》', artist: '許富凱', duration: 275, wordTiming: true, syllableTiming: true, published: '2019-01-19' },
   { id: 'yt-bDvPKSDu1j4', videoId: 'bDvPKSDu1j4', title: '《出頭天》', artist: '鄔兆邦', duration: 260, wordTiming: true, syllableTiming: true, published: '2019-01-08' },
   { id: 'yt-xyZXiQKBuKw', videoId: 'xyZXiQKBuKw', title: '《思念來借過》', artist: '朱海君', duration: 260, wordTiming: true, syllableTiming: true, published: '2018-12-28' },
