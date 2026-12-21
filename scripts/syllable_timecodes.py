@@ -443,6 +443,19 @@ def duration_priors(syllables):
     return priors
 
 
+def resolved_bounds(result, index, default_end):
+    """Return the nearest resolved line edges around ``index``: (previous end, next start).
+
+    Lines that are still unresolved (``None``) are skipped, so a line can never be
+    placed inside an earlier or later line just because its direct neighbor failed.
+    """
+    lower = next((line["syllables"][-1]["end"] for line in reversed(result[:index])
+                  if line and line["syllables"]), 0)
+    upper = next((line["syllables"][0]["start"] for line in result[index + 1:]
+                  if line and line["syllables"]), default_end)
+    return lower, upper
+
+
 def is_duplicate_audio_track(original, candidate):
     """Reject a supplied vocal stem that is effectively the original mix."""
     import numpy as np
@@ -504,10 +517,7 @@ def retry_with_neighbor_context(lyrics, result, aligner, samples, features, base
             continue
         if base and base["lines"][index] is not None:
             continue
-        previous = result[index - 1] if index else None
-        following = result[index + 1] if index + 1 < len(result) else None
-        lower = previous["syllables"][-1]["end"] if previous else 0
-        upper = following["syllables"][0]["start"] if following else duration
+        lower, upper = resolved_bounds(result, index, duration)
         tag, text = lyrics[index]
         target = phrases[index]
         priors = duration_priors(target)
@@ -601,10 +611,7 @@ def transfer_repeated_phrases(lyrics, result, samples, rate, base=None):
             continue
         if base and base["lines"][index] is not None:
             continue
-        previous = result[index - 1] if index else None
-        following = result[index + 1] if index + 1 < len(result) else None
-        lower = previous["syllables"][-1]["end"] if previous else 0
-        upper = following["syllables"][0]["start"] if following else len(samples) / rate
+        lower, upper = resolved_bounds(result, index, len(samples) / rate)
         old = line["syllables"]
         tag = lyrics[index][0]
         best = None
@@ -639,10 +646,8 @@ def transfer_repeated_phrases(lyrics, result, samples, rate, base=None):
             continue
         if base and any(line is not None for line in base["lines"][index:index + 2]):
             continue
-        previous = result[index - 1] if index else None
-        following = result[index + 2] if index + 2 < len(result) else None
-        lower = previous["syllables"][-1]["end"] if previous else 0
-        upper = following["syllables"][0]["start"] if following else len(samples) / rate
+        lower = resolved_bounds(result, index, None)[0]
+        upper = resolved_bounds(result, index + 1, len(samples) / rate)[1]
         best = None
         second_key = phrase_key(pair[1])
         for donor in references.get(phrase_key(pair[0]), ()):
@@ -769,10 +774,7 @@ def retry_clipped_fallbacks(lyrics, result, aligner, stem, features, high, base=
         old_quiet = quiet_syllables([(unit["start"], unit["end"]) for unit in old])
         if not old_quiet:
             continue
-        previous = result[index - 1] if index else None
-        following = result[index + 1] if index + 1 < len(result) else None
-        lower = previous["syllables"][-1]["end"] if previous else 0
-        upper = following["syllables"][0]["start"] if following else duration
+        lower, upper = resolved_bounds(result, index, duration)
         syllables = list(tokens(text))
         priors = duration_priors(syllables)
         start = max(lower, tag - .65)
@@ -862,8 +864,7 @@ def refine_phrase_edges(lyrics, result, features, samples, rate, base=None):
         if line["source"] == "audio-repeated-vocals" or (base and base["lines"][index] is not None):
             continue
         first = line["syllables"][0]
-        previous = result[index - 1] if index else None
-        lower = previous["syllables"][-1]["end"] if previous else 0
+        lower = resolved_bounds(result, index, duration)[0]
         if line["source"] != "audio-vocal-onset":
             attack = isolated_phrase_onset(energy, hop, tag)
             if (attack is not None and attack >= lower and .15 <= first["start"] - attack <= .38
@@ -875,8 +876,7 @@ def refine_phrase_edges(lyrics, result, features, samples, rate, base=None):
         last = line["syllables"][-1]
         if last["text"].casefold().endswith(("p", "t", "k", "h")):
             continue
-        following = result[index + 1] if index + 1 < len(result) else None
-        upper = following["syllables"][0]["start"] if following else duration
+        upper = resolved_bounds(result, index, duration)[1]
         extended = continuing_vocal_release(last["start"], last["end"], upper, energy, hop, samples, rate)
         if extended is None:
             from align_word_timecodes import extended_vocal_release
@@ -929,6 +929,25 @@ def refine_missed_first_syllable(line, tag, lower, upper, aligner, samples, ener
             and split - second["start"] <= .20 and min(second["end"], third["start"]) - split >= .09):
         first["start"], first["end"] = round(float(attack), 3), round(float(split), 3)
         second["start"] = first["end"]
+
+
+def extend_to_voiced_run_ends(result, index, voiced, times, duration):
+    """Set each syllable end to min(next syllable start, end of its voiced run on the vocal stem).
+
+    The next syllable may sit in the nearest later resolved line. A syllable whose start has no
+    voiced run (none containing it or starting within 80 ms) keeps its end, capped the same way.
+    """
+    from align_word_timecodes import voiced_run_end
+
+    units = result[index]["syllables"]
+    following = resolved_bounds(result, index, duration)[1]
+    for position, unit in enumerate(units):
+        upper = units[position + 1]["start"] if position + 1 < len(units) else following
+        run_end = voiced_run_end(unit["start"], voiced, times)
+        end = min(run_end if run_end is not None else unit["end"], upper)
+        end = min(max(end, unit["start"] + .02), upper)
+        if end > unit["start"]:
+            unit["end"] = round(float(end), 3)
 
 
 def _has_quiet_gap(energy, hop, start_sec, end_sec, min_gap_sec=1.5):
@@ -1009,19 +1028,20 @@ def group_lines_into_stanzas(
 
         first_idx = group[0]
         last_idx = group[-1]
-        prev_resolved = result[first_idx - 1] if first_idx > 0 else None
-        next_resolved = result[last_idx + 1] if last_idx + 1 < n else None
-        prev_bound = prev_resolved["syllables"][-1]["end"] if prev_resolved else 0.0
+        prev_bound = float(resolved_bounds(result, first_idx, None)[0])
+        next_bound = resolved_bounds(result, last_idx, None)[1]
         stanza_start = max(prev_bound, lyrics[first_idx][0] - 0.80)
 
         last_syl_count = max(1, sum(1 for _ in tokens(lyrics[last_idx][1])))
-        if next_resolved is not None:
-            stanza_end = next_resolved["syllables"][0]["start"]
+        if last_idx + 1 < n and result[last_idx + 1] is not None:
+            stanza_end = next_bound
         elif last_idx + 1 < n:
             next_tag = lyrics[last_idx + 1][0]
             stanza_end = min(duration, next_tag + 0.25, lyrics[last_idx][0] + max(6.0, last_syl_count * 1.45))
         else:
             stanza_end = min(duration, lyrics[last_idx][0] + max(6.5, last_syl_count * 1.45))
+        if next_bound is not None:
+            stanza_end = min(stanza_end, next_bound)
         if stanza_end > stanza_start + 0.4:
             stanzas.append((group, stanza_start, stanza_end))
         i = j
@@ -1074,7 +1094,7 @@ def align_stanzas(lyrics, result, aligner, model_inputs, duration, vocal_feature
 
             # Slice stanza alignment back to individual lines with soft [M:SS] sanity checks.
             accepted_any = False
-            prev_end = result[group[0] - 1]["syllables"][-1]["end"] if group[0] > 0 and result[group[0] - 1] else 0.0
+            prev_end = float(resolved_bounds(result, group[0], None)[0])
             for pos, (idx, a_lo, a_hi, line_toks) in enumerate(line_slices):
                 tag, text = lyrics[idx]
                 line_anchors = anchors[a_lo:a_hi]
@@ -1134,8 +1154,8 @@ def align_stanzas(lyrics, result, aligner, model_inputs, duration, vocal_feature
                 if abs(spans[0][0] - tag) > 3.0:
                     continue
                 # Ensure non-overlap with the following resolved line if one exists.
-                next_resolved = result[idx + 1] if idx + 1 < len(result) else None
-                if next_resolved is not None and spans[-1][1] > next_resolved["syllables"][0]["start"]:
+                next_resolved_start = resolved_bounds(result, idx, None)[1]
+                if next_resolved_start is not None and spans[-1][1] > next_resolved_start:
                     continue
                 result[idx] = lyric_line(text, spans, source)
                 prev_end = result[idx]["syllables"][-1]["end"]
@@ -1167,6 +1187,7 @@ def audio_draft(
         nasal_murmur_energy,
         snap_poj_phonetic_boundaries,
         vocal_release,
+        voiced_activity,
     )
     from mms_nan_alignment import BaseSyllableAligner, create_aligner, resolve_auto_aligner_name
 
@@ -1237,10 +1258,12 @@ def audio_draft(
         syllables = list(tokens(text))
         if not syllables:
             continue
-        previous_end = result[index - 1]["syllables"][-1]["end"] if index and result[index - 1] else 0
+        previous_end, resolved_start = resolved_bounds(result, index, None)
         window_start = max(0, start - .25, previous_end)
         next_timing = result[index + 1] if index + 1 < len(result) else None
         limit = next_timing["syllables"][0]["start"] if next_timing else next_start
+        if resolved_start is not None:
+            limit = resolved_start if limit is None else min(limit, resolved_start)
         ocr_end = match_ocr_end(start, next_start, ocr)
         window_end = min(duration, limit if limit is not None else duration,
                          ocr_end if ocr_end is not None else start + max(4.5, len(syllables) * 1.05))
@@ -1316,14 +1339,16 @@ def audio_draft(
             retry_clipped_fallbacks(lyrics, result, aligner, vocal_samples, vocal_features, high, base)
     if vocal_features is not None:
         vocal_energy, _, vocal_hop, _ = vocal_features
-        generated_lines = [line for index, line in enumerate(result)
+        generated_lines = [(index, line) for index, line in enumerate(result)
                            if line is not None and not (base and base["lines"][index] is not None)]
-        for line in generated_lines:
+        for index, line in generated_lines:
             if high is not None and line["source"] != "audio-repeated-vocals":
                 refine_consonant_onsets(line, vocal_energy, high, vocal_hop)
                 if murmur is not None:
+                    # The first syllable may only move back as far as the previous line's end.
                     snap_poj_phonetic_boundaries(
-                        line, vocal_energy, high, murmur, vocal_hop, samples=vocal_samples, rate=sample_rate
+                        line, vocal_energy, high, murmur, vocal_hop, samples=vocal_samples, rate=sample_rate,
+                        lower=resolved_bounds(result, index, duration)[0],
                     )
             for unit in line["syllables"]:
                 unit["end"] = round(vocal_release(unit["start"], unit["end"], vocal_energy, vocal_hop), 3)
@@ -1333,16 +1358,18 @@ def audio_draft(
                 for index, ((tag, _), line) in enumerate(zip(lyrics, result)):
                     if line is None or (base and base["lines"][index] is not None):
                         continue
-                    previous = result[index - 1] if index else None
-                    following = result[index + 1] if index + 1 < len(result) else None
-                    lower = previous["syllables"][-1]["end"] if previous else 0
-                    upper = following["syllables"][0]["start"] if following else duration
+                    lower, upper = resolved_bounds(result, index, duration)
                     try:
                         refine_missed_first_syllable(line, tag, lower, upper, aligner, vocal_samples,
                                                      vocal_energy, high, vocal_hop)
                     except (RuntimeError, ValueError) as error:
                         print(f"Line {index + 1}: MMS entrance retry failed: {error}")
-            for line in generated_lines:
+            # End rule: each syllable ends at min(next syllable start, end of its voiced run on the
+            # vocal stem), so held notes are covered. Model-native ends are 0.4-1.1 s early.
+            voiced, voiced_times = voiced_activity(vocal_samples, sample_rate)
+            for index, line in generated_lines:
+                extend_to_voiced_run_ends(result, index, voiced, voiced_times, duration)
+            for _, line in generated_lines:
                 for unit in line["syllables"]:
                     rests = internal_vocal_rests(unit["start"], unit["end"], vocal_energy, high, vocal_hop)
                     if rests:

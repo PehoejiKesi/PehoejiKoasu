@@ -475,8 +475,12 @@ def is_f0_continuous(samples, rate, boundary_sec, *, delta=0.035):
     return 0.86 <= ratio <= 1.16
 
 
-def snap_poj_phonetic_boundaries(line, energy, high, murmur, hop, samples=None, rate=16000):
-    """Refine syllable boundaries on a vocal stem using POJ phonetic classes and F0 continuity."""
+def snap_poj_phonetic_boundaries(line, energy, high, murmur, hop, samples=None, rate=16000, lower=0.0):
+    """Refine syllable boundaries on a vocal stem using POJ phonetic classes and F0 continuity.
+
+    ``lower`` is the earliest time the line's first syllable may move to (the previous line's end).
+    """
+    line_lower = float(lower)
     from poj_g2p import analyze_syllable
 
     units = line["syllables"]
@@ -487,7 +491,7 @@ def snap_poj_phonetic_boundaries(line, energy, high, murmur, hop, samples=None, 
     for i, unit in enumerate(units):
         analysis = analyze_syllable(unit["text"])
         prev_unit = units[i - 1] if i > 0 else None
-        lower = (prev_unit["start"] + 0.06) if prev_unit is not None else 0.0
+        lower = (prev_unit["start"] + 0.06) if prev_unit is not None else line_lower
         cur_start = float(unit["start"])
         cur_end = float(unit["end"])
 
@@ -565,6 +569,52 @@ def snap_poj_phonetic_boundaries(line, energy, high, murmur, hop, samples=None, 
                             if cand_end >= unit["start"] + 0.07 and cur_end - cand_end >= 0.05:
                                 unit["end"] = round(float(cand_end), 3)
                             break
+
+
+VOICED_HOP = 0.005
+VOICED_DB = 26.0
+VOICED_FILL = 0.06
+
+
+def voiced_activity(samples, rate, *, voice_db=VOICED_DB, fill=VOICED_FILL):
+    """Mark voiced frames on a vocal stem (5 ms hop); return ``(mask, frame_times)``.
+
+    A frame is voiced when its smoothed 80-1200 Hz band energy is within ``voice_db`` dB of the
+    song's loud-vowel level (97th percentile). Dips of at most ``fill`` seconds inside a run
+    (voiced consonants, short breaths) are filled so a held note stays one run.
+    """
+    from scipy.ndimage import uniform_filter1d
+
+    samples = np.asarray(samples, dtype=np.float64)
+    nperseg, step = round(.020 * rate), round(VOICED_HOP * rate)
+    if len(samples) < nperseg:
+        return np.zeros(0, dtype=bool), np.zeros(0)
+    freqs, times, spectrum = stft(samples, rate, nperseg=nperseg, noverlap=nperseg - step,
+                                  boundary=None, padded=False)
+    band = (freqs >= 80) & (freqs < 1200)
+    level = 10 * np.log10((np.abs(spectrum[band]) ** 2).sum(0) + 1e-12)
+    level = uniform_filter1d(level, 6)
+    voiced = level > float(np.percentile(level, 97)) - voice_db
+    edges = np.flatnonzero(np.diff(np.r_[0, (~voiced).astype(np.int8), 0]))
+    longest = round(fill / VOICED_HOP)
+    for a, b in zip(edges[::2], edges[1::2]):
+        if b - a <= longest and a > 0 and b < len(voiced):
+            voiced[a:b] = True
+    return voiced, times
+
+
+def voiced_run_end(start, voiced, times, lookahead=.08):
+    """End time of the voiced run that contains ``start`` or begins within ``lookahead`` after it."""
+    if not len(voiced):
+        return None
+    edges = np.flatnonzero(np.diff(np.r_[0, voiced.astype(np.int8), 0]))
+    run_starts, run_ends = edges[::2], edges[1::2]
+    frame = int(np.searchsorted(times, start))
+    reach = frame + round(lookahead / VOICED_HOP)
+    hits = np.flatnonzero((run_ends > frame) & (run_starts <= reach))
+    if not len(hits):
+        return None
+    return float(times[min(len(times) - 1, run_ends[hits[0]] - 1)])
 
 
 def internal_vocal_rests(start, end, energy, high, hop):
