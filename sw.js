@@ -2,7 +2,7 @@
    Pehoeji Koasu — Service Worker (Offline App Shell & Lyrics Cache)
    CACHE_VERSION is stamped automatically by .github/workflows/stamp-version.yml
    ============================================================ */
-const CACHE_VERSION = 'v.20261216-071600';
+const CACHE_VERSION = 'v.20261221-213847';
 const SHELL_CACHE = `pehoeji-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `pehoeji-runtime-${CACHE_VERSION}`;
 const FONT_CACHE = 'pehoeji-fonts-v1';
