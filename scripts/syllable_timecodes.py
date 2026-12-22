@@ -853,13 +853,13 @@ def refine_consonant_onsets(line, energy, high, hop):
         current["start"] = round(float(attack), 3)
 
 
-def refine_phrase_edges(lyrics, result, features, samples, rate, base=None):
+def refine_phrase_edges(lyrics, result, features, samples, rate, base=None, skip=()):
     import numpy as np
     from align_word_timecodes import continuing_vocal_release, isolated_phrase_onset
 
     energy, _, hop, duration = features
     for index, ((tag, _), line) in enumerate(zip(lyrics, result)):
-        if not line or not str(line.get("source", "")).startswith("audio-"):
+        if not line or not str(line.get("source", "")).startswith("audio-") or index in skip:
             continue
         if line["source"] == "audio-repeated-vocals" or (base and base["lines"][index] is not None):
             continue
@@ -1176,6 +1176,10 @@ def audio_draft(
     aligner_name=None,
     sofa_ckpt=None,
     aligner_instance=None,
+    head_ckpt=None,
+    encoder_path=None,
+    review_report=None,
+    review_aligner_instance=None,
 ):
     from align_word_timecodes import (
         align_line_syllables_dp,
@@ -1195,13 +1199,27 @@ def audio_draft(
     ocr = load_ocr_events(song_id)
     result = list(base["lines"]) if base else [None] * len(lyrics)
 
-    requested_aligner = aligner_name
+    from whole_song_aligner import ALIASES, WHOLE_SONG_ALIGNERS, create_whole_song_aligner
+
+    requested_aligner = ALIASES.get(aligner_name, aligner_name)
     if requested_aligner is None and use_mms_nan:
         requested_aligner = "mms-nan"
 
     aligner = aligner_instance
+    # Whole-song aligners (bake-off "e" / "b2") time every line in one pass and replace the
+    # stanza/per-line model passes; the SOFA / MMS-nan path stays as the fallback.
+    whole = aligner if hasattr(aligner, "align_song") else None
+    if whole is not None:
+        aligner = None
+    elif requested_aligner in WHOLE_SONG_ALIGNERS and any(line is None for line in result):
+        try:
+            whole = create_whole_song_aligner(requested_aligner, head_path=head_ckpt, encoder_path=encoder_path)
+        except (ImportError, OSError, RuntimeError, ValueError) as error:
+            print(f"Aligner {requested_aligner!r} unavailable; falling back to --aligner auto: {error}")
+            requested_aligner = "auto"
     resolved_label = getattr(aligner, "aligner_name", None) if aligner is not None else None
-    if aligner is None and requested_aligner is not None and any(line is None for line in result):
+    if (whole is None and aligner is None and requested_aligner is not None
+            and any(line is None for line in result)):
         try:
             resolved_label = (
                 resolve_auto_aligner_name(sofa_ckpt) if requested_aligner == "auto" else requested_aligner
@@ -1245,6 +1263,15 @@ def audio_draft(
     if vocal_samples is not None and vocal_features is not None:
         vocal_energy, vocal_onset, _, _ = vocal_features
         model_inputs.insert(0, (vocal_samples, vocal_energy, vocal_onset, f"audio-{resolved_label}-vocals"))
+
+    # Pass 0: whole-song forced alignment with raw starts (no shift, no walk-back, no start refinement).
+    whole_lines = set()
+    if whole is not None and any(line is None for line in result):
+        song_samples = vocal_samples if vocal_samples is not None else BaseSyllableAligner.read_samples(wav)
+        if vocal_samples is None:
+            print("Whole-song aligner is running on the mix; pass --vocals for the trained input")
+        whole_lines = align_whole_song(lyrics, result, whole, song_samples, duration,
+                                       "vocals" if vocal_samples is not None else "mix")
 
     # Pass 1: Stanza-level multi-line forced alignment (avoids per-line ballad truncation & [M:SS] clipping).
     if aligner is not None and any(line is None for line in result):
@@ -1342,6 +1369,8 @@ def audio_draft(
         generated_lines = [(index, line) for index, line in enumerate(result)
                            if line is not None and not (base and base["lines"][index] is not None)]
         for index, line in generated_lines:
+            if index in whole_lines:
+                continue  # raw model starts; ends come from the voiced-run rule below
             if high is not None and line["source"] != "audio-repeated-vocals":
                 refine_consonant_onsets(line, vocal_energy, high, vocal_hop)
                 if murmur is not None:
@@ -1353,7 +1382,7 @@ def audio_draft(
             for unit in line["syllables"]:
                 unit["end"] = round(vocal_release(unit["start"], unit["end"], vocal_energy, vocal_hop), 3)
         if vocal_samples is not None:
-            refine_phrase_edges(lyrics, result, vocal_features, vocal_samples, sample_rate, base)
+            refine_phrase_edges(lyrics, result, vocal_features, vocal_samples, sample_rate, base, skip=whole_lines)
             if aligner is not None:
                 for index, ((tag, _), line) in enumerate(zip(lyrics, result)):
                     if line is None or (base and base["lines"][index] is not None):
@@ -1374,7 +1403,69 @@ def audio_draft(
                     rests = internal_vocal_rests(unit["start"], unit["end"], vocal_energy, high, vocal_hop)
                     if rests:
                         unit["rests"] = rests
-    return draft(song_id, video_id, result)
+    data = draft(song_id, video_id, result)
+    if review_report is not None:
+        write_review_report(review_report, data, lyrics, whole, review_aligner_instance,
+                            vocal_samples if vocal_samples is not None else BaseSyllableAligner.read_samples(wav))
+    return data
+
+
+def align_whole_song(lyrics, result, aligner, samples, duration, input_label):
+    """Fill unresolved lines from one whole-song alignment; return the indexes it filled.
+
+    A line is kept only when it fits between the already resolved lines (e.g. a --base screen
+    draft), so the draft always validates; the rest fall through to the onset estimator.
+    """
+    syllable_lines = [[item for item, _ in tokens(text)] for _, text in lyrics]
+    try:
+        aligned = aligner.align_song(syllable_lines, samples)
+    except (RuntimeError, ValueError, OSError) as error:
+        print(f"Whole-song {aligner.aligner_name} alignment failed: {error}")
+        return set()
+    if aligned is None:
+        print(f"Whole-song {aligner.aligner_name} alignment found no path; using the fallback passes")
+        return set()
+    source = f"audio-{aligner.aligner_name}-{input_label}"
+    filled = set()
+    for index, ((_, text), spans) in enumerate(zip(lyrics, aligned)):
+        if spans is None or result[index] is not None:
+            continue
+        lower, upper = resolved_bounds(result, index, duration)
+        spans = [(start, min(end, upper)) for start, end in spans]
+        if spans[0][0] < lower or spans[-1][0] >= upper or any(b <= a for a, b in spans):
+            continue
+        result[index] = lyric_line(text, spans, source)
+        filled.add(index)
+    return filled
+
+
+def write_review_report(path, data, lyrics, primary, second, samples):
+    """Run the second-opinion aligner (bake-off "b2") and write per-line disagreement flags."""
+    from whole_song_aligner import create_whole_song_aligner, cross_check
+
+    syllable_lines = [[item for item, _ in tokens(text)] for _, text in lyrics]
+    if primary is not None and hasattr(primary, "release"):
+        primary.release()
+    try:
+        second = second or create_whole_song_aligner("mms-head")
+        aligned = second.align_song(syllable_lines, samples)
+    except (ImportError, OSError, RuntimeError, ValueError) as error:
+        print(f"Second-opinion aligner unavailable; no review report written: {error}")
+        return None
+    aligned = aligned or [None] * len(lyrics)
+    first = [[unit["start"] for unit in line["syllables"]] if line else None for line in data["lines"]]
+    other = [[a for a, _ in spans] if spans else None for spans in aligned]
+    report = cross_check(first, other, [text for _, text in lyrics], counts=[len(x) for x in syllable_lines])
+    sources = {line["source"] for line in data["lines"] if line}
+    report = {
+        "songId": data["songId"], "videoId": data["videoId"],
+        "primary": sorted(sources), "secondary": getattr(second, "aligner_name", "second"),
+        **report,
+    }
+    write_json(Path(path), report)
+    summary = report["summary"]
+    print(f"Review report: {summary['flagged']}/{summary['lines']} lines flagged ({summary['rate']:.1%}) -> {path}")
+    return report
 
 
 def score(data, reference):
@@ -1425,9 +1516,32 @@ def main():
                 )
                 command.add_argument(
                     "--aligner",
-                    choices=("auto", "mms-nan", "mms-fa", "omniasr", "sofa", "sofa-hybrid"),
+                    choices=("auto", "mms-nan", "mms-fa", "omniasr", "sofa", "sofa-hybrid",
+                             "breeze-head", "e", "mms-head", "b2"),
                     default=None,
-                    help="Forced-alignment backend (auto picks SOFA if checkpoint exists, else top verified aligner)",
+                    help="Forced-alignment backend. breeze-head (alias e) is the bake-off winner: whole-song CTC "
+                         "on frozen Breeze POJ v2 with raw starts. auto picks SOFA if its checkpoint exists, "
+                         "else mms-nan",
+                )
+                command.add_argument(
+                    "--head-ckpt",
+                    type=Path,
+                    default=None,
+                    help="Trained head for breeze-head/mms-head (default: KOASU_BREEZE_HEAD / KOASU_MMS_HEAD "
+                         "or the local model path; weights stay outside the repository)",
+                )
+                command.add_argument(
+                    "--encoder",
+                    default=None,
+                    help="Frozen encoder for breeze-head/mms-head (default: KOASU_BREEZE_ENCODER / "
+                         "KOASU_MMS_ENCODER or the local model path)",
+                )
+                command.add_argument(
+                    "--review-report",
+                    type=Path,
+                    default=None,
+                    help="Also run the mms-head second opinion (bake-off b2) and write per-line "
+                         "disagreement flags to this JSON file (keep it outside songs-syllables)",
                 )
                 command.add_argument(
                     "--sofa-ckpt",
@@ -1459,6 +1573,9 @@ def main():
                 vocals=args.vocals,
                 aligner_name=args.aligner,
                 sofa_ckpt=args.sofa_ckpt,
+                head_ckpt=args.head_ckpt,
+                encoder_path=args.encoder,
+                review_report=args.review_report,
             )
         else:
             data = read_json(args.timing)
