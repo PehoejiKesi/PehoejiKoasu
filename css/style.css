@@ -1360,6 +1360,12 @@ select.lang-toggle-btn {
   opacity: 0.72;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .karaoke-dot {
+    transition: opacity 0.14s ease;
+  }
+}
+
 .karaoke-syllable {
   --karaoke-fill: 0%;
   display: inline-block;

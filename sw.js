@@ -31,6 +31,7 @@ const APP_SHELL = [
   './js/song-meta.js',
   './js/version.js',
   './js/songs-catalog.js',
+  './js/karaoke-motion.js',
   './js/app.js',
   './js/words.js',
   './js/editor.js',
