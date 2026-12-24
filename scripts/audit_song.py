@@ -1105,6 +1105,79 @@ def check_7_canary(
                     )
                 )
 
+        # (e) Syllable-level smoothness canaries: crushed lines, sub-25ms syllables, clipped stub ends
+        tiny_syls: list[tuple[float, int, str]] = []
+        total_pairs = 0
+        clipped_stub_pairs = 0
+        for idx, row in enumerate(lines):
+            if not isinstance(row, dict):
+                continue
+            syls = row.get("syllables") or []
+            if not syls:
+                continue
+            lineno = lyric_lines[idx]["line"] if idx < len(lyric_lines) else None
+            tag = lyric_lines[idx]["tag"] if idx < len(lyric_lines) else str(idx + 1)
+            line_span = float(syls[-1]["end"]) - float(syls[0]["start"])
+            if len(syls) >= 3 and (line_span / len(syls)) < 0.08:
+                findings.append(
+                    Finding(
+                        "7",
+                        "WARN",
+                        f"Crushed syllable line {tag} ({line_span:.3f}s for {len(syls)} syllables, "
+                        f"{line_span / len(syls) * 1000:.0f} ms/syl < 80 ms)",
+                        line=lineno,
+                        detail={
+                            "canary": "crushed_syllable_line",
+                            "duration_sec": round(line_span, 3),
+                            "syllables": len(syls),
+                        },
+                    )
+                )
+            for s_idx, unit in enumerate(syls):
+                dur = float(unit["end"]) - float(unit["start"])
+                if dur < 0.025:
+                    tiny_syls.append((dur, lineno or (idx + 1), str(unit.get("text", ""))))
+                if s_idx + 1 < len(syls):
+                    total_pairs += 1
+                    gap = float(syls[s_idx + 1]["start"]) - float(unit["end"])
+                    if dur <= 0.035 and gap >= 0.15:
+                        clipped_stub_pairs += 1
+
+        if tiny_syls:
+            tiny_syls.sort(key=lambda item: item[0])
+            min_dur, first_line, sample_text = tiny_syls[0]
+            findings.append(
+                Finding(
+                    "7",
+                    "WARN",
+                    f"Tiny syllable durations (< 25 ms): {len(tiny_syls)} syllable(s), "
+                    f"min {min_dur * 1000:.0f} ms ({sample_text!r})",
+                    line=first_line,
+                    detail={
+                        "canary": "tiny_syllable_duration",
+                        "count": len(tiny_syls),
+                        "min_sec": round(min_dur, 3),
+                    },
+                )
+            )
+        if total_pairs >= 10:
+            clipped_pct = clipped_stub_pairs * 100.0 / total_pairs
+            if clipped_pct > 25.0:
+                findings.append(
+                    Finding(
+                        "7",
+                        "WARN",
+                        f"Clipped syllable ends (<= 35 ms followed by >= 150 ms gap): "
+                        f"{clipped_pct:.1f}% ({clipped_stub_pairs}/{total_pairs} pairs)",
+                        detail={
+                            "canary": "clipped_syllable_ends",
+                            "percent": round(clipped_pct, 1),
+                            "count": clipped_stub_pairs,
+                            "total_pairs": total_pairs,
+                        },
+                    )
+                )
+
     return findings, {"sources_pct": source_summary, "source_counts": dict(source_counts)}
 
 

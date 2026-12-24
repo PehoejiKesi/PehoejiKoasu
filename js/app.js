@@ -82,6 +82,16 @@ const $nowLyricNext = document.getElementById('nowLyricNext');
 let karaokeState = null;
 let karaokeRaf = null;
 let longWaitPreviewStart = null;
+const playbackClock = window.PehoejiKaraokeMotion
+  ? window.PehoejiKaraokeMotion.createPlaybackClock()
+  : null;
+const reducedMotionMql = window.matchMedia
+  ? window.matchMedia('(prefers-reduced-motion: reduce)')
+  : null;
+let prefersReducedMotion = Boolean(reducedMotionMql?.matches);
+reducedMotionMql?.addEventListener?.('change', (e) => {
+  prefersReducedMotion = Boolean(e.matches);
+});
 
 const $controls = document.getElementById('controls');
 const $btnPlayPause = document.getElementById('btnPlayPause');
@@ -1165,8 +1175,104 @@ function buildKaraokeSyllables(seg, index) {
     }
   }
 
-  karaokeState = line ? { syllables, connectors, source: line.source || '' } : null;
+  karaokeState = line ? { syllables, connectors, source: line.source || '', layout: null } : null;
   updateSourceBadge();
+}
+
+function invalidateKaraokeLayout() {
+  if (karaokeState) karaokeState.layout = null;
+}
+
+function getPlaybackRateSafe() {
+  if (player && playerReady) {
+    try {
+      const rate = player.getPlaybackRate?.();
+      if (Number.isFinite(rate) && rate > 0) return rate;
+    } catch (_) {}
+  }
+  const fallback = Number(currentPlaybackSpeed);
+  return Number.isFinite(fallback) && fallback > 0 ? fallback : 1;
+}
+
+function samplePlaybackTime(rawSec, playing, perfMs = performance.now()) {
+  if (!playbackClock) return rawSec;
+  return playbackClock.sample({
+    rawSec,
+    playing,
+    rate: getPlaybackRateSafe(),
+    perfMs,
+  });
+}
+
+function measureKaraokeLayout() {
+  if (!karaokeState || !$nowLyricKaraokeWrap || !$karaokeDot) return null;
+  const { syllables } = karaokeState;
+  if (!syllables.length) return null;
+
+  const wrapRect = $nowLyricKaraokeWrap.getBoundingClientRect();
+  if (!wrapRect.width) {
+    // A transient zero-width layout during resize must not interrupt the dot.
+    return null;
+  }
+
+  const isCompact = wrapRect.width <= 480;
+  const dotStyleHeight = parseFloat(getComputedStyle($karaokeDot).height);
+  const dotSize = (Number.isFinite(dotStyleHeight) && dotStyleHeight > 0)
+    ? dotStyleHeight
+    : ($karaokeDot.offsetHeight || (isCompact ? 9 : 10));
+  const clearance = isCompact ? 4 : 5;
+  const desiredArc = isCompact ? 8 : 11;
+
+  const firstStyle = getComputedStyle(syllables[0].el);
+  const padTop = parseFloat(firstStyle.paddingTop) || 0;
+  const padBottom = parseFloat(firstStyle.paddingBottom) || 0;
+
+  // Batch all DOM layout reads in one pass before any style writes.
+  const rects = syllables.map((s) => s.el.getBoundingClientRect());
+  const rowBottoms = [];
+  const rowIndices = new Array(syllables.length);
+  let curRowIdx = 0;
+  let curRowTop = rects[0].top + padTop;
+  let curRowBottom = rects[0].bottom - padBottom;
+  rowIndices[0] = 0;
+
+  for (let i = 1; i < rects.length; i++) {
+    const r = rects[i];
+    const rTop = r.top + padTop;
+    const rBottom = r.bottom - padBottom;
+    const rHeight = Math.max(1, r.height - padTop - padBottom);
+    const rowThreshold = Math.max(4, rHeight * 0.5);
+    if (rTop - curRowTop > rowThreshold) {
+      rowBottoms[curRowIdx] = curRowBottom;
+      curRowIdx += 1;
+      curRowTop = rTop;
+      curRowBottom = rBottom;
+    } else {
+      curRowBottom = Math.max(curRowBottom, rBottom);
+    }
+    rowIndices[i] = curRowIdx;
+  }
+  rowBottoms[curRowIdx] = curRowBottom;
+
+  const items = new Array(syllables.length);
+  for (let i = 0; i < rects.length; i++) {
+    const r = rects[i];
+    const rTop = r.top + padTop;
+    const rowIndex = rowIndices[i];
+    const prevRowBottom = rowIndex > 0 ? rowBottoms[rowIndex - 1] : null;
+    const restY = rTop - wrapRect.top - clearance;
+    const ceilingY = prevRowBottom !== null ? (prevRowBottom - wrapRect.top + 4) : 2;
+    const arcHeight = Math.min(desiredArc, Math.max(0, restY - dotSize - ceilingY));
+    items[i] = {
+      centerX: r.left - wrapRect.left + r.width / 2,
+      restY,
+      arcHeight,
+      rowIndex,
+    };
+  }
+
+  karaokeState.layout = { items, wrapWidth: wrapRect.width };
+  return karaokeState.layout;
 }
 
 const KARAOKE_SWEEP_RATIO = 0.5;
@@ -1199,7 +1305,10 @@ function renderKaraokeAtTime(nowSec, isPlaying) {
     return;
   }
 
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Measure layout ONCE per line/resize BEFORE writing any styles (zero per-frame reflow).
+  const layout = karaokeState.layout || measureKaraokeLayout();
+
+  const reducedMotion = prefersReducedMotion;
   for (let i = 0; i < syllables.length; i++) {
     const s = syllables[i];
     const sweepEnd = getSyllableSweepEnd(s);
@@ -1231,78 +1340,22 @@ function renderKaraokeAtTime(nowSec, isPlaying) {
     }
   }
 
-  if (!$karaokeDot || !$nowLyricKaraokeWrap) return;
-  const unit = syllables[index];
-  let motionStart = unit.start;
-  let motionEnd = unit.end;
-  for (const rest of unit.rests ?? []) {
-    if (clockSec < rest.end) {
-      motionEnd = rest.start;
-      break;
-    }
-    motionStart = rest.end;
-  }
-  const wrapRect = $nowLyricKaraokeWrap.getBoundingClientRect();
-  if (!wrapRect.width) {
-    // A transient zero-width layout during resize must not interrupt the dot.
-    return;
-  }
+  if (!$karaokeDot || !$nowLyricKaraokeWrap || !layout) return;
+  const pos = window.PehoejiKaraokeMotion
+    ? window.PehoejiKaraokeMotion.computeKaraokeDotPosition({
+      syllables,
+      layoutItems: layout.items,
+      index,
+      clockSec,
+      isPlaying,
+      reducedMotion,
+    })
+    : { x: layout.items[index].centerX, y: layout.items[index].restY, resting: !isPlaying };
+  if (!pos) return;
 
   $karaokeDot.hidden = false;
-  $karaokeDot.classList.toggle('is-resting', !isPlaying);
-
-  const curRect = unit.el.getBoundingClientRect();
-  const unitStyle = getComputedStyle(unit.el);
-  const padTop = parseFloat(unitStyle.paddingTop) || 0;
-  const padBottom = parseFloat(unitStyle.paddingBottom) || 0;
-  const curTop = curRect.top + padTop;
-  const curHeight = Math.max(1, curRect.height - padTop - padBottom);
-  const nextUnit = syllables[index + 1];
-  const isCompact = wrapRect.width <= 480;
-  const dotSize = $karaokeDot.offsetHeight || (isCompact ? 9 : 10);
-  const clearance = isCompact ? 4 : 5;
-  const desiredArc = isCompact ? 8 : 11;
-  const rowThreshold = Math.max(4, curHeight * 0.5);
-
-  // Measure the immediately preceding wrapped row so the dot never touches it.
-  let prevRowTop = null;
-  let prevRowBottom = null;
-  for (let i = index - 1; i >= 0; i--) {
-    const r = syllables[i].el.getBoundingClientRect();
-    const rTop = r.top + padTop;
-    const rBottom = r.bottom - padBottom;
-    if (curTop - rTop > rowThreshold) {
-      if (prevRowTop === null) {
-        prevRowTop = rTop;
-        prevRowBottom = rBottom;
-      } else if (Math.abs(rTop - prevRowTop) <= rowThreshold) {
-        prevRowBottom = Math.max(prevRowBottom, rBottom);
-      } else {
-        break;
-      }
-    }
-  }
-
-  // Dot is anchored at its bottom-center (margin-top: -dotSize).
-  const restY = curTop - wrapRect.top - clearance;
-  const ceilingY = prevRowBottom !== null ? (prevRowBottom - wrapRect.top + 4) : 2;
-  const arcHeight = Math.min(desiredArc, Math.max(0, restY - dotSize - ceilingY));
-
-  let x = curRect.left - wrapRect.left + curRect.width / 2;
-  let y = restY;
-
-  if (isPlaying && !reducedMotion && clockSec < motionEnd) {
-    const progress = (clockSec - motionStart) / (motionEnd - motionStart);
-    const nextRect = nextUnit?.el.getBoundingClientRect();
-    const sameRow = Boolean(nextRect) && Math.abs((nextRect.top + padTop) - curTop) <= rowThreshold;
-    if (sameRow && nextUnit.start === motionEnd) {
-      const nextX = nextRect.left - wrapRect.left + nextRect.width / 2;
-      x += (nextX - x) * progress;
-    }
-    y -= Math.sin(Math.PI * progress) * arcHeight * (sameRow ? 1 : 0.7);
-  }
-
-  $karaokeDot.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+  $karaokeDot.classList.toggle('is-resting', Boolean(pos.resting));
+  $karaokeDot.style.transform = `translate3d(${pos.x.toFixed(2)}px, ${pos.y.toFixed(2)}px, 0)`;
 }
 
 function stopKaraokeLoop() {
@@ -1312,7 +1365,7 @@ function stopKaraokeLoop() {
   }
 }
 
-function syncLyricAtTime(now, playing) {
+function syncLyricAtTime(now, playing, perfMs = performance.now()) {
   if (!currentSong) return;
   const karaoke = isKaraokeEnabled();
   if (playing && loopLine && lastShownIndex >= 0 && currentSong.hasTimedLyrics) {
@@ -1321,7 +1374,11 @@ function syncLyricAtTime(now, playing) {
     const start = timed?.start ?? seg.start;
     const end = timed?.end ?? (seg.end === null ? null : seg.end - 0.15);
     if (end !== null && end > start && now >= end) {
-      player.seekTo(start, true);
+      if (!playbackClock?.isSeekPending(perfMs)) {
+        playbackClock?.notifySeek(start, perfMs);
+        player.seekTo(start, true);
+        renderKaraokeAtTime(start, true);
+      }
       return;
     }
   }
@@ -1348,13 +1405,16 @@ function syncLyricAtTime(now, playing) {
 function startKaraokeLoop() {
   stopKaraokeLoop();
   if (!isKaraokeEnabled()) return;
-  const tick = () => {
+  const tick = (perfMs) => {
     karaokeRaf = null;
     if (!player || !playerReady || !isKaraokeEnabled()) return;
     try {
-      const now = player.getCurrentTime();
+      const rawNow = player.getCurrentTime();
       const playing = player.getPlayerState() === 1;
-      if (Number.isFinite(now)) syncLyricAtTime(now, playing);
+      if (Number.isFinite(rawNow)) {
+        const now = samplePlaybackTime(rawNow, playing, perfMs);
+        syncLyricAtTime(now, playing, perfMs);
+      }
       if (playing) karaokeRaf = requestAnimationFrame(tick);
     } catch (_) {}
   };
@@ -1617,6 +1677,7 @@ async function loadSong(songId, { autoplay = false } = {}) {
   lastInspectedWord = null;
   clearPlayerFallback();
   stopKaraokeLoop();
+  playbackClock?.reset();
   $lyricsScroll.scrollTop = 0;
 
   const cachedDoc = searchIndex[songId];
@@ -1809,6 +1870,7 @@ function seekToLine(index, playAfterSeek = false) {
 
   if (player && playerReady) {
     try {
+      playbackClock?.notifySeek(start, performance.now());
       player.seekTo(start, true);
       if (playAfterSeek && player.getPlayerState() !== 1) {
         player.playVideo();
@@ -1823,11 +1885,15 @@ function startPoll() {
   pollTimer = window.setInterval(() => {
     if (!player || !playerReady || !currentSong) return;
     try {
-      const now = player.getCurrentTime();
-      if (Number.isFinite(now)) {
-        syncSliderUI(now, player.getDuration() || currentSong.duration);
+      const rawNow = player.getCurrentTime();
+      if (Number.isFinite(rawNow)) {
         const isPlaying = player.getPlayerState && player.getPlayerState() === 1;
-        if (!isPlaying || !isKaraokeEnabled()) syncLyricAtTime(now, isPlaying);
+        const perfMs = performance.now();
+        const now = (isPlaying && isKaraokeEnabled())
+          ? (playbackClock?.getDisplaySec() ?? rawNow)
+          : samplePlaybackTime(rawNow, isPlaying, perfMs);
+        syncSliderUI(now, player.getDuration() || currentSong.duration);
+        if (!isPlaying || !isKaraokeEnabled()) syncLyricAtTime(now, isPlaying, perfMs);
       }
     } catch (_) {}
   }, 200);
@@ -1916,6 +1982,11 @@ function initPlayer(videoId, autoplay = false) {
     events: {
       onReady: onPlayerReady,
       onStateChange: onPlayerStateChange,
+      onPlaybackRateChange: (e) => {
+        if (e.target === player && Number.isFinite(e.data)) {
+          playbackClock?.setRate(e.data, performance.now());
+        }
+      },
       onApiChange: (e) => {
         if (e.target === player) disableYouTubeCaptions();
       },
@@ -1983,11 +2054,15 @@ function onPlayerStateChange(e) {
   } else {
     stopKaraokeLoop();
     if (e.data === 0 && currentSong && currentSong.segments.length) {
+      playbackClock?.reset();
       setActive(currentSong.segments.length - 1);
       renderKaraokeAtTime(Infinity, false);
     } else if (player && playerReady) {
       try {
-        syncLyricAtTime(player.getCurrentTime() || 0, false);
+        const perfMs = performance.now();
+        const rawNow = player.getCurrentTime() || 0;
+        const now = samplePlaybackTime(rawNow, false, perfMs);
+        syncLyricAtTime(now, false, perfMs);
       } catch (_) {}
     }
     if (e.data === 0) finishSong(e.target.getVideoData?.()?.video_id);
@@ -2087,6 +2162,7 @@ function restartCurrentSong() {
   setActive(-1, { scroll: false });
   if (player && playerReady && playingVideoId === currentSong.videoId) {
     try {
+      playbackClock?.notifySeek(0, performance.now());
       player.seekTo(0, true);
       player.playVideo();
       syncSliderUI(0, player.getDuration() || currentSong.duration);
@@ -2333,6 +2409,7 @@ function rebuildPlayerForControls() {
 
   stopPoll();
   stopKaraokeLoop();
+  playbackClock?.reset();
   const previousPlayer = player;
   player = null;
   playerReady = false;
@@ -2363,8 +2440,10 @@ $seekSlider.addEventListener('change', () => {
   isScrubbing = false;
   if (player && playerReady) {
     try {
+      const perfMs = performance.now();
+      playbackClock?.notifySeek(val, perfMs);
       player.seekTo(val, true);
-      syncLyricAtTime(val, false);
+      syncLyricAtTime(val, player.getPlayerState?.() === 1, perfMs);
     } catch (_) {}
   }
 });
@@ -2395,7 +2474,10 @@ function updateSpeedUI() {
 
 function applyPlaybackSpeed(rate = Number(currentPlaybackSpeed)) {
   if (!playerReady) return;
-  try { player.setPlaybackRate(rate); } catch (_) {}
+  try {
+    player.setPlaybackRate(rate);
+    playbackClock?.setRate(rate, performance.now());
+  } catch (_) {}
 }
 
 updateSpeedUI();
@@ -2439,19 +2521,46 @@ window.addEventListener('storage', (e) => {
   }
 });
 
-// Keep bouncing karaoke dot aligned on resize, focus mode toggle, or pref change
+// Keep bouncing karaoke dot aligned on resize, focus mode toggle, font load, or pref change
 function refreshKaraokeStatic() {
+  invalidateKaraokeLayout();
   if (player && playerReady) {
     try {
-      const now = player.getCurrentTime();
-      if (Number.isFinite(now)) syncLyricAtTime(now, player.getPlayerState() === 1);
+      const perfMs = performance.now();
+      const playing = player.getPlayerState() === 1;
+      const rawNow = player.getCurrentTime();
+      if (Number.isFinite(rawNow)) {
+        const now = (playing && karaokeRaf !== null)
+          ? (playbackClock?.getDisplaySec() ?? rawNow)
+          : samplePlaybackTime(rawNow, playing, perfMs);
+        syncLyricAtTime(now, playing, perfMs);
+      }
     } catch (_) {}
   }
 }
 
-window.addEventListener('resize', () => requestAnimationFrame(refreshKaraokeStatic));
+function handleKaraokeLayoutInvalidated() {
+  invalidateKaraokeLayout();
+  // While the 60 fps RAF loop is running, let the next tick re-measure with the
+  // smooth clock instead of injecting an out-of-band raw getCurrentTime() sample.
+  if (karaokeRaf === null) {
+    requestAnimationFrame(refreshKaraokeStatic);
+  }
+}
+
+window.addEventListener('resize', handleKaraokeLayoutInvalidated);
 if (window.ResizeObserver && $nowLyricKaraokeWrap) {
-  new ResizeObserver(() => requestAnimationFrame(refreshKaraokeStatic)).observe($nowLyricKaraokeWrap);
+  new ResizeObserver(handleKaraokeLayoutInvalidated).observe($nowLyricKaraokeWrap);
+}
+if (window.MutationObserver) {
+  new MutationObserver(handleKaraokeLayoutInvalidated).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-lyric-size', 'data-focus-mode'],
+  });
+}
+if (document.fonts) {
+  document.fonts.ready.then(handleKaraokeLayoutInvalidated).catch(() => {});
+  document.fonts.addEventListener?.('loadingdone', handleKaraokeLayoutInvalidated);
 }
 window.addEventListener('poj:timecode-mode', () => {
   stopKaraokeLoop();

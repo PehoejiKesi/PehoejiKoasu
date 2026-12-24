@@ -413,6 +413,52 @@ class TestCheck7Canary(unittest.TestCase):
         findings, _ = audit_song.check_7_canary(sid, self.root, parsed)
         self.assertFalse(any(f.detail.get("canary") == "stretched_line" for f in findings))
 
+    def test_syllable_smoothness_canaries_catch_crushed_tiny_and_clipped_ends(self) -> None:
+        vid = "SmoothCan01"
+        sid = f"yt-{vid}"
+        lines = [
+            ("0:01", "Kiâⁿ kòe lán ê"),
+            ("0:05", "Góa lâi chhiùⁿ koa hō͘ lí thiaⁿ koh chài kóng chi̍t pái"),
+        ]
+        md = build_song_md(vid, lines, duration=30)
+        # Line 1: 4 syllables crushed into 40 ms (10 ms each -> crushed_syllable_line + tiny_syllable_duration)
+        # Line 2: 12 syllables with 30 ms stubs followed by 270 ms gaps (> 25% -> clipped_syllable_ends)
+        l2_toks = [item for item, _ in st.tokens(lines[1][1])]
+        l2_syls = [
+            {"text": tok, "start": round(5.0 + i * 0.30, 3), "end": round(5.0 + i * 0.30 + 0.03, 3)}
+            for i, tok in enumerate(l2_toks)
+        ]
+        syl = {
+            "songId": sid,
+            "videoId": vid,
+            "mode": "syllable",
+            "status": "draft",
+            "lines": [
+                {
+                    "text": lines[0][1],
+                    "source": "audio-onset-estimate",
+                    "syllables": [
+                        {"text": "Kiâⁿ", "start": 1.00, "end": 1.01},
+                        {"text": "kòe", "start": 1.01, "end": 1.02},
+                        {"text": "lán", "start": 1.02, "end": 1.03},
+                        {"text": "ê", "start": 1.03, "end": 1.04},
+                    ],
+                },
+                {
+                    "text": lines[1][1],
+                    "source": "audio-sofa-vocals",
+                    "syllables": l2_syls,
+                },
+            ],
+        }
+        write_song_triplet(self.root, sid, vid, md, syl)
+        _, parsed = audit_song.check_8a_hygiene(sid, self.root / "songs" / f"{sid}.md")
+        findings, _ = audit_song.check_7_canary(sid, self.root, parsed)
+        canaries = {f.detail.get("canary") for f in findings}
+        self.assertIn("crushed_syllable_line", canaries)
+        self.assertIn("tiny_syllable_duration", canaries)
+        self.assertIn("clipped_syllable_ends", canaries)
+
 
 class TestBatchDiffAndAlignHelpers(unittest.TestCase):
     def setUp(self) -> None:

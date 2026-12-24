@@ -154,6 +154,41 @@ class TestVoicedRunEnds(unittest.TestCase):
         for current, following in zip(units, units[1:]):
             self.assertEqual(current["end"], following["start"])
 
+    def test_pass2_fallback_rejects_crushed_sub_25ms_window(self):
+        # Line 1 ends at 2.00 s and Line 3 starts at 2.03 s, leaving only a 30 ms crack
+        # for a 6-syllable Line 2. Pass 2 must leave Line 2 unresolved (None) instead of
+        # emitting 5 ms garbage syllables.
+        lyrics = [
+            (1, "Góa lâi"),
+            (2, "Kiâⁿ kòe lán ê bāng iáⁿ"),
+            (2, "Lí khì"),
+        ]
+        base = st.draft("yt-TESTSONG001", "TESTSONG001", [
+            _line(lyrics[0][1], [(1.0, 1.5), (1.5, 2.0)]),
+            None,
+            _line(lyrics[2][1], [(2.03, 2.5), (2.5, 3.0)]),
+        ])
+        mix = _tone(5.0, [(1.0, 3.0)])
+        with tempfile.TemporaryDirectory() as tmp:
+            wav = _write_wav(Path(tmp) / "audio.wav", mix)
+            data = st.audio_draft("yt-TESTSONG001", "TESTSONG001", lyrics, wav, base)
+        st.validate(data, "yt-TESTSONG001", "TESTSONG001", lyrics)
+        self.assertIsNone(data["lines"][1])
+
+    def test_extend_to_voiced_run_ends_guards_rounding_collapse(self):
+        # When upper is only 0.4 ms above start, 3-decimal rounding must not set end == start.
+        voiced, times = awt.voiced_activity(_tone(4.0, [(1.0, 3.0)]), SR)
+        result = [
+            _line("Góa", [(1.0, 1.0004)], "audio-sofa-vocals"),
+            _line("lâi", [(1.0004, 1.4)], "audio-sofa-vocals"),
+        ]
+        # Force an exact unrounded sub-ms gap to exercise the rounding guard directly
+        result[0]["syllables"][0]["start"] = 1.0
+        result[0]["syllables"][0]["end"] = 1.001
+        result[1]["syllables"][0]["start"] = 1.0004
+        st.extend_to_voiced_run_ends(result, 0, voiced, times, 4.0)
+        self.assertGreater(result[0]["syllables"][0]["end"], result[0]["syllables"][0]["start"])
+
 
 if __name__ == "__main__":
     unittest.main()

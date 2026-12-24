@@ -946,8 +946,9 @@ def extend_to_voiced_run_ends(result, index, voiced, times, duration):
         run_end = voiced_run_end(unit["start"], voiced, times)
         end = min(run_end if run_end is not None else unit["end"], upper)
         end = min(max(end, unit["start"] + .02), upper)
-        if end > unit["start"]:
-            unit["end"] = round(float(end), 3)
+        rounded_end = round(float(end), 3)
+        if rounded_end > unit["start"] and rounded_end <= upper + 1e-9:
+            unit["end"] = rounded_end
 
 
 def _has_quiet_gap(energy, hop, start_sec, end_sec, min_gap_sec=1.5):
@@ -1049,6 +1050,9 @@ def group_lines_into_stanzas(
     return stanzas
 
 
+MIN_FALLBACK_SYLLABLE_SEC = 0.025
+
+
 def align_stanzas(lyrics, result, aligner, model_inputs, duration, vocal_features=None, *, lock_threshold=0.40):
     """Force-align contiguous vocal stanzas in one pass using [M:SS] tags as soft priors."""
     stanzas = group_lines_into_stanzas(lyrics, result, duration, vocal_features=vocal_features)
@@ -1115,6 +1119,14 @@ def align_stanzas(lyrics, result, aligner, model_inputs, duration, vocal_feature
                     else stanza_end
                 )
                 floor = max(prev_end, stanza_start, min(tag - 1.5, line_anchors[0][0]))
+                # Do not crush an immediately preceding skipped stanza line into an
+                # unrecoverable sub-25ms crack; defer this line to Pass 2 instead.
+                if pos > 0 and result[line_slices[pos - 1][0]] is None:
+                    skipped_syls = len(line_slices[pos - 1][3])
+                    min_skipped_gap = skipped_syls * MIN_FALLBACK_SYLLABLE_SEC
+                    if line_anchors[0][0] < prev_end + min_skipped_gap:
+                        continue
+                    floor = max(floor, prev_end + min_skipped_gap)
                 ceiling = min(stanza_end, max(line_anchors[-1][1] + 0.35, next_line_start))
                 if ceiling <= floor + 0.08:
                     continue
@@ -1343,10 +1355,13 @@ def audio_draft(
                 continue
 
         # Always use vocal_features (dp_energy, dp_onset) when --vocals is supplied.
+        if window_end - window_start < len(syllables) * MIN_FALLBACK_SYLLABLE_SEC:
+            continue
         spans = align_line_syllables_dp(window_start, window_end, priors, dp_energy, dp_onset, dp_hop)
         if spans and spans[0][0] >= window_start - dp_hop and spans[-1][1] <= window_end + dp_hop:
             spans = [(max(a, window_start), min(b, window_end)) for a, b in spans]
-            if all(b - a >= .001 for a, b in spans):
+            non_overlapping = all(spans[i][1] <= spans[i + 1][0] + 1e-9 for i in range(len(spans) - 1))
+            if non_overlapping and all(b - a >= MIN_FALLBACK_SYLLABLE_SEC for a, b in spans):
                 fitted = fit_isolated_fallback(
                     priors, spans[0][0], window_start, window_end, start, vocal_features,
                 ) if vocal_features else None
