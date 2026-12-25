@@ -1451,7 +1451,8 @@ def align_whole_song(lyrics, result, aligner, samples, duration, input_label):
         if spans is None or result[index] is not None:
             continue
         lower, upper = resolved_bounds(result, index, duration)
-        spans = [(start, min(end, upper)) for start, end in spans]
+        # Stored times have 3 decimals; round first so touching lines don't look like sub-millisecond overlaps.
+        spans = [(round(start, 3), round(min(end, upper), 3)) for start, end in spans]
         if spans[0][0] < lower or spans[-1][0] >= upper or any(b <= a for a, b in spans):
             continue
         result[index] = lyric_line(text, spans, source)

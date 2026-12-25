@@ -277,6 +277,13 @@ class TestAudioDraftWholeSong(unittest.TestCase):
         self.assertEqual(data["lines"][0]["source"], "screen-test")
         self.assertNotEqual(data["lines"][1]["source"], "audio-breeze-head-vocals")
 
+    def test_touching_lines_survive_rounding(self):
+        # Line 1 ends exactly where line 2 starts; stored as 3.001, which is above the raw 3.0006.
+        spans = [[(1.03, 1.2), (1.41, 1.6), (1.87, 3.0006)], [(3.0006, 3.3), (3.55, 3.7), (4.02, 4.2)]]
+        data, _ = self._run(spans)
+        self.assertEqual({line["source"] for line in data["lines"]}, {"audio-breeze-head-vocals"})
+        self.assertEqual(data["lines"][1]["syllables"][0]["start"], 3.001)
+
     def test_review_report_flags_disagreeing_lines(self):
         spans = [[(1.03, 1.2), (1.41, 1.6), (1.87, 2.0)], [(3.12, 3.3), (3.55, 3.7), (4.02, 4.2)]]
         other = [[(1.05, 1.2), (1.43, 1.6), (1.9, 2.0)], [(3.4, 3.5), (3.8, 3.9), (4.3, 4.4)]]
