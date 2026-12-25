@@ -35,11 +35,13 @@ Generated timing retains its `draft` status. Set `syllableTiming: true` for a us
 
 ## Model-assisted audio timing
 
-The audio timing engine supports multiple forced-alignment backends via `--aligner {breeze-head,mms-head,auto,mms-nan,mms-fa,omniasr,sofa,sofa-hybrid}` (keeping `--mms-nan` as a backward-compatible alias for `--aligner mms-nan`):
+The audio timing engine supports multiple forced-alignment backends via `--aligner {breeze-mms300m,breeze-head,mms300m-head,mms-head,auto,mms-nan,mms-fa,omniasr,sofa,sofa-hybrid}` (default `breeze-mms300m`; keeping `--mms-nan` as a backward-compatible alias for `--aligner mms-nan`):
 
-- `breeze-head` (alias `e`, the aligner bake-off winner): a small trained head (LayerNorm, Linear, 2-layer BiLSTM; CTC over the `scripts/poj_g2p.py` phones plus a per-frame syllable-onset output, 20 ms frames) on the frozen Breeze POJ v2 Whisper encoder (hidden layers 16 + 32), implemented in `scripts/whole_song_aligner.py`. It decodes the **whole song** in one CTC forced alignment and moves each syllable start to the onset-head peak near its CTC frame. Starts are written **raw**: no constant shift, no walk-back snapping and no consonant/phrase-edge start refinement, since each of these made starts worse against hand-read onsets. Ends use the voiced-run rule: `min(next syllable start, end of the voiced run on the vocal stem)`. Lines are tagged `audio-breeze-head-vocals`. Pass `--vocals`; the head was trained on Demucs vocal stems. Lines the whole-song pass cannot place (for example, ones that would overlap a `--base` screen line) fall back to the onset estimator.
-- `mms-head` (alias `b2`): the same head on frozen `facebook/mms-1b-all` (`nan` adapter, hidden layers 32 + 48). Use it as the second opinion: `--review-report "$work_dir/review.json"` runs it after the primary aligner and writes per-line disagreement flags (a line is flagged when its first-syllable starts differ by more than 150 ms, the median per-syllable difference exceeds 100 ms, or one side is missing). The report is a separate review file, not part of the site JSON; keep it outside `songs-syllables/`. The two heads share a design and training targets, so their agreement can miss errors both make.
-- Weights stay outside the repository. `--head-ckpt` / `--encoder` override the paths; otherwise `KOASU_BREEZE_HEAD`, `KOASU_BREEZE_ENCODER`, `KOASU_MMS_HEAD` and `KOASU_MMS_ENCODER` are read, then the local defaults under `/Volumes/AI4TB/orca/models/koasu-bakeoff/` and the local PehoejiSTT `breeze_poj_v2/best` checkpoint. If the head or encoder is unavailable, the command falls back to `--aligner auto`.
+- `breeze-mms300m` (alias `e+f`, the default): runs `breeze-head` and `mms300m-head` on the same audio, averages their per-frame CTC log-probabilities (renormalised) and onset logits with equal weights, and decodes the average once. It does not average finished start times. Raw starts, voiced-run ends and the `--base` handling are the same as for `breeze-head` below. Lines are tagged `audio-breeze-mms300m-vocals`.
+- `breeze-head` (alias `e`): a small trained head (LayerNorm, Linear, 2-layer BiLSTM; CTC over the `scripts/poj_g2p.py` phones plus a per-frame syllable-onset output, 20 ms frames) on the frozen Breeze POJ v2 Whisper encoder (hidden layers 16 + 32), implemented in `scripts/whole_song_aligner.py`. It decodes the **whole song** in one CTC forced alignment and moves each syllable start to the onset-head peak near its CTC frame. Starts are written **raw**: no constant shift, no walk-back snapping and no consonant/phrase-edge start refinement, since each of these made starts worse against hand-read onsets. Ends use the voiced-run rule: `min(next syllable start, end of the voiced run on the vocal stem)`. Lines are tagged `audio-breeze-head-vocals`. Pass `--vocals`; the head was trained on Demucs vocal stems. Lines the whole-song pass cannot place (for example, ones that would overlap a `--base` screen line) fall back to the onset estimator.
+- `mms300m-head` (alias `f`): the same head design on frozen `facebook/mms-300m` (hidden layers 12 + 18).
+- `mms-head` (alias `b2`): the same head design on frozen `facebook/mms-1b-all` (`nan` adapter, hidden layers 32 + 48). Use it as the second opinion: `--review-report "$work_dir/review.json"` runs it after the primary aligner and writes per-line disagreement flags (a line is flagged when its first-syllable starts differ by more than 150 ms, the median per-syllable difference exceeds 100 ms, or one side is missing). The report is a separate review file, not part of the site JSON; keep it outside `songs-syllables/`. The heads share a design and training targets, so their agreement can miss errors they all make: the flags catch lines that went badly wrong, not single slipped syllables.
+- Weights stay outside the repository. `--head-ckpt` / `--encoder` override the paths of the chosen aligner (with `breeze-mms300m`, of its `breeze-head` half, while `--f-head-ckpt` / `--f-encoder` set the `mms300m-head` half); otherwise `KOASU_BREEZE_HEAD`, `KOASU_BREEZE_ENCODER`, `KOASU_MMS300M_HEAD`, `KOASU_MMS300M_ENCODER`, `KOASU_MMS_HEAD` and `KOASU_MMS_ENCODER` are read, then the local defaults under `/Volumes/AI4TB/orca/models/koasu-bakeoff/` and the local PehoejiSTT `breeze_poj_v2/best` checkpoint. If any head or encoder it needs is unavailable, the command prints a message and falls back to `--aligner auto`.
 
 - `mms-nan`: Meta’s Massively Multilingual Speech (`facebook/mms-1b-all`, `nan` adapter) with stanza-level forced alignment (10–28 s blocks bounded by quiet vocal gaps), tone-9 (`U+030B`) stripping, anchor-preserving partial DP (`conf >= 0.40` locked directly; low-confidence and loanword spans interpolated between locked neighbors), and POJ phonetic boundary snapping on `vocals.wav`. [MMS model and license](https://huggingface.co/facebook/mms-1b-all) · [Taigi forced-alignment study](https://aclanthology.org/2026.rocling-main.42/)
 - `mms-fa`: `torchaudio.pipelines.MMS_FA` (300M boundary aligner), mapping POJ syllables to `a–z` + `'` with `*` wildcard tokens for loanwords and OOVs.
@@ -53,14 +55,14 @@ Audio-aligned syllable JSONs record true audible vocal attack and release timest
 Use a Python environment with NumPy, SciPy, Transformers, PyTorch, and matching TorchAudio with `torchaudio.functional.forced_align`. The audio command uses a 16 kHz mono 16-bit PCM WAV.
 
 ```sh
-# Recommended: whole-song breeze-head with the mms-head second opinion, on a separated vocal stem
+# Recommended: the default e+f average with the mms-head second opinion, on a separated vocal stem
 ~/.local/bin/gpu-run env PYTORCH_ENABLE_MPS_FALLBACK=1 \
   uv run --offline --with numpy --with scipy --with torch --with torchaudio --with transformers \
   python3 scripts/syllable_timecodes.py audio "$song_id" "$work_dir/audio.wav" \
-  "songs-syllables/${song_id}.json" --vocals "$work_dir/vocals.wav" --aligner breeze-head \
+  "songs-syllables/${song_id}.json" --vocals "$work_dir/vocals.wav" --aligner breeze-mms300m \
   --review-report "$work_dir/review.json"
 
-# Previous default (SOFA checkpoint if present, else mms-nan), kept as the fallback
+# Older path (SOFA checkpoint if present, else mms-nan), kept as the fallback
 ~/.local/bin/gpu-run env PYTORCH_ENABLE_MPS_FALLBACK=1 \
   uv run --offline --with numpy --with scipy --with torch --with torchaudio --with transformers \
   python3 scripts/syllable_timecodes.py audio "$song_id" "$work_dir/audio.wav" \
@@ -187,7 +189,7 @@ python3 scripts/audit_song.py check-embed --batch-diff origin/main
 python3 scripts/audit_song.py check-embed --all --workers 4 --json --out /tmp/embed_audit.json
 ```
 
-To run sequential Demucs vocal separation, MMS-nan syllable alignment, word export, and a post-alignment audit across a batch under one `~/.local/bin/gpu-run` lock:
+To run sequential Demucs vocal separation, `breeze-mms300m` syllable alignment (with the `mms-head` review report in `$work_dir/<song_id>/review.json`), word export, and a post-alignment audit across a batch under one `~/.local/bin/gpu-run` lock:
 
 ```sh
 python3 scripts/audit_song.py align-batch "$song_id_1" "$song_id_2" --work-dir "$work_dir"

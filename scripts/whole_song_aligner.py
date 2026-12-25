@@ -1,12 +1,16 @@
 """Whole-song CTC + onset-head syllable aligners from the 2026-12 aligner bake-off.
 
-Two backends share one small trained head (LayerNorm -> Linear -> 2-layer BiLSTM -> CTC over POJ
+Three backends share one small trained head (LayerNorm -> Linear -> 2-layer BiLSTM -> CTC over POJ
 phones + blank, plus a per-frame syllable-onset logit; 20 ms frames) on a frozen encoder:
 
-- ``breeze-head`` (bake-off entrant "e", the primary aligner): frozen Breeze POJ v2 Whisper encoder,
-  hidden layers 16 + 32.
+- ``breeze-head`` (bake-off entrant "e"): frozen Breeze POJ v2 Whisper encoder, hidden layers 16 + 32.
+- ``mms300m-head`` (bake-off entrant "f"): frozen ``facebook/mms-300m``, hidden layers 12 + 18.
 - ``mms-head`` (bake-off entrant "b2", the second opinion): frozen ``facebook/mms-1b-all`` with the
   ``nan`` adapter, hidden layers 32 + 48.
+
+``breeze-mms300m`` ("e+f", the default primary aligner) runs e and f on the same audio, averages their
+per-frame log-probabilities and onset logits with equal weights, and decodes the average once. It
+averages model outputs, not finished start times.
 
 The whole song is decoded at once: CTC Viterbi forced alignment over every lyric syllable, then each
 syllable start is refined to the onset-head peak near its CTC frame. Starts are returned raw: no
@@ -17,6 +21,8 @@ variable, then the default local path:
 
 - ``KOASU_BREEZE_HEAD``    trained e head (``best.pt``)
 - ``KOASU_BREEZE_ENCODER`` Breeze POJ v2 checkpoint directory (Hugging Face Whisper format)
+- ``KOASU_MMS300M_HEAD``    trained f head (``best.pt``)
+- ``KOASU_MMS300M_ENCODER`` MMS-300m model id or directory (default ``facebook/mms-300m``, local files only)
 - ``KOASU_MMS_HEAD``       trained b2 head (``best.pt``)
 - ``KOASU_MMS_ENCODER``    MMS model id or directory (default ``facebook/mms-1b-all``, local files only)
 
@@ -35,11 +41,14 @@ DEFAULT_BREEZE_HEAD = Path("/Volumes/AI4TB/orca/models/koasu-bakeoff/e_breeze_he
 DEFAULT_BREEZE_ENCODER = Path(
     "/Volumes/AI4TB/githubs/PehoejiSTT/LinshoufanWhisperFinetune/work/checkpoints/breeze_poj_v2/best"
 )
+DEFAULT_MMS300M_HEAD = Path("/Volumes/AI4TB/orca/models/koasu-bakeoff/f_mms300m_sweepA/best.pt")
+DEFAULT_MMS300M_ENCODER = "facebook/mms-300m"
 DEFAULT_MMS_HEAD = Path("/Volumes/AI4TB/orca/models/koasu-bakeoff/b2_mms1b_head/best.pt")
 DEFAULT_MMS_ENCODER = "facebook/mms-1b-all"
 
-WHOLE_SONG_ALIGNERS = ("breeze-head", "mms-head")
-ALIASES = {"e": "breeze-head", "b2": "mms-head"}
+WHOLE_SONG_ALIGNERS = ("breeze-mms300m", "breeze-head", "mms300m-head", "mms-head")
+ALIASES = {"e+f": "breeze-mms300m", "e": "breeze-head", "f": "mms300m-head", "b2": "mms-head"}
+DEFAULT_ALIGNER = "breeze-mms300m"
 
 # Cross-check rule from the bake-off (round 2, section 3).
 LINE_START_THRESHOLD = 0.150
@@ -135,6 +144,19 @@ def ctc_forced_align(log_probs, ids, blank=0):
     if s != 0 and s != 1 and T > 0:
         return None
     return path
+
+
+def average_logits(outputs):
+    """Equal-weight average of several models' (ctc_logits, onset_logits) on the same 20 ms frame grid.
+
+    CTC outputs are averaged as log-probabilities and renormalised, onset outputs as raw logits, over the
+    frames all models share."""
+    import numpy as np
+
+    frames = min(len(ctc) for ctc, _ in outputs)
+    ctc = sum(log_softmax(ctc[:frames]) for ctc, _ in outputs) / len(outputs)
+    onset = sum(np.asarray(onset[:frames], dtype=np.float64) for _, onset in outputs) / len(outputs)
+    return log_softmax(ctc), onset
 
 
 def decode(logits, onset_logits, lines, refine=True, back=12, fwd=3, sigma=6.0):
@@ -372,13 +394,16 @@ class MmsEncoder:
     layers = (32, 48)
 
     def __init__(self, path, device):
+        self.model = self.load_model(str(path)).eval().to(device)
+        self.device = device
+
+    @staticmethod
+    def load_model(path):
         from transformers import Wav2Vec2ForCTC
 
-        model = Wav2Vec2ForCTC.from_pretrained(
-            str(path), target_lang="nan", ignore_mismatched_sizes=True, local_files_only=True,
-        )
-        self.model = model.wav2vec2.eval().to(device)
-        self.device = device
+        return Wav2Vec2ForCTC.from_pretrained(
+            path, target_lang="nan", ignore_mismatched_sizes=True, local_files_only=True,
+        ).wav2vec2
 
     def __call__(self, x):
         import numpy as np
@@ -403,6 +428,18 @@ class MmsEncoder:
         return H
 
 
+class Mms300mEncoder(MmsEncoder):
+    """Frozen ``facebook/mms-300m`` (pretrained only, no adapter); hidden layers 12 + 18, same chunking."""
+
+    layers = (12, 18)
+
+    @staticmethod
+    def load_model(path):
+        from transformers import Wav2Vec2Model
+
+        return Wav2Vec2Model.from_pretrained(path, local_files_only=True)
+
+
 class WholeSongAligner:
     """Frozen encoder + trained CTC/onset head, decoding a whole song in one forced alignment."""
 
@@ -416,7 +453,8 @@ class WholeSongAligner:
         self._head = head
         self._device = device
 
-    def _ensure(self):
+    def load(self):
+        """Load the head and encoder now, so missing weights or packages raise before any alignment."""
         if self._head is None:
             self._head, _ = load_head(self.head_path)
         self._device = self._device or _device()
@@ -439,7 +477,7 @@ class WholeSongAligner:
         import numpy as np
         import torch
 
-        self._ensure()
+        self.load()
         features = self._encoder(np.asarray(samples, dtype=np.float32))
         head = self._head.to(self._device)
         with torch.no_grad():
@@ -471,6 +509,18 @@ class BreezeHeadAligner(WholeSongAligner):
         )
 
 
+class Mms300mHeadAligner(WholeSongAligner):
+    aligner_name = "mms300m-head"
+    encoder_class = Mms300mEncoder
+
+    def __init__(self, head_path=None, encoder_path=None, **kwargs):
+        super().__init__(
+            resolve_path(head_path, "KOASU_MMS300M_HEAD", DEFAULT_MMS300M_HEAD),
+            resolve_path(encoder_path, "KOASU_MMS300M_ENCODER", DEFAULT_MMS300M_ENCODER),
+            **kwargs,
+        )
+
+
 class MmsHeadAligner(WholeSongAligner):
     aligner_name = "mms-head"
     encoder_class = MmsEncoder
@@ -483,10 +533,39 @@ class MmsHeadAligner(WholeSongAligner):
         )
 
 
-def create_whole_song_aligner(name, *, head_path=None, encoder_path=None):
+class AveragedAligner(WholeSongAligner):
+    """Equal-weight average of several whole-song aligners' frame outputs, decoded once."""
+
+    aligner_name = "breeze-mms300m"
+
+    def __init__(self, members):
+        self.members = list(members)
+
+    def load(self):
+        for member in self.members:
+            member.load()
+
+    def release(self):
+        for member in self.members:
+            member.release()
+
+    def logits(self, samples):
+        return average_logits([member.logits(samples) for member in self.members])
+
+
+def create_whole_song_aligner(name, *, head_path=None, encoder_path=None, f_head_path=None, f_encoder_path=None):
+    """``head_path``/``encoder_path`` configure the named aligner; for ``breeze-mms300m`` they configure
+    its e half and ``f_head_path``/``f_encoder_path`` its f half."""
     name = ALIASES.get(name, name)
+    if name == "breeze-mms300m":
+        return AveragedAligner([
+            create_whole_song_aligner("breeze-head", head_path=head_path, encoder_path=encoder_path),
+            create_whole_song_aligner("mms300m-head", head_path=f_head_path, encoder_path=f_encoder_path),
+        ])
     if name == "breeze-head":
         aligner = BreezeHeadAligner(head_path, encoder_path)
+    elif name == "mms300m-head":
+        aligner = Mms300mHeadAligner(head_path, encoder_path)
     elif name == "mms-head":
         aligner = MmsHeadAligner(head_path, encoder_path)
     else:

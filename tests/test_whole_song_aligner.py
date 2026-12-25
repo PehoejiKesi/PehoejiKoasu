@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit tests for the whole-song bake-off aligners (breeze-head "e", mms-head "b2"). No GPU or weights needed."""
+"""Unit tests for the whole-song bake-off aligners (e+f, e, f and b2). No GPU or weights needed."""
 
 from __future__ import annotations
 
@@ -136,6 +136,84 @@ class TestCrossCheck(unittest.TestCase):
             wsa.create_whole_song_aligner("sofa")
 
 
+class FakeMember(wsa.WholeSongAligner):
+    """One half of an average: fixed frame outputs, no encoder or weights."""
+
+    def __init__(self, ctc, onset):
+        self.output = (ctc, onset)
+        self.loaded = self.released = 0
+
+    def load(self):
+        self.loaded += 1
+
+    def release(self):
+        self.released += 1
+
+    def logits(self, samples):
+        return self.output
+
+
+@unittest.skipUnless(HAS_NUMPY_SCIPY, "requires numpy and scipy")
+class TestAveragedAligner(unittest.TestCase):
+    def test_average_is_equal_weight_renormalised_log_probs(self):
+        rng = np.random.default_rng(0)
+        a, b = rng.normal(size=(7, 5)), rng.normal(size=(6, 5)) * 9
+        on_a, on_b = rng.normal(size=7), rng.normal(size=6)
+        ctc, onset = wsa.average_logits([(a, on_a), (b, on_b)])
+        geometric = np.sqrt(np.exp(wsa.log_softmax(a[:6])) * np.exp(wsa.log_softmax(b)))
+        np.testing.assert_allclose(np.exp(ctc), geometric / geometric.sum(axis=1, keepdims=True))
+        np.testing.assert_allclose(onset, (on_a[:6] + on_b) / 2)  # logits, not probabilities; shared frames only
+
+    def test_decodes_the_average_once(self):
+        lines = [["a"], ["ma"]]
+        ids, _ = wsa.targets(lines)
+        emissions = {10: ids[0], 11: ids[1], 30: ids[2], 31: ids[3]}
+        sure, sure_onset = _peaked_logits(60, 44, emissions, onsets=(8, 27))
+        unsure, unsure_onset = np.zeros((60, 44)), np.full(60, -6.0)
+        members = [FakeMember(sure, sure_onset), FakeMember(unsure, unsure_onset)]
+        aligner = wsa.AveragedAligner(members)
+        spans = aligner.align_song(lines, np.zeros(10))
+        # The undecided model does not drag the starts away, as averaging finished start times would.
+        self.assertEqual([round(line[0][0] / wsa.HOP) for line in spans], [8, 27])
+        aligner.load()
+        aligner.release()
+        self.assertEqual([(m.loaded, m.released) for m in members], [(1, 1), (1, 1)])
+
+    def test_paths_reach_the_right_half(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            e_head, f_head = Path(tmp) / "e.pt", Path(tmp) / "f.pt"
+            e_head.touch()
+            f_head.touch()
+            with mock.patch.dict(os.environ, {"KOASU_MMS300M_HEAD": str(f_head), "KOASU_MMS300M_ENCODER": "/enc/f"}):
+                pair = wsa.create_whole_song_aligner("e+f", head_path=e_head, encoder_path="/enc/e")
+            flagged = wsa.create_whole_song_aligner("e+f", head_path=e_head, f_head_path=f_head, f_encoder_path="/enc/g")
+            with self.assertRaises(FileNotFoundError):  # never silently averages one model
+                wsa.create_whole_song_aligner("e+f", head_path=e_head, f_head_path=Path(tmp) / "missing.pt")
+        self.assertEqual([m.aligner_name for m in pair.members], ["breeze-head", "mms300m-head"])
+        self.assertEqual([m.head_path for m in pair.members], [e_head, f_head])
+        self.assertEqual([m.encoder_path for m in pair.members], ["/enc/e", "/enc/f"])
+        self.assertEqual((flagged.members[1].head_path, flagged.members[1].encoder_path), (f_head, "/enc/g"))
+
+
+class TestDefaultAligner(unittest.TestCase):
+    def _requested(self, *flags):
+        lyrics = [(1, "Góa")]
+        data = st.draft(SONG, VIDEO, [st.lyric_line("Góa", [(1.0, 1.5)], "audio-test")])
+        argv = ["syllable_timecodes.py", "audio", SONG, "mix.wav", "out.json", *flags]
+        with mock.patch.object(sys, "argv", argv), mock.patch.object(st, "read_song", return_value=(VIDEO, lyrics)), \
+                mock.patch.object(st, "write_json"), mock.patch.object(st, "audio_draft", return_value=data) as run:
+            self.assertEqual(st.main(), 0)
+        return run.call_args.kwargs
+
+    def test_e_plus_f_is_the_default_and_others_stay_selectable(self):
+        self.assertEqual(self._requested()["aligner_name"], "breeze-mms300m")
+        self.assertEqual(self._requested("--aligner", "e")["aligner_name"], "e")
+        legacy = self._requested("--mms-nan")
+        self.assertIsNone(legacy["aligner_name"])
+        self.assertTrue(legacy["use_mms_nan"])
+        self.assertEqual(self._requested("--f-head-ckpt", "/w/f.pt")["f_head_ckpt"], Path("/w/f.pt"))
+
+
 class FakeWholeSong:
     """Stands in for a loaded encoder + head: returns fixed per-line spans."""
 
@@ -178,6 +256,17 @@ class TestAudioDraftWholeSong(unittest.TestCase):
         self.assertEqual(first["syllables"][0]["end"], 1.41)  # min(next start, run end)
         self.assertAlmostEqual(first["syllables"][-1]["end"], 2.6, delta=0.06)  # held to the voiced release
         self.assertAlmostEqual(second["syllables"][-1]["end"], 5.0, delta=0.06)
+
+    def test_unloadable_encoder_falls_back_instead_of_crashing(self):
+        aligner = mock.Mock(aligner_name="breeze-mms300m")
+        aligner.load.side_effect = ImportError("no torch")
+        with tempfile.TemporaryDirectory() as tmp:
+            wav = _write_wav(Path(tmp) / "audio.wav", _tone(8.0, [(1.0, 2.6), (3.1, 5.0)]))
+            with mock.patch.object(wsa, "create_whole_song_aligner", return_value=aligner), \
+                    mock.patch("mms_nan_alignment.create_aligner", side_effect=ImportError("no torch")):
+                data = st.audio_draft(SONG, VIDEO, self.lyrics, wav, None, aligner_name="e+f")
+        aligner.align_song.assert_not_called()
+        self.assertEqual({line["source"] for line in data["lines"] if line}, {"audio-onset-estimate"})
 
     def test_base_lines_are_kept_and_conflicts_fall_back(self):
         base = st.draft(SONG, VIDEO, [st.lyric_line(self.lyrics[0][1], [(1.0, 1.4), (1.4, 1.8), (1.8, 3.4)],

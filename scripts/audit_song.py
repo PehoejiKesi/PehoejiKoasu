@@ -2639,12 +2639,13 @@ def run_align_batch(
             "--with", "torchaudio", "--with", "transformers",
             "python3", str(repo_root / "scripts" / "syllable_timecodes.py"),
             "audio", song_id, str(audio_wav), str(syl_out),
-            "--vocals", str(vocals_wav), "--mms-nan",
+            "--vocals", str(vocals_wav), "--aligner", "breeze-mms300m",
+            "--review-report", str(song_work / "review.json"),
         ]
         if screen_json.is_file():
             audio_cmd.extend(["--base", str(screen_json)])
 
-        print(f"[align-batch] {song_id}: aligning syllables with MMS-nan", file=sys.stderr)
+        print(f"[align-batch] {song_id}: aligning syllables with breeze-mms300m (e+f)", file=sys.stderr)
         subprocess.run(audio_cmd, check=True, cwd=str(repo_root), env=env)
 
         print(f"[align-batch] {song_id}: exporting word timings", file=sys.stderr)
@@ -2739,7 +2740,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_embed.add_argument("--out", type=Path, help="Optional file path to write JSON report")
     p_embed.add_argument("--repo-root", type=Path, default=ROOT, help=argparse.SUPPRESS)
 
-    p_align = subparsers.add_parser("align-batch", help="Run sequential Demucs + MMS-nan alignment and post-audit")
+    p_align = subparsers.add_parser("align-batch", help="Run sequential Demucs + e+f syllable alignment and post-audit")
     p_align.add_argument("song_ids", nargs="+", help="Song IDs to align sequentially")
     p_align.add_argument("--work-dir", type=Path, required=True, help="External working directory containing video MKVs")
     p_align.add_argument(
