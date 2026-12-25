@@ -1190,6 +1190,8 @@ def audio_draft(
     aligner_instance=None,
     head_ckpt=None,
     encoder_path=None,
+    f_head_ckpt=None,
+    f_encoder_path=None,
     review_report=None,
     review_aligner_instance=None,
 ):
@@ -1218,16 +1220,19 @@ def audio_draft(
         requested_aligner = "mms-nan"
 
     aligner = aligner_instance
-    # Whole-song aligners (bake-off "e" / "b2") time every line in one pass and replace the
+    # Whole-song aligners (bake-off "e+f" / "e" / "f" / "b2") time every line in one pass and replace the
     # stanza/per-line model passes; the SOFA / MMS-nan path stays as the fallback.
     whole = aligner if hasattr(aligner, "align_song") else None
     if whole is not None:
         aligner = None
     elif requested_aligner in WHOLE_SONG_ALIGNERS and any(line is None for line in result):
         try:
-            whole = create_whole_song_aligner(requested_aligner, head_path=head_ckpt, encoder_path=encoder_path)
+            whole = create_whole_song_aligner(requested_aligner, head_path=head_ckpt, encoder_path=encoder_path,
+                                              f_head_path=f_head_ckpt, f_encoder_path=f_encoder_path)
+            whole.load()
         except (ImportError, OSError, RuntimeError, ValueError) as error:
             print(f"Aligner {requested_aligner!r} unavailable; falling back to --aligner auto: {error}")
+            whole = None
             requested_aligner = "auto"
     resolved_label = getattr(aligner, "aligner_name", None) if aligner is not None else None
     if (whole is None and aligner is None and requested_aligner is not None
@@ -1446,7 +1451,8 @@ def align_whole_song(lyrics, result, aligner, samples, duration, input_label):
         if spans is None or result[index] is not None:
             continue
         lower, upper = resolved_bounds(result, index, duration)
-        spans = [(start, min(end, upper)) for start, end in spans]
+        # Stored times have 3 decimals; round first so touching lines don't look like sub-millisecond overlaps.
+        spans = [(round(start, 3), round(min(end, upper), 3)) for start, end in spans]
         if spans[0][0] < lower or spans[-1][0] >= upper or any(b <= a for a, b in spans):
             continue
         result[index] = lyric_line(text, spans, source)
@@ -1511,6 +1517,8 @@ def score(data, reference):
 
 
 def main():
+    from whole_song_aligner import DEFAULT_ALIGNER
+
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     for name in ("screen", "audio", "export", "score"):
@@ -1532,24 +1540,36 @@ def main():
                 command.add_argument(
                     "--aligner",
                     choices=("auto", "mms-nan", "mms-fa", "omniasr", "sofa", "sofa-hybrid",
-                             "breeze-head", "e", "mms-head", "b2"),
+                             "breeze-mms300m", "e+f", "breeze-head", "e", "mms300m-head", "f", "mms-head", "b2"),
                     default=None,
-                    help="Forced-alignment backend. breeze-head (alias e) is the bake-off winner: whole-song CTC "
-                         "on frozen Breeze POJ v2 with raw starts. auto picks SOFA if its checkpoint exists, "
-                         "else mms-nan",
+                    help=f"Forced-alignment backend (default: {DEFAULT_ALIGNER}, alias e+f: whole-song CTC on the "
+                         "average of breeze-head and mms300m-head, raw starts). breeze-head (alias e) runs e "
+                         "alone. auto picks SOFA if its checkpoint exists, else mms-nan",
                 )
                 command.add_argument(
                     "--head-ckpt",
                     type=Path,
                     default=None,
-                    help="Trained head for breeze-head/mms-head (default: KOASU_BREEZE_HEAD / KOASU_MMS_HEAD "
-                         "or the local model path; weights stay outside the repository)",
+                    help="Trained head for the chosen whole-song aligner; with e+f, the e head (default: "
+                         "KOASU_BREEZE_HEAD / KOASU_MMS300M_HEAD / KOASU_MMS_HEAD or the local model path; "
+                         "weights stay outside the repository)",
                 )
                 command.add_argument(
                     "--encoder",
                     default=None,
-                    help="Frozen encoder for breeze-head/mms-head (default: KOASU_BREEZE_ENCODER / "
-                         "KOASU_MMS_ENCODER or the local model path)",
+                    help="Frozen encoder for the chosen whole-song aligner; with e+f, the e encoder (default: "
+                         "KOASU_BREEZE_ENCODER / KOASU_MMS300M_ENCODER / KOASU_MMS_ENCODER or the local model)",
+                )
+                command.add_argument(
+                    "--f-head-ckpt",
+                    type=Path,
+                    default=None,
+                    help="With e+f, the trained f head (default: KOASU_MMS300M_HEAD or the local model path)",
+                )
+                command.add_argument(
+                    "--f-encoder",
+                    default=None,
+                    help="With e+f, the frozen f encoder (default: KOASU_MMS300M_ENCODER or facebook/mms-300m)",
                 )
                 command.add_argument(
                     "--review-report",
@@ -1586,10 +1606,12 @@ def main():
                 base,
                 use_mms_nan=args.mms_nan,
                 vocals=args.vocals,
-                aligner_name=args.aligner,
+                aligner_name=args.aligner or (None if args.mms_nan else DEFAULT_ALIGNER),
                 sofa_ckpt=args.sofa_ckpt,
                 head_ckpt=args.head_ckpt,
                 encoder_path=args.encoder,
+                f_head_ckpt=args.f_head_ckpt,
+                f_encoder_path=args.f_encoder,
                 review_report=args.review_report,
             )
         else:
